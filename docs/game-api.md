@@ -81,5 +81,5 @@
 - Chess tiles: BP_ChessTileWhite_C (Black derives from it): Risk grows from 0 to 1 while somebody stands on it, Broken once it fell.
 - World events: BP_WE_* actors, list in events.lua. Hedge maze: BP_WE_WNAT_MazeLayout_C.bMazeRaised.
 - Region box of the maps: UI_BP_RegionInfo_C:SetDataBP fills it, GatherMenuReaderStrings gives its text. The overland map does not read it by itself.
-- Films: media player /Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia: IsPlaying, GetUrl.
+- Films: media player /Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia: IsPlaying, IsPaused, GetUrl. Lines and times of the spoken films: /Game/Movies/FMV/*/DT_CIN_P*-subtitles (Key, StartTime, EndTime); texts in SUB-<lang>.
 - Eight braziers: BP_COM_28_BrazierPuzzle_C.BrazierArray. Treasure tiles: BP_TV_FlipendoPuzzle_C.Tile1..Tile8 (child actors).

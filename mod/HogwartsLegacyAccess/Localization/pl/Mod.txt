@@ -383,13 +383,6 @@ N_DIVESPOT	miejsce do nurkowania
 MAZE_UP	Żywopłoty rosną: otacza cię labirynt.	
 MAZE_DOWN	Labirynt zniknął.	
 TILES	Płyty podłogi pękają: im dłużej stoisz na jednej, tym szybciej się rozpadnie. Nie zatrzymuj się.	
-FILM_SF	Film bez słów: w Hogwarcie lato przechodzi w jesień.	
-FILM_FW	Film bez słów: w Hogwarcie jesień przechodzi w zimę.	
-FILM_WS	Film bez słów: w Hogwarcie zima przechodzi w wiosnę.	
-FILM_OWL	Film bez słów: egzaminy na koniec roku.	
-FILM_TL	Film bez słów: mija czas.	
-FILM_HW	Film bez słów: ukazuje się zamek Hogwart.	
-FILM_HM	Film bez słów: sceny z twoich pierwszych dni w Hogwarcie.	
 REGION_SEEN	Na mapie przy ostatnim otwarciu: {0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	Rysunek dziesięciu bestii z numerami: {0}.	0 the ten beasts with their numbers
 PIC_SIGGS	Cztery rysunki. Na górze po lewej: kolumna opleciona głową smoka zwróconą w dół. Na górze po prawej: szkielet rogatej bestii na cokole, strzałka wokół głowy. Na dole po lewej: dziedziniec z kulą z pierścieni na stojaku w basenie, obok zakreślona krata. Na dole po prawej: wysoka zdobiona rama z chatą między nogami olbrzyma; obok dłoń i strzałka w lewo.	
@@ -409,3 +402,60 @@ PIC_GRYFF	Strona o astronomii z herbem Gryffindoru: globusy połączone czerwony
 PIC_HUFF	Mapa z herbem Hufflepuffu, statkami i wielorybami. Kompas z czerwonymi kwiatami na końcach. Północ: kwiat o kilku ostrych płatkach. Wschód: okrągły pąk we wzór siatki, jak oset. Południe: duży okrągły kwiat o wielu płatkach. Zachód: zamknięty pąk z liśćmi.	
 PIC_RAV	Szkic z herbem Ravenclawu: skrzynka jak klatka lub latarnia na słupie, na górze dźwignia w kształcie ptaka. W kole osiem kresek, pięć i trzy, ze strzałką do dźwigni. W czerwonym kole runa.	
 PIC_SLY	Strona z herbem Slytherinu. W środku tarcza, której wskazówką jest zwinięty wąż. Wokół cztery numerowane obrazki. 1: ryby w wodzie. 2: osoba pod występem, strzałka w górę. 3: kolumnada z ostrymi łukami. 4: okrągłe krążki jak liście lilii wodnych.	
+FILM_SF	Jesień w Hogwarcie: czerwone i złote drzewa. Sowy lecą w stronę zamku nad zamglonym jeziorem. Z przodu dynie, spadają liście.	what a film shows, spoken in the silences
+FILM_FW	Zima w Hogwarcie: z wież zwisają sople. Na dole, na zaśnieżonym dziedzińcu, kilkoro uczniów idzie do wielkich drzwi. Pada śnieg.	what a film shows, spoken in the silences
+FILM_WS	Wiosna w Hogwarcie: wielkie omszałe drzewo w słońcu, przelatują ciemne ptaki. Potem zamek w zielonej dolinie pod błękitnym niebem.	what a film shows, spoken in the silences
+FILM_TL	Zamek na klifie nad jeziorem. Słońce zachodzi, zapada noc, wschodzi księżyc i zapalają się okna.	what a film shows, spoken in the silences
+FILM_HM	Hogwart nocą: oświetlone okna, dziedziniec z pochodniami, wokół zalesione wzgórza.	what a film shows, spoken in the silences
+FILM_SUN	Hogwart nad jeziorem w złotym świetle, po niebie płyną chmury.	what a film shows, spoken in the silences
+FILM_HL	Hogwart nocą nad jeziorem, oświetlone okna, pełnia księżyca wśród chmur.	what a film shows, spoken in the silences
+FILM_EU	Śnieżna noc w Hogwarcie. Wysokie witraże świecą ciepłym światłem.	what a film shows, spoken in the silences
+FILM_HW_1	Noc. Czerwony pociąg parowy, Ekspres Hogwart, jedzie przez las. Obok leci sowa, przez dym, a potem nad bramą z latarniami.	what a film shows, spoken in the silences
+FILM_HW_2	Sowa wylatuje nad wielkie jezioro. Naprzeciw, wysoko na skale, Hogwart: niezliczone wieże i oświetlone okna w pełni księżyca, który odbija się w wodzie.	what a film shows, spoken in the silences
+FILM_OWL_1	Sala egzaminacyjna. Uczniowie piszą piórami. Chłopak z Ravenclawu, w okularach, z kręconymi włosami, waha się i nachyla do sąsiada. Profesor Ronen przechodzi i patrzy na niego; chłopak wraca do pisania.	what a film shows, spoken in the silences
+FILM_OWL_2	Na dworze, lekcja o stworzeniach. Profesor Howin wyczarowuje świecącą, przezroczystą postać rogatego konia. Uczniowie są zakłopotani, potem występuje dziewczyna z Hufflepuffu; wybierają spośród roślin i słojów.	what a film shows, spoken in the silences
+FILM_OWL_3	Lekcja obrony. Profesor Hecat otwiera szafę: wychodzi z niej mroczny mężczyzna, wprost na przestraszoną uczennicę Gryffindoru. To bogin. Dziewczyna rzuca zaklęcie, a on kilka razy zmienia postać, aż staje się małym kotem.	what a film shows, spoken in the silences
+FILM_OWL_4	Dziewczyna się uśmiecha, inni się śmieją. Kolej na chłopaka z lokami. Unosi wzrok, zaniepokojony.	what a film shows, spoken in the silences
+FILM_P0_1	Wspomnienie. W ogromnej ciemnej sali z wysokimi filarami czarodziej z długą brodą, w berecie, unosi różdżkę; błękitna magia płynie po ścianach aż po sufit.	what a film shows, spoken in the silences
+FILM_P0_2	Tęgi mężczyzna w pasiastym kaftanie też patrzy w górę. Obok nich stoi myślodsiewnia.	what a film shows, spoken in the silences
+FILM_P0_3	Brodaty czarodziej przykłada różdżkę do skroni, by wydobyć to wspomnienie. Obraz się rozpływa.	what a film shows, spoken in the silences
+FILM_P1A_1	Brunatna, wyschnięta dolina. Parsifal Rackham idzie przez wysoką trawę z trojgiem innych profesorów: tęgim mężczyzną, kobietą w czerwonej sukni i młodszym mężczyzną w turbanie. W dole uboga osada w kurzu.	what a film shows, spoken in the silences
+FILM_P1A_2	Przy studni mała dziewczynka w białym czepku wyciąga wiadro: jest puste. Obok chorowity chłopiec, oparty na kiju, kaszle.	what a film shows, spoken in the silences
+FILM_P1A_3	Parsifal kieruje różdżkę w niebo. Rozbłyska pierścień światła, niebo ciemnieje i zaczyna padać deszcz. Dziewczynka podnosi głowę.	what a film shows, spoken in the silences
+FILM_P1A_4	Rozkłada ręce w deszczu. Wokół studni wyrastają kwiaty. Na wzgórzu czworo profesorów łączy swoją magię.	what a film shows, spoken in the silences
+FILM_P1A_5	Przebija się słońce. Wiry błękitnej magii suną po dolinie i wszystko znów się zieleni.	what a film shows, spoken in the silences
+FILM_P1A_6	Mężczyzna podtrzymuje kaszlącego chłopca. Dziewczynka odwraca się ku wzgórzu i widzi czworo profesorów. Długo patrzą na siebie z Parsifalem, potem on odchodzi.	what a film shows, spoken in the silences
+FILM_P1A_7	Lata później, nocą, w gabinecie. Czworo profesorów czeka. Wchodzi młoda dziewczyna.	what a film shows, spoken in the silences
+FILM_P1A_8	Izydora kiwa głową i wychodzi. Profesorowie odprowadzają ją wzrokiem.	what a film shows, spoken in the silences
+FILM_P1B_1	Klif nad morzem. Izydora, nieco starsza, macha różdżką: z ziemi wyrastają skręcone kamienne filary. Parsifal patrzy.	what a film shows, spoken in the silences
+FILM_P1B_2	Jej uśmiech znika. Opuszcza różdżkę i odwraca wzrok.	what a film shows, spoken in the silences
+FILM_P1B_3	Parsifal kładzie jej dłoń na ramieniu. Ona bez słowa odchodzi z zaciętą twarzą. On zostaje sam na klifie.	what a film shows, spoken in the silences
+FILM_P1B_4	Później, przy kominku: Parsifal i tęgi mężczyzna. Wchodzi Izydora, już dorosła.	what a film shows, spoken in the silences
+FILM_P2_1	Noc. Czworo profesorów wchodzi do ciemnej chaty Izydory.	what a film shows, spoken in the silences
+FILM_P2_2	Z cienia wychodzi mężczyzna o zmęczonej, nieobecnej twarzy. Prowadzi go do krzesła.	what a film shows, spoken in the silences
+FILM_P2_3	Siada naprzeciw ojca, w jednej ręce trzyma szklany słój. Drugą kieruje różdżkę w jego pierś.	what a film shows, spoken in the silences
+FILM_P2_4	Z jego piersi wychodzą świetliste niebieskie i czerwone nici. Otwiera usta w krzyku. Izydora owija je wokół różdżki i unosi, zafascynowana. Profesorowie patrzą osłupiali.	what a film shows, spoken in the silences
+FILM_P2_5	Błękitna mgła spływa z mężczyzny na podłogę. Izydora wkłada nici do słoja.	what a film shows, spoken in the silences
+FILM_P2_6	Uśmiecha się do córki. Ona odwzajemnia uśmiech.	what a film shows, spoken in the silences
+FILM_P3_1	Izydora kieruje różdżkę w pierś Niam. Wydobywa się z niej czerwony blask.	what a film shows, spoken in the silences
+FILM_P3_2	Niam chwyta się za pierś. Izydora unosi blask nad siebie, z zamkniętymi oczami i rozłożonymi rękami, jakby go chłonęła.	what a film shows, spoken in the silences
+FILM_P3_3	Izydora odwraca się i odchodzi ścieżką. Niam patrzy za nią z ręką na sercu, pełna niepokoju.	what a film shows, spoken in the silences
+FILM_P4_1	Noc. Izydora otwiera drzwi sypialni. Jej ojciec siedzi na łóżku, zgarbiony, ze spuszczoną głową. Kładzie mu rękę na ramieniu.	what a film shows, spoken in the silences
+FILM_P4_2	Patrzy na nią chwilę i odwraca się bez słowa. Zasmucona wychodzi; on się nie rusza. Potem wpuszcza czworo profesorów.	what a film shows, spoken in the silences
+FILM_P4_3	Ta sama scena co wcześniej, widziana przez nią. Siada naprzeciw ojca ze słojem w ręku i kieruje różdżkę w jego pierś.	what a film shows, spoken in the silences
+FILM_P4_4	Krzyczy. Tym razem nici są ciemne, krwistoczerwone; wiją się na końcu różdżki. Patrzy na nie z zachwyconym uśmiechem.	what a film shows, spoken in the silences
+FILM_P4_5	Wkłada nici do słoja. Ojciec na nią patrzy.	what a film shows, spoken in the silences
+FILM_P4_6	Później, nocą, otwiera drzwi uśmiechniętemu goblinowi.	what a film shows, spoken in the silences
+FILM_P4_7	W środku stół pełen słojów świecących na czerwono. Bierze jeden.	what a film shows, spoken in the silences
+FILM_P4_8	Sama, z czerwonym słojem w dłoni, uśmiecha się.	what a film shows, spoken in the silences
+FILM_P5_1	Noc. San Bakar w turbanie puka do drzwi Izydory.	what a film shows, spoken in the silences
+FILM_P5_2	Popycha drzwi: są otwarte. W izbie jest ciemno. Przy ogniu tyłem siedzi nieruchomo mężczyzna: ojciec Izydory.	what a film shows, spoken in the silences
+FILM_P5_3	Bez odpowiedzi. San powoli podchodzi.	what a film shows, spoken in the silences
+FILM_P5_4	Dotyka jego ramienia. Ojciec odwraca głowę: puste oczy, twarz bez wyrazu. San cofa się przerażony i wychodzi. Idzie do gabinetu Parsifala.	what a film shows, spoken in the silences
+FILM_P5_5	Pospiesznie wychodzą. Pod ziemią czworo profesorów wchodzi do ogromnej jaskini z wiszącymi latarniami. Jest tam uczeń. San pochyla się i chwyta go za ramiona.	what a film shows, spoken in the silences
+FILM_P5_6	Uczeń odchodzi. Profesorowie idą pod olbrzymimi łukami. W głębi unosi się ogromna kula z plecionego metalu, jaśniejąca bielą. Parsifal jest wstrząśnięty. Z cienia wychodzi uśmiechnięta Izydora.	what a film shows, spoken in the silences
+FILM_P5_7	Izydora odbija zaklęcie i kontratakuje: czerwony wybuch powala Sana, Niam i Charlesa, tęgiego mężczyznę. Tylko Parsifal wciąż stoi.	what a film shows, spoken in the silences
+FILM_P5_8	Atakuje. Jego biały promień i różowy promień Izydory zderzają się w deszczu iskier; żadne nie ustępuje.	what a film shows, spoken in the silences
+FILM_P5_9	Charles wstaje i pomaga Parsifalowi. Ale Izydora wygrywa: obaj padają na kolana. San patrzy z ziemi, przerażony.	what a film shows, spoken in the silences
+FILM_P5_10	Zielony promień Sana trafia Izydorę w pierś. Ona pada. San powoli opuszcza różdżkę, oszołomiony swoim czynem, potem idzie do leżącej Niam.	what a film shows, spoken in the silences
+FILM_P5_11	Parsifal klęka przy martwym ciele Izydory. Pochyla głowę.	what a film shows, spoken in the silences

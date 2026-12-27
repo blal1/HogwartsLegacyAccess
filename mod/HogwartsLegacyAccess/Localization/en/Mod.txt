@@ -383,13 +383,6 @@ N_DIVESPOT	diving spot
 MAZE_UP	The hedges rise: a maze is around you.	
 MAZE_DOWN	The maze is gone.	
 TILES	The floor tiles crack: the longer you stay on one, the sooner it breaks. Keep moving.	
-FILM_SF	Film without words: summer turns to autumn over Hogwarts.	
-FILM_FW	Film without words: autumn turns to winter over Hogwarts.	
-FILM_WS	Film without words: winter turns to spring over Hogwarts.	
-FILM_OWL	Film without words: the examinations at the end of the year.	
-FILM_TL	Film without words: time passes.	
-FILM_HW	Film without words: Hogwarts Castle comes into view.	
-FILM_HM	Film without words: scenes of your first days at Hogwarts.	
 REGION_SEEN	On the map when you last opened it: {0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	Drawing of ten beasts with their numbers: {0}.	0 the ten beasts with their numbers
 PIC_SIGGS	Four drawings. Top left: a column with a dragon's head wound around it, pointing down. Top right: the skeleton of a horned beast on a stand, an arrow around its head. Bottom left: a courtyard with a globe of rings on a stand in a basin, and a circled barred gate at the side. Bottom right: a tall ornate frame with a hut seen between the legs of a giant; beside it, a hand and an arrow to the left.	
@@ -409,3 +402,60 @@ PIC_GRYFF	Page of astronomy with the crest of Gryffindor: globes joined by red a
 PIC_HUFF	Map with the crest of Hufflepuff, ships and whales. A compass with red flowers at its points. North: a flower with a few pointed petals. East: a round bud with a net pattern, like a thistle. South: a big round flower with many petals. West: a closed bud with leaves.	
 PIC_RAV	Sketch with the crest of Ravenclaw: a box like a cage or lantern on a post, with a lever shaped like a bird on top. A circle holds eight tally marks, five and three, with an arrow to the lever. A red circle holds a rune.	
 PIC_SLY	Page with the crest of Slytherin. In the middle: a dial with a coiled snake as its hand. Around it, four numbered pictures. 1: fish in water. 2: a person under a ledge, an arrow pointing up. 3: a row of columns with pointed arches. 4: round discs like the leaves of water lilies.	
+FILM_SF	Autumn at Hogwarts: red and golden trees. Owls fly past towards the castle, above a misty lake. Pumpkins in the foreground, falling leaves.	what a film shows, spoken in the silences
+FILM_FW	Winter at Hogwarts: icicles hang from the towers. Down in the snowy courtyard, a few students walk to the great door. Snow is falling.	what a film shows, spoken in the silences
+FILM_WS	Spring at Hogwarts: a great mossy tree in the sun, dark birds fly past. Then the castle in its green valley, under a blue sky.	what a film shows, spoken in the silences
+FILM_TL	The castle on its cliff above the lake. The sun sets, night falls, the moon rises and the windows light up.	what a film shows, spoken in the silences
+FILM_HM	Hogwarts at night: lit windows, a courtyard with torches, wooded hills around.	what a film shows, spoken in the silences
+FILM_SUN	Hogwarts by the lake in golden sunlight, under a sky of drifting clouds.	what a film shows, spoken in the silences
+FILM_HL	Hogwarts at night above the lake, windows lit, a full moon among the clouds.	what a film shows, spoken in the silences
+FILM_EU	A snowy night at Hogwarts. Tall stained-glass windows glow with a warm light.	what a film shows, spoken in the silences
+FILM_HW_1	Night. A red steam train, the Hogwarts Express, crosses a forest. An owl flies alongside, through the smoke, then over a gate and its lamps.	what a film shows, spoken in the silences
+FILM_HW_2	The owl comes out over a great lake. On the other shore, high on its rock, Hogwarts: countless towers and lit windows under a full moon, mirrored in the water.	what a film shows, spoken in the silences
+FILM_OWL_1	Exam room. Students write with quills. A Ravenclaw boy with curly hair and glasses hesitates and leans towards his neighbour. Professor Ronen walks by and watches him; he goes back to his paper.	what a film shows, spoken in the silences
+FILM_OWL_2	Outdoors, Beasts class. Professor Howin conjures the shining, see-through shape of a horned horse. The students look puzzled, then a Hufflepuff girl steps up; they choose among plants and jars on a table.	what a film shows, spoken in the silences
+FILM_OWL_3	Defence class. Professor Hecat opens a wardrobe: a dark man steps out towards a frightened Gryffindor student. It is a Boggart. The student casts a spell, and it changes shape again and again, down to a small cat.	what a film shows, spoken in the silences
+FILM_OWL_4	She smiles, the others laugh. Now it is the curly-haired boy's turn. He looks up, worried.	what a film shows, spoken in the silences
+FILM_P0_1	A memory. In a vast dark hall with tall pillars, a wizard with a long beard and a cap raises his wand; blue magic flows up the walls to the ceiling.	what a film shows, spoken in the silences
+FILM_P0_2	A stout man in a striped doublet looks up too. Beside them stands a Pensieve.	what a film shows, spoken in the silences
+FILM_P0_3	The bearded wizard puts his wand to his temple to draw out this memory. The image dissolves.	what a film shows, spoken in the silences
+FILM_P1A_1	A dry, brown valley. Percival Rackham and three other professors come through the tall grass: the stout man, a woman in a red dress and a younger man in a turban. Below, a poor hamlet in the dust.	what a film shows, spoken in the silences
+FILM_P1A_2	At the well, a little girl in a white bonnet pulls up a bucket: it is empty. A sickly boy beside her leans on a stick and coughs.	what a film shows, spoken in the silences
+FILM_P1A_3	Percival points his wand at the sky. A ring of light bursts among the clouds, the sky darkens and rain begins to fall. The girl looks up.	what a film shows, spoken in the silences
+FILM_P1A_4	She spreads her arms in the rain. Flowers spring up around the well. On the hill, the four professors cast their magic together.	what a film shows, spoken in the silences
+FILM_P1A_5	The sun breaks through. Swirls of blue magic spread over the valley, and everything turns green again.	what a film shows, spoken in the silences
+FILM_P1A_6	A man comes to hold the coughing boy. The girl turns to the hill and sees the four professors. For a long time, Percival and she look at each other; then he walks away.	what a film shows, spoken in the silences
+FILM_P1A_7	Years later, at night, in a study. The four professors are waiting. A young woman enters.	what a film shows, spoken in the silences
+FILM_P1A_8	Isidora nods and leaves. Behind her, the professors watch her go.	what a film shows, spoken in the silences
+FILM_P1B_1	On a cliff by the sea. Isidora, a little older, waves her wand: twisted stone pillars rise from the ground. Percival watches.	what a film shows, spoken in the silences
+FILM_P1B_2	Her smile fades. She lowers her wand and looks away.	what a film shows, spoken in the silences
+FILM_P1B_3	Percival lays a hand on her shoulder. She does not answer and walks away, her face hard. He stays alone on the cliff.	what a film shows, spoken in the silences
+FILM_P1B_4	Later, by a fireplace: Percival and the stout man. Isidora, now an adult, comes in.	what a film shows, spoken in the silences
+FILM_P2_1	Night. The four professors enter Isidora's dark cottage.	what a film shows, spoken in the silences
+FILM_P2_2	A man with a worn, blank face comes out of the shadows. She seats him.	what a film shows, spoken in the silences
+FILM_P2_3	She sits down facing her father, a glass jar in one hand. With the other, she points her wand at his chest.	what a film shows, spoken in the silences
+FILM_P2_4	Glowing blue and red threads come out of his chest. He opens his mouth in a cry. Isidora winds the threads around her wand and lifts them, fascinated. The professors stare, stunned.	what a film shows, spoken in the silences
+FILM_P2_5	Blue mist drifts from the man to the floor. Isidora puts the glowing threads into the jar.	what a film shows, spoken in the silences
+FILM_P2_6	He is smiling at his daughter. She smiles back.	what a film shows, spoken in the silences
+FILM_P3_1	Isidora points her wand at Niamh's chest. A red glow comes out of it.	what a film shows, spoken in the silences
+FILM_P3_2	Niamh clutches her chest. Isidora lifts the glow above her, eyes closed, arms open wide, as if drinking it in.	what a film shows, spoken in the silences
+FILM_P3_3	Isidora turns away and leaves along the path. Niamh watches her go, a hand on her heart, her face full of worry.	what a film shows, spoken in the silences
+FILM_P4_1	Night. Isidora opens the door of a bedroom. Her father sits on the bed, hunched, head down. She puts a hand on his shoulder.	what a film shows, spoken in the silences
+FILM_P4_2	He looks at her for a moment, then turns away without a word. Hurt, she leaves the room; he does not move. Then she lets the four professors in.	what a film shows, spoken in the silences
+FILM_P4_3	The same scene as before, seen by her. She sits facing her father, a jar in hand, and points her wand at his chest.	what a film shows, spoken in the silences
+FILM_P4_4	He cries out. This time the threads she pulls out are dark and blood red; they writhe at the tip of her wand. She smiles at them, delighted.	what a film shows, spoken in the silences
+FILM_P4_5	She puts the threads into the jar. Her father looks at her.	what a film shows, spoken in the silences
+FILM_P4_6	Later, at night, she opens her door to a smiling goblin.	what a film shows, spoken in the silences
+FILM_P4_7	Inside, a table is covered with jars, all glowing red. She picks one up.	what a film shows, spoken in the silences
+FILM_P4_8	Alone, the red jar in her hand, she smiles.	what a film shows, spoken in the silences
+FILM_P5_1	Night. San Bakar, in his turban, knocks at Isidora's door.	what a film shows, spoken in the silences
+FILM_P5_2	He pushes the door; it is open. The room is dark. By the fire, a man sits with his back to him, perfectly still: Isidora's father.	what a film shows, spoken in the silences
+FILM_P5_3	No answer. San walks slowly up to him.	what a film shows, spoken in the silences
+FILM_P5_4	He touches his shoulder. The father turns his head: his eyes are empty, his face without any expression. San backs away, horrified, and leaves. He goes to find Percival in his study.	what a film shows, spoken in the silences
+FILM_P5_5	They hurry out. Under the ground, the four professors enter a huge cavern hung with lanterns. A student is there. San bends down and takes the student by the shoulders.	what a film shows, spoken in the silences
+FILM_P5_6	The student leaves. The professors go on under giant arches. At the far end floats a huge sphere of woven metal, glowing white from inside. Percival is appalled. Isidora comes out of the shadows, smiling.	what a film shows, spoken in the silences
+FILM_P5_7	Isidora blocks the spell and strikes back: a red blast throws San, Niamh and the stout man, Charles, to the ground. Percival alone is still standing.	what a film shows, spoken in the silences
+FILM_P5_8	He attacks. His white beam and Isidora's pink one collide in a shower of sparks, and neither gives way.	what a film shows, spoken in the silences
+FILM_P5_9	Charles gets up and joins Percival. But Isidora is winning: both men fall to their knees. San watches from the ground, aghast.	what a film shows, spoken in the silences
+FILM_P5_10	San's green flash hits Isidora in the chest. She collapses. He slowly lowers his wand, dazed by what he has done, then goes to Niamh, who lies still.	what a film shows, spoken in the silences
+FILM_P5_11	Percival kneels beside Isidora's lifeless body. He bows his head.	what a film shows, spoken in the silences

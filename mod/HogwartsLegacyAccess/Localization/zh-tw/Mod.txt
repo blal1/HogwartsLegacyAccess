@@ -383,13 +383,6 @@ N_DIVESPOT	潛水點
 MAZE_UP	樹籬升起：你被迷宮包圍。	
 MAZE_DOWN	迷宮消失了。	
 TILES	地磚會碎裂：在一塊上站得越久，碎得越快。請不斷前進。	
-FILM_SF	無對白影片：霍格華茲由夏入秋。	
-FILM_FW	無對白影片：霍格華茲由秋入冬。	
-FILM_WS	無對白影片：霍格華茲由冬入春。	
-FILM_OWL	無對白影片：學年末的考試。	
-FILM_TL	無對白影片：時光流逝。	
-FILM_HW	無對白影片：霍格華茲城堡映入眼簾。	
-FILM_HM	無對白影片：你在霍格華茲最初日子的片段。	
 REGION_SEEN	上次打開地圖時：{0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	十種野獸及其數字的圖畫：{0}。	0 the ten beasts with their numbers
 PIC_SIGGS	四幅畫。左上：盤繞著朝下龍頭的柱子。右上：底座上的有角野獸骨架，頭部有箭頭環繞。左下：庭院水池中支架上的環形球儀，旁邊有一扇被圈出的鐵柵。右下：高大的華麗畫框，畫著巨人雙腿間的小屋；旁邊有一隻手和向左的箭頭。	
@@ -409,3 +402,60 @@ PIC_GRYFF	帶葛來分多徽章的天文學頁面：以紅色箭頭相連的球�
 PIC_HUFF	帶赫夫帕夫徽章、船隻和鯨魚的地圖。羅盤各端有紅花。北：幾片尖瓣的花。東：網紋圓形花苞，像薊。南：多瓣的大圓花。西：帶葉的閉合花苞。	
 PIC_RAV	帶雷文克勞徽章的草圖：柱子上像籠子或燈籠的盒子，頂上有鳥形拉桿。圓圈內有八道計數線，五道加三道，箭頭指向拉桿。紅圈內有一個如尼文。	
 PIC_SLY	帶史萊哲林徽章的頁面。中央：以盤蛇為指針的刻度盤。周圍四幅編號圖。1：水中的魚。2：岩簷下的人，箭頭向上。3：尖拱柱廊。4：像睡蓮葉的圓盤。	
+FILM_SF	霍格華茲的秋天：紅色與金色的樹木。貓頭鷹飛向霧湖之上的城堡。近處是南瓜，樹葉飄落。	what a film shows, spoken in the silences
+FILM_FW	霍格華茲的冬天：塔樓上掛著冰柱。下方積雪的庭院裡，幾名學生走向大門。雪花飄落。	what a film shows, spoken in the silences
+FILM_WS	霍格華茲的春天：陽光下一棵長滿苔蘚的大樹，深色的鳥飛過。隨後是藍天下綠色山谷中的城堡。	what a film shows, spoken in the silences
+FILM_TL	湖邊懸崖上的城堡。太陽落山，夜幕降臨，月亮升起，窗戶亮起燈光。	what a film shows, spoken in the silences
+FILM_HM	夜晚的霍格華茲：亮著燈的窗戶，點著火把的庭院，四周是林木茂盛的山丘。	what a film shows, spoken in the silences
+FILM_SUN	金色陽光下湖邊的霍格華茲，天空中雲朵飄過。	what a film shows, spoken in the silences
+FILM_HL	夜晚湖上的霍格華茲，窗戶透著燈光，雲間一輪滿月。	what a film shows, spoken in the silences
+FILM_EU	霍格華茲的雪夜。高高的彩色玻璃窗透出溫暖的光。	what a film shows, spoken in the silences
+FILM_HW_1	夜晚。紅色的蒸汽火車——霍格華茲特快車穿過森林。一隻貓頭鷹在旁飛行，穿過煙霧，又飛過亮著燈的大門。	what a film shows, spoken in the silences
+FILM_HW_2	貓頭鷹飛到一片大湖上。對岸高高的岩石上就是霍格華茲：滿月之下無數塔樓和亮著燈的窗戶，月影映在水中。	what a film shows, spoken in the silences
+FILM_OWL_1	考場。學生們用羽毛筆書寫。一名捲髮、戴眼鏡的雷文克勞男生猶豫著，向鄰座靠過去。羅南教授走過，注視著他；他又低頭書寫。	what a film shows, spoken in the silences
+FILM_OWL_2	戶外，奇獸課。豪因教授變出一匹帶角的馬的發光透明身影。學生們面露困惑，隨後一名赫夫帕夫女生走上前；他們在桌上的植物和罐子中挑選。	what a film shows, spoken in the silences
+FILM_OWL_3	防禦課。赫卡特教授打開衣櫃：一個陰沉的男人走出來，逼近一名受驚的葛來分多女生。那是幻形怪。她施出咒語，它接連變形，最後變成一隻小貓。	what a film shows, spoken in the silences
+FILM_OWL_4	她露出微笑，其他人笑了。輪到那個捲髮男生了。他不安地抬頭看去。	what a film shows, spoken in the silences
+FILM_P0_1	一段記憶。在一座有高大柱子的昏暗大廳裡，一位長鬚戴帽的巫師舉起魔杖；藍色的魔法沿牆升向天花板。	what a film shows, spoken in the silences
+FILM_P0_2	一個穿條紋上衣的壯實男人也抬頭望著。他們身邊有一個儲思盆。	what a film shows, spoken in the silences
+FILM_P0_3	長鬚巫師把魔杖抵在太陽穴上，抽出這段記憶。畫面消散。	what a film shows, spoken in the silences
+FILM_P1A_1	一片乾枯的褐色山谷。珀西瓦爾·拉克漢與另外三位教授穿過高草走來：那個壯實的男人、一位紅裙女子和一位戴頭巾的較年輕男子。下方是塵土中的貧窮村落。	what a film shows, spoken in the silences
+FILM_P1A_2	井邊，一個戴白帽的小女孩拉起水桶：是空的。她身旁，一個體弱的男孩拄著棍子咳嗽。	what a film shows, spoken in the silences
+FILM_P1A_3	珀西瓦爾將魔杖指向天空。一圈光芒迸發，天色變暗，雨開始落下。小女孩抬起頭。	what a film shows, spoken in the silences
+FILM_P1A_4	她在雨中張開雙臂。井邊長出花朵。山丘上，四位教授合力施法。	what a film shows, spoken in the silences
+FILM_P1A_5	陽光穿透雲層。藍色魔法的旋流漫過山谷，一切重新變綠。	what a film shows, spoken in the silences
+FILM_P1A_6	一個男人過來扶住咳嗽的男孩。小女孩轉向山丘，看見了四位教授。她與珀西瓦爾久久對視，隨後他離開了。	what a film shows, spoken in the silences
+FILM_P1A_7	多年後的夜晚，一間辦公室裡。四位教授在等候。一名少女走進來。	what a film shows, spoken in the silences
+FILM_P1A_8	伊希朵拉點頭離開。教授們目送她。	what a film shows, spoken in the silences
+FILM_P1B_1	海邊的懸崖。長大了一些的伊希朵拉揮動魔杖：扭曲的石柱從地面升起。珀西瓦爾在一旁看著。	what a film shows, spoken in the silences
+FILM_P1B_2	她的笑容消失了。她放下魔杖，移開視線。	what a film shows, spoken in the silences
+FILM_P1B_3	珀西瓦爾把手放在她肩上。她沒有回答，沉著臉走開。他獨自留在懸崖上。	what a film shows, spoken in the silences
+FILM_P1B_4	後來，壁爐旁：珀西瓦爾和那個壯實的男人。已成年的伊希朵拉走進來。	what a film shows, spoken in the silences
+FILM_P2_1	夜晚。四位教授走進伊希朵拉昏暗的小屋。	what a film shows, spoken in the silences
+FILM_P2_2	一個面容憔悴、神情恍惚的男人從暗處走出。她扶他走向椅子。	what a film shows, spoken in the silences
+FILM_P2_3	她在父親對面坐下，一手拿著玻璃罐，另一手將魔杖指向他的胸口。	what a film shows, spoken in the silences
+FILM_P2_4	發光的藍色和紅色絲線從他胸口湧出。他張口大叫。伊希朵拉把絲線纏在杖尖舉起，看得入迷。教授們目瞪口呆。	what a film shows, spoken in the silences
+FILM_P2_5	藍霧從男人身上滑落到地面。伊希朵拉把絲線放進罐子。	what a film shows, spoken in the silences
+FILM_P2_6	他對女兒微笑，她也報以微笑。	what a film shows, spoken in the silences
+FILM_P3_1	伊希朵拉將魔杖指向尼阿姆的胸口。一團紅光從中溢出。	what a film shows, spoken in the silences
+FILM_P3_2	尼阿姆摀住胸口。伊希朵拉把光舉過頭頂，閉眼張開雙臂，彷彿在吸收它。	what a film shows, spoken in the silences
+FILM_P3_3	伊希朵拉轉身沿小路離去。尼阿姆手按胸口，憂心忡忡地看著她走遠。	what a film shows, spoken in the silences
+FILM_P4_1	夜晚。伊希朵拉打開臥室的門。父親弓著背坐在床上，垂著頭。她把手放在他肩上。	what a film shows, spoken in the silences
+FILM_P4_2	他看了她一眼，默默轉過頭去。她難過地離開房間；他一動不動。隨後她請四位教授進門。	what a film shows, spoken in the silences
+FILM_P4_3	與之前相同的場景，這次從她的角度看。她手拿罐子坐在父親對面，將魔杖指向他的胸口。	what a film shows, spoken in the silences
+FILM_P4_4	他大叫。這一次抽出的絲線暗沉、血紅，在杖尖扭動。她欣喜地微笑著凝視它們。	what a film shows, spoken in the silences
+FILM_P4_5	她把絲線放進罐子。父親看著她。	what a film shows, spoken in the silences
+FILM_P4_6	後來的夜裡，她為一個微笑的妖精打開門。	what a film shows, spoken in the silences
+FILM_P4_7	屋內，桌上擺滿泛著紅光的罐子。她拿起一個。	what a film shows, spoken in the silences
+FILM_P4_8	她獨自拿著紅色的罐子，露出微笑。	what a film shows, spoken in the silences
+FILM_P5_1	夜晚。戴頭巾的聖·巴卡敲伊希朵拉的門。	what a film shows, spoken in the silences
+FILM_P5_2	他推了推門，門沒鎖。屋裡昏暗。爐火旁，一個男人背對著他坐著，一動不動：伊希朵拉的父親。	what a film shows, spoken in the silences
+FILM_P5_3	沒有回答。聖慢慢走近。	what a film shows, spoken in the silences
+FILM_P5_4	他碰了碰那人的肩膀。父親轉過頭來：目光空洞，面無表情。聖驚恐後退，轉身離開。他去辦公室找珀西瓦爾。	what a film shows, spoken in the silences
+FILM_P5_5	他們匆匆離開。地下，四位教授走進掛著燈籠的巨大洞穴。那裡有一名學生。聖俯身扶住學生的雙肩。	what a film shows, spoken in the silences
+FILM_P5_6	學生離開了。教授們在巨大的拱架下前行。盡頭懸浮著一個由金屬編織而成的巨大球體，散發白光。珀西瓦爾震驚不已。伊希朵拉微笑著從暗處走出。	what a film shows, spoken in the silences
+FILM_P5_7	伊希朵拉擋下咒語並反擊：紅色的爆炸把聖、尼阿姆和壯實的查爾斯掀翻在地。只有珀西瓦爾還站著。	what a film shows, spoken in the silences
+FILM_P5_8	他發起攻擊。他的白光與伊希朵拉的粉光相撞，火花四濺，誰也不退讓。	what a film shows, spoken in the silences
+FILM_P5_9	查爾斯站起來支援珀西瓦爾。但伊希朵拉佔了上風：兩人跪倒在地。聖倒在地上，驚駭地看著。	what a film shows, spoken in the silences
+FILM_P5_10	聖的綠光擊中伊希朵拉的胸口。她倒下了。他緩緩放下魔杖，為自己所做的事失神，然後走向躺在地上的尼阿姆。	what a film shows, spoken in the silences
+FILM_P5_11	珀西瓦爾跪在伊希朵拉的遺體旁，低下了頭。	what a film shows, spoken in the silences

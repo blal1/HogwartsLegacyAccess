@@ -470,8 +470,15 @@ do
   -- silent films
   local reel = W("Bink", { url = "Movies/CIN_OWL.bk2", on = true }); function reel:IsPlaying() return self.on end; function reel:GetUrl() return self.url end
   StaticFindObject = function() return reel end; local Scenes = require("scenes")
-  Scenes.film(); eq("film", take(), Loc.get("FILM_OWL")); Scenes.film(); eq("film once", take(), "")
-  reel.url = "Movies/CIN_CREDITS.bk2"; Scenes.film(); eq("film with words", take(), ""); StaticFindObject = function() return nil end
+  function reel:IsPaused() return self.paused end
+  Scenes.film(100); eq("film starts", take(), ""); Scenes.film(101.5); eq("film", take(), Loc.get("FILM_OWL_1")); Scenes.film(102); eq("film once", take(), "")
+  reel.on, reel.paused = false, true; Scenes.film(103); reel.on = true; Scenes.film(200); eq("pause keeps the place", take(), ""); Scenes.film(220); eq("film goes on", take(), Loc.get("FILM_OWL_2"))
+  reel.on, reel.paused = false, false; Scenes.film(221); reel.on = true; Scenes.film(300); Scenes.film(301); eq("seen again", take(), Loc.get("FILM_OWL_1"))
+  for id, lines in pairs(Scenes.FILMS) do
+    local before = -1
+    for _, l in ipairs(lines) do eq(id .. " in order", l[1] > before, true); before = l[1]; eq(l[2], Loc.get(l[2]) ~= l[2], true) end
+  end
+  reel.url = "Movies/CIN_CREDITS.bk2"; Scenes.film(400); eq("film with words", take(), ""); StaticFindObject = function() return nil end
   -- quests and places
   local focus
   local quest = { MissionID = "M1", MissionTitle = "Chez Ollivander", IsComplete = false }

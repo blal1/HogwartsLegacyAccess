@@ -383,13 +383,6 @@ N_DIVESPOT	潜水点
 MAZE_UP	树篱升起：你被迷宫包围。	
 MAZE_DOWN	迷宫消失了。	
 TILES	地砖会碎裂：在一块上站得越久，碎得越快。请不断前进。	
-FILM_SF	无对白影片：霍格沃茨由夏入秋。	
-FILM_FW	无对白影片：霍格沃茨由秋入冬。	
-FILM_WS	无对白影片：霍格沃茨由冬入春。	
-FILM_OWL	无对白影片：学年末的考试。	
-FILM_TL	无对白影片：时光流逝。	
-FILM_HW	无对白影片：霍格沃茨城堡映入眼帘。	
-FILM_HM	无对白影片：你在霍格沃茨最初日子的片段。	
 REGION_SEEN	上次打开地图时：{0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	十种野兽及其数字的图画：{0}。	0 the ten beasts with their numbers
 PIC_SIGGS	四幅画。左上：盘绕着朝下龙头的柱子。右上：底座上的有角野兽骨架，头部有箭头环绕。左下：庭院水池中支架上的环形球仪，旁边有一扇被圈出的铁栅。右下：高大的华丽画框，画着巨人双腿间的小屋；旁边有一只手和向左的箭头。	
@@ -409,3 +402,60 @@ PIC_GRYFF	带格兰芬多徽章的天文学页面：以红色箭头相连的球�
 PIC_HUFF	带赫奇帕奇徽章、船只和鲸鱼的地图。罗盘各端有红花。北：几片尖瓣的花。东：网纹圆形花苞，像蓟。南：多瓣的大圆花。西：带叶的闭合花苞。	
 PIC_RAV	带拉文克劳徽章的草图：柱子上像笼子或灯笼的盒子，顶上有鸟形拉杆。圆圈内有八道计数线，五道加三道，箭头指向拉杆。红圈内有一个如尼文。	
 PIC_SLY	带斯莱特林徽章的页面。中央：以盘蛇为指针的刻度盘。周围四幅编号图。1：水中的鱼。2：岩檐下的人，箭头向上。3：尖拱柱廊。4：像睡莲叶的圆盘。	
+FILM_SF	霍格沃茨的秋天：红色与金色的树木。猫头鹰飞向雾湖之上的城堡。近处是南瓜，树叶飘落。	what a film shows, spoken in the silences
+FILM_FW	霍格沃茨的冬天：塔楼上挂着冰柱。下方积雪的庭院里，几名学生走向大门。雪花飘落。	what a film shows, spoken in the silences
+FILM_WS	霍格沃茨的春天：阳光下一棵长满苔藓的大树，深色的鸟飞过。随后是蓝天下绿色山谷中的城堡。	what a film shows, spoken in the silences
+FILM_TL	湖边悬崖上的城堡。太阳落山，夜幕降临，月亮升起，窗户亮起灯光。	what a film shows, spoken in the silences
+FILM_HM	夜晚的霍格沃茨：亮着灯的窗户，点着火把的庭院，四周是林木茂盛的山丘。	what a film shows, spoken in the silences
+FILM_SUN	金色阳光下湖边的霍格沃茨，天空中云朵飘过。	what a film shows, spoken in the silences
+FILM_HL	夜晚湖上的霍格沃茨，窗户透着灯光，云间一轮满月。	what a film shows, spoken in the silences
+FILM_EU	霍格沃茨的雪夜。高高的彩色玻璃窗透出温暖的光。	what a film shows, spoken in the silences
+FILM_HW_1	夜晚。红色的蒸汽火车——霍格沃茨特快列车穿过森林。一只猫头鹰在旁飞行，穿过烟雾，又飞过亮着灯的大门。	what a film shows, spoken in the silences
+FILM_HW_2	猫头鹰飞到一片大湖上。对岸高高的岩石上就是霍格沃茨：满月之下无数塔楼和亮着灯的窗户，月影映在水中。	what a film shows, spoken in the silences
+FILM_OWL_1	考场。学生们用羽毛笔书写。一名卷发、戴眼镜的拉文克劳男生犹豫着，向邻座靠过去。罗南教授走过，注视着他；他又低头书写。	what a film shows, spoken in the silences
+FILM_OWL_2	户外，神奇动物课。皓莺教授变出一匹带角的马的发光透明身影。学生们面露困惑，随后一名赫奇帕奇女生走上前；他们在桌上的植物和罐子中挑选。	what a film shows, spoken in the silences
+FILM_OWL_3	防御课。赫卡特教授打开衣柜：一个阴沉的男人走出来，逼近一名受惊的格兰芬多女生。那是博格特。她施出咒语，它接连变形，最后变成一只小猫。	what a film shows, spoken in the silences
+FILM_OWL_4	她露出微笑，其他人笑了。轮到那个卷发男生了。他不安地抬头看去。	what a film shows, spoken in the silences
+FILM_P0_1	一段记忆。在一座有高大柱子的昏暗大厅里，一位长须戴帽的巫师举起魔杖；蓝色的魔法沿墙升向天花板。	what a film shows, spoken in the silences
+FILM_P0_2	一个穿条纹上衣的壮实男人也抬头望着。他们身边有一个冥想盆。	what a film shows, spoken in the silences
+FILM_P0_3	长须巫师把魔杖抵在太阳穴上，抽出这段记忆。画面消散。	what a film shows, spoken in the silences
+FILM_P1A_1	一片干枯的褐色山谷。波西瓦尔·拉克汉姆与另外三位教授穿过高草走来：那个壮实的男人、一位红裙女子和一位戴头巾的较年轻男子。下方是尘土中的贫穷村落。	what a film shows, spoken in the silences
+FILM_P1A_2	井边，一个戴白帽的小女孩拉起水桶：是空的。她身旁，一个体弱的男孩拄着棍子咳嗽。	what a film shows, spoken in the silences
+FILM_P1A_3	波西瓦尔将魔杖指向天空。一圈光芒迸发，天色变暗，雨开始落下。小女孩抬起头。	what a film shows, spoken in the silences
+FILM_P1A_4	她在雨中张开双臂。井边长出花朵。山丘上，四位教授合力施法。	what a film shows, spoken in the silences
+FILM_P1A_5	阳光穿透云层。蓝色魔法的旋流漫过山谷，一切重新变绿。	what a film shows, spoken in the silences
+FILM_P1A_6	一个男人过来扶住咳嗽的男孩。小女孩转向山丘，看见了四位教授。她与波西瓦尔久久对视，随后他离开了。	what a film shows, spoken in the silences
+FILM_P1A_7	多年后的夜晚，一间办公室里。四位教授在等候。一名少女走进来。	what a film shows, spoken in the silences
+FILM_P1A_8	伊西多拉点头离开。教授们目送她。	what a film shows, spoken in the silences
+FILM_P1B_1	海边的悬崖。长大了一些的伊西多拉挥动魔杖：扭曲的石柱从地面升起。波西瓦尔在一旁看着。	what a film shows, spoken in the silences
+FILM_P1B_2	她的笑容消失了。她放下魔杖，移开视线。	what a film shows, spoken in the silences
+FILM_P1B_3	波西瓦尔把手放在她肩上。她没有回答，沉着脸走开。他独自留在悬崖上。	what a film shows, spoken in the silences
+FILM_P1B_4	后来，壁炉旁：波西瓦尔和那个壮实的男人。已成年的伊西多拉走进来。	what a film shows, spoken in the silences
+FILM_P2_1	夜晚。四位教授走进伊西多拉昏暗的小屋。	what a film shows, spoken in the silences
+FILM_P2_2	一个面容憔悴、神情恍惚的男人从暗处走出。她扶他走向椅子。	what a film shows, spoken in the silences
+FILM_P2_3	她在父亲对面坐下，一手拿着玻璃罐，另一手将魔杖指向他的胸口。	what a film shows, spoken in the silences
+FILM_P2_4	发光的蓝色和红色丝线从他胸口涌出。他张口大叫。伊西多拉把丝线缠在杖尖举起，看得入迷。教授们目瞪口呆。	what a film shows, spoken in the silences
+FILM_P2_5	蓝雾从男人身上滑落到地面。伊西多拉把丝线放进罐子。	what a film shows, spoken in the silences
+FILM_P2_6	他对女儿微笑，她也报以微笑。	what a film shows, spoken in the silences
+FILM_P3_1	伊西多拉将魔杖指向尼欧弗的胸口。一团红光从中溢出。	what a film shows, spoken in the silences
+FILM_P3_2	尼欧弗捂住胸口。伊西多拉把光举过头顶，闭眼张开双臂，仿佛在吸收它。	what a film shows, spoken in the silences
+FILM_P3_3	伊西多拉转身沿小路离去。尼欧弗手按胸口，忧心忡忡地看着她走远。	what a film shows, spoken in the silences
+FILM_P4_1	夜晚。伊西多拉打开卧室的门。父亲弓着背坐在床上，垂着头。她把手放在他肩上。	what a film shows, spoken in the silences
+FILM_P4_2	他看了她一眼，默默转过头去。她难过地离开房间；他一动不动。随后她请四位教授进门。	what a film shows, spoken in the silences
+FILM_P4_3	与之前相同的场景，这次从她的角度看。她手拿罐子坐在父亲对面，将魔杖指向他的胸口。	what a film shows, spoken in the silences
+FILM_P4_4	他大叫。这一次抽出的丝线暗沉、血红，在杖尖扭动。她欣喜地微笑着凝视它们。	what a film shows, spoken in the silences
+FILM_P4_5	她把丝线放进罐子。父亲看着她。	what a film shows, spoken in the silences
+FILM_P4_6	后来的夜里，她为一个微笑的妖精打开门。	what a film shows, spoken in the silences
+FILM_P4_7	屋内，桌上摆满泛着红光的罐子。她拿起一个。	what a film shows, spoken in the silences
+FILM_P4_8	她独自拿着红色的罐子，露出微笑。	what a film shows, spoken in the silences
+FILM_P5_1	夜晚。戴头巾的森·巴卡尔敲伊西多拉的门。	what a film shows, spoken in the silences
+FILM_P5_2	他推了推门，门没锁。屋里昏暗。炉火旁，一个男人背对着他坐着，一动不动：伊西多拉的父亲。	what a film shows, spoken in the silences
+FILM_P5_3	没有回答。森慢慢走近。	what a film shows, spoken in the silences
+FILM_P5_4	他碰了碰那人的肩膀。父亲转过头来：目光空洞，面无表情。森惊恐后退，转身离开。他去办公室找波西瓦尔。	what a film shows, spoken in the silences
+FILM_P5_5	他们匆匆离开。地下，四位教授走进挂着灯笼的巨大洞穴。那里有一名学生。森俯身扶住学生的双肩。	what a film shows, spoken in the silences
+FILM_P5_6	学生离开了。教授们在巨大的拱架下前行。尽头悬浮着一个由金属编织而成的巨大球体，散发白光。波西瓦尔震惊不已。伊西多拉微笑着从暗处走出。	what a film shows, spoken in the silences
+FILM_P5_7	伊西多拉挡下咒语并反击：红色的爆炸把森、尼欧弗和壮实的查尔斯掀翻在地。只有波西瓦尔还站着。	what a film shows, spoken in the silences
+FILM_P5_8	他发起攻击。他的白光与伊西多拉的粉光相撞，火花四溅，谁也不退让。	what a film shows, spoken in the silences
+FILM_P5_9	查尔斯站起来支援波西瓦尔。但伊西多拉占了上风：两人跪倒在地。森倒在地上，惊骇地看着。	what a film shows, spoken in the silences
+FILM_P5_10	森的绿光击中伊西多拉的胸口。她倒下了。他缓缓放下魔杖，为自己所做的事失神，然后走向躺在地上的尼欧弗。	what a film shows, spoken in the silences
+FILM_P5_11	波西瓦尔跪在伊西多拉的遗体旁，低下了头。	what a film shows, spoken in the silences

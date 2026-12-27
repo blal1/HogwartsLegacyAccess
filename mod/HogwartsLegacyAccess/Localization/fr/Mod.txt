@@ -383,13 +383,6 @@ N_DIVESPOT	endroit où plonger
 MAZE_UP	Les haies s'élèvent : un labyrinthe vous entoure.	
 MAZE_DOWN	Le labyrinthe a disparu.	
 TILES	Les dalles du sol se fissurent : plus vous restez sur l'une d'elles, plus vite elle casse. Continuez d'avancer.	
-FILM_SF	Film sans paroles : l'été fait place à l'automne à Poudlard.	
-FILM_FW	Film sans paroles : l'automne fait place à l'hiver à Poudlard.	
-FILM_WS	Film sans paroles : l'hiver fait place au printemps à Poudlard.	
-FILM_OWL	Film sans paroles : les examens de fin d'année.	
-FILM_TL	Film sans paroles : le temps passe.	
-FILM_HW	Film sans paroles : le château de Poudlard apparaît.	
-FILM_HM	Film sans paroles : scènes de vos premiers jours à Poudlard.	
 REGION_SEEN	Sur la carte, à la dernière ouverture : {0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	Dessin de dix bêtes avec leur numéro : {0}.	0 the ten beasts with their numbers
 PIC_SIGGS	Quatre dessins. En haut à gauche : une colonne où s'enroule une tête de dragon tournée vers le bas. En haut à droite : le squelette d'une bête à cornes sur un socle, une flèche autour de la tête. En bas à gauche : une cour avec un globe d'anneaux sur un pied dans un bassin, et sur le côté une grille à barreaux entourée. En bas à droite : un grand cadre orné montrant une cabane entre les jambes d'un géant ; à côté, une main et une flèche vers la gauche.	
@@ -409,3 +402,60 @@ PIC_GRYFF	Page d'astronomie aux armes de Gryffondor : des globes reliés par des
 PIC_HUFF	Carte aux armes de Poufsouffle, avec des navires et des baleines. Une boussole avec des fleurs rouges à ses pointes. Nord : une fleur à quelques pétales pointus. Est : un bouton rond quadrillé, comme un chardon. Sud : une grande fleur ronde à nombreux pétales. Ouest : un bouton fermé avec des feuilles.	
 PIC_RAV	Croquis aux armes de Serdaigle : une boîte comme une cage ou une lanterne sur un poteau, avec au-dessus un levier en forme d'oiseau. Un cercle contient huit bâtons de comptage, cinq puis trois, avec une flèche vers le levier. Un cercle rouge contient une rune.	
 PIC_SLY	Page aux armes de Serpentard. Au centre : un cadran dont l'aiguille est un serpent enroulé. Autour, quatre images numérotées. 1 : des poissons dans l'eau. 2 : une personne sous un rebord, une flèche vers le haut. 3 : une colonnade à arcs pointus. 4 : des disques ronds comme des feuilles de nénuphar.	
+FILM_SF	L'automne à Poudlard : des arbres rouges et dorés. Des hiboux filent vers le château, au-dessus d'un lac brumeux. Des citrouilles au premier plan, des feuilles qui tombent.	what a film shows, spoken in the silences
+FILM_FW	L'hiver à Poudlard : des stalactites de glace pendent des tours. En bas, dans la cour enneigée, quelques élèves marchent vers la grande porte. Il neige.	what a film shows, spoken in the silences
+FILM_WS	Le printemps à Poudlard : un grand arbre moussu au soleil, des oiseaux sombres passent. Puis le château dans sa vallée verte, sous un ciel bleu.	what a film shows, spoken in the silences
+FILM_TL	Le château sur sa falaise, au bord du lac. Le soleil se couche, la nuit tombe, la lune se lève et les fenêtres s'allument.	what a film shows, spoken in the silences
+FILM_HM	Poudlard la nuit : des fenêtres éclairées, une cour avec des torches, des collines boisées autour.	what a film shows, spoken in the silences
+FILM_SUN	Poudlard au bord du lac dans une lumière dorée, sous un ciel où passent les nuages.	what a film shows, spoken in the silences
+FILM_HL	Poudlard la nuit au-dessus du lac, les fenêtres éclairées, la pleine lune entre les nuages.	what a film shows, spoken in the silences
+FILM_EU	Nuit d'hiver à Poudlard, sous la neige. De hauts vitraux brillent d'une lumière chaude.	what a film shows, spoken in the silences
+FILM_HW_1	La nuit. Un train à vapeur rouge, le Poudlard Express, traverse une forêt. Un hibou vole à côté, dans la fumée, puis au-dessus d'un portail et de ses lampes.	what a film shows, spoken in the silences
+FILM_HW_2	Le hibou débouche au-dessus d'un grand lac. En face, haut sur son rocher, Poudlard : d'innombrables tours et fenêtres éclairées sous la pleine lune, qui se reflète dans l'eau.	what a film shows, spoken in the silences
+FILM_OWL_1	Salle d'examen. Les élèves écrivent à la plume. Un garçon de Serdaigle, bouclé, à lunettes, hésite et se penche vers son voisin. Le professeur Ronen passe et l'observe ; il se remet à écrire.	what a film shows, spoken in the silences
+FILM_OWL_2	Dehors, cours sur les créatures. La professeure Howin fait apparaître la forme brillante et transparente d'un cheval à corne. Les élèves sont perplexes, puis une fille de Poufsouffle s'avance ; ils choisissent parmi des plantes et des bocaux.	what a film shows, spoken in the silences
+FILM_OWL_3	Défense contre les forces du Mal. La professeure Hecat ouvre une armoire : un homme sombre en sort, face à une élève de Gryffondor effrayée. C'est un épouvantard. Elle lance un sort : il change plusieurs fois de forme, jusqu'à devenir un petit chat.	what a film shows, spoken in the silences
+FILM_OWL_4	Elle sourit, les autres rient. C'est au tour du garçon bouclé. Il lève les yeux, inquiet.	what a film shows, spoken in the silences
+FILM_P0_1	Un souvenir. Dans une immense salle sombre aux hauts piliers, un mage à longue barbe, coiffé d'un béret, lève sa baguette ; une magie bleue monte le long des murs jusqu'au plafond.	what a film shows, spoken in the silences
+FILM_P0_2	Un homme corpulent, en pourpoint rayé, regarde aussi en l'air. Près d'eux se trouve une Pensine.	what a film shows, spoken in the silences
+FILM_P0_3	Le mage barbu porte la baguette à sa tempe pour en extraire ce souvenir. L'image se dissout.	what a film shows, spoken in the silences
+FILM_P1A_1	Une vallée brune et desséchée. Percival Rackham avance dans les hautes herbes avec trois autres professeurs : l'homme corpulent, une femme en robe rouge et un homme plus jeune en turban. En bas, un pauvre hameau dans la poussière.	what a film shows, spoken in the silences
+FILM_P1A_2	Au puits, une petite fille en bonnet blanc remonte un seau : il est vide. À côté d'elle, un garçon malade, appuyé sur un bâton, tousse.	what a film shows, spoken in the silences
+FILM_P1A_3	Percival pointe sa baguette vers le ciel. Un anneau de lumière éclate, le ciel s'assombrit et la pluie se met à tomber. La petite lève la tête.	what a film shows, spoken in the silences
+FILM_P1A_4	Elle ouvre les bras sous la pluie. Des fleurs poussent autour du puits. Sur la colline, les quatre professeurs unissent leur magie.	what a film shows, spoken in the silences
+FILM_P1A_5	Le soleil perce. Des volutes de magie bleue courent sur la vallée, et tout reverdit.	what a film shows, spoken in the silences
+FILM_P1A_6	Un homme vient soutenir le garçon qui tousse. La fillette se tourne vers la colline et voit les quatre professeurs. Percival et elle se regardent longuement, puis il s'en va.	what a film shows, spoken in the silences
+FILM_P1A_7	Des années plus tard, la nuit, dans un bureau. Les quatre professeurs attendent. Une jeune fille entre.	what a film shows, spoken in the silences
+FILM_P1A_8	Isidora acquiesce et s'en va. Derrière elle, les professeurs la suivent du regard.	what a film shows, spoken in the silences
+FILM_P1B_1	Une falaise au bord de la mer. Isidora, un peu plus âgée, agite sa baguette : des piliers de pierre torsadés sortent du sol. Percival l'observe.	what a film shows, spoken in the silences
+FILM_P1B_2	Son sourire s'efface. Elle baisse sa baguette et détourne les yeux.	what a film shows, spoken in the silences
+FILM_P1B_3	Percival pose une main sur son épaule. Sans répondre, elle s'éloigne, le visage fermé. Il reste seul sur la falaise.	what a film shows, spoken in the silences
+FILM_P1B_4	Plus tard, près d'une cheminée : Percival et l'homme corpulent. Isidora, adulte, arrive.	what a film shows, spoken in the silences
+FILM_P2_1	La nuit. Les quatre professeurs entrent dans la maison sombre d'Isidora.	what a film shows, spoken in the silences
+FILM_P2_2	Un homme au visage usé, absent, sort de l'ombre. Elle le fait asseoir.	what a film shows, spoken in the silences
+FILM_P2_3	Elle s'assied face à son père, un bocal de verre dans une main. De l'autre, elle pointe sa baguette vers sa poitrine.	what a film shows, spoken in the silences
+FILM_P2_4	Des filaments bleus et rouges, lumineux, sortent de sa poitrine. Il ouvre la bouche dans un cri. Isidora les enroule au bout de sa baguette et les soulève, fascinée. Les professeurs sont stupéfaits.	what a film shows, spoken in the silences
+FILM_P2_5	Une brume bleue glisse de l'homme jusqu'au sol. Isidora dépose les filaments dans le bocal.	what a film shows, spoken in the silences
+FILM_P2_6	Il sourit à sa fille. Elle lui rend son sourire.	what a film shows, spoken in the silences
+FILM_P3_1	Isidora pointe sa baguette vers la poitrine de Niamh. Une lueur rouge en sort.	what a film shows, spoken in the silences
+FILM_P3_2	Niamh se tient la poitrine. Isidora élève la lueur, yeux clos, bras ouverts, comme pour s'en imprégner.	what a film shows, spoken in the silences
+FILM_P3_3	Isidora se détourne et s'éloigne sur le chemin. Niamh la regarde partir, une main sur le cœur, le visage plein d'inquiétude.	what a film shows, spoken in the silences
+FILM_P4_1	La nuit. Isidora ouvre la porte d'une chambre. Son père est assis sur le lit, voûté, la tête basse. Elle pose une main sur son épaule.	what a film shows, spoken in the silences
+FILM_P4_2	Il la regarde un instant, puis se détourne sans un mot. Peinée, elle quitte la chambre ; il ne bouge pas. Puis elle fait entrer les quatre professeurs.	what a film shows, spoken in the silences
+FILM_P4_3	La même scène qu'avant, vue par elle. Elle s'assied face à son père, un bocal en main, et pointe sa baguette vers sa poitrine.	what a film shows, spoken in the silences
+FILM_P4_4	Il crie. Cette fois, les filaments qu'elle arrache sont sombres, rouge sang ; ils se tordent au bout de sa baguette. Elle les contemple en souriant, ravie.	what a film shows, spoken in the silences
+FILM_P4_5	Elle dépose les filaments dans le bocal. Son père la regarde.	what a film shows, spoken in the silences
+FILM_P4_6	Plus tard, la nuit, elle ouvre sa porte à un gobelin souriant.	what a film shows, spoken in the silences
+FILM_P4_7	À l'intérieur, une table couverte de bocaux où brille une lueur rouge. Elle en prend un.	what a film shows, spoken in the silences
+FILM_P4_8	Seule, le bocal rouge à la main, elle sourit.	what a film shows, spoken in the silences
+FILM_P5_1	La nuit. San Bakar, coiffé de son turban, frappe chez Isidora.	what a film shows, spoken in the silences
+FILM_P5_2	Il pousse la porte : elle est ouverte. La pièce est sombre. Près du feu, un homme est assis de dos, parfaitement immobile : le père d'Isidora.	what a film shows, spoken in the silences
+FILM_P5_3	Pas de réponse. San s'approche lentement.	what a film shows, spoken in the silences
+FILM_P5_4	Il lui touche l'épaule. Le père tourne la tête : le regard vide, le visage sans aucune expression. San recule, horrifié, et s'enfuit. Il va trouver Percival dans son bureau.	what a film shows, spoken in the silences
+FILM_P5_5	Ils sortent en hâte. Sous terre, les quatre professeurs entrent dans une immense caverne où pendent des lanternes. Un élève s'y trouve. San se penche et le prend par les épaules.	what a film shows, spoken in the silences
+FILM_P5_6	L'élève s'en va. Les professeurs avancent sous des arches géantes. Au fond flotte une énorme sphère de métal tressé, qui brille d'une lumière blanche. Percival est atterré. Isidora sort de l'ombre, souriante.	what a film shows, spoken in the silences
+FILM_P5_7	Isidora pare le sort et riposte : une explosion rouge projette au sol San, Niamh et Charles, l'homme corpulent. Seul Percival reste debout.	what a film shows, spoken in the silences
+FILM_P5_8	Il attaque. Son rayon blanc et celui, rose, d'Isidora se heurtent dans une gerbe d'étincelles ; aucun ne cède.	what a film shows, spoken in the silences
+FILM_P5_9	Charles se relève et rejoint Percival. Mais Isidora prend le dessus : les deux hommes tombent à genoux. San, à terre, regarde, épouvanté.	what a film shows, spoken in the silences
+FILM_P5_10	L'éclair vert de San frappe Isidora en pleine poitrine. Elle s'effondre. Il baisse lentement sa baguette, hébété par son geste, puis va vers Niamh, étendue au sol.	what a film shows, spoken in the silences
+FILM_P5_11	Percival s'agenouille près du corps sans vie d'Isidora. Il baisse la tête.	what a film shows, spoken in the silences

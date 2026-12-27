@@ -383,13 +383,6 @@ N_DIVESPOT	潜れる場所
 MAZE_UP	生け垣が伸びて、迷路に囲まれました。	
 MAZE_DOWN	迷路が消えました。	
 TILES	床の石板は割れます。同じ板に長くいるほど早く割れます。動き続けてください。	
-FILM_SF	台詞のない映像：ホグワーツの季節が夏から秋へ変わります。	
-FILM_FW	台詞のない映像：ホグワーツの季節が秋から冬へ変わります。	
-FILM_WS	台詞のない映像：ホグワーツの季節が冬から春へ変わります。	
-FILM_OWL	台詞のない映像：学年末の試験。	
-FILM_TL	台詞のない映像：時が過ぎていきます。	
-FILM_HW	台詞のない映像：ホグワーツ城が姿を現します。	
-FILM_HM	台詞のない映像：ホグワーツでの最初の日々の場面。	
 REGION_SEEN	前回開いたときの地図：{0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	10種の獣と番号の絵：{0}。	0 the ten beasts with their numbers
 PIC_SIGGS	4枚の絵。左上：下向きの竜の頭が巻きついた柱。右上：台に載った角のある獣の骨格、頭の周りに矢印。左下：水盤の中の台に輪でできた球がある中庭、横に丸で囲まれた鉄格子。右下：巨人の足の間に小屋が見える、背の高い飾り額縁。その横に手と左向きの矢印。	
@@ -409,3 +402,60 @@ PIC_GRYFF	グリフィンドールの紋章のある天文学のページ：赤�
 PIC_HUFF	ハッフルパフの紋章、船、クジラのある地図。先端に赤い花がある羅針盤。北：とがった花びらが数枚の花。東：網目模様の丸いつぼみ、アザミのよう。南：花びらの多い大きな丸い花。西：葉のある閉じたつぼみ。	
 PIC_RAV	レイブンクローの紋章のある下絵：柱の上の鳥かごか灯籠のような箱、上に鳥の形のレバー。円の中に数え棒が8本（5本と3本）、レバーへ矢印。赤い円の中にルーン文字。	
 PIC_SLY	スリザリンの紋章のあるページ。中央：とぐろを巻いた蛇が針の文字盤。周りに番号つきの絵が4つ。1：水中の魚。2：岩棚の下の人、上向きの矢印。3：とがったアーチの柱廊。4：睡蓮の葉のような丸い円盤。	
+FILM_SF	ホグワーツの秋。赤と金に染まった木々。霧の湖の上に建つ城へ、フクロウたちが飛んでいく。手前にはカボチャ、舞い落ちる木の葉。	what a film shows, spoken in the silences
+FILM_FW	ホグワーツの冬。塔からつららが下がっている。下の雪の中庭を、数人の生徒が大扉へ歩いていく。雪が降っている。	what a film shows, spoken in the silences
+FILM_WS	ホグワーツの春。日の当たる苔むした大木、黒っぽい鳥が飛びすぎる。そして青空の下、緑の谷に建つ城。	what a film shows, spoken in the silences
+FILM_TL	湖畔の崖に建つ城。日が沈み、夜になり、月が昇って窓に明かりがともる。	what a film shows, spoken in the silences
+FILM_HM	夜のホグワーツ。明かりのともる窓、松明のある中庭、周りには木々の茂る丘。	what a film shows, spoken in the silences
+FILM_SUN	金色の光に包まれた湖畔のホグワーツ。空を雲が流れていく。	what a film shows, spoken in the silences
+FILM_HL	湖の上にそびえる夜のホグワーツ。窓には明かり、雲間に満月。	what a film shows, spoken in the silences
+FILM_EU	雪に覆われた夜のホグワーツ。高いステンドグラスの窓が暖かく輝いている。	what a film shows, spoken in the silences
+FILM_HW_1	夜。赤い蒸気機関車、ホグワーツ特急が森を走る。フクロウが並んで飛び、煙を抜け、ランプのついた門を越えていく。	what a film shows, spoken in the silences
+FILM_HW_2	フクロウは広い湖の上に出る。対岸の高い岩の上にホグワーツ。満月の下、無数の塔と明かりのともる窓。月が水面に映っている。	what a film shows, spoken in the silences
+FILM_OWL_1	試験会場。生徒たちが羽根ペンで書いている。巻き毛に眼鏡のレイブンクローの男子が迷い、隣の生徒に身を寄せる。ローネン先生が通りかかって見つめ、彼はまた書き始める。	what a film shows, spoken in the silences
+FILM_OWL_2	屋外、魔法生物の授業。ホーウィン先生が、角のある馬の光る透明な姿を呼び出す。生徒たちは戸惑うが、ハッフルパフの女子が前に出て、机の上の植物や瓶から選んでいく。	what a film shows, spoken in the silences
+FILM_OWL_3	防衛術の授業。ヘキャット先生が洋服だんすを開けると、暗い男が現れ、おびえるグリフィンドールの女子に向かう。ボガートだ。彼女が呪文を唱えると次々に姿を変え、最後は小さな猫になる。	what a film shows, spoken in the silences
+FILM_OWL_4	彼女は微笑み、みんなが笑う。次は巻き毛の男子の番。不安そうに見上げる。	what a film shows, spoken in the silences
+FILM_P0_1	記憶。高い柱の並ぶ広く暗い広間で、長いひげに帽子の魔法使いが杖を掲げる。青い魔法が壁を伝って天井へ昇っていく。	what a film shows, spoken in the silences
+FILM_P0_2	縞の上着を着た恰幅のいい男も見上げている。そばにペンシーブがある。	what a film shows, spoken in the silences
+FILM_P0_3	ひげの魔法使いがこめかみに杖を当て、この記憶を取り出す。映像が消えていく。	what a film shows, spoken in the silences
+FILM_P1A_1	乾ききった茶色の谷。パーシバル・ラッカムが三人の教授と背の高い草の中を来る。恰幅のいい男、赤いドレスの女性、ターバンを巻いた若めの男。下には砂ぼこりの貧しい集落。	what a film shows, spoken in the silences
+FILM_P1A_2	井戸で、白い帽子の少女が桶を引き上げるが、空っぽだ。隣では病弱そうな少年が杖にもたれて咳をしている。	what a film shows, spoken in the silences
+FILM_P1A_3	パーシバルが杖を空へ向ける。光の輪がはじけ、空が暗くなり、雨が降り出す。少女が見上げる。	what a film shows, spoken in the silences
+FILM_P1A_4	少女は雨の中で両腕を広げる。井戸の周りに花が咲く。丘の上では四人の教授が力を合わせて魔法をかけている。	what a film shows, spoken in the silences
+FILM_P1A_5	日が差す。青い魔法の渦が谷に広がり、すべてが緑によみがえる。	what a film shows, spoken in the silences
+FILM_P1A_6	男が咳き込む少年を支える。少女は丘を振り向き、四人の教授に気づく。パーシバルと長く見つめ合い、やがて彼は去っていく。	what a film shows, spoken in the silences
+FILM_P1A_7	数年後の夜、書斎。四人の教授が待っている。若い娘が入ってくる。	what a film shows, spoken in the silences
+FILM_P1A_8	イシドーラはうなずいて出ていく。教授たちがその背を見送る。	what a film shows, spoken in the silences
+FILM_P1B_1	海辺の崖。少し大人になったイシドーラが杖を振ると、ねじれた石柱が地面から伸びる。パーシバルが見守る。	what a film shows, spoken in the silences
+FILM_P1B_2	笑みが消える。杖を下ろし、目をそらす。	what a film shows, spoken in the silences
+FILM_P1B_3	パーシバルが肩に手を置く。イシドーラは答えず、硬い表情で去っていく。彼は一人、崖に残る。	what a film shows, spoken in the silences
+FILM_P1B_4	のちに、暖炉のそば。パーシバルと恰幅のいい男。大人になったイシドーラが来る。	what a film shows, spoken in the silences
+FILM_P2_1	夜。四人の教授がイシドーラの暗い家に入る。	what a film shows, spoken in the silences
+FILM_P2_2	やつれ、うつろな顔の男が影から出てくる。彼女は椅子へ導く。	what a film shows, spoken in the silences
+FILM_P2_3	彼女は片手にガラス瓶を持ち、父の向かいに座る。もう一方の手で杖を父の胸に向ける。	what a film shows, spoken in the silences
+FILM_P2_4	光る青と赤の糸が胸から出てくる。父は口を開けて叫ぶ。イシドーラは糸を杖に巻き取り、うっとりと掲げる。教授たちは息をのむ。	what a film shows, spoken in the silences
+FILM_P2_5	青い霧が父から床へ流れる。イシドーラは糸を瓶に入れる。	what a film shows, spoken in the silences
+FILM_P2_6	父が娘に微笑む。娘も微笑み返す。	what a film shows, spoken in the silences
+FILM_P3_1	イシドーラがニーフの胸に杖を向ける。赤い光が出てくる。	what a film shows, spoken in the silences
+FILM_P3_2	ニーフは胸を押さえる。イシドーラは光を頭上に掲げ、目を閉じ、両腕を広げて浴びるようにする。	what a film shows, spoken in the silences
+FILM_P3_3	イシドーラは背を向け、道を去っていく。ニーフは胸に手を当て、不安に満ちた顔で見送る。	what a film shows, spoken in the silences
+FILM_P4_1	夜。イシドーラが寝室の扉を開ける。父が背を丸め、うなだれてベッドに座っている。彼女は肩に手を置く。	what a film shows, spoken in the silences
+FILM_P4_2	父は一瞬娘を見るが、黙って顔をそむける。彼女は悲しげに部屋を出る。父は動かない。その後、四人の教授を迎え入れる。	what a film shows, spoken in the silences
+FILM_P4_3	前と同じ場面を、彼女の側から見る。瓶を手に父の向かいに座り、杖を胸に向ける。	what a film shows, spoken in the silences
+FILM_P4_4	父が叫ぶ。今度の糸は暗く、血のように赤い。杖の先で身をよじる。彼女はうれしそうに微笑んで見つめる。	what a film shows, spoken in the silences
+FILM_P4_5	彼女は糸を瓶に入れる。父が彼女を見る。	what a film shows, spoken in the silences
+FILM_P4_6	のちの夜、彼女は笑顔の小鬼に扉を開ける。	what a film shows, spoken in the silences
+FILM_P4_7	中には赤く光る瓶が並ぶ机。彼女は一つを手に取る。	what a film shows, spoken in the silences
+FILM_P4_8	赤い瓶を手に、一人微笑む。	what a film shows, spoken in the silences
+FILM_P5_1	夜。ターバンのサン・バカーがイシドーラの家の戸をたたく。	what a film shows, spoken in the silences
+FILM_P5_2	扉を押すと開いている。部屋は暗い。火のそばに男が背を向けて座り、まったく動かない。イシドーラの父だ。	what a film shows, spoken in the silences
+FILM_P5_3	返事はない。サンはゆっくり近づく。	what a film shows, spoken in the silences
+FILM_P5_4	肩に触れると、父が振り向く。目はうつろで、顔には何の表情もない。サンはぞっとして後ずさり、立ち去る。そして書斎のパーシバルを訪ねる。	what a film shows, spoken in the silences
+FILM_P5_5	二人は急いで出ていく。地下で、四人の教授がランタンの下がる巨大な洞窟に入る。そこに生徒が一人いる。サンはかがんで肩をつかむ。	what a film shows, spoken in the silences
+FILM_P5_6	生徒は去る。教授たちは巨大なアーチの下を進む。奥には、編まれた金属の大きな球体が浮かび、白く輝いている。パーシバルは愕然とする。影からイシドーラが微笑んで現れる。	what a film shows, spoken in the silences
+FILM_P5_7	イシドーラは呪文を防ぎ、反撃する。赤い爆発がサン、ニーフ、恰幅のいいチャールズを地面にたたきつける。立っているのはパーシバルだけ。	what a film shows, spoken in the silences
+FILM_P5_8	彼が攻める。白い光線とイシドーラの桃色の光線が火花を散らしてぶつかり、どちらも譲らない。	what a film shows, spoken in the silences
+FILM_P5_9	チャールズが起き上がり加勢する。だがイシドーラが優勢で、二人は膝をつく。サンは倒れたまま、恐怖の目で見ている。	what a film shows, spoken in the silences
+FILM_P5_10	サンの緑の閃光がイシドーラの胸を撃つ。彼女は崩れ落ちる。サンは自分のしたことに呆然とし、ゆっくり杖を下ろし、倒れたニーフのもとへ行く。	what a film shows, spoken in the silences
+FILM_P5_11	パーシバルは息絶えたイシドーラのそばにひざまずき、頭を垂れる。	what a film shows, spoken in the silences

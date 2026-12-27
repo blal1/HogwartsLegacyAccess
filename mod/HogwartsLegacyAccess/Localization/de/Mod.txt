@@ -383,13 +383,6 @@ N_DIVESPOT	Tauchstelle
 MAZE_UP	Die Hecken wachsen: Um dich ist ein Irrgarten.	
 MAZE_DOWN	Der Irrgarten ist verschwunden.	
 TILES	Die Bodenplatten brechen: Je länger du auf einer stehst, desto eher gibt sie nach. Bleib in Bewegung.	
-FILM_SF	Film ohne Worte: In Hogwarts wird aus Sommer Herbst.	
-FILM_FW	Film ohne Worte: In Hogwarts wird aus Herbst Winter.	
-FILM_WS	Film ohne Worte: In Hogwarts wird aus Winter Frühling.	
-FILM_OWL	Film ohne Worte: die Prüfungen am Ende des Schuljahres.	
-FILM_TL	Film ohne Worte: Die Zeit vergeht.	
-FILM_HW	Film ohne Worte: Schloss Hogwarts kommt in Sicht.	
-FILM_HM	Film ohne Worte: Szenen deiner ersten Tage in Hogwarts.	
 REGION_SEEN	Auf der Karte beim letzten Öffnen: {0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	Zeichnung von zehn Tieren mit ihren Zahlen: {0}.	0 the ten beasts with their numbers
 PIC_SIGGS	Vier Zeichnungen. Oben links: eine Säule, um die sich ein Drachenkopf nach unten windet. Oben rechts: das Skelett eines gehörnten Tieres auf einem Sockel, ein Pfeil um den Kopf. Unten links: ein Hof mit einer Kugel aus Ringen auf einem Ständer in einem Becken, daneben ein eingekreistes Gitter. Unten rechts: ein hoher verzierter Rahmen mit einer Hütte zwischen den Beinen eines Riesen; daneben eine Hand und ein Pfeil nach links.	
@@ -409,3 +402,60 @@ PIC_GRYFF	Astronomieseite mit dem Wappen von Gryffindor: Globen, durch rote Pfei
 PIC_HUFF	Karte mit dem Wappen von Hufflepuff, Schiffen und Walen. Ein Kompass mit roten Blumen an den Spitzen. Norden: eine Blume mit wenigen spitzen Blütenblättern. Osten: eine runde Knospe mit Netzmuster, wie eine Distel. Süden: eine große runde Blume mit vielen Blütenblättern. Westen: eine geschlossene Knospe mit Blättern.	
 PIC_RAV	Skizze mit dem Wappen von Ravenclaw: ein Kasten wie ein Käfig oder eine Laterne auf einem Pfosten, obenauf ein Hebel in Form eines Vogels. In einem Kreis stehen acht Zählstriche, fünf und drei, mit einem Pfeil zum Hebel. In einem roten Kreis steht eine Rune.	
 PIC_SLY	Seite mit dem Wappen von Slytherin. In der Mitte: ein Zifferblatt, dessen Zeiger eine gewundene Schlange ist. Ringsum vier nummerierte Bilder. 1: Fische im Wasser. 2: eine Person unter einem Vorsprung, ein Pfeil nach oben. 3: eine Säulenreihe mit Spitzbögen. 4: runde Scheiben wie Seerosenblätter.	
+FILM_SF	Herbst in Hogwarts: rote und goldene Bäume. Eulen fliegen zum Schloss über einem nebligen See. Vorne Kürbisse, fallende Blätter.	what a film shows, spoken in the silences
+FILM_FW	Winter in Hogwarts: Eiszapfen hängen an den Türmen. Unten im verschneiten Hof gehen einige Schüler zum großen Tor. Es schneit.	what a film shows, spoken in the silences
+FILM_WS	Frühling in Hogwarts: ein großer, bemooster Baum in der Sonne, dunkle Vögel fliegen vorbei. Dann das Schloss im grünen Tal unter blauem Himmel.	what a film shows, spoken in the silences
+FILM_TL	Das Schloss auf seiner Klippe am See. Die Sonne geht unter, es wird Nacht, der Mond steigt auf und die Fenster leuchten.	what a film shows, spoken in the silences
+FILM_HM	Hogwarts bei Nacht: erleuchtete Fenster, ein Hof mit Fackeln, ringsum bewaldete Hügel.	what a film shows, spoken in the silences
+FILM_SUN	Hogwarts am See in goldenem Sonnenlicht, Wolken ziehen über den Himmel.	what a film shows, spoken in the silences
+FILM_HL	Hogwarts bei Nacht über dem See, erleuchtete Fenster, Vollmond zwischen den Wolken.	what a film shows, spoken in the silences
+FILM_EU	Eine verschneite Nacht in Hogwarts. Hohe Buntglasfenster leuchten warm.	what a film shows, spoken in the silences
+FILM_HW_1	Nacht. Ein roter Dampfzug, der Hogwarts-Express, fährt durch einen Wald. Eine Eule fliegt daneben durch den Rauch, dann über ein Tor mit Lampen.	what a film shows, spoken in the silences
+FILM_HW_2	Die Eule erreicht einen großen See. Gegenüber, hoch auf dem Felsen, Hogwarts: unzählige Türme und erleuchtete Fenster unter dem Vollmond, der sich im Wasser spiegelt.	what a film shows, spoken in the silences
+FILM_OWL_1	Prüfungsraum. Schüler schreiben mit Federn. Ein Ravenclaw-Junge mit Locken und Brille zögert und beugt sich zum Nachbarn. Professor Ronen geht vorbei und beobachtet ihn; er schreibt weiter.	what a film shows, spoken in the silences
+FILM_OWL_2	Draußen, Unterricht über Tierwesen. Professor Howin zaubert die leuchtende, durchsichtige Gestalt eines gehörnten Pferdes herbei. Die Schüler sind ratlos, dann tritt ein Hufflepuff-Mädchen vor; sie wählen unter Pflanzen und Gläsern.	what a film shows, spoken in the silences
+FILM_OWL_3	Verteidigungsunterricht. Professor Hecat öffnet einen Schrank: Ein dunkler Mann tritt auf eine verängstigte Gryffindor-Schülerin zu. Es ist ein Irrwicht. Sie zaubert, er wechselt mehrmals die Gestalt und wird zuletzt eine kleine Katze.	what a film shows, spoken in the silences
+FILM_OWL_4	Sie lächelt, die anderen lachen. Nun ist der Lockenkopf dran. Er blickt besorgt auf.	what a film shows, spoken in the silences
+FILM_P0_1	Eine Erinnerung. In einer riesigen dunklen Halle mit hohen Säulen hebt ein Zauberer mit langem Bart und Barett den Zauberstab; blaue Magie strömt die Wände hinauf zur Decke.	what a film shows, spoken in the silences
+FILM_P0_2	Ein stämmiger Mann in gestreiftem Wams blickt ebenfalls hinauf. Neben ihnen steht ein Denkarium.	what a film shows, spoken in the silences
+FILM_P0_3	Der bärtige Zauberer setzt den Zauberstab an die Schläfe, um diese Erinnerung herauszuziehen. Das Bild löst sich auf.	what a film shows, spoken in the silences
+FILM_P1A_1	Ein trockenes, braunes Tal. Percival Rackham kommt mit drei anderen Professoren durchs hohe Gras: dem stämmigen Mann, einer Frau in rotem Kleid und einem jüngeren Mann mit Turban. Unten ein armes Dorf im Staub.	what a film shows, spoken in the silences
+FILM_P1A_2	Am Brunnen zieht ein kleines Mädchen mit weißer Haube einen Eimer hoch: Er ist leer. Neben ihr hustet ein kränklicher Junge, auf einen Stock gestützt.	what a film shows, spoken in the silences
+FILM_P1A_3	Percival richtet den Zauberstab zum Himmel. Ein Lichtring bricht auf, der Himmel wird dunkel und es beginnt zu regnen. Das Mädchen blickt auf.	what a film shows, spoken in the silences
+FILM_P1A_4	Sie breitet im Regen die Arme aus. Um den Brunnen sprießen Blumen. Auf dem Hügel zaubern die vier Professoren gemeinsam.	what a film shows, spoken in the silences
+FILM_P1A_5	Die Sonne bricht durch. Wirbel blauer Magie ziehen über das Tal, und alles wird wieder grün.	what a film shows, spoken in the silences
+FILM_P1A_6	Ein Mann stützt den hustenden Jungen. Das Mädchen wendet sich zum Hügel und sieht die vier Professoren. Percival und sie blicken sich lange an, dann geht er fort.	what a film shows, spoken in the silences
+FILM_P1A_7	Jahre später, nachts, in einem Büro. Die vier Professoren warten. Eine junge Frau tritt ein.	what a film shows, spoken in the silences
+FILM_P1A_8	Isidora nickt und geht. Die Professoren sehen ihr nach.	what a film shows, spoken in the silences
+FILM_P1B_1	Eine Klippe am Meer. Isidora, etwas älter, schwingt den Zauberstab: Gewundene Steinsäulen wachsen aus dem Boden. Percival sieht zu.	what a film shows, spoken in the silences
+FILM_P1B_2	Ihr Lächeln verschwindet. Sie senkt den Zauberstab und blickt weg.	what a film shows, spoken in the silences
+FILM_P1B_3	Percival legt ihr die Hand auf die Schulter. Wortlos geht sie mit harter Miene fort. Er bleibt allein auf der Klippe.	what a film shows, spoken in the silences
+FILM_P1B_4	Später am Kamin: Percival und der stämmige Mann. Isidora, nun erwachsen, kommt herein.	what a film shows, spoken in the silences
+FILM_P2_1	Nacht. Die vier Professoren betreten Isidoras dunkle Hütte.	what a film shows, spoken in the silences
+FILM_P2_2	Ein Mann mit müdem, leerem Gesicht tritt aus dem Schatten. Sie führt ihn zu einem Stuhl.	what a film shows, spoken in the silences
+FILM_P2_3	Sie setzt sich ihrem Vater gegenüber, ein Glasgefäß in einer Hand. Mit der anderen richtet sie den Zauberstab auf seine Brust.	what a film shows, spoken in the silences
+FILM_P2_4	Leuchtende blaue und rote Fäden treten aus seiner Brust. Er schreit auf. Isidora wickelt sie um den Zauberstab und hebt sie fasziniert hoch. Die Professoren sind fassungslos.	what a film shows, spoken in the silences
+FILM_P2_5	Blauer Nebel gleitet von dem Mann zu Boden. Isidora legt die Fäden in das Gefäß.	what a film shows, spoken in the silences
+FILM_P2_6	Er lächelt seine Tochter an. Sie lächelt zurück.	what a film shows, spoken in the silences
+FILM_P3_1	Isidora richtet den Zauberstab auf Niamhs Brust. Ein rotes Leuchten tritt heraus.	what a film shows, spoken in the silences
+FILM_P3_2	Niamh greift sich an die Brust. Isidora hebt das Leuchten über sich, Augen geschlossen, Arme weit offen, als sauge sie es ein.	what a film shows, spoken in the silences
+FILM_P3_3	Isidora wendet sich ab und geht den Weg entlang fort. Niamh sieht ihr nach, eine Hand auf dem Herzen, voller Sorge.	what a film shows, spoken in the silences
+FILM_P4_1	Nacht. Isidora öffnet eine Schlafzimmertür. Ihr Vater sitzt gebeugt auf dem Bett, den Kopf gesenkt. Sie legt ihm die Hand auf die Schulter.	what a film shows, spoken in the silences
+FILM_P4_2	Er sieht sie kurz an und wendet sich wortlos ab. Betrübt verlässt sie das Zimmer; er rührt sich nicht. Dann lässt sie die vier Professoren herein.	what a film shows, spoken in the silences
+FILM_P4_3	Dieselbe Szene wie zuvor, aus ihrer Sicht. Sie setzt sich dem Vater gegenüber, das Gefäß in der Hand, und richtet den Zauberstab auf seine Brust.	what a film shows, spoken in the silences
+FILM_P4_4	Er schreit. Diesmal sind die Fäden dunkel und blutrot; sie winden sich an der Spitze des Zauberstabs. Sie betrachtet sie entzückt lächelnd.	what a film shows, spoken in the silences
+FILM_P4_5	Sie legt die Fäden in das Gefäß. Ihr Vater sieht sie an.	what a film shows, spoken in the silences
+FILM_P4_6	Später, nachts, öffnet sie einem lächelnden Kobold die Tür.	what a film shows, spoken in the silences
+FILM_P4_7	Drinnen steht ein Tisch voller Gefäße, die rot leuchten. Sie nimmt eines.	what a film shows, spoken in the silences
+FILM_P4_8	Allein, das rote Gefäß in der Hand, lächelt sie.	what a film shows, spoken in the silences
+FILM_P5_1	Nacht. San Bakar, mit Turban, klopft an Isidoras Tür.	what a film shows, spoken in the silences
+FILM_P5_2	Er drückt die Tür auf. Der Raum ist dunkel. Am Feuer sitzt ein Mann mit dem Rücken zu ihm, völlig reglos: Isidoras Vater.	what a film shows, spoken in the silences
+FILM_P5_3	Keine Antwort. San geht langsam auf ihn zu.	what a film shows, spoken in the silences
+FILM_P5_4	Er berührt seine Schulter. Der Vater dreht den Kopf: leere Augen, ein Gesicht ohne jeden Ausdruck. San weicht entsetzt zurück und geht. Er sucht Percival in dessen Büro auf.	what a film shows, spoken in the silences
+FILM_P5_5	Sie eilen hinaus. Unter der Erde betreten die vier Professoren eine riesige Höhle mit hängenden Laternen. Dort ist ein Schüler. San beugt sich vor und fasst ihn an den Schultern.	what a film shows, spoken in the silences
+FILM_P5_6	Der Schüler geht. Die Professoren gehen weiter unter riesigen Bögen. Am Ende schwebt eine gewaltige Kugel aus geflochtenem Metall, die weiß leuchtet. Percival ist bestürzt. Isidora tritt lächelnd aus dem Schatten.	what a film shows, spoken in the silences
+FILM_P5_7	Isidora wehrt den Zauber ab und schlägt zurück: Eine rote Explosion schleudert San, Niamh und Charles, den stämmigen Mann, zu Boden. Nur Percival steht noch.	what a film shows, spoken in the silences
+FILM_P5_8	Er greift an. Sein weißer und Isidoras rosa Strahl prallen funkensprühend aufeinander; keiner gibt nach.	what a film shows, spoken in the silences
+FILM_P5_9	Charles steht auf und hilft Percival. Doch Isidora gewinnt: Beide Männer sinken auf die Knie. San sieht vom Boden aus entsetzt zu.	what a film shows, spoken in the silences
+FILM_P5_10	Sans grüner Blitz trifft Isidora in die Brust. Sie bricht zusammen. Er senkt langsam den Zauberstab, betäubt von seiner Tat, und geht dann zu Niamh, die am Boden liegt.	what a film shows, spoken in the silences
+FILM_P5_11	Percival kniet neben Isidoras leblosem Körper. Er senkt den Kopf.	what a film shows, spoken in the silences

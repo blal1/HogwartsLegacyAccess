@@ -28,12 +28,14 @@
   - Puzzles: lock, flying key, telescope, snake door, pendulum, drawing of spells, bells, Merlin progress.
 
 - 0.5.0 (2026-12-27):
-  - Pictures described: papers (screens.lua, PICTURES), arithmancy dice and doors, viaduct bowls, the two treasure puzzles with a map (parts.lua). Silent films get one sentence (scenes.lua, FILMS).
+  - Pictures described: papers (screens.lua, PICTURES), arithmancy dice and doors, viaduct bowls, the two treasure puzzles with a map (parts.lua). Films: timed descriptions (scenes.lua, FILMS) for all 15 story films, seven of them Pensieve memories.
   - Chess room: cracking under the player, a break beside them (rooms.lua). World events and the hedge maze (events.lua). Collections per region: read on the overland map, repeated by Alt+F5.
   - Sounds: the user liked neither set made with soundgen (Sounds/, sounds/batch.json) and chose those of Manamon. scripts/manamon_sounds.py makes sounds-local/ from the user's own extracted copy; deploy.py puts it over Sounds/. These sounds belong to VGStorm: not in git, never in a release.
 
 ## Known gaps
-- Four papers have no picture in the game files. Films are Bink 2 and could not be watched: their sentences rest on file names.
+- Three papers (Quest_NSL_BiomeDecoration, second and third Mysterious Map) have no picture in the game files; no data table gives them to the player either, so they look like cut content.
+- Films were converted with RAD Video Tools and watched at 1 or 2 frames a second. Not yet heard in the running game: timing against the voices is computed from the subtitle tables.
+- Spell, talent and tutorial preview films and the moving portraits are not described.
 - The choice of sounds rests on names and measurements, nobody has heard them in the game yet.
 - Points only the running game can answer: docs/research/coverage.md, "To ask the running game".
 - Translations other than French and English were not reviewed by native speakers.

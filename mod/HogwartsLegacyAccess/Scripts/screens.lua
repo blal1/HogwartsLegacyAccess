@@ -8,7 +8,7 @@ local function later(ms, f)
 end
 local function shownText(o, name) return Speech.clean(Game.widgetText(Game.field(o, name))) end
 
--- Papers that hold a picture and no text: what the picture shows. true: the picture is not in the game's files; "": blank parchment.
+-- Papers that hold a picture and no text: what the picture shows. true: the picture is not in the game's files, and no table gives the paper to the player; "": blank parchment.
 -- Only what the eye sees: which wall or bowl a drawing means is for the player to find out.
 local PICTURES = { PuzzleRoom_ArithmancyNote = "PIC_BEASTS", Quest_COM_03_SiggsTreasureMap = "PIC_SIGGS", Quest_COM_28_ForestMap = "PIC_FOREST",
   Quest_COM_38_SwampMap = "PIC_SWAMP", Quest_EVC_01_Clue1 = "PIC_RUNES", Quest_EVL_01_03_CruciatusClue = "PIC_ARCH", Quest_EVL_02_Scroll = "PIC_RELIC",
@@ -17,7 +17,7 @@ local PICTURES = { PuzzleRoom_ArithmancyNote = "PIC_BEASTS", Quest_COM_03_SiggsT
   Quest_TR_Map = "PIC_ROWLAND", Quest_TV_01_ThiefsTreasureMap = "PIC_THIEF", Quest_TV_02_Gryff_HouseTreasureMap = "PIC_HOUSE",
   Quest_TV_02_Huff_HouseTreasureMap = "PIC_HOUSE", Quest_TV_02_Rav_HouseTreasureMap = "PIC_HOUSE", Quest_TV_02_Sly_HouseTreasureMap = "PIC_HOUSE",
   Quest_TV_03_AnotherMysteriousMap = true, Quest_TV_03_MysteriousMap = "PIC_STONES", Quest_TV_03_ThirdMysteriousMap = true,
-  Quest_TV_04_01_DeadPoachersMap = "PIC_POACHER", Quest_TV_04_PoachersTreasureMap = true, Systemic_HouseMap_Gryff = "PIC_GRYFF",
+  Quest_TV_04_01_DeadPoachersMap = "PIC_POACHER", Quest_TV_04_PoachersTreasureMap = "PIC_POACHER", Systemic_HouseMap_Gryff = "PIC_GRYFF",
   Systemic_HouseMap_Huff = "PIC_HUFF", Systemic_HouseMap_Rav = "PIC_RAV", Systemic_HouseMap_Sly = "PIC_SLY" }
 M.PICTURES = PICTURES
 

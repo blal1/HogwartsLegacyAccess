@@ -68,7 +68,8 @@ local polls = { { "health", Hud.pollHealth }, { "menus", Menus.poll }, { "fight"
 LoopInGameThreadWithDelay(500, function()
   Game.guard("tick", function()
     ticks = ticks + 1
-    if started and ticks % 2 == 0 then Game.guard("events", Events.poll) Game.guard("film", Scenes.film) end
+    if started then Game.guard("film", Scenes.film) end
+    if started and ticks % 2 == 0 then Game.guard("events", Events.poll) end
     if ticks % 4 == 1 then
       Game.refreshHooks()
       local lang = Loc.file(Game.language())

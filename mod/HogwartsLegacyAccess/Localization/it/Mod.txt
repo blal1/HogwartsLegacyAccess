@@ -383,13 +383,6 @@ N_DIVESPOT	punto d'immersione
 MAZE_UP	Le siepi si alzano: un labirinto ti circonda.	
 MAZE_DOWN	Il labirinto è scomparso.	
 TILES	Le lastre del pavimento si crepano: più resti su una, prima si rompe. Continua a muoverti.	
-FILM_SF	Filmato senza parole: a Hogwarts l'estate lascia il posto all'autunno.	
-FILM_FW	Filmato senza parole: a Hogwarts l'autunno lascia il posto all'inverno.	
-FILM_WS	Filmato senza parole: a Hogwarts l'inverno lascia il posto alla primavera.	
-FILM_OWL	Filmato senza parole: gli esami di fine anno.	
-FILM_TL	Filmato senza parole: il tempo passa.	
-FILM_HW	Filmato senza parole: appare il castello di Hogwarts.	
-FILM_HM	Filmato senza parole: scene dei tuoi primi giorni a Hogwarts.	
 REGION_SEEN	Sulla mappa, all'ultima apertura: {0}	0 what the map listed for this region: collections found and total
 PIC_BEASTS	Disegno di dieci bestie con il loro numero: {0}.	0 the ten beasts with their numbers
 PIC_SIGGS	Quattro disegni. In alto a sinistra: una colonna con una testa di drago avvolta verso il basso. In alto a destra: lo scheletro di una bestia cornuta su un piedistallo, con una freccia attorno alla testa. In basso a sinistra: un cortile con un globo di anelli su un piede in una vasca e, di lato, una grata cerchiata. In basso a destra: un'alta cornice ornata con una capanna tra le gambe di un gigante; accanto, una mano e una freccia a sinistra.	
@@ -409,3 +402,60 @@ PIC_GRYFF	Pagina di astronomia con lo stemma di Grifondoro: globi uniti da frecc
 PIC_HUFF	Mappa con lo stemma di Tassorosso, navi e balene. Una bussola con fiori rossi alle punte. Nord: un fiore con pochi petali appuntiti. Est: un bocciolo tondo con motivo a rete, come un cardo. Sud: un grande fiore tondo con molti petali. Ovest: un bocciolo chiuso con foglie.	
 PIC_RAV	Schizzo con lo stemma di Corvonero: una scatola come una gabbia o lanterna su un palo, con in cima una leva a forma di uccello. Un cerchio contiene otto tacche, cinque e tre, con una freccia verso la leva. Un cerchio rosso contiene una runa.	
 PIC_SLY	Pagina con lo stemma di Serpeverde. Al centro: un quadrante la cui lancetta è un serpente arrotolato. Attorno, quattro immagini numerate. 1: pesci nell'acqua. 2: una persona sotto una sporgenza, una freccia verso l'alto. 3: un colonnato con archi a punta. 4: dischi rotondi come foglie di ninfea.	
+FILM_SF	Autunno a Hogwarts: alberi rossi e dorati. Dei gufi volano verso il castello, sopra un lago nebbioso. Zucche in primo piano, foglie che cadono.	what a film shows, spoken in the silences
+FILM_FW	Inverno a Hogwarts: ghiaccioli pendono dalle torri. In basso, nel cortile innevato, alcuni studenti vanno verso il portone. Nevica.	what a film shows, spoken in the silences
+FILM_WS	Primavera a Hogwarts: un grande albero muschioso al sole, passano uccelli scuri. Poi il castello nella valle verde, sotto un cielo azzurro.	what a film shows, spoken in the silences
+FILM_TL	Il castello sulla scogliera, in riva al lago. Il sole tramonta, scende la notte, sorge la luna e le finestre si illuminano.	what a film shows, spoken in the silences
+FILM_HM	Hogwarts di notte: finestre illuminate, un cortile con le torce, colline boscose intorno.	what a film shows, spoken in the silences
+FILM_SUN	Hogwarts in riva al lago in una luce dorata, sotto un cielo di nuvole in movimento.	what a film shows, spoken in the silences
+FILM_HL	Hogwarts di notte sopra il lago, finestre illuminate, luna piena tra le nuvole.	what a film shows, spoken in the silences
+FILM_EU	Notte innevata a Hogwarts. Alte vetrate brillano di una luce calda.	what a film shows, spoken in the silences
+FILM_HW_1	Notte. Un treno a vapore rosso, l'Espresso per Hogwarts, attraversa una foresta. Un gufo vola accanto, nel fumo, poi sopra un cancello con i suoi lampioni.	what a film shows, spoken in the silences
+FILM_HW_2	Il gufo sbuca sopra un grande lago. Di fronte, in alto sulla roccia, Hogwarts: innumerevoli torri e finestre illuminate sotto la luna piena, riflessa nell'acqua.	what a film shows, spoken in the silences
+FILM_OWL_1	Aula d'esame. Gli studenti scrivono con le piume. Un ragazzo di Corvonero, riccio e con gli occhiali, esita e si sporge verso il vicino. Il professor Ronen passa e lo osserva; lui riprende a scrivere.	what a film shows, spoken in the silences
+FILM_OWL_2	All'aperto, lezione sulle creature. La professoressa Howin evoca la sagoma luminosa e trasparente di un cavallo con il corno. Gli studenti sono perplessi, poi una ragazza di Tassorosso si fa avanti; scelgono tra piante e barattoli.	what a film shows, spoken in the silences
+FILM_OWL_3	Lezione di Difesa. La professoressa Hecat apre un armadio: ne esce un uomo scuro, verso una studentessa di Grifondoro spaventata. È un molliccio. Lei lancia un incantesimo e lui cambia più volte forma, fino a diventare un gattino.	what a film shows, spoken in the silences
+FILM_OWL_4	Lei sorride, gli altri ridono. Tocca al ragazzo riccio. Alza lo sguardo, preoccupato.	what a film shows, spoken in the silences
+FILM_P0_1	Un ricordo. In un'immensa sala buia dagli alti pilastri, un mago dalla lunga barba, con un berretto, alza la bacchetta; una magia blu sale lungo le pareti fino al soffitto.	what a film shows, spoken in the silences
+FILM_P0_2	Anche un uomo robusto, con un farsetto a righe, guarda in alto. Accanto a loro c'è un Pensatoio.	what a film shows, spoken in the silences
+FILM_P0_3	Il mago barbuto porta la bacchetta alla tempia per estrarne questo ricordo. L'immagine si dissolve.	what a film shows, spoken in the silences
+FILM_P1A_1	Una valle bruna e arida. Percival Rackham avanza nell'erba alta con altri tre professori: l'uomo robusto, una donna in abito rosso e un uomo più giovane col turbante. In basso, un povero villaggio nella polvere.	what a film shows, spoken in the silences
+FILM_P1A_2	Al pozzo, una bambina con la cuffia bianca tira su un secchio: è vuoto. Accanto a lei un bambino malaticcio tossisce, appoggiato a un bastone.	what a film shows, spoken in the silences
+FILM_P1A_3	Percival punta la bacchetta al cielo. Esplode un anello di luce, il cielo si oscura e comincia a piovere. La bambina alza la testa.	what a film shows, spoken in the silences
+FILM_P1A_4	Lei apre le braccia sotto la pioggia. Attorno al pozzo spuntano fiori. Sulla collina i quattro professori uniscono la loro magia.	what a film shows, spoken in the silences
+FILM_P1A_5	Spunta il sole. Volute di magia blu percorrono la valle e tutto rinverdisce.	what a film shows, spoken in the silences
+FILM_P1A_6	Un uomo sostiene il bambino che tossisce. La bambina si volta verso la collina e vede i quattro professori. Lei e Percival si guardano a lungo, poi lui se ne va.	what a film shows, spoken in the silences
+FILM_P1A_7	Anni dopo, di notte, in uno studio. I quattro professori aspettano. Entra una ragazza.	what a film shows, spoken in the silences
+FILM_P1A_8	Isidora annuisce e se ne va. I professori la seguono con lo sguardo.	what a film shows, spoken in the silences
+FILM_P1B_1	Una scogliera sul mare. Isidora, un po' più grande, agita la bacchetta: dal suolo sorgono pilastri di pietra ritorti. Percival la osserva.	what a film shows, spoken in the silences
+FILM_P1B_2	Il suo sorriso svanisce. Abbassa la bacchetta e distoglie lo sguardo.	what a film shows, spoken in the silences
+FILM_P1B_3	Percival le posa una mano sulla spalla. Lei si allontana senza rispondere, il volto chiuso. Lui resta solo sulla scogliera.	what a film shows, spoken in the silences
+FILM_P1B_4	Più tardi, vicino a un camino: Percival e l'uomo robusto. Arriva Isidora, ormai adulta.	what a film shows, spoken in the silences
+FILM_P2_1	Notte. I quattro professori entrano nella casa buia di Isidora.	what a film shows, spoken in the silences
+FILM_P2_2	Un uomo dal volto stanco e assente esce dall'ombra. Lei lo guida a una sedia.	what a film shows, spoken in the silences
+FILM_P2_3	Si siede di fronte al padre, un barattolo di vetro in una mano. Con l'altra gli punta la bacchetta al petto.	what a film shows, spoken in the silences
+FILM_P2_4	Dal suo petto escono filamenti luminosi blu e rossi. Lui spalanca la bocca in un grido. Isidora li avvolge alla bacchetta e li solleva, affascinata. I professori sono sbalorditi.	what a film shows, spoken in the silences
+FILM_P2_5	Una nebbia blu scivola dall'uomo al suolo. Isidora depone i filamenti nel barattolo.	what a film shows, spoken in the silences
+FILM_P2_6	Sorride alla figlia. Lei ricambia.	what a film shows, spoken in the silences
+FILM_P3_1	Isidora punta la bacchetta al petto di Niamh. Ne esce un bagliore rosso.	what a film shows, spoken in the silences
+FILM_P3_2	Niamh si porta la mano al petto. Isidora solleva il bagliore sopra di sé, occhi chiusi, braccia aperte, come per assorbirlo.	what a film shows, spoken in the silences
+FILM_P3_3	Isidora si volta e si allontana sul sentiero. Niamh la guarda andare, una mano sul cuore, il volto pieno di preoccupazione.	what a film shows, spoken in the silences
+FILM_P4_1	Notte. Isidora apre la porta di una camera. Suo padre siede sul letto, curvo, a capo chino. Lei gli posa una mano sulla spalla.	what a film shows, spoken in the silences
+FILM_P4_2	Lui la guarda un istante, poi si volta senza una parola. Addolorata, lei lascia la stanza; lui non si muove. Poi fa entrare i quattro professori.	what a film shows, spoken in the silences
+FILM_P4_3	La stessa scena di prima, vista da lei. Si siede di fronte al padre, il barattolo in mano, e gli punta la bacchetta al petto.	what a film shows, spoken in the silences
+FILM_P4_4	Lui grida. Stavolta i filamenti sono scuri, rosso sangue; si contorcono sulla punta della bacchetta. Lei li contempla sorridendo, estasiata.	what a film shows, spoken in the silences
+FILM_P4_5	Depone i filamenti nel barattolo. Il padre la guarda.	what a film shows, spoken in the silences
+FILM_P4_6	Più tardi, di notte, apre la porta a un goblin sorridente.	what a film shows, spoken in the silences
+FILM_P4_7	Dentro, un tavolo pieno di barattoli che brillano di rosso. Ne prende uno.	what a film shows, spoken in the silences
+FILM_P4_8	Sola, il barattolo rosso in mano, sorride.	what a film shows, spoken in the silences
+FILM_P5_1	Notte. San Bakar, col turbante, bussa alla porta di Isidora.	what a film shows, spoken in the silences
+FILM_P5_2	Spinge la porta: è aperta. La stanza è buia. Accanto al fuoco un uomo siede di spalle, immobile: il padre di Isidora.	what a film shows, spoken in the silences
+FILM_P5_3	Nessuna risposta. San si avvicina lentamente.	what a film shows, spoken in the silences
+FILM_P5_4	Gli tocca la spalla. Il padre gira la testa: sguardo vuoto, volto senza espressione. San indietreggia, inorridito, e se ne va. Raggiunge Percival nel suo studio.	what a film shows, spoken in the silences
+FILM_P5_5	Escono in fretta. Sottoterra i quattro professori entrano in un'enorme caverna con lanterne appese. C'è uno studente. San si china e lo prende per le spalle.	what a film shows, spoken in the silences
+FILM_P5_6	Lo studente se ne va. I professori avanzano sotto archi giganteschi. In fondo fluttua un'enorme sfera di metallo intrecciato che brilla di luce bianca. Percival è sgomento. Isidora esce dall'ombra, sorridente.	what a film shows, spoken in the silences
+FILM_P5_7	Isidora para l'incantesimo e contrattacca: un'esplosione rossa scaglia a terra San, Niamh e Charles, l'uomo robusto. Solo Percival resta in piedi.	what a film shows, spoken in the silences
+FILM_P5_8	Attacca. Il suo raggio bianco e quello rosa di Isidora si scontrano tra le scintille; nessuno cede.	what a film shows, spoken in the silences
+FILM_P5_9	Charles si rialza e aiuta Percival. Ma Isidora ha la meglio: i due cadono in ginocchio. San, a terra, guarda sgomento.	what a film shows, spoken in the silences
+FILM_P5_10	Il lampo verde di San colpisce Isidora al petto. Lei crolla. Lui abbassa lentamente la bacchetta, stordito dal suo gesto, poi va da Niamh, stesa a terra.	what a film shows, spoken in the silences
+FILM_P5_11	Percival si inginocchia accanto al corpo senza vita di Isidora. China il capo.	what a film shows, spoken in the silences

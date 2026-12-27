@@ -89,19 +89,42 @@ function M.init()
   end)
 end
 
--- Films. Some have no words at all: the player learns what the film is about, from its place in the story.
--- The pictures themselves could not be examined (Bink 2), so nothing more is claimed.
-local FILMS = { CIN_SF = "FILM_SF", CIN_FW = "FILM_FW", CIN_WS = "FILM_WS", CIN_OWL = "FILM_OWL", CIN_TL = "FILM_TL", CIN_HW = "FILM_HW", CIN_HM = "FILM_HM" }
+-- Films (Bink 2). Each one was watched frame by frame; the descriptions tell what is seen and nothing more.
+-- { seconds, text }: the times fall in the silences between the lines, taken from the game's subtitle tables (DT_CIN_*-subtitles).
+M.FILMS = {
+  CIN_SF = { { 0, "FILM_SF" } }, CIN_FW = { { 0, "FILM_FW" } }, CIN_WS = { { 0, "FILM_WS" } }, CIN_TL = { { 0, "FILM_TL" } },
+  CIN_HM = { { 0, "FILM_HM" } }, CIN_SUN = { { 0, "FILM_SUN" } }, CIN_HL = { { 0, "FILM_HL" } }, CIN_EU = { { 0, "FILM_EU" } },
+  CIN_HW = { { 3, "FILM_HW_1" }, { 17, "FILM_HW_2" } },
+  CIN_OWL = { { 1, "FILM_OWL_1" }, { 21, "FILM_OWL_2" }, { 44, "FILM_OWL_3" }, { 60, "FILM_OWL_4" } },
+  CIN_P0 = { { 1.5, "FILM_P0_1" }, { 14, "FILM_P0_2" }, { 63.4, "FILM_P0_3" } },
+  CIN_P1A = { { 2, "FILM_P1A_1" }, { 21.5, "FILM_P1A_2" }, { 36, "FILM_P1A_3" }, { 48, "FILM_P1A_4" }, { 59.5, "FILM_P1A_5" },
+    { 70, "FILM_P1A_6" }, { 101, "FILM_P1A_7" }, { 226, "FILM_P1A_8" } },
+  CIN_P1B = { { 1, "FILM_P1B_1" }, { 17.1, "FILM_P1B_2" }, { 93.2, "FILM_P1B_3" }, { 102, "FILM_P1B_4" } },
+  CIN_P2 = { { 7.9, "FILM_P2_1" }, { 34.3, "FILM_P2_2" }, { 53, "FILM_P2_3" }, { 65.5, "FILM_P2_4" }, { 83.2, "FILM_P2_5" }, { 109.9, "FILM_P2_6" } },
+  CIN_P3 = { { 58.5, "FILM_P3_1" }, { 65.4, "FILM_P3_2" }, { 95, "FILM_P3_3" } },
+  CIN_P4 = { { 2, "FILM_P4_1" }, { 19, "FILM_P4_2" }, { 74.4, "FILM_P4_3" }, { 87.5, "FILM_P4_4" }, { 105.5, "FILM_P4_5" },
+    { 114.8, "FILM_P4_6" }, { 135.2, "FILM_P4_7" }, { 174.3, "FILM_P4_8" } },
+  CIN_P5 = { { 0.5, "FILM_P5_1" }, { 11, "FILM_P5_2" }, { 32, "FILM_P5_3" }, { 40, "FILM_P5_4" }, { 83, "FILM_P5_5" }, { 104.5, "FILM_P5_6" },
+    { 177, "FILM_P5_7" }, { 188, "FILM_P5_8" }, { 199.5, "FILM_P5_9" }, { 214.5, "FILM_P5_10" }, { 233.5, "FILM_P5_11" } },
+}
 local PLAYER = "/Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia.MP_PlayBinkMedia"
-local film
--- Once a second.
-function M.film()
+local film, played, said, last = nil, 0, 0, nil
+-- Twice a second. The clock runs only while the film does, so a pause keeps its place.
+function M.film(now)
+  now = now or os.clock()
   local p = StaticFindObject(PLAYER)
-  if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true then film = nil return end
+  if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true then
+    last = nil
+    if film and not (Game.valid(p) and Game.call(p, "IsPaused") == true) then film = nil end
+    return
+  end
   local id = Game.str(Game.call(p, "GetUrl")):match("(CIN_%w+)%.%w+$") or ""
-  if id == film then return end
-  film = id
-  if FILMS[id] then Speech.notify(Loc.get(FILMS[id])) end
+  if id ~= film then film, played, said, last = id, 0, 0, now end
+  played = played + now - (last or now)
+  last = now
+  local due
+  for i, line in ipairs(M.FILMS[id] or {}) do if i > said and line[1] <= played then due = i end end
+  if due then said = due Speech.notify(Loc.get(M.FILMS[id][due][2])) end
 end
 
 return M
