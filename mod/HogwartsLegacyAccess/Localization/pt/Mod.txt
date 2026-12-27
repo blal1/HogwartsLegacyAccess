@@ -234,7 +234,6 @@ S_BRIDGEDOWN	baixada, dá para passar
 S_BRIDGEUP	levantada	
 S_WRONGTURN	virado errado	
 S_NEEDSMOTH	precisa de uma mariposa	
-S_FACE	face {0} de {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	o olho vê você	
 S_EYELOCKED	trancado pelo olho, afaste-se escondido	
 ROTATE	girar	
@@ -338,3 +337,75 @@ DROP	Queda, {0} metros	0 metres
 DROP_DEEP	Queda muito funda	
 HELP_SPELLS	Menu de feitiços. Enter pega um feitiço; cima e baixo escolhem a tecla; Enter o coloca.	
 HELP_MAP	Mapa. Esquerda e direita: chamas de Flu, missões, lugares. Cima e baixo: escolher. Enter: viajar, acompanhar ou guiar.	
+BEAST_0	macaco de pelo comprido	
+BEAST_1	unicórnio	
+BEAST_2	fera de dois chifres longos	
+BEAST_3	cobra de três cabeças	
+BEAST_4	pássaro de crista	
+BEAST_5	fera peluda de cinco patas	
+BEAST_6	salamandra	
+BEAST_7	cabeça redonda com tentáculos enrolados	
+BEAST_8	aranha	
+BEAST_9	hidra de muitos pescoços	
+QMARK_1	um ponto de interrogação	
+QMARK_2	dois pontos de interrogação	
+DIE_BOARD	Dois triângulos na porta. Primeiro: cantos {0}, {1} e um ponto de interrogação, centro {2}. Segundo: cantos {3}, {4} e dois pontos de interrogação, centro {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	triângulo com raios	
+SYM_CIRCLES	dois círculos, um dentro do outro, e uma linha	
+SYM_TRICIRCLE	triângulo com um pequeno círculo riscado	
+SYM_SQUARE	quadrado sobre a ponta, cruzado por duas linhas	
+BOWL_AT	símbolo na parede: {0}; número mostrado: {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	gravado: 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	em cima à esquerda	place in a group seen from above, the player comes from the bottom
+AT_2	em cima	
+AT_3	em cima à direita	
+AT_4	à esquerda	
+AT_5	à direita	
+AT_6	em baixo à esquerda	
+AT_7	em baixo	
+AT_8	em baixo à direita	
+W_SNITCH	um Pomo de Ouro à solta	
+W_DANCE	bezerros-da-lua dançando	
+W_CHASE	fantasmas a perseguir-se	
+W_DUEL	fantasmas em duelo	
+W_PARTY	uma festa de fantasmas	
+W_KITES	uma batalha de papagaios de papel mágicos	
+W_FIREWORKS	fogo de artifício	
+W_FIREFLIES	um espetáculo de pirilampos	
+W_TRAP	uma fera enjaulada	
+W_BAND	instrumentos que tocam sozinhos	
+W_HELP	alguém que pede ajuda	
+W_TRAIN	o Expresso de Hogwarts	
+W_DRAGON	um dragão no céu	
+W_PLANTS	plantas que dançam	
+W_PEEVES	Pirraça, que atira coisas	
+N_DIVESPOT	ponto de mergulho	
+MAZE_UP	As sebes erguem-se: um labirinto rodeia-te.	
+MAZE_DOWN	O labirinto desapareceu.	
+TILES	As lajes do chão racham: quanto mais tempo ficares numa, mais cedo parte. Continua a andar.	
+FILM_SF	Filme sem palavras: o verão dá lugar ao outono em Hogwarts.	
+FILM_FW	Filme sem palavras: o outono dá lugar ao inverno em Hogwarts.	
+FILM_WS	Filme sem palavras: o inverno dá lugar à primavera em Hogwarts.	
+FILM_OWL	Filme sem palavras: os exames do fim do ano.	
+FILM_TL	Filme sem palavras: o tempo passa.	
+FILM_HW	Filme sem palavras: surge o castelo de Hogwarts.	
+FILM_HM	Filme sem palavras: cenas dos teus primeiros dias em Hogwarts.	
+REGION_SEEN	No mapa, da última vez que o abriste: {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Desenho de dez feras com o seu número: {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Quatro desenhos. Em cima à esquerda: uma coluna com uma cabeça de dragão enrolada para baixo. Em cima à direita: o esqueleto de uma fera com chifres num pedestal, com uma seta à volta da cabeça. Em baixo à esquerda: um pátio com um globo de anéis num suporte dentro de um tanque e, ao lado, uma grade rodeada por um círculo. Em baixo à direita: uma moldura alta e ornada com uma cabana entre as pernas de um gigante; ao lado, uma mão e uma seta para a esquerda.	
+PIC_FOREST	Desenho: um castelo em ruínas com uma torre; uma seta vermelha leva a um arco ao pé do terraço. Por baixo, um círculo visto de cima, uma estátua alada no centro e oito lugares à volta. Com chama: em cima, à direita, em baixo à direita, à esquerda. Vazios: em cima à direita, em baixo, em baixo à esquerda, em cima à esquerda. Ao lado: uma chama e um floco de neve ligados por setas.	
+PIC_SWAMP	Desenho: uma costa com uma ilha e uma cruz. Um arco de pedra com nove sinos, cinco na coluna esquerda e quatro na direita; uma pauta mostra que os da esquerda são as cinco linhas e os da direita os quatro espaços. Por baixo, uma melodia de oito notas. Contando linhas e espaços desde a linha mais baixa, estão em 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Desenho numa página escura e rasgada coberta de runas: símbolos em anel, cada um à volta de uma chama. O da esquerda tem uma ponta em cima, há um menor por baixo e o maior, à direita, tem três pontas. Uma bússola aponta o norte.	
+PIC_ARCH	Desenho: um painel de pedra em arco, em três partes, esculpido com rostos em sofrimento. Setas sobem para o canto superior direito, onde está rodeado um braço trespassado por pregos.	
+PIC_RELIC	Desenho: uma relíquia em forma de pirâmide, feita de três esqueletos que seguram as arestas, em fundo preto.	
+PIC_PAGES	Duas páginas manuscritas ilegíveis com desenhos: um livro com uma figura de manto na capa, uma câmara redonda por cima de um castelo e uma coluna torcida com figuras e uma chama no topo.	
+PIC_DRILL	Desenho técnico de uma máquina sobre rodas com três cabeças de perfuração dentadas, vista de lado, de frente, de trás e de cima.	
+PIC_ROWLAND	Mapa: um caminho vermelho parte de uma espiral junto a um acampamento em cima à direita, desce ao longo de um rio, passa uma rocha em camadas e uma torre em ruínas, até uma cruz diante de uma grade na rocha, em baixo à esquerda.	
+PIC_THIEF	Três desenhos. Em cima: ruínas dos dois lados de um vazio, um moinho atrás, uma seta para a esquerda sobre o vazio. Em baixo à direita: uma torre em ruínas e um muro com uma pequena árvore entre eles, uma pena por cima e uma seta para baixo. Em baixo à esquerda: um pequeno mapa com uma cruz num círculo de ruínas.	
+PIC_HOUSE	Folha rasgada com desenhos: uma densa floresta de abetos sob uma lua crescente, uma aldeia em ruínas, um arco em ruínas coberto de sinais, uma varinha com uma seta que leva a duas velas e, em baixo, uma ponte de pedra com um arco.	
+PIC_STONES	Três desenhos. Em cima à esquerda: uma cascata entre falésias com pedras para atravessar, uma seta vermelha para ela. À direita: uma costa com uma cruz vermelha. Em baixo à esquerda: nove casas em três filas, um disco na do meio. Três casas têm uma marca: em cima, em baixo à esquerda e em baixo à direita; as outras estão vazias. Setas redondas mostram que as casas se viram.	
+PIC_POACHER	Mapa de um lugarejo junto à margem com uma cruz entre as casas. Ao lado: uma mão com uma seta para a esquerda, uma cabana com uma cruz e setas que levam dela a uma arca.	
+PIC_GRYFF	Página de astronomia com o brasão dos Gryffindor: globos ligados por setas vermelhas, cada um com um número. Na ordem das setas, desde cima à direita: um globo, 2; um globo de anéis em forma de estrela, 1; um globo azul com estrelas, 4; um pequeno globo castanho, 1; um globo de anéis amarelo, 3; um globo castanho em baixo à esquerda, 1.	
+PIC_HUFF	Mapa com o brasão dos Hufflepuff, navios e baleias. Uma bússola com flores vermelhas nas pontas. Norte: uma flor com poucas pétalas pontiagudas. Este: um botão redondo com padrão de rede, como um cardo. Sul: uma grande flor redonda com muitas pétalas. Oeste: um botão fechado com folhas.	
+PIC_RAV	Esboço com o brasão dos Ravenclaw: uma caixa como uma gaiola ou lanterna num poste, com uma alavanca em forma de pássaro em cima. Um círculo contém oito traços de contagem, cinco e três, com uma seta para a alavanca. Um círculo vermelho contém uma runa.	
+PIC_SLY	Página com o brasão dos Slytherin. No centro: um mostrador cujo ponteiro é uma cobra enrolada. À volta, quatro imagens numeradas. 1: peixes na água. 2: uma pessoa sob uma saliência, uma seta para cima. 3: uma colunata com arcos em ponta. 4: discos redondos como folhas de nenúfar.	

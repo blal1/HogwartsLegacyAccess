@@ -76,3 +76,10 @@
 - Enemy parts: EnemyAIComponent.ProtegoDefenseLevel (shield colour), CharacterStateInfo IsVulnerable, IsInvincible, GetBossState.
 - Actors: world.lua makes one FindAllOf("Actor") at most every 6 s and sorts it in small steps.
 - More by subject: docs/research/. Uncovered areas and open questions: docs/research/coverage.md.
+
+## Added in 0.5.0 (from the decompiled game, not confirmed while it runs)
+- Chess tiles: BP_ChessTileWhite_C (Black derives from it): Risk grows from 0 to 1 while somebody stands on it, Broken once it fell.
+- World events: BP_WE_* actors, list in events.lua. Hedge maze: BP_WE_WNAT_MazeLayout_C.bMazeRaised.
+- Region box of the maps: UI_BP_RegionInfo_C:SetDataBP fills it, GatherMenuReaderStrings gives its text. The overland map does not read it by itself.
+- Films: media player /Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia: IsPlaying, GetUrl.
+- Eight braziers: BP_COM_28_BrazierPuzzle_C.BrazierArray. Treasure tiles: BP_TV_FlipendoPuzzle_C.Tile1..Tile8 (child actors).

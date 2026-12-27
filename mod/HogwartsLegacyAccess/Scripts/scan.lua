@@ -2,7 +2,7 @@
 -- Sources: the game's own "can be targeted" component (people, enemies, chests, plants...), doors and ladders, puzzle parts, map beacons.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
 local Guide, Flight, Stealth = require("guide"), require("flight"), require("stealth")
-local World, Parts, Things = require("world"), require("parts"), require("things")
+local World, Parts, Things, Events = require("world"), require("parts"), require("things"), require("events")
 local M = { items = {}, index = 0 }
 local KEEP_LIST = 6      -- seconds: pressing again within this time goes on in the same list
 local lastPress = -100
@@ -58,7 +58,11 @@ local function build(pos)
     return item
   end
 
-  for _, t in ipairs(Parts.all()) do add(t.actor, "puzzle", function() return Parts.describe(t.part, t.actor) end) end
+  for _, t in ipairs(Parts.all()) do add(t.actor, "puzzle", function() return Parts.describe(t.part, t.actor, t.place) end) end
+  for _, t in ipairs(Events.all()) do
+    local item = add(t.actor, "place", Events.name(t.event), t.position())
+    if item then item.position = t.position end  -- some of them fly on
+  end
   for _, a in ipairs(World.of("Ladder")) do
     if Game.field(a, "bPlayerClimbingEnabled") ~= false then
       local text, at = ladder(a, pos)

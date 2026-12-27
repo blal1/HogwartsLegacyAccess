@@ -1,11 +1,11 @@
-# Project Status: Hogwarts Legacy Access 0.4.0
+# Project Status: Hogwarts Legacy Access 0.5.0
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
 - The user passed the accessibility options and the licence with the keyboard, physical keys, game focused.
 - Root cause of the block on "Link accounts": UI_BP_RewardNotification_C is added to the viewport but is not a Screen. Confirmed by clicking its ClaimRewardButton from the console: 21 rewards, then the flow went on.
 
-## Written, tested offline only (9453 checks, plus Tests/chaos.lua: the whole mod against a game that answers nonsense), never seen in the game
+## Written, tested offline only (11237 checks, plus Tests/chaos.lua: the whole mod against a game that answers nonsense), never seen in the game
 - Reward windows and other windows that are not screens (Menus.windows). First thing to confirm at the next start.
 - Picture-only buttons, state (selected, locked, new, empty), texts that change on hover, screens the game does not read, key legend.
 - Map: unlocked Floo Flames as a list, Enter travels.
@@ -27,9 +27,14 @@
   - Fights: enemy names, shields, vulnerable, phases, ground blasts, duel techniques, cooldowns. Walking: drops, climbing, water, being moved.
   - Puzzles: lock, flying key, telescope, snake door, pendulum, drawing of spells, bells, Merlin progress.
 
+- 0.5.0 (2026-12-27):
+  - Pictures described: papers (screens.lua, PICTURES), arithmancy dice and doors, viaduct bowls, the two treasure puzzles with a map (parts.lua). Silent films get one sentence (scenes.lua, FILMS).
+  - Chess room: cracking under the player, a break beside them (rooms.lua). World events and the hedge maze (events.lua). Collections per region: read on the overland map, repeated by Alt+F5.
+  - Sounds: the user liked neither set made with soundgen (Sounds/, sounds/batch.json) and chose those of Manamon. scripts/manamon_sounds.py makes sounds-local/ from the user's own extracted copy; deploy.py puts it over Sounds/. These sounds belong to VGStorm: not in git, never in a release.
+
 ## Known gaps
-- Pictures nobody has described: 31 papers with a picture, silent films, arithmancy pictures, symbols of the viaduct, two treasure maps.
-- World events and collections per region are not announced. Tiles that break in the chess room get no warning.
+- Four papers have no picture in the game files. Films are Bink 2 and could not be watched: their sentences rest on file names.
+- The choice of sounds rests on names and measurements, nobody has heard them in the game yet.
 - Points only the running game can answer: docs/research/coverage.md, "To ask the running game".
 - Translations other than French and English were not reviewed by native speakers.
 
@@ -41,7 +46,7 @@
 - 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
-1. Start 0.4.0: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
+1. Start 0.5.0: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
 2. Start flow (Sorting Hat with Enter), prologue: prompts, nearby things, guide, first fight, first drop warning (are there false ones?).
 3. First lock, first spell lesson, first use of the spell menu (key T): these three can stop the story.
 4. Tests: `build/lua.exe Tests/run.lua`, `build/lua.exe Tests/chaos.lua [seed] [rounds] [coverage file]`, `python scripts/check_names.py CODE`, `python scripts/field_types.py CODE` after new game fields are used.

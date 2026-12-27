@@ -234,7 +234,6 @@ S_BRIDGEDOWN	已放下，可通過
 S_BRIDGEUP	已升起	
 S_WRONGTURN	方向不對	
 S_NEEDSMOTH	需要飛蛾	
-S_FACE	第 {0} 面，共 {1} 面	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	眼睛看見你了	
 S_EYELOCKED	被眼睛鎖住，隱身後離開	
 ROTATE	轉動	
@@ -338,3 +337,75 @@ DROP	落差 {0} 公尺	0 metres
 DROP_DEEP	非常深的落差	
 HELP_SPELLS	咒語選單。Enter 拿起咒語；上下選擇按鍵；Enter 放置。	
 HELP_MAP	地圖。左右：呼嚕火焰、任務、地點。上下：選擇。Enter：旅行、追蹤或引導。	
+BEAST_0	長毛猿猴	
+BEAST_1	獨角獸	
+BEAST_2	有兩隻長角的野獸	
+BEAST_3	三頭蛇	
+BEAST_4	有羽冠的鳥	
+BEAST_5	五條腿的多毛野獸	
+BEAST_6	火蜥蜴	
+BEAST_7	長著捲曲觸手的圓頭	
+BEAST_8	蜘蛛	
+BEAST_9	多頸九頭蛇	
+QMARK_1	一個問號	
+QMARK_2	兩個問號	
+DIE_BOARD	門上有兩個三角形。第一個：角為 {0}、{1} 和一個問號，中心 {2}。第二個：角為 {3}、{4} 和兩個問號，中心 {5}。	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	帶光線的三角形	
+SYM_CIRCLES	兩個同心圓和一條線	
+SYM_TRICIRCLE	帶一個劃線小圓的三角形	
+SYM_SQUARE	被兩條線穿過的斜置方形	
+BOWL_AT	牆上符號：{0}；顯示數字：{1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	刻著：1，{0}。2，{1}。3，{2}。4，{3}。	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	左上	place in a group seen from above, the player comes from the bottom
+AT_2	上方	
+AT_3	右上	
+AT_4	左邊	
+AT_5	右邊	
+AT_6	左下	
+AT_7	下方	
+AT_8	右下	
+W_SNITCH	逃走的金探子	
+W_DANCE	跳舞的月癡獸	
+W_CHASE	互相追逐的幽靈	
+W_DUEL	決鬥的幽靈	
+W_PARTY	幽靈聚會	
+W_KITES	魔法風箏大戰	
+W_FIREWORKS	煙火	
+W_FIREFLIES	螢火蟲表演	
+W_TRAP	籠中的野獸	
+W_BAND	自動演奏的樂器	
+W_HELP	有人求助	
+W_TRAIN	霍格華茲特快車	
+W_DRAGON	天上的龍	
+W_PLANTS	跳舞的植物	
+W_PEEVES	扔東西的皮皮鬼	
+N_DIVESPOT	潛水點	
+MAZE_UP	樹籬升起：你被迷宮包圍。	
+MAZE_DOWN	迷宮消失了。	
+TILES	地磚會碎裂：在一塊上站得越久，碎得越快。請不斷前進。	
+FILM_SF	無對白影片：霍格華茲由夏入秋。	
+FILM_FW	無對白影片：霍格華茲由秋入冬。	
+FILM_WS	無對白影片：霍格華茲由冬入春。	
+FILM_OWL	無對白影片：學年末的考試。	
+FILM_TL	無對白影片：時光流逝。	
+FILM_HW	無對白影片：霍格華茲城堡映入眼簾。	
+FILM_HM	無對白影片：你在霍格華茲最初日子的片段。	
+REGION_SEEN	上次打開地圖時：{0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	十種野獸及其數字的圖畫：{0}。	0 the ten beasts with their numbers
+PIC_SIGGS	四幅畫。左上：盤繞著朝下龍頭的柱子。右上：底座上的有角野獸骨架，頭部有箭頭環繞。左下：庭院水池中支架上的環形球儀，旁邊有一扇被圈出的鐵柵。右下：高大的華麗畫框，畫著巨人雙腿間的小屋；旁邊有一隻手和向左的箭頭。	
+PIC_FOREST	圖畫：帶塔樓的城堡廢墟，紅色箭頭指向露台下的拱門。下方是俯視的圓圈，中央有帶翼雕像，周圍八個位置。有火焰：上、右、右下、左。空：右上、下、左下、左上。旁邊：火焰與雪花以箭頭相連。	
+PIC_SWAMP	圖畫：有島嶼和十字標記的海岸。石拱上有九口鐘，左列五口，右列四口；五線譜顯示左列的鐘是五條線，右列的鐘是四個間。下方是八個音符的曲調。從最下面的線開始把線和間依次數，位置為 2、5、7、6、5、9、8、6。	
+PIC_RUNES	破舊深色紙頁上佈滿如尼文的圖畫：幾個環形符號，各圍著一團火焰。左邊的頂部有一根尖刺，下面有個較小的，右邊較大的有三根尖刺。指南針指向北方。	
+PIC_ARCH	圖畫：分三部分的拱形石板，刻滿痛苦的面孔。箭頭指向右上方，那裡圈出一隻被釘子刺穿的手臂。	
+PIC_RELIC	圖畫：黑底上一件金字塔形遺物，由三具抓住稜邊的骷髏組成。	
+PIC_PAGES	兩頁無法辨認的手稿，配有圖畫：封面上有長袍人物的書、城堡上方的圓形密室、刻有人物且頂端有火焰的螺旋柱。	
+PIC_DRILL	一台帶輪機器的技術圖紙，有三個帶齒鑽頭，分側視、正視、後視和俯視。	
+PIC_ROWLAND	地圖：紅色路線從右上方營地旁的螺旋標記出發，沿河而下，經過層狀岩石和塔樓廢墟，到達左下方岩石鐵柵前的十字。	
+PIC_THIEF	三幅畫。上：斷口兩側的廢墟，後面有風車，箭頭越過斷口指向左。右下：塔樓廢墟與牆之間有棵小樹，上方有羽毛和向下的箭頭。左下：小地圖，廢墟圈內有十字。	
+PIC_HOUSE	破紙上的圖畫：新月下茂密的冷杉林、廢棄的村莊、佈滿符號的殘拱、一根魔杖及指向兩支蠟燭的箭頭，底部是一座單拱石橋。	
+PIC_STONES	三幅畫。左上：峭壁間的瀑布和踏腳石，紅色箭頭指向它。右：有紅十字的海岸。左下：三行共九格，中央格有圓盤。三格有標記：上、左下、右下；其餘空白。環形箭頭表示方格可翻轉。	
+PIC_POACHER	岸邊小村的地圖，房屋之間有十字。旁邊：一隻手和向左的箭頭、標有十字的小屋，以及從小屋通向箱子的箭頭。	
+PIC_GRYFF	帶葛來分多徽章的天文學頁面：以紅色箭頭相連的球儀，各有一個數字。按箭頭順序，從右上起：球儀，2；星形環球儀，1；帶星的藍色球儀，4；棕色小球儀，1；黃色環球儀，3；左下的棕色球儀，1。	
+PIC_HUFF	帶赫夫帕夫徽章、船隻和鯨魚的地圖。羅盤各端有紅花。北：幾片尖瓣的花。東：網紋圓形花苞，像薊。南：多瓣的大圓花。西：帶葉的閉合花苞。	
+PIC_RAV	帶雷文克勞徽章的草圖：柱子上像籠子或燈籠的盒子，頂上有鳥形拉桿。圓圈內有八道計數線，五道加三道，箭頭指向拉桿。紅圈內有一個如尼文。	
+PIC_SLY	帶史萊哲林徽章的頁面。中央：以盤蛇為指針的刻度盤。周圍四幅編號圖。1：水中的魚。2：岩簷下的人，箭頭向上。3：尖拱柱廊。4：像睡蓮葉的圓盤。	

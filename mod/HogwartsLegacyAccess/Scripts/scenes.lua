@@ -49,7 +49,7 @@ function M.init()
     piece("hold", val(on) == true and (type(t) == "number" and math.ceil(t) or 1) or nil)
   end)
   Game.hook(INPUT .. "OnCorrectInput", function() Speech.sound("tick") end)
-  Game.hook(INPUT .. "OnEndInteraction", function(_, ok) prompt, last = {}, "" Speech.sound(val(ok) == true and "right" or "dodge") end)
+  Game.hook(INPUT .. "OnEndInteraction", function(_, ok) prompt, last = {}, "" Speech.sound(val(ok) == true and "right" or "wrong") end)
 
   Game.hook(BREAKOUT .. "Breakout State Change", function(ctx, changed, button)
     if val(changed) ~= true then return end
@@ -63,7 +63,7 @@ function M.init()
   Game.hook(HUD .. "GameLogicElementEvt_BreakoutLeft_K2Node_GameLogicBoolResultEvent_2", asked("Left"))
   Game.hook(HUD .. "GameLogicElementEvt_BreakoutBottom_K2Node_GameLogicBoolResultEvent_3", asked("Bottom"))
   Game.hook(BREAKOUT .. "Breakout_Success", function() Speech.sound("right") end)
-  Game.hook(BREAKOUT .. "Breakout_Failure", function() Speech.sound("dodge", 0, 1, 0.7) end)
+  Game.hook(BREAKOUT .. "Breakout_Failure", function() Speech.sound("wrong", 0, 1) end)
 
   local linked, step = false, -1
   Game.hook(LINK .. "WandLinkStarted", function()
@@ -87,6 +87,21 @@ function M.init()
     Speech.output(Text.join({ Game.gameText("Menu_Skip") or "", Loc.get("HOLD_SECONDS", 2),
       Game.keyOf("UMGSkipCinematicOrConversation", "") }), false, false)
   end)
+end
+
+-- Films. Some have no words at all: the player learns what the film is about, from its place in the story.
+-- The pictures themselves could not be examined (Bink 2), so nothing more is claimed.
+local FILMS = { CIN_SF = "FILM_SF", CIN_FW = "FILM_FW", CIN_WS = "FILM_WS", CIN_OWL = "FILM_OWL", CIN_TL = "FILM_TL", CIN_HW = "FILM_HW", CIN_HM = "FILM_HM" }
+local PLAYER = "/Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia.MP_PlayBinkMedia"
+local film
+-- Once a second.
+function M.film()
+  local p = StaticFindObject(PLAYER)
+  if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true then film = nil return end
+  local id = Game.str(Game.call(p, "GetUrl")):match("(CIN_%w+)%.%w+$") or ""
+  if id == film then return end
+  film = id
+  if FILMS[id] then Speech.notify(Loc.get(FILMS[id])) end
 end
 
 return M

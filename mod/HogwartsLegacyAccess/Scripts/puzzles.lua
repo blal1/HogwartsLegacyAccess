@@ -96,7 +96,7 @@ local function lock(state, l, now)
         warmer("tick", r.angle, off, 180)
         s.at = now
       end
-      if s.good and not good then Speech.sound("dodge", r.angle, 0.6) end  -- it slipped out again
+      if s.good and not good then Speech.sound("wrong", r.angle, 0.6) end  -- it slipped out again
       s.good, s.turn = good, turn
       both = both and good
       -- The game wants every ring moved once, even one that was right from the start.
@@ -168,7 +168,7 @@ local DIALS = { { "Top", -70, "P_SNAKE_TOP" }, { "Bottom", 70, "P_SNAKE_BOTTOM" 
 local function snake(state, d, now)
   if Game.field(d, "InteractInitiated") ~= true or Game.field(d, "PuzzleSolved") == true then return false end
   if Game.field(d, "PuzzleFailed") == true then
-    if not state.failed then Speech.sound("dodge") Speech.output(Loc.get("P_AGAIN"), true) end
+    if not state.failed then Speech.sound("wrong") Speech.output(Loc.get("P_AGAIN"), true) end
     state.failed, state.start = true, nil
     return true
   end
@@ -259,7 +259,7 @@ local function spell(state, w, now)
   local speed = Game.field(spark, "NormalizedPerformanceSpeed")
   if type(speed) == "number" and speed < 0.75 and Game.field(spark, "IsRunning") == true and now - (state.slow or 0) > 0.5 then
     state.slow = now
-    Speech.sound("wall", 0, 0.5)
+    Speech.sound("wrong", 0, 0.5, 0.8)
   end
   local window = Game.call(w, "GetIsInInputWindow") == true
   if window and not state.window then
@@ -356,7 +356,7 @@ function M.poll()
     Speech.sound("right")
     Speech.notify(Loc.get("PROGRESS", done, all))
   elseif done and trialDone and done < trialDone then
-    Speech.sound("dodge", 0, 0.7)
+    Speech.sound("wrong", 0, 0.7)
     Speech.notify(Loc.get("P_AGAIN"))
   end
   trialDone = done
@@ -406,7 +406,7 @@ function M.init()
     Speech.output(Text.join({ Game.gameText("SpellMinigame_Start") or "", Game.keyOf("UMGStartSpellMiniGame", "Space") }), false)
   end)
   Game.hook(GAME .. "OnInputSuccess", function() Speech.sound("right") end)
-  Game.hook(GAME .. "OnInputFailure", function() Speech.sound("dodge") end)
+  Game.hook(GAME .. "OnInputFailure", function() Speech.sound("wrong") end)
   Game.hook(GAME .. "OnMinigameFailure", function() drawing.next = 1 Speech.output(Loc.get("P_AGAIN"), true) end)
   Game.hook(GAME .. "OnMinigameSuccess", function() Speech.sound("arrived") M.active = nil end)
   Game.hook("/Game/Gameplay/Blueprints/Overland/BP_MusicPuzzle.BP_MusicPuzzle_C:BellHit", function(_, note)

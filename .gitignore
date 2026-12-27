@@ -1,4 +1,5 @@
 build/
+sounds-local/
 decompiled/
 recon-records/
 dev/repl.lua

@@ -234,7 +234,6 @@ S_BRIDGEDOWN	lowered, can be crossed
 S_BRIDGEUP	raised	
 S_WRONGTURN	turned the wrong way	
 S_NEEDSMOTH	needs a moth	
-S_FACE	side {0} of {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	the eye sees you	
 S_EYELOCKED	locked by the eye, go away while hidden	
 ROTATE	turn	
@@ -338,3 +337,75 @@ DROP	Drop, {0} metres	0 metres
 DROP_DEEP	Very deep drop	
 HELP_SPELLS	Spell menu. Enter on a spell takes it; up and down choose its key; Enter puts it there.	
 HELP_MAP	Map. Left and right: Floo Flames, quests, places. Up and down: choose. Enter: travel, track or guide.	
+BEAST_0	long-haired ape	
+BEAST_1	unicorn	
+BEAST_2	beast with two long horns	
+BEAST_3	snake with three heads	
+BEAST_4	crested bird	
+BEAST_5	hairy beast with five legs	
+BEAST_6	salamander	
+BEAST_7	round head with curling tentacles	
+BEAST_8	spider	
+BEAST_9	hydra with many necks	
+QMARK_1	one question mark	
+QMARK_2	two question marks	
+DIE_BOARD	Two triangles on the door. First: corners {0}, {1} and one question mark, centre {2}. Second: corners {3}, {4} and two question marks, centre {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	triangle with rays	
+SYM_CIRCLES	two circles, one inside the other, and a line	
+SYM_TRICIRCLE	triangle with a small crossed circle	
+SYM_SQUARE	square on its point, crossed by two lines	
+BOWL_AT	wall symbol: {0}; number shown: {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	engraved: 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	top left	place in a group seen from above, the player comes from the bottom
+AT_2	top	
+AT_3	top right	
+AT_4	left	
+AT_5	right	
+AT_6	bottom left	
+AT_7	bottom	
+AT_8	bottom right	
+W_SNITCH	a loose Golden Snitch	
+W_DANCE	dancing mooncalves	
+W_CHASE	ghosts chasing each other	
+W_DUEL	ghosts duelling	
+W_PARTY	a party of ghosts	
+W_KITES	a battle of magic kites	
+W_FIREWORKS	fireworks	
+W_FIREFLIES	a show of fireflies	
+W_TRAP	a beast in a cage	
+W_BAND	instruments that play by themselves	
+W_HELP	someone who asks for help	
+W_TRAIN	the Hogwarts Express	
+W_DRAGON	a dragon in the sky	
+W_PLANTS	dancing plants	
+W_PEEVES	Peeves, who throws things	
+N_DIVESPOT	diving spot	
+MAZE_UP	The hedges rise: a maze is around you.	
+MAZE_DOWN	The maze is gone.	
+TILES	The floor tiles crack: the longer you stay on one, the sooner it breaks. Keep moving.	
+FILM_SF	Film without words: summer turns to autumn over Hogwarts.	
+FILM_FW	Film without words: autumn turns to winter over Hogwarts.	
+FILM_WS	Film without words: winter turns to spring over Hogwarts.	
+FILM_OWL	Film without words: the examinations at the end of the year.	
+FILM_TL	Film without words: time passes.	
+FILM_HW	Film without words: Hogwarts Castle comes into view.	
+FILM_HM	Film without words: scenes of your first days at Hogwarts.	
+REGION_SEEN	On the map when you last opened it: {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Drawing of ten beasts with their numbers: {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Four drawings. Top left: a column with a dragon's head wound around it, pointing down. Top right: the skeleton of a horned beast on a stand, an arrow around its head. Bottom left: a courtyard with a globe of rings on a stand in a basin, and a circled barred gate at the side. Bottom right: a tall ornate frame with a hut seen between the legs of a giant; beside it, a hand and an arrow to the left.	
+PIC_FOREST	Drawing: a ruined castle with a tower; a red arrow leads to an arch at the foot of its terrace. Below, a circle seen from above, a winged statue in the middle and eight places around it. With a flame: top, right, bottom right, left. Empty: top right, bottom, bottom left, top left. Beside it: a flame and a snowflake with arrows between them.	
+PIC_SWAMP	Drawing: a coast with an island and a cross. A stone arch with nine bells, five in the left column, four in the right; a music staff shows that the left bells are the five lines and the right bells the four spaces. Below, a tune of eight notes. Counted from the lowest line, lines and spaces together, they are at 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Drawing on a torn dark page covered with runes: ring symbols, each around a flame. The left one has a spike at the top, a smaller one is below it, the larger one on the right has three spikes. A compass points north.	
+PIC_ARCH	Drawing: an arched stone panel in three parts, carved with suffering faces. Arrows point up to its top right, where an arm pierced by nails is circled.	
+PIC_RELIC	Drawing: a relic shaped like a pyramid, made of three skeletons that hold its edges, on a black ground.	
+PIC_PAGES	Two pages of handwriting that can not be read, with drawings: a book with a robed figure on its cover, a round chamber above a castle, and a twisted column with figures and a flame on top.	
+PIC_DRILL	Technical drawing of a machine on wheels with three toothed drill heads, seen from the side, the front, the back and above.	
+PIC_ROWLAND	Map: a red path starts at a spiral near a camp in the top right, goes down along a river, past a rock in layers, then a ruined tower, to a cross at a barred gate in the rock, bottom left.	
+PIC_THIEF	Three drawings. Top: ruins on both sides of a gap, a windmill behind, an arrow to the left across the gap. Bottom right: a ruined tower and a wall with a small tree between them, a feather above and an arrow pointing down. Bottom left: a small map with a cross in a circle of ruins.	
+PIC_HOUSE	Torn sheet with drawings: a thick fir forest under a crescent moon, a ruined village, a ruined arch covered with signs, a wand with an arrow that leads to two candles, and at the bottom a stone bridge with an arch.	
+PIC_STONES	Three drawings. Top left: a waterfall between cliffs with stepping stones, a red arrow to it. Right: a coast with a red cross. Bottom left: nine squares in three rows, a disc in the middle one. Three squares carry a mark: top, bottom left and bottom right; the others are blank. Round arrows show that the squares turn over.	
+PIC_POACHER	Map of a hamlet near a shore with a cross among the houses. Beside it: a hand with an arrow to the left, a hut with a cross, and arrows that lead from it to a chest.	
+PIC_GRYFF	Page of astronomy with the crest of Gryffindor: globes joined by red arrows, each with a number. In the order of the arrows, from the top right: a globe, 2; a globe of rings like a star, 1; a blue globe with stars, 4; a small brown globe, 1; a yellow globe of rings, 3; a brown globe at the bottom left, 1.	
+PIC_HUFF	Map with the crest of Hufflepuff, ships and whales. A compass with red flowers at its points. North: a flower with a few pointed petals. East: a round bud with a net pattern, like a thistle. South: a big round flower with many petals. West: a closed bud with leaves.	
+PIC_RAV	Sketch with the crest of Ravenclaw: a box like a cage or lantern on a post, with a lever shaped like a bird on top. A circle holds eight tally marks, five and three, with an arrow to the lever. A red circle holds a rune.	
+PIC_SLY	Page with the crest of Slytherin. In the middle: a dial with a coiled snake as its hand. Around it, four numbered pictures. 1: fish in water. 2: a person under a ledge, an arrow pointing up. 3: a row of columns with pointed arches. 4: round discs like the leaves of water lilies.	

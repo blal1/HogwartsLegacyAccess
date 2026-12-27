@@ -1,470 +1,109 @@
 {
  "out_dir": "D:/moding/HogwartsLegacyAccess/mod/HogwartsLegacyAccess/Sounds",
  "normalize": -3.0,
- "fx": [
-  {
-   "type": "mono"
-  }
- ],
  "sounds": [
-  {
-   "out": "guide.wav",
-   "duration": 0.22,
-   "layers": [
-    {
-     "type": "synth",
-     "inst": "marimba",
-     "notes": "A5",
-     "dur": 0.12,
-     "vel": 0.7
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.12,
-     "params": {
-      "dur": 0.03
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 3000
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "arrived.wav",
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "celesta",
-     "steps": "E5:0.1 A5:0.1 C#6:0.3",
-     "vel": 0.7
-    }
-   ]
-  },
-  {
-   "out": "interact.wav",
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "kalimba",
-     "steps": "C5:0.07 G5:0.12",
-     "vel": 0.7
-    }
-   ]
-  },
-  {
-   "out": "parry.wav",
-   "duration": 0.3,
-   "layers": [
-    {
-     "type": "synth",
-     "inst": "glockenspiel",
-     "notes": "E6",
-     "dur": 0.15,
-     "vel": 0.7
-    },
-    {
-     "type": "sfx",
-     "kind": "clink",
-     "gain": 0.5,
-     "params": {
-      "object": "bell",
-      "size": 1.4
-     }
-    }
-   ]
-  },
-  {
-   "out": "dodge.wav",
-   "duration": 0.4,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "timpani",
-     "steps": "D3:0.13 D3:0.2",
-     "vel": 0.9
-    },
-    {
-     "type": "seq",
-     "inst": "clarinet",
-     "steps": "D4:0.1 -:0.03 D4:0.14",
-     "gain": 0.6
-    }
-   ]
-  },
-  {
-   "out": "health.wav",
-   "duration": 0.55,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "heartbeat",
-     "params": {
-      "rate": 2.0,
-      "dur": 0.5,
-      "tone": 1.6
-     }
-    },
-    {
-     "type": "seq",
-     "inst": "cello",
-     "steps": "D3:0.2 C3:0.3",
-     "gain": 0.4
-    }
-   ]
-  },
-  {
-   "out": "chest.wav",
-   "duration": 0.5,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "wood_panel",
-     "params": {
-      "size": 0.6
-     }
-    },
-    {
-     "type": "sfx",
-     "kind": "lock",
-     "at": 0.06,
-     "gain": 0.6,
-     "params": {
-      "kind": "loquet"
-     }
-    }
-   ]
-  },
-  {
-   "out": "person.wav",
-   "duration": 0.35,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "ocarina",
-     "steps": "A4:0.1 C5:0.15",
-     "vel": 0.7
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.06,
-     "params": {
-      "dur": 0.05
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 3000
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "enemy.wav",
-   "duration": 0.4,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "trombone",
-     "steps": "F3:0.1 E3:0.2",
-     "vel": 0.8
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.12,
-     "params": {
-      "dur": 0.06
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 2600
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "door.wav",
-   "duration": 0.4,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "knock",
-     "params": {
-      "count": 2,
-      "pace": 8
-     }
-    }
-   ]
-  },
-  {
-   "out": "plant.wav",
-   "duration": 0.35,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "foliage",
-     "params": {
-      "kind": "feuilles",
-      "dur": 0.35
-     },
-     "fx": [
-      {
-       "type": "lowpass",
-       "cutoff": 3500,
-       "order": 2
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "item.wav",
-   "duration": 0.35,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "clink",
-     "params": {
-      "object": "coin"
-     }
-    },
-    {
-     "type": "synth",
-     "inst": "celesta",
-     "notes": "G5",
-     "dur": 0.12,
-     "vel": 0.5,
-     "gain": 0.6
-    }
-   ]
-  },
-  {
-   "out": "puzzle.wav",
-   "duration": 0.5,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "harp",
-     "steps": "D5:0.07 F#5:0.07 A5:0.07 C#6:0.15",
-     "vel": 0.7
-    }
-   ]
-  },
-  {
-   "out": "place.wav",
-   "duration": 0.5,
-   "layers": [
-    {
-     "type": "synth",
-     "inst": "vibraphone",
-     "notes": "F5",
-     "dur": 0.3,
-     "vel": 0.7
-    }
-   ]
-  },
-  {
-   "out": "wall.wav",
-   "duration": 0.12,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "impact",
-     "params": {
-      "material": "stone"
-     },
-     "fx": [
-      {
-       "type": "lowpass",
-       "cutoff": 2500
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "tick.wav",
-   "duration": 0.08,
-   "layers": [
-    {
-     "type": "sfx",
-     "kind": "impact",
-     "params": {
-      "material": "wood"
-     }
-    }
-   ]
-  },
-  {
-   "out": "right.wav",
-   "duration": 0.35,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "marimba",
-     "steps": "G5:0.08 C6:0.2",
-     "vel": 0.7
-    }
-   ]
-  },
-  {
-   "out": "ring.wav",
-   "duration": 0.24,
-   "layers": [
-    {
-     "type": "synth",
-     "inst": "vibraphone",
-     "notes": "E5",
-     "dur": 0.14,
-     "vel": 0.7
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.12,
-     "params": {
-      "dur": 0.04
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 3000
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "boost.wav",
-   "duration": 0.4,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "kalimba",
-     "steps": "C5:0.06 E5:0.06 G5:0.2",
-     "vel": 0.7
-    }
-   ]
-  },
-  {
-   "out": "alert.wav",
-   "duration": 0.45,
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "clarinet",
-     "steps": "D4:0.12 G#4:0.25",
-     "vel": 0.8
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.12,
-     "params": {
-      "dur": 0.04
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 3000
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "sentry.wav",
-   "duration": 0.16,
-   "layers": [
-    {
-     "type": "synth",
-     "inst": "marimba",
-     "notes": "C5",
-     "dur": 0.08,
-     "vel": 0.7
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.1,
-     "params": {
-      "dur": 0.04
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 3000
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "beast.wav",
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "flute",
-     "steps": "D5:0.09 G5:0.14",
-     "vel": 0.6
-    },
-    {
-     "type": "sfx",
-     "kind": "static",
-     "gain": 0.08,
-     "params": {
-      "dur": 0.05
-     },
-     "fx": [
-      {
-       "type": "bandpass",
-       "center": 2500
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "out": "ladder.wav",
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "marimba",
-     "steps": "C4:0.07 E4:0.07 G4:0.12",
-     "vel": 0.75
-    }
-   ]
-  },
-  {
-   "out": "edge.wav",
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "marimba",
-     "steps": "A4:0.07 E4:0.07 A3:0.2",
-     "vel": 0.85
-    }
-   ]
-  },
-  {
-   "out": "climb.wav",
-   "layers": [
-    {
-     "type": "seq",
-     "inst": "kalimba",
-     "steps": "G4:0.08 C5:0.14",
-     "vel": 0.7
-    }
-   ]
-  }
+  {"out": "guide.wav", "duration": 0.2, "fx": [{"type": "fade", "in": 0, "out": 0.08}, {"type": "mono"}], "max_loudness": -20.0, "layers": [
+   {"type": "synth", "inst": "harp", "notes": "A4", "dur": 0.05, "vel": 0.6, "params": {"warmth": 0.6}, "fx": [{"type": "fade", "in": 0, "out": 0.16}], "gain": 0.8},
+   {"type": "sfx", "kind": "board_game", "params": {"kind": "carte"}, "gain": 1.2, "fx": [{"type": "bandpass", "center": 2600}]}]},
+  {"out": "arrived.wav", "duration": 1.3, "fx": [{"type": "reverb", "mix": 0.18, "size": 0.5}, {"type": "fade", "in": 0, "out": 0.6}, {"type": "mono"}], "max_loudness": -17.0, "layers": [
+   {"type": "seq", "inst": "harp", "steps": "D4:0.07 A4:0.07 D5:0.07 F#5:0.5", "vel": 0.7},
+   {"type": "synth", "inst": "glass_harmonica", "notes": "D5 A5", "dur": 0.5, "at": 0.15, "gain": 0.22},
+   {"type": "sfx", "kind": "whoosh", "params": {"dur": 0.35, "low": 400, "high": 2400}, "gain": 0.12}]},
+  {"out": "interact.wav", "duration": 0.16, "fx": [{"type": "fade", "in": 0, "out": 0.04}, {"type": "mono"}], "max_loudness": -21.0, "layers": [
+   {"type": "sfx", "kind": "paper", "params": {"kind": "rustle", "dur": 0.11, "weight": 0.7}, "fx": [{"type": "lowpass", "cutoff": 3500}], "at": 0.02},
+   {"type": "sfx", "kind": "ui_tick", "params": {"kind": "activate"}, "gain": 0.5, "at": 0, "fx": [{"type": "lowpass", "cutoff": 4500}]}]},
+  {"out": "parry.wav", "duration": 0.45, "fx": [{"type": "fade", "in": 0, "out": 0.28}, {"type": "mono"}], "max_loudness": -15.0, "layers": [
+   {"type": "sfx", "kind": "clang", "params": {"object": "sword", "size": 1.3, "damping": 5, "dur": 0.4}, "gain": 0.6, "fx": [{"type": "lowpass", "cutoff": 5500}]},
+   {"type": "synth", "inst": "handbell", "notes": "A5", "dur": 0.2, "vel": 0.7, "gain": 0.7},
+   {"type": "sfx", "kind": "impact", "params": {"material": "wood", "size": 0.3, "hardness": 0.5, "damping": 20}, "gain": 0.4}]},
+  {"out": "dodge.wav", "duration": 0.42, "fx": [{"type": "highpass", "cutoff": 70}, {"type": "fade", "in": 0, "out": 0.1}, {"type": "mono"}], "max_loudness": -15.0, "layers": [
+   {"type": "drum", "kind": "taiko", "params": {"tune": 120, "decay": 0.25}, "gain": 0.5},
+   {"type": "sfx", "kind": "whoosh", "params": {"dur": 0.38, "low": 500, "high": 3800, "direction": "down"}, "at": 0.01, "gain": 0.8},
+   {"type": "synth", "inst": "trombone", "notes": "D3 Eb3", "dur": 0.16, "vel": 0.8, "gain": 0.25}]},
+  {"out": "health.wav", "duration": 0.5, "fx": [{"type": "highpass", "cutoff": 140}, {"type": "highpass", "cutoff": 140}, {"type": "gain", "db": 8}, {"type": "limiter"}, {"type": "fade", "in": 0, "out": 0.12}, {"type": "mono"}], "max_loudness": -19.0, "layers": [
+   {"type": "drum", "kind": "djembe", "params": {"tune": 150, "stroke": "tone"}, "at": 0, "gain": 0.5, "fx": [{"type": "lowpass", "cutoff": 1500}]},
+   {"type": "drum", "kind": "djembe", "params": {"tune": 210, "stroke": "bass"}, "at": 0, "gain": 1, "fx": [{"type": "lowpass", "cutoff": 1500}]},
+   {"type": "drum", "kind": "djembe", "params": {"tune": 125, "stroke": "tone"}, "at": 0.22, "gain": 0.4, "fx": [{"type": "lowpass", "cutoff": 1500}]},
+   {"type": "drum", "kind": "djembe", "params": {"tune": 175, "stroke": "bass"}, "at": 0.22, "gain": 0.75, "fx": [{"type": "lowpass", "cutoff": 1500}]}]},
+  {"out": "chest.wav", "duration": 0.6, "fx": [{"type": "highpass", "cutoff": 80}, {"type": "gain", "db": 6}, {"type": "limiter"}, {"type": "mono"}], "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "lock", "params": {"kind": "cadenas"}, "gain": 0.7, "fx": [{"type": "lowpass", "cutoff": 5500}]},
+   {"type": "sfx", "kind": "creak", "params": {"dur": 0.35}, "at": 0.12, "gain": 0.6, "fx": [{"type": "lowpass", "cutoff": 4500}]},
+   {"type": "sfx", "kind": "thud", "params": {"body": "crate", "size": 0.8, "contact_ms": 8}, "at": 0.45, "gain": 0.5}]},
+  {"out": "person.wav", "duration": 0.45, "max_loudness": -18.0, "layers": [
+   {"type": "seq", "inst": "voice", "steps": "G3:0.13 Bb3:0.22", "params": {"voice": "tenor", "vowel": "mm", "vibrato": 0, "effort": 0.8, "breath": 0.3}},
+   {"type": "sfx", "kind": "cloth", "params": {"kind": "rustle", "dur": 0.4, "rate": 4, "weight": 0.6}, "gain": 0.3}]},
+  {"out": "enemy.wav", "duration": 0.5, "fx": [{"type": "highpass", "cutoff": 60}, {"type": "gain", "db": 3}, {"type": "limiter"}, {"type": "fade", "in": 0, "out": 0.12}, {"type": "mono"}], "max_loudness": -16.0, "layers": [
+   {"type": "sfx", "kind": "growl", "params": {"size": 0.85, "pitch": 85, "aggression": 0.8, "dur": 0.45}},
+   {"type": "drum", "kind": "taiko", "params": {"tune": 80, "decay": 0.2}, "gain": 0.25}]},
+  {"out": "door.wav", "duration": 0.6, "fx": [{"type": "highpass", "cutoff": 110}, {"type": "gain", "db": 10}, {"type": "limiter"}, {"type": "mono"}], "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "lock", "params": {"kind": "loquet"}, "gain": 0.7, "fx": [{"type": "lowpass", "cutoff": 5000}]},
+   {"type": "sfx", "kind": "knock", "params": {"count": 2, "pace": 5.5, "material": "hollow", "size": 1.2}, "at": 0.1}]},
+  {"out": "plant.wav", "duration": 0.45, "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "foliage", "params": {"kind": "feuilles", "dur": 0.42}, "fx": [{"type": "lowpass", "cutoff": 3800}]},
+   {"type": "sfx", "kind": "crack", "params": {"kind": "branche"}, "gain": 0.2}]},
+  {"out": "item.wav", "duration": 0.5, "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "coins", "params": {"kind": "comptage", "count": 3, "rate": 9}, "gain": 0.5, "fx": [{"type": "lowpass", "cutoff": 3800}]},
+   {"type": "sfx", "kind": "leather", "params": {"action": "impact"}, "gain": 0.8}]},
+  {"out": "puzzle.wav", "duration": 0.6, "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "ratchet", "params": {"clicks": 4, "rate": 9, "size": 1.8, "mount": "metal"}, "gain": 0.7, "fx": [{"type": "lowpass", "cutoff": 5000}]},
+   {"type": "sfx", "kind": "scrape", "params": {"dur": 0.5, "speed": 0.15, "material": "stone", "roughness": 0.7, "size": 0.5}, "gain": 0.45}]},
+  {"out": "place.wav", "duration": 0.8, "fx": [{"type": "fade", "in": 0, "out": 0.5}, {"type": "mono"}], "max_loudness": -18.0, "layers": [
+   {"type": "synth", "inst": "church_bell", "notes": "D4", "dur": 0.4, "vel": 0.6, "fx": [{"type": "lowpass", "cutoff": 3500}]}]},
+  {"out": "wall.wav", "duration": 0.18, "fx": [{"type": "highpass", "cutoff": 130}, {"type": "gain", "db": 9}, {"type": "limiter"}, {"type": "fade", "in": 0, "out": 0.05}, {"type": "mono"}], "max_loudness": -20.0, "layers": [
+   {"type": "sfx", "kind": "impact", "params": {"material": "stone", "shape": "rect_plate", "size": 0.35, "hardness": 0.55, "damping": 30, "striker_mass": 0.2}},
+   {"type": "sfx", "kind": "thud", "params": {"body": "crate", "size": 1.2, "contact_ms": 8}, "gain": 0.5}]},
+  {"out": "tick.wav", "duration": 0.07, "fx": [{"type": "fade", "in": 0, "out": 0.02}, {"type": "mono"}], "max_loudness": -20.0, "layers": [
+   {"type": "drum", "kind": "woodblock", "params": {"tune": 560}, "fx": [{"type": "lowpass", "cutoff": 3500}]},
+   {"type": "sfx", "kind": "impact", "params": {"material": "wood", "size": 0.12, "hardness": 0.5, "damping": 30}, "gain": 0.5, "fx": [{"type": "lowpass", "cutoff": 4000}]}]},
+  {"out": "right.wav", "duration": 0.6, "fx": [{"type": "fade", "in": 0, "out": 0.3}, {"type": "mono"}], "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "lock", "params": {"kind": "loquet"}, "gain": 0.35, "fx": [{"type": "lowpass", "cutoff": 5000}]},
+   {"type": "seq", "inst": "harp", "steps": "A4:0.08 E5:0.3", "vel": 0.75, "at": 0.03},
+   {"type": "synth", "inst": "glass_harmonica", "notes": "E5", "dur": 0.2, "at": 0.08, "gain": 0.15}]},
+  {"out": "ring.wav", "duration": 0.35, "fx": [{"type": "fade", "in": 0, "out": 0.2}, {"type": "mono"}], "max_loudness": -17.0, "layers": [
+   {"type": "synth", "inst": "glass_harmonica", "notes": "D5", "dur": 0.2, "gain": 0.8, "params": {"mode": "strike"}},
+   {"type": "sfx", "kind": "whoosh", "params": {"dur": 0.3, "low": 700, "high": 3500}, "gain": 0.5}]},
+  {"out": "boost.wav", "duration": 0.8, "fx": [{"type": "highpass", "cutoff": 70}, {"type": "fade", "in": 0, "out": 0.3}, {"type": "mono"}], "max_loudness": -16.0, "layers": [
+   {"type": "sfx", "kind": "whoosh", "params": {"dur": 0.5, "low": 400, "high": 3500}},
+   {"type": "seq", "inst": "french_horn", "steps": "D4:0.12 A4:0.35", "vel": 0.7, "at": 0.14, "gain": 0.6},
+   {"type": "drum", "kind": "taiko", "params": {"tune": 85, "decay": 0.3}, "at": 0.26, "gain": 0.3}]},
+  {"out": "alert.wav", "duration": 0.45, "fx": [{"type": "fade", "in": 0, "out": 0.12}, {"type": "mono"}], "max_loudness": -15.0, "layers": [
+   {"type": "synth", "inst": "french_horn", "notes": "A3 Bb3", "dur": 0.05, "vel": 1.0, "at": 0, "fx": [{"type": "fade", "in": 0, "out": 0.6, "shape": "exp"}]},
+   {"type": "synth", "inst": "french_horn", "notes": "A3 Bb3", "dur": 0.05, "vel": 1.0, "at": 0.2, "fx": [{"type": "fade", "in": 0, "out": 0.6, "shape": "exp"}]},
+   {"type": "drum", "kind": "djembe", "params": {"tune": 260, "stroke": "slap"}, "gain": 0.8},
+   {"type": "drum", "kind": "djembe", "params": {"tune": 260, "stroke": "slap"}, "at": 0.2, "gain": 0.8}]},
+  {"out": "sentry.wav", "duration": 0.14, "max_loudness": -18.0, "layers": [
+   {"type": "drum", "kind": "conga", "params": {"tune": 190, "slap": 0.35}},
+   {"type": "sfx", "kind": "leather", "params": {"action": "impact"}, "gain": 0.3}]},
+  {"out": "beast.wav", "duration": 0.5, "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "sniff", "params": {"pulls": 2, "size": 0.7, "pull": 0.08, "gap": 0.08}, "gain": 0.8},
+   {"type": "sfx", "kind": "animal", "params": {"size": 0.6, "pitch": 260, "contour": "arch", "roughness": 0.15, "vowels": "u-A-u", "dur": 0.2}, "at": 0.26, "gain": 0.7}]},
+  {"out": "ladder.wav", "duration": 0.45, "fx": [{"type": "gain", "db": 3}, {"type": "limiter"}, {"type": "mono"}], "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "impact", "params": {"material": "wood", "size": 0.42, "hardness": 0.5, "damping": 14}},
+   {"type": "sfx", "kind": "impact", "params": {"material": "wood", "size": 0.36, "hardness": 0.5, "damping": 14}, "at": 0.13},
+   {"type": "sfx", "kind": "impact", "params": {"material": "wood", "size": 0.31, "hardness": 0.5, "damping": 14}, "at": 0.26}]},
+  {"out": "edge.wav", "duration": 0.6, "fx": [{"type": "gain", "db": 4}, {"type": "limiter"}, {"type": "mono"}], "max_loudness": -17.0, "layers": [
+   {"type": "sfx", "kind": "bounce", "params": {"material": "stone", "size": 0.025, "surface": "stone", "surface_size": 0.5, "first_interval": 0.13, "restitution": 0.8, "irregularity": 0.4}, "fx": [{"type": "lowpass", "cutoff": 6000}]},
+   {"type": "sfx", "kind": "whoosh", "params": {"dur": 0.55, "low": 150, "high": 1200, "direction": "down"}, "gain": 0.6}]},
+  {"out": "climb.wav", "duration": 0.35, "max_loudness": -19.0, "layers": [
+   {"type": "sfx", "kind": "scrape", "params": {"dur": 0.2, "speed": 0.4, "material": "stone", "roughness": 0.8, "size": 0.3}, "gain": 0.6},
+   {"type": "sfx", "kind": "whoosh", "params": {"dur": 0.22, "low": 300, "high": 2500}, "gain": 0.4},
+   {"type": "sfx", "kind": "leather", "params": {"action": "impact"}, "at": 0.18}]},
+  {"out": "crack.wav", "duration": 0.4, "fx": [{"type": "highpass", "cutoff": 80}, {"type": "gain", "db": 4}, {"type": "limiter"}, {"type": "mono"}], "max_loudness": -17.0, "layers": [
+   {"type": "sfx", "kind": "impact", "params": {"material": "stone", "shape": "rect_plate", "size": 0.55, "hardness": 0.7, "damping": 28, "striker_mass": 0.1}, "at": 0, "gain": 1},
+   {"type": "sfx", "kind": "impact", "params": {"material": "ceramic", "shape": "rect_plate", "size": 0.3, "hardness": 0.7, "damping": 28, "striker_mass": 0.1}, "at": 0.05, "gain": 0.5},
+   {"type": "sfx", "kind": "impact", "params": {"material": "ceramic", "shape": "rect_plate", "size": 0.22, "hardness": 0.7, "damping": 28, "striker_mass": 0.1}, "at": 0.085, "gain": 0.35},
+   {"type": "sfx", "kind": "impact", "params": {"material": "stone", "shape": "rect_plate", "size": 0.3, "hardness": 0.7, "damping": 28, "striker_mass": 0.1}, "at": 0.14, "gain": 0.45},
+   {"type": "sfx", "kind": "impact", "params": {"material": "ceramic", "shape": "rect_plate", "size": 0.16, "hardness": 0.7, "damping": 28, "striker_mass": 0.1}, "at": 0.19, "gain": 0.2},
+   {"type": "sfx", "kind": "scrape", "params": {"dur": 0.25, "speed": [0.6, 0.1], "material": "stone", "roughness": 0.9, "size": 0.3}, "gain": 0.35, "fx": [{"type": "lowpass", "cutoff": 4500}]}]},
+  {"out": "broken.wav", "duration": 0.7, "fx": [{"type": "highpass", "cutoff": 80}, {"type": "gain", "db": 4}, {"type": "limiter"}, {"type": "mono"}], "max_loudness": -15.0, "layers": [
+   {"type": "sfx", "kind": "impact", "params": {"material": "stone", "shape": "rect_plate", "size": 0.99, "hardness": 0.7, "damping": 18, "striker_mass": 0.1}, "at": 0, "gain": 1},
+   {"type": "sfx", "kind": "impact", "params": {"material": "ceramic", "shape": "rect_plate", "size": 0.54, "hardness": 0.7, "damping": 18, "striker_mass": 0.1}, "at": 0.085, "gain": 0.5},
+   {"type": "sfx", "kind": "impact", "params": {"material": "ceramic", "shape": "rect_plate", "size": 0.4, "hardness": 0.7, "damping": 18, "striker_mass": 0.1}, "at": 0.145, "gain": 0.35},
+   {"type": "sfx", "kind": "impact", "params": {"material": "stone", "shape": "rect_plate", "size": 0.54, "hardness": 0.7, "damping": 18, "striker_mass": 0.1}, "at": 0.238, "gain": 0.45},
+   {"type": "sfx", "kind": "impact", "params": {"material": "ceramic", "shape": "rect_plate", "size": 0.29, "hardness": 0.7, "damping": 18, "striker_mass": 0.1}, "at": 0.323, "gain": 0.2},
+   {"type": "sfx", "kind": "scrape", "params": {"dur": 0.25, "speed": [0.6, 0.1], "material": "stone", "roughness": 0.9, "size": 0.54}, "gain": 0.35, "fx": [{"type": "lowpass", "cutoff": 4500}]}]},
+  {"out": "wrong.wav", "duration": 0.42, "fx": [{"type": "fade", "in": 0, "out": 0.15}, {"type": "mono"}], "max_loudness": -18.0, "layers": [
+   {"type": "sfx", "kind": "thud", "params": {"body": "crate", "size": 0.7, "contact_ms": 6}, "gain": 0.7},
+   {"type": "seq", "inst": "felt_piano", "steps": "Eb4:0.1 A3:0.25", "vel": 0.8, "params": {"decay": 0.5}}]}
  ]
 }

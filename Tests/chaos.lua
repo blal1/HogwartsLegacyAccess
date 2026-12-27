@@ -12,7 +12,7 @@ local function word() return ({ "", "None", "Accio", "{Protego}", "Door", "x_1" 
 local types = dofile("Tests/types.lua")
 -- Class names the mod knows, so that its special cases are reached.
 local pool = {}
-for _, m in ipairs({ "parts", "puzzles", "screens", "buttons", "things", "rooms", "menus", "travel", "spellmenu" }) do
+for _, m in ipairs({ "parts", "puzzles", "screens", "buttons", "things", "rooms", "menus", "travel", "spellmenu", "events", "places", "scenes" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua")
   for c in f:read("a"):gmatch('"?([%w_]+_C)[%s"]') do pool[#pool + 1] = c end
   f:close()
@@ -91,6 +91,7 @@ ExecuteInGameThread = function(f) f() end
 LoopInGameThreadWithDelay = function(_, f) loops[#loops + 1] = f end
 RegisterKeyBind = function(_, _, f) keys[#keys + 1] = f end
 RegisterHook = function() end
+LoadAsset = function() return thing() end
 Key = setmetatable({}, { __index = function(_, k) return k end }); ModifierKey = Key
 -- A misspelled name must not pass as nil.
 -- Faults inside protected calls are noted too: they hide a feature that never works.

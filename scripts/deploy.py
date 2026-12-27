@@ -7,6 +7,8 @@ for t in ('Tests/run.lua', 'Tests/chaos.lua'):
     if subprocess.run([str(root / 'build/lua.exe'), t], cwd=root).returncode: sys.exit('tests failed, not deployed')
 dst = mods / 'HogwartsLegacyAccess'
 shutil.copytree(root / 'mod/HogwartsLegacyAccess', dst, dirs_exist_ok=True)
+local = root / 'sounds-local'  # made by manamon_sounds.py, for this computer only
+if local.is_dir(): shutil.copytree(local, dst / 'Sounds', dirs_exist_ok=True)
 for f in ('hla_bridge.dll', 'prism.dll'):
     try: shutil.copy2(root / 'build' / f, dst / 'Scripts')
     except PermissionError: sys.exit(f'{f} is in use: close the game first')

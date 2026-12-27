@@ -92,6 +92,7 @@ local LIST = {
   { class = "BP_HangingSpiderSack_C", name = "N_EGGS", spell = "Confringo" },
   { class = "BP_SpiderEggs_C", name = "N_EGGS", spell = "Incendio" },
   { class = "BP_TV_FlipendoTile_C", name = "N_TILE", spell = "Flipendo", done = "bActive" },
+  { class = "BP_WO_SeekDiveSpot_C", name = "N_DIVESPOT", gone = "LootCollected" },
   { class = "BP_EVJ_LeviosoKey2_C", name = "N_LEVERKEY", spell = "Levioso" },
   -- Doors that open when enough switches are on
   { class = "BP_CairnRuneDoor_C", name = "N_SEALED", done = "IsOpen", count = { "Counter", "#ofSwitches" }, door = true },
@@ -115,7 +116,7 @@ local LIST = {
 
 local byClass = {}
 for _, p in ipairs(LIST) do World.want(p.class) byClass[p.class] = p end
-for _, n in ipairs({ "BP_FloatingTorch_Puzzle_C", "Torch" }) do World.want(n) end
+for _, n in ipairs({ "BP_FloatingTorch_Puzzle_C", "Torch", "BP_COM_28_BrazierPuzzle_C", "BP_TV_FlipendoPuzzle_C" }) do World.want(n) end
 
 function M.spell(id) return Game.gameText("Spell_" .. id) or Game.gameText(id) or id end
 function M.knows(id)
@@ -123,6 +124,15 @@ function M.knows(id)
 end
 
 local PLATE = { [0] = "Glacius", "Incendio", nil, "Levioso" }  -- E_SpellType; 2 is water, which no spell of the player makes
+-- The drawings on the arithmancy doors, by PuzzleNumber: corner, corner, centre of both triangles. "3": the beast that stands for 3.
+local BOARDS = {
+  { "3", 2, 9, 0, 1, 4 }, { 0, 3, 5, "1", 4, 12 }, { "2", 2, 10, 3, 1, 7 }, { "5", 6, 17, "7", 0, 8 },
+  { "8", 1, 13, 13, "3", 21 }, { 7, "9", 24, 11, "0", 14 }, { "6", "5", 15, 13, "0", 18 }, { 12, "8", 22, "7", "1", 9 },
+  { "2", 15, 23, "3", "9", 19 }, { "2", 4, 6, 5, 1, 11 }, { 5, "8", 13, 3, "2", 14 }, { "2", 11, 21, "5", "9", 17 },
+}
+-- The plate on the wall beside each bowl of the viaduct.
+local BOWLS = { BP_ViaductBridge_Torch2 = "SYM_CIRCLES", BP_ViaductBridge_Torch3 = "SYM_RAYS", BP_ViaductBridge_Torch4 = "SYM_TRICIRCLE",
+  BP_ViaductBridge_Torch_2 = "SYM_SQUARE" }
 -- What single fields do not tell.
 local MORE = {
   BP_MagicTrigger_C = function(a) local s = PLATE[Game.field(a, "Spell")] return s and M.spell(s) or "" end,
@@ -141,11 +151,26 @@ local MORE = {
   end,
   BP_ArithmancyDice_C = function(a)
     local v = Game.field(Game.field(a, "AnimBP"), "DiceValue")
-    return type(v) == "number" and Loc.get("S_FACE", v + 1, 6) or ""
+    if type(v) ~= "number" or v < 0 or v > 5 then return "" end
+    local odd = Game.field(a, "Even") == false
+    if v == 0 then return Loc.get(odd and "QMARK_2" or "QMARK_1") end
+    return Loc.get("BEAST_" .. (odd and v * 2 - 1 or v * 2 - 2) // 1)
+  end,
+  -- The drawing appears on the door when it is touched for the first time.
+  BP_Arithmancy_Door_C = function(a)
+    if Game.field(a, "firstTime") ~= false then return "" end
+    local b, out = BOARDS[Game.field(a, "PuzzleNumber")], {}
+    if not b then return "" end
+    for i, n in ipairs(b) do out[i] = type(n) == "string" and Loc.get("BEAST_" .. n) or n end
+    return Loc.get("DIE_BOARD", table.unpack(out))
   end,
   BP_ViaductBridge_Torch_C = function(a)
-    local v = Game.field(Game.field(a, "ABP"), "CurrentNumber")
-    return type(v) == "number" and Loc.get("S_FACE", v, 4) or ""
+    local v, symbol = Game.field(Game.field(a, "ABP"), "CurrentNumber"), BOWLS[Game.str(Game.call(a, "GetFName"))]
+    if type(v) ~= "number" then return "" end
+    return symbol and Loc.get("BOWL_AT", Loc.get(symbol), v // 1) or tostring(v // 1)
+  end,
+  BP_Viaduct_ManholeCover_C = function()
+    return Loc.get("COVER_AT", Loc.get("SYM_RAYS"), Loc.get("SYM_CIRCLES"), Loc.get("SYM_TRICIRCLE"), Loc.get("SYM_SQUARE"))
   end,
   BP_HouseChest_C = function(a)
     local n = Game.field(Game.field(a, "AnimBP"), "NumTokens")
@@ -206,9 +231,9 @@ function M.name(p) return p.text and Game.gameText(p.text) or p.name and Loc.get
 function M.partOf(actor) return byClass[Game.className(actor)] end
 
 -- Name, state, spell. The spell is left out when the part is finished.
-function M.describe(p, a)
+function M.describe(p, a, place)
   local state, done = M.state(p, a)
-  return Text.join({ M.name(p), state, not done and p.spell and Config.puzzle_help and M.spell(p.spell) or "" })
+  return Text.join({ M.name(p), place and Loc.get("AT_" .. place) or "", state, not done and p.spell and Config.puzzle_help and M.spell(p.spell) or "" })
 end
 
 -- Trial archways: things of the other version of the room are there for the game, but nobody can see or touch them.
@@ -223,17 +248,39 @@ function M.behind()
   return out
 end
 
--- { part, actor } of everything that is still there.
-function M.all()
+local TORCH = { class = "BP_Torch_C", name = "N_BRAZIER", on = { { "bIsLit", true, "S_LIT" }, { "bIsLit", false, "S_UNLIT" } } }
+local RING = { 2, 3, 5, 8, 7, 6, 4, 1 }  -- index in BrazierArray -> place word AT_n
+local function slots(array)
   local out = {}
-  for _, p in ipairs(LIST) do
-    for _, a in ipairs(World.of(p.class)) do
-      if not hidden(a) and not gone(p, a) then out[#out + 1] = { part = p, actor = a } end
+  if array ~= nil then Game.try(function() array:ForEach(function(i, e) local a = e:get() if Game.valid(a) then out[i] = a end end) end) end
+  return out
+end
+-- Place of a tile among the eight of its treasure puzzle.
+local function tilePlaces()
+  local out = {}
+  for _, puzzle in ipairs(World.of("BP_TV_FlipendoPuzzle_C")) do
+    for i = 1, 8 do
+      local id = Game.address(Game.field(Game.field(puzzle, "Tile" .. i), "ChildActor"))
+      if id then out[id] = i end
     end
   end
-  local torch = { class = "BP_Torch_C", name = "N_BRAZIER", on = { { "bIsLit", true, "S_LIT" }, { "bIsLit", false, "S_UNLIT" } } }
+  return out
+end
+
+-- { part, actor, place } of everything that is still there.
+function M.all()
+  local out, tiles = {}, tilePlaces()
+  for _, p in ipairs(LIST) do
+    for _, a in ipairs(World.of(p.class)) do
+      if not hidden(a) and not gone(p, a) then out[#out + 1] = { part = p, actor = a, place = tiles[Game.address(a)] } end
+    end
+  end
   for _, puzzle in ipairs(World.of("BP_FloatingTorch_Puzzle_C")) do
-    for _, a in ipairs(Game.objects(Game.field(puzzle, "TorchBP"))) do out[#out + 1] = { part = torch, actor = a } end
+    for _, a in ipairs(Game.objects(Game.field(puzzle, "TorchBP"))) do out[#out + 1] = { part = TORCH, actor = a } end
+  end
+  -- Eight braziers in a ring, as on Henrietta's map: the far side from the way in is the top.
+  for _, puzzle in ipairs(World.of("BP_COM_28_BrazierPuzzle_C")) do
+    for i, a in pairs(slots(Game.field(puzzle, "BrazierArray"))) do out[#out + 1] = { part = TORCH, actor = a, place = RING[i] } end
   end
   return out
 end
@@ -253,7 +300,7 @@ function M.poll()
       now[id] = text
       if before[id] and before[id] ~= text and text ~= "" then
         if done then Speech.sound("right", Text.relativeAngle(pos, at, yaw)) end
-        Speech.notify(Text.join({ M.name(t.part), text }))
+        Speech.notify(Text.join({ M.name(t.part), t.place and Loc.get("AT_" .. t.place) or "", text }))
       end
     end
   end

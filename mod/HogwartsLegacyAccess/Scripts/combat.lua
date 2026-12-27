@@ -408,7 +408,7 @@ function M.init()
     end, ctx:get())
   end)
   Game.hook(COMBO .. "UpdateSpellCarousel", function(ctx) nextSpell(ctx:get()) end)
-  Game.hook(COMBO .. "OnComboReset", function(ctx) Speech.sound("dodge", 0, 0.7, 0.7) nextSpell(ctx:get()) end)
+  Game.hook(COMBO .. "OnComboReset", function(ctx) Speech.sound("wrong", 0, 0.7) nextSpell(ctx:get()) end)
   Game.hook(COMBO .. "OnComboCompleted", function() Speech.sound("arrived") end)
 
   Game.hook(DUEL .. "UI_BP_DuelTechnique_Item.UI_BP_DuelTechnique_Item_C:SetTechniqueData", function(_, _, _, desc, id, max)

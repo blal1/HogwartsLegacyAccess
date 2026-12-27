@@ -234,7 +234,6 @@ S_BRIDGEDOWN	opuszczony, można przejść
 S_BRIDGEUP	podniesiony	
 S_WRONGTURN	źle obrócona	
 S_NEEDSMOTH	potrzebuje ćmy	
-S_FACE	strona {0} z {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	oko cię widzi	
 S_EYELOCKED	zablokowane przez oko, odejdź w ukryciu	
 ROTATE	obróć	
@@ -338,3 +337,75 @@ DROP	Przepaść, {0} metrów	0 metres
 DROP_DEEP	Bardzo głęboka przepaść	
 HELP_SPELLS	Menu zaklęć. Enter bierze zaklęcie; góra i dół wybierają klawisz; Enter je umieszcza.	
 HELP_MAP	Mapa. Lewo i prawo: płomienie Fiuu, zadania, miejsca. Góra i dół: wybór. Enter: podróż, śledzenie lub przewodnik.	
+BEAST_0	długowłosa małpa	
+BEAST_1	jednorożec	
+BEAST_2	bestia z dwoma długimi rogami	
+BEAST_3	trójgłowy wąż	
+BEAST_4	ptak z czubem	
+BEAST_5	włochata bestia o pięciu nogach	
+BEAST_6	salamandra	
+BEAST_7	okrągła głowa z wijącymi się mackami	
+BEAST_8	pająk	
+BEAST_9	hydra o wielu szyjach	
+QMARK_1	jeden znak zapytania	
+QMARK_2	dwa znaki zapytania	
+DIE_BOARD	Dwa trójkąty na drzwiach. Pierwszy: rogi {0}, {1} i jeden znak zapytania, środek {2}. Drugi: rogi {3}, {4} i dwa znaki zapytania, środek {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	trójkąt z promieniami	
+SYM_CIRCLES	dwa okręgi, jeden w drugim, i linia	
+SYM_TRICIRCLE	trójkąt z małym przekreślonym kołem	
+SYM_SQUARE	kwadrat na wierzchołku, przecięty dwiema liniami	
+BOWL_AT	symbol na ścianie: {0}; pokazana liczba: {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	wyryte: 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	na górze po lewej	place in a group seen from above, the player comes from the bottom
+AT_2	na górze	
+AT_3	na górze po prawej	
+AT_4	po lewej	
+AT_5	po prawej	
+AT_6	na dole po lewej	
+AT_7	na dole	
+AT_8	na dole po prawej	
+W_SNITCH	wypuszczony Złoty Znicz	
+W_DANCE	tańczące mooncalfy	
+W_CHASE	goniące się duchy	
+W_DUEL	pojedynkujące się duchy	
+W_PARTY	przyjęcie duchów	
+W_KITES	walka magicznych latawców	
+W_FIREWORKS	fajerwerki	
+W_FIREFLIES	pokaz świetlików	
+W_TRAP	bestia w klatce	
+W_BAND	instrumenty grające same	
+W_HELP	ktoś, kto prosi o pomoc	
+W_TRAIN	Hogwarts Express	
+W_DRAGON	smok na niebie	
+W_PLANTS	tańczące rośliny	
+W_PEEVES	Irytek, który rzuca przedmiotami	
+N_DIVESPOT	miejsce do nurkowania	
+MAZE_UP	Żywopłoty rosną: otacza cię labirynt.	
+MAZE_DOWN	Labirynt zniknął.	
+TILES	Płyty podłogi pękają: im dłużej stoisz na jednej, tym szybciej się rozpadnie. Nie zatrzymuj się.	
+FILM_SF	Film bez słów: w Hogwarcie lato przechodzi w jesień.	
+FILM_FW	Film bez słów: w Hogwarcie jesień przechodzi w zimę.	
+FILM_WS	Film bez słów: w Hogwarcie zima przechodzi w wiosnę.	
+FILM_OWL	Film bez słów: egzaminy na koniec roku.	
+FILM_TL	Film bez słów: mija czas.	
+FILM_HW	Film bez słów: ukazuje się zamek Hogwart.	
+FILM_HM	Film bez słów: sceny z twoich pierwszych dni w Hogwarcie.	
+REGION_SEEN	Na mapie przy ostatnim otwarciu: {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Rysunek dziesięciu bestii z numerami: {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Cztery rysunki. Na górze po lewej: kolumna opleciona głową smoka zwróconą w dół. Na górze po prawej: szkielet rogatej bestii na cokole, strzałka wokół głowy. Na dole po lewej: dziedziniec z kulą z pierścieni na stojaku w basenie, obok zakreślona krata. Na dole po prawej: wysoka zdobiona rama z chatą między nogami olbrzyma; obok dłoń i strzałka w lewo.	
+PIC_FOREST	Rysunek: ruiny zamku z wieżą; czerwona strzałka prowadzi do łuku u stóp tarasu. Poniżej krąg widziany z góry, w środku skrzydlaty posąg, wokół osiem miejsc. Z płomieniem: na górze, po prawej, na dole po prawej, po lewej. Puste: na górze po prawej, na dole, na dole po lewej, na górze po lewej. Obok: płomień i płatek śniegu połączone strzałkami.	
+PIC_SWAMP	Rysunek: wybrzeże z wyspą i krzyżykiem. Kamienny łuk z dziewięcioma dzwonami, pięć w lewej kolumnie, cztery w prawej; pięciolinia pokazuje, że lewe dzwony to pięć linii, a prawe cztery pola. Poniżej melodia z ośmiu nut. Licząc linie i pola od najniższej linii, są na 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Rysunek na podartej ciemnej stronie pokrytej runami: symbole w kształcie pierścieni, każdy wokół płomienia. Lewy ma kolec na górze, pod nim jest mniejszy, większy po prawej ma trzy kolce. Kompas wskazuje północ.	
+PIC_ARCH	Rysunek: trzyczęściowa kamienna płyta z łukiem, rzeźbiona w cierpiące twarze. Strzałki prowadzą w górę na prawo, gdzie zakreślono ramię przebite gwoździami.	
+PIC_RELIC	Rysunek: relikt w kształcie piramidy z trzech szkieletów trzymających jej krawędzie, na czarnym tle.	
+PIC_PAGES	Dwie nieczytelne strony rękopisu z rysunkami: księga z postacią w szacie na okładce, okrągła komnata nad zamkiem i skręcona kolumna z postaciami i płomieniem na szczycie.	
+PIC_DRILL	Rysunek techniczny maszyny na kołach z trzema zębatymi głowicami wiertniczymi, z boku, z przodu, z tyłu i z góry.	
+PIC_ROWLAND	Mapa: czerwona ścieżka zaczyna się przy spirali obok obozu na górze po prawej, schodzi wzdłuż rzeki, mija warstwową skałę i ruiny wieży, aż do krzyżyka przy kracie w skale na dole po lewej.	
+PIC_THIEF	Trzy rysunki. Na górze: ruiny po obu stronach przepaści, z tyłu wiatrak, strzałka w lewo nad przepaścią. Na dole po prawej: zrujnowana wieża i mur, między nimi małe drzewo, nad nim pióro i strzałka w dół. Na dole po lewej: mała mapa z krzyżykiem w kręgu ruin.	
+PIC_HOUSE	Podarta kartka z rysunkami: gęsty las jodłowy pod sierpem księżyca, zrujnowana wioska, zrujnowany łuk pokryty znakami, różdżka ze strzałką prowadzącą do dwóch świec, a na dole kamienny most z łukiem.	
+PIC_STONES	Trzy rysunki. Na górze po lewej: wodospad między klifami z kamieniami do przejścia, czerwona strzałka ku niemu. Po prawej: wybrzeże z czerwonym krzyżykiem. Na dole po lewej: dziewięć pól w trzech rzędach, w środkowym krążek. Trzy pola mają znak: na górze, na dole po lewej i na dole po prawej; pozostałe są puste. Okrągłe strzałki pokazują, że pola się obracają.	
+PIC_POACHER	Mapa osady przy brzegu z krzyżykiem między domami. Obok: dłoń ze strzałką w lewo, chata z krzyżykiem i strzałki prowadzące od niej do skrzyni.	
+PIC_GRYFF	Strona o astronomii z herbem Gryffindoru: globusy połączone czerwonymi strzałkami, każdy z liczbą. W kolejności strzałek, od góry po prawej: globus, 2; globus z pierścieni w kształcie gwiazdy, 1; niebieski globus z gwiazdami, 4; mały brązowy globus, 1; żółty globus z pierścieni, 3; brązowy globus na dole po lewej, 1.	
+PIC_HUFF	Mapa z herbem Hufflepuffu, statkami i wielorybami. Kompas z czerwonymi kwiatami na końcach. Północ: kwiat o kilku ostrych płatkach. Wschód: okrągły pąk we wzór siatki, jak oset. Południe: duży okrągły kwiat o wielu płatkach. Zachód: zamknięty pąk z liśćmi.	
+PIC_RAV	Szkic z herbem Ravenclawu: skrzynka jak klatka lub latarnia na słupie, na górze dźwignia w kształcie ptaka. W kole osiem kresek, pięć i trzy, ze strzałką do dźwigni. W czerwonym kole runa.	
+PIC_SLY	Strona z herbem Slytherinu. W środku tarcza, której wskazówką jest zwinięty wąż. Wokół cztery numerowane obrazki. 1: ryby w wodzie. 2: osoba pod występem, strzałka w górę. 3: kolumnada z ostrymi łukami. 4: okrągłe krążki jak liście lilii wodnych.	

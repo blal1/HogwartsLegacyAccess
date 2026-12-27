@@ -42,7 +42,7 @@ for _, lang in ipairs({ "fr", "de", "es", "it", "pt", "pl", "ru", "ja", "ko", "z
 end
 Loc.load("mod/HogwartsLegacyAccess", "fr")
 for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens",
-  "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes" }) do
+  "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes", "events" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for k in src:gmatch('"([A-Z][A-Z_]*[A-Z])"') do
     if k:match("^[NPSV]_") or k:match("^DIR_") or k:match("^LIST_") or k:match("^MOVE_") or k:match("^PLACE_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
@@ -222,7 +222,10 @@ do
   local asked = real("UI_BP_InteractButton_C", { isOptionAvailable = true, OptionColor = { R = 0.35 } })
   within("Dialog_C", asked); Menus.move(1); eq("already asked", take():find(Loc.get("ASKED"), 1, true) ~= nil, true)
   local Screens = require("screens")
-  eq("no picture", Screens.paper("Quest_Letter"), ""); eq("picture", Screens.paper("Quest_TR_Map"), Loc.get("PICTURE_ONLY"))
+  eq("no picture", Screens.paper("Quest_Letter"), ""); eq("blank parchment", Screens.paper("Quest_FFT_TreasureMap"), "")
+  eq("picture unknown", Screens.paper("Quest_TV_03_ThirdMysteriousMap"), Loc.get("PICTURE_ONLY"))
+  for id, key in pairs(Screens.PICTURES) do if type(key) == "string" and key ~= "" then local s = Screens.paper(id)
+    eq("picture " .. id, #s > 20 and s ~= Loc.get("PICTURE_ONLY") and not s:find("{%d}"), true) end end
   open = { W("UI_BP_FG_SettingsScreen_C", { InAcceptGraphicsChangeMode = true, AcceptTimeRemaining = 14.2 }) }
   local settings = { widget = open[1], name = "UI_BP_FG_SettingsScreen_C" }
   Screens.countdown(settings); eq("countdown", take(), Loc.get("REVERT_IN", 15)); Screens.countdown(settings); eq("once", take(), "")
@@ -352,7 +355,7 @@ end
 
 -- Every sound named in the code has its file, mono 44100 Hz 16 bit.
 for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat", "flight", "stealth",
-  "parts", "interact", "scenes", "places", "spellmenu", "care", "rooms" }) do
+  "parts", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "events" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for name in src:gmatch('Speech%.sound%("(%w+)"') do
     local w = io.open("mod/HogwartsLegacyAccess/Sounds/" .. name .. ".wav", "rb")
@@ -418,6 +421,57 @@ do
   hooks.OnBeginRevealFade({ get = function() return way end }); eq("path told", take(), Loc.get("PATH_SHOWN"))
   Rooms.poll(); eq("on the path", played[1], "guide"); pos = { X = 300, Y = 250, Z = 0 }; Rooms.poll(); eq("off the path", played[2], "alert")
   way.active = false; played = {}; Rooms.poll(); eq("path over", #played, 0); pos = { X = 0, Y = 0, Z = 0 }
+  -- arithmancy: faces of the die, drawing on the door only once it was touched; bowls of the viaduct; ring of braziers; tiles of a treasure puzzle
+  local function part(class) for _, p in ipairs(Parts.list) do if p.class == class then return p end end end
+  local function named(w, name) function w:GetFName() return { ToString = function() return name end } end return w end
+  local function says(class, w, text, place) return Parts.describe(part(class), w, place):find(text, 1, true) ~= nil end
+  local die = W("BP_ArithmancyDice_C", { Even = true, AnimBP = W("ABP", { DiceValue = 1 }) })
+  eq("even die", says("BP_ArithmancyDice_C", die, Loc.get("BEAST_0")), true); die.Even = false; eq("odd die", says("BP_ArithmancyDice_C", die, Loc.get("BEAST_1")), true)
+  die.AnimBP.DiceValue = 0; eq("question mark", says("BP_ArithmancyDice_C", die, Loc.get("QMARK_2")), true)
+  local sum = W("BP_Arithmancy_Door_C", { PuzzleNumber = 1, firstTime = true })
+  local drawing = Loc.get("DIE_BOARD", Loc.get("BEAST_3"), 2, 9, 0, 1, 4)
+  eq("board not drawn yet", says("BP_Arithmancy_Door_C", sum, drawing), false); sum.firstTime = false; eq("board", says("BP_Arithmancy_Door_C", sum, drawing), true)
+  local bowl = named(W("BP_ViaductBridge_Torch_C", { ABP = W("ABP", { CurrentNumber = 3.0 }) }), "BP_ViaductBridge_Torch3")
+  eq("bowl", says("BP_ViaductBridge_Torch_C", bowl, Loc.get("BOWL_AT", Loc.get("SYM_RAYS"), 3)), true)
+  local fires = {}; for i = 1, 8 do fires[i] = W("BP_Torch_C", { bIsLit = i == 1 }) end
+  local ring8 = put("BP_COM_28_BrazierPuzzle_C", 0, 0, { BrazierArray = list(fires) })
+  local tile = W("Tile"); local flip = put("BP_TV_FlipendoPuzzle_C", 0, 0, { Tile3 = W("Child", { ChildActor = tile }) })
+  local seen8 = {}; for _, t in ipairs(Parts.all()) do if t.place then seen8[t.place] = t.actor end end
+  eq("top brazier", seen8[2], fires[1]); eq("top left brazier", seen8[1], fires[8]); eq("bottom right brazier", seen8[8], fires[4])
+  actors.BP_COM_28_BrazierPuzzle_C, actors.BP_TV_FlipendoPuzzle_C = nil, nil
+  -- chess room: warned once, cracks under the player, a neighbour that breaks
+  local under = put("BP_ChessTileWhite_C", 0, 0, { Risk = 0, Broken = false }); under.z = -108
+  local beside = put("BP_ChessTileWhite_C", 220, 0, { Risk = 0.0, Broken = false }); beside.z = -108
+  played = {}; Rooms.poll(); eq("tiles told", take(), "!" .. Loc.get("TILES")); eq("quiet tile", #played, 0)
+  under.Risk = 0.5; Rooms.poll(); eq("tile cracks", played[1], "crack"); eq("told once", take(), "")
+  under.Risk = 0; beside.Broken = true; played = {}; Rooms.poll(); eq("neighbour breaks", table.concat(played, " "), "broken"); played = {}; Rooms.poll(); eq("breaks once", #played, 0)
+  actors.BP_ChessTileWhite_C = nil; Rooms.poll()
+  -- events of the world: named once, again after going away; the maze
+  local Events, Config = require("events"), require("config"); Events.describe = Guide.describe
+  local moths = { W("B", { bHidden = true }), W("B") }
+  for i, b in ipairs(moths) do function b:K2_GetActorLocation() return { X = 0, Y = i * 1000, Z = 0 } end end
+  local party = put("BP_WE_DeathdayParty_C", 2000, 0); local help = put("BP_WE_CharitableContribution_C", 1000, 0, { EventFinished = true })
+  played = {}; Events.poll(); eq("event", take(), Loc.get("W_PARTY") .. ", à 12 heures, 20 mètres"); eq("event sound", played[1], "place"); Events.poll(); eq("event once", take(), "")
+  party.x = 20000; Events.poll(); eq("far event", take(), ""); party.x = 2000; Events.poll(); eq("event again", take():find(Loc.get("W_PARTY"), 1, true) ~= nil, true)
+  party.bHidden = true; put("BP_WE_FollowButterfliesNative_C", 90000, 0, { Butterflies = list(moths) })
+  eq("butterflies move", Events.all()[1].position().Y, 2000); Events.poll(); take()
+  local hedge, turned = put("BP_WE_WNAT_MazeLayout_C", 500, 0, { bMazeRaised = false }), 0; Events.rerouted = function() turned = turned + 1 end
+  Events.poll(); eq("maze asleep", take(), ""); hedge.bMazeRaised = true; Events.poll(); eq("maze", take(), Loc.get("MAZE_UP")); eq("new way", turned, 1)
+  hedge.bMazeRaised = false; Events.poll(); eq("maze over", take(), Loc.get("MAZE_DOWN"))
+  for _, c in ipairs({ "BP_WE_DeathdayParty_C", "BP_WE_CharitableContribution_C", "BP_WE_FollowButterfliesNative_C", "BP_WE_WNAT_MazeLayout_C" }) do actors[c] = nil end
+  -- what the map counts in a region
+  local shown, later = {}, Game.later; Game.later = function(_, _, f, ...) f(...) end; Game.hook = function(_, f) shown.f = f end; Events.init()
+  local text = Game.widgetText; Game.widgetText = function(w) return w or "" end
+  local info = W("UI_BP_RegionInfo_C", { HeaderText = "Nord de la forêt" }); function info:GatherMenuReaderStrings() return { "Nord de la forêt", "Pages, 3 / 12" } end
+  local land = W("UI_BP_OverlandMapScreen_C", { RegionInfoPopup = info }); Game.first = function(c) return c == "UI_BP_OverlandMapScreen_C" and land or nil end
+  shown.f({ get = function() return info end }); eq("region", take(), "Nord de la forêt, Pages, 3 / 12"); shown.f({ get = function() return info end }); eq("region once", take(), "")
+  eq("where am I", Events.region("Nord de la forêt"), Loc.get("REGION_SEEN", "Pages, 3 / 12")); eq("region not opened", Events.region("Sud"), "")
+  Game.later, Game.widgetText = later, text
+  -- silent films
+  local reel = W("Bink", { url = "Movies/CIN_OWL.bk2", on = true }); function reel:IsPlaying() return self.on end; function reel:GetUrl() return self.url end
+  StaticFindObject = function() return reel end; local Scenes = require("scenes")
+  Scenes.film(); eq("film", take(), Loc.get("FILM_OWL")); Scenes.film(); eq("film once", take(), "")
+  reel.url = "Movies/CIN_CREDITS.bk2"; Scenes.film(); eq("film with words", take(), ""); StaticFindObject = function() return nil end
   -- quests and places
   local focus
   local quest = { MissionID = "M1", MissionTitle = "Chez Ollivander", IsComplete = false }

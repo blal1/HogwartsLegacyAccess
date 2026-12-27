@@ -234,7 +234,6 @@ S_BRIDGEDOWN	abbassato, si può passare
 S_BRIDGEUP	sollevato	
 S_WRONGTURN	orientato male	
 S_NEEDSMOTH	serve una falena	
-S_FACE	faccia {0} di {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	l'occhio ti vede	
 S_EYELOCKED	bloccato dall'occhio, allontanati nascosto	
 ROTATE	ruotare	
@@ -338,3 +337,75 @@ DROP	Vuoto, {0} metri	0 metres
 DROP_DEEP	Vuoto molto profondo	
 HELP_SPELLS	Menu incantesimi. Invio prende un incantesimo; su e giù scelgono il tasto; Invio lo colloca.	
 HELP_MAP	Mappa. Sinistra e destra: Metropolvere, missioni, luoghi. Su e giù: scegliere. Invio: viaggiare, seguire o guidare.	
+BEAST_0	scimmia dal pelo lungo	
+BEAST_1	unicorno	
+BEAST_2	bestia con due lunghe corna	
+BEAST_3	serpente a tre teste	
+BEAST_4	uccello con la cresta	
+BEAST_5	bestia pelosa a cinque zampe	
+BEAST_6	salamandra	
+BEAST_7	testa rotonda con tentacoli arricciati	
+BEAST_8	ragno	
+BEAST_9	idra dai molti colli	
+QMARK_1	un punto interrogativo	
+QMARK_2	due punti interrogativi	
+DIE_BOARD	Due triangoli sulla porta. Primo: angoli {0}, {1} e un punto interrogativo, centro {2}. Secondo: angoli {3}, {4} e due punti interrogativi, centro {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	triangolo con raggi	
+SYM_CIRCLES	due cerchi uno dentro l'altro e una linea	
+SYM_TRICIRCLE	triangolo con un piccolo cerchio barrato	
+SYM_SQUARE	quadrato sulla punta, attraversato da due linee	
+BOWL_AT	simbolo sul muro: {0}; numero mostrato: {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	inciso: 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	in alto a sinistra	place in a group seen from above, the player comes from the bottom
+AT_2	in alto	
+AT_3	in alto a destra	
+AT_4	a sinistra	
+AT_5	a destra	
+AT_6	in basso a sinistra	
+AT_7	in basso	
+AT_8	in basso a destra	
+W_SNITCH	un Boccino d'Oro in libertà	
+W_DANCE	mooncalf che danzano	
+W_CHASE	fantasmi che si rincorrono	
+W_DUEL	fantasmi in duello	
+W_PARTY	una festa di fantasmi	
+W_KITES	una battaglia di aquiloni magici	
+W_FIREWORKS	fuochi d'artificio	
+W_FIREFLIES	uno spettacolo di lucciole	
+W_TRAP	una bestia in gabbia	
+W_BAND	strumenti che suonano da soli	
+W_HELP	qualcuno che chiede aiuto	
+W_TRAIN	l'Hogwarts Express	
+W_DRAGON	un drago nel cielo	
+W_PLANTS	piante che danzano	
+W_PEEVES	Pix, che lancia oggetti	
+N_DIVESPOT	punto d'immersione	
+MAZE_UP	Le siepi si alzano: un labirinto ti circonda.	
+MAZE_DOWN	Il labirinto è scomparso.	
+TILES	Le lastre del pavimento si crepano: più resti su una, prima si rompe. Continua a muoverti.	
+FILM_SF	Filmato senza parole: a Hogwarts l'estate lascia il posto all'autunno.	
+FILM_FW	Filmato senza parole: a Hogwarts l'autunno lascia il posto all'inverno.	
+FILM_WS	Filmato senza parole: a Hogwarts l'inverno lascia il posto alla primavera.	
+FILM_OWL	Filmato senza parole: gli esami di fine anno.	
+FILM_TL	Filmato senza parole: il tempo passa.	
+FILM_HW	Filmato senza parole: appare il castello di Hogwarts.	
+FILM_HM	Filmato senza parole: scene dei tuoi primi giorni a Hogwarts.	
+REGION_SEEN	Sulla mappa, all'ultima apertura: {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Disegno di dieci bestie con il loro numero: {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Quattro disegni. In alto a sinistra: una colonna con una testa di drago avvolta verso il basso. In alto a destra: lo scheletro di una bestia cornuta su un piedistallo, con una freccia attorno alla testa. In basso a sinistra: un cortile con un globo di anelli su un piede in una vasca e, di lato, una grata cerchiata. In basso a destra: un'alta cornice ornata con una capanna tra le gambe di un gigante; accanto, una mano e una freccia a sinistra.	
+PIC_FOREST	Disegno: un castello in rovina con una torre; una freccia rossa porta a un arco ai piedi della terrazza. Sotto, un cerchio visto dall'alto, una statua alata al centro e otto posti attorno. Con la fiamma: in alto, a destra, in basso a destra, a sinistra. Vuoti: in alto a destra, in basso, in basso a sinistra, in alto a sinistra. Accanto: una fiamma e un fiocco di neve uniti da frecce.	
+PIC_SWAMP	Disegno: una costa con un'isola e una croce. Un arco di pietra con nove campane, cinque nella colonna sinistra e quattro nella destra; un pentagramma mostra che quelle a sinistra sono le cinque linee e quelle a destra i quattro spazi. Sotto, una melodia di otto note. Contando linee e spazi dalla linea più bassa, sono a 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Disegno su una pagina scura e strappata coperta di rune: simboli ad anello, ciascuno attorno a una fiamma. Quello a sinistra ha una punta in alto, sotto ce n'è uno più piccolo, quello più grande a destra ha tre punte. Una bussola indica il nord.	
+PIC_ARCH	Disegno: un pannello di pietra ad arco in tre parti, scolpito con volti sofferenti. Delle frecce salgono verso l'alto a destra, dove è cerchiato un braccio trafitto da chiodi.	
+PIC_RELIC	Disegno: una reliquia a forma di piramide, fatta di tre scheletri che ne reggono gli spigoli, su fondo nero.	
+PIC_PAGES	Due pagine manoscritte illeggibili con disegni: un libro con una figura in tunica sulla copertina, una camera rotonda sopra un castello e una colonna tortile con figure e una fiamma in cima.	
+PIC_DRILL	Disegno tecnico di una macchina su ruote con tre teste di perforazione dentate, vista di lato, di fronte, da dietro e dall'alto.	
+PIC_ROWLAND	Mappa: un sentiero rosso parte da una spirale vicino a un campo in alto a destra, scende lungo un fiume, supera una roccia a strati e una torre in rovina, fino a una croce davanti a una grata nella roccia, in basso a sinistra.	
+PIC_THIEF	Tre disegni. In alto: rovine ai due lati di un vuoto, un mulino a vento dietro, una freccia a sinistra oltre il vuoto. In basso a destra: una torre in rovina e un muro con un alberello in mezzo, sopra una piuma e una freccia verso il basso. In basso a sinistra: una piccola mappa con una croce in un cerchio di rovine.	
+PIC_HOUSE	Foglio strappato con disegni: una fitta foresta di abeti sotto una falce di luna, un villaggio in rovina, un arco in rovina coperto di segni, una bacchetta con una freccia che porta a due candele e, in basso, un ponte di pietra con un'arcata.	
+PIC_STONES	Tre disegni. In alto a sinistra: una cascata tra le scogliere con pietre da guado, una freccia rossa verso di essa. A destra: una costa con una croce rossa. In basso a sinistra: nove caselle in tre file, un disco in quella centrale. Tre caselle hanno un segno: in alto, in basso a sinistra e in basso a destra; le altre sono vuote. Frecce rotonde mostrano che le caselle si capovolgono.	
+PIC_POACHER	Mappa di un borgo vicino alla riva con una croce tra le case. Accanto: una mano con una freccia a sinistra, una capanna con una croce e frecce che da lì portano a un baule.	
+PIC_GRYFF	Pagina di astronomia con lo stemma di Grifondoro: globi uniti da frecce rosse, ciascuno con un numero. Nell'ordine delle frecce, dall'alto a destra: un globo, 2; un globo di anelli a forma di stella, 1; un globo blu con stelle, 4; un piccolo globo marrone, 1; un globo di anelli giallo, 3; un globo marrone in basso a sinistra, 1.	
+PIC_HUFF	Mappa con lo stemma di Tassorosso, navi e balene. Una bussola con fiori rossi alle punte. Nord: un fiore con pochi petali appuntiti. Est: un bocciolo tondo con motivo a rete, come un cardo. Sud: un grande fiore tondo con molti petali. Ovest: un bocciolo chiuso con foglie.	
+PIC_RAV	Schizzo con lo stemma di Corvonero: una scatola come una gabbia o lanterna su un palo, con in cima una leva a forma di uccello. Un cerchio contiene otto tacche, cinque e tre, con una freccia verso la leva. Un cerchio rosso contiene una runa.	
+PIC_SLY	Pagina con lo stemma di Serpeverde. Al centro: un quadrante la cui lancetta è un serpente arrotolato. Attorno, quattro immagini numerate. 1: pesci nell'acqua. 2: una persona sotto una sporgenza, una freccia verso l'alto. 3: un colonnato con archi a punta. 4: dischi rotondi come foglie di ninfea.	

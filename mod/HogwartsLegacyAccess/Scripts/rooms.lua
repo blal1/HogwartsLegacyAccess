@@ -3,7 +3,7 @@ local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require
 local World = require("world")
 local M = {}
 for _, n in ipairs({ "BP_PathPuzzle_C", "BP_GhostSteps_C", "BP_AncientGate_C", "BP_OL_Vault_C", "BP_DungeonInteract_C", "BP_CrokinoleMangager_C",
-  "BP_FastidioFight_C", "BP_FastidioRockSmash_C", "BP_GM_Elevator_C", "BP_SequenceTreasure_C", "BP_FireBreathSection_C" }) do World.want(n) end
+  "BP_FastidioFight_C", "BP_FastidioRockSmash_C", "BP_GM_Elevator_C", "BP_SequenceTreasure_C", "BP_FireBreathSection_C", "BP_ChessTileWhite_C" }) do World.want(n) end
 
 local function val(p) return p and p:get() end
 local function near(class, pos, range)
@@ -138,12 +138,43 @@ local function fire(pos, yaw)
   if best then Speech.sound("alert", Text.relativeAngle(pos, best, yaw), 0.7, 0.8) end
 end
 
+-- The chess room of the shop: a tile cracks while somebody stands on it. The cracking rises with the risk, as the tile shakes under the player.
+local SIDE = 110  -- centimetres from the middle of a tile to its edge
+local tiles, tilesSaid, crackAt = {}, false, 0
+local function chess(pos, yaw)
+  local now, near_, under_ = {}, false, nil
+  for _, t in ipairs(World.of("BP_ChessTileWhite_C")) do
+    local at, id = Game.position(t), Game.address(t)
+    if at and Text.distance(pos, at) < 25 then
+      near_ = true
+      local broken = Game.field(t, "Broken") == true
+      now[id] = broken
+      if broken and tiles[id] == false then Speech.sound("broken", Text.relativeAngle(pos, at, yaw)) end
+      if not broken and math.abs(at.X - pos.X) < SIDE and math.abs(at.Y - pos.Y) < SIDE and pos.Z > at.Z - 50 and pos.Z - at.Z < 250 then under_ = t end
+    end
+  end
+  tiles = now
+  if near_ and not tilesSaid and under_ then
+    tilesSaid = true
+    Speech.output(Loc.get("TILES"), true)
+  elseif not near_ then
+    tilesSaid = false
+  end
+  local risk = under_ and Game.field(under_, "Risk")
+  local clock = os.clock()
+  if type(risk) == "number" and risk > 0.05 and risk <= 1 and clock - crackAt > 0.5 - 0.25 * risk then
+    crackAt = clock
+    Speech.sound("crack", 0, 0.4 + 0.5 * risk, 0.8 + 0.6 * risk)
+  end
+end
+
 local count = 0
 -- Four times a second.
 function M.poll()
   local pos, yaw = Game.where()
-  if not pos then shown, gate, scores, falling = {}, nil, nil, {} return end
+  if not pos then shown, gate, scores, falling, tiles, tilesSaid = {}, nil, nil, {}, {}, false return end
   path(pos, yaw)
+  chess(pos, yaw)
   count = count + 1
   if count % 2 == 0 then archway(pos) under(pos) fire(pos, yaw) end
   if count % 4 == 0 and Config.puzzle_help then discs(pos) shop(pos, yaw) end
@@ -158,7 +189,7 @@ function M.init()
   Game.hook(WALL .. "EndWall", function() Speech.sound("right") Speech.notify(Loc.get("WAY_OPEN")) end)
   local SIGN = "/Game/VFX/Blueprints/VFX_BP_PuzzleDoor_Symbol.VFX_BP_PuzzleDoor_Symbol_C:"
   Game.hook(SIGN .. "Pass", function() Speech.sound("right") end)
-  Game.hook(SIGN .. "Fail", function() Speech.sound("dodge") end)
+  Game.hook(SIGN .. "Fail", function() Speech.sound("wrong") end)
 
   local GUIDEPAGE = "/Game/Gameplay/FieldGuide/Blueprints/BP_FieldGuideHotSpot.BP_FieldGuideHotSpot_C:"
   local hinted = {}
@@ -177,7 +208,7 @@ function M.init()
     Speech.sound("right")
     if type(n) == "number" and type(all) == "number" and all > 0 then Speech.notify(Loc.get("POSITION", n, all)) end
   end)
-  Game.hook(SPOT .. "RevealTimerExpired", function() Speech.sound("dodge", 0, 0.7) end)
+  Game.hook(SPOT .. "RevealTimerExpired", function() Speech.sound("wrong", 0, 0.7) end)
   Game.hook("/Game/VFX/Mechanics/Broom/Balloons/BP_BalloonGroup.BP_BalloonGroup_C:BalloonPopped", function(ctx)
     Game.later(100, "balloons", function(a)
       local n = 0

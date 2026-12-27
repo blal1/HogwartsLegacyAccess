@@ -8,23 +8,28 @@ local function later(ms, f)
 end
 local function shownText(o, name) return Speech.clean(Game.widgetText(Game.field(o, name))) end
 
--- Papers that hold a picture and no text. The player learns at least which paper it is.
-local PICTURES = { PuzzleRoom_ArithmancyNote = true, Quest_COM_03_SiggsTreasureMap = true, Quest_COM_28_ForestMap = true,
-  Quest_COM_38_SwampMap = true, Quest_EVC_01_Clue1 = true, Quest_EVL_01_03_CruciatusClue = true, Quest_EVL_02_Scroll = true,
-  Quest_FFT_TreasureMap = true, Quest_FGM_02_Pages = true, Quest_GT02_Map = true, Quest_GT02_Notes1 = true, Quest_MTH_CampMap = true,
-  Quest_MTS_TornMapPiece1 = true, Quest_MTS_TornMapPiece2 = true, Quest_MTS_TornMapPiece3 = true, Quest_NSL_BiomeDecoration = true,
-  Quest_TR_Map = true, Quest_TV_01_ThiefsTreasureMap = true, Quest_TV_02_Gryff_HouseTreasureMap = true,
-  Quest_TV_02_Huff_HouseTreasureMap = true, Quest_TV_02_Rav_HouseTreasureMap = true, Quest_TV_02_Sly_HouseTreasureMap = true,
-  Quest_TV_03_AnotherMysteriousMap = true, Quest_TV_03_MysteriousMap = true, Quest_TV_03_ThirdMysteriousMap = true,
-  Quest_TV_04_01_DeadPoachersMap = true, Quest_TV_04_PoachersTreasureMap = true, Systemic_HouseMap_Gryff = true,
-  Systemic_HouseMap_Huff = true, Systemic_HouseMap_Rav = true, Systemic_HouseMap_Sly = true }
+-- Papers that hold a picture and no text: what the picture shows. true: the picture is not in the game's files; "": blank parchment.
+-- Only what the eye sees: which wall or bowl a drawing means is for the player to find out.
+local PICTURES = { PuzzleRoom_ArithmancyNote = "PIC_BEASTS", Quest_COM_03_SiggsTreasureMap = "PIC_SIGGS", Quest_COM_28_ForestMap = "PIC_FOREST",
+  Quest_COM_38_SwampMap = "PIC_SWAMP", Quest_EVC_01_Clue1 = "PIC_RUNES", Quest_EVL_01_03_CruciatusClue = "PIC_ARCH", Quest_EVL_02_Scroll = "PIC_RELIC",
+  Quest_FFT_TreasureMap = "", Quest_FGM_02_Pages = "PIC_PAGES", Quest_GT02_Map = "PIC_DRILL", Quest_GT02_Notes1 = "PIC_DRILL", Quest_MTH_CampMap = "PIC_ROWLAND",
+  Quest_MTS_TornMapPiece1 = "PIC_ROWLAND", Quest_MTS_TornMapPiece2 = "PIC_ROWLAND", Quest_MTS_TornMapPiece3 = "PIC_ROWLAND", Quest_NSL_BiomeDecoration = true,
+  Quest_TR_Map = "PIC_ROWLAND", Quest_TV_01_ThiefsTreasureMap = "PIC_THIEF", Quest_TV_02_Gryff_HouseTreasureMap = "PIC_HOUSE",
+  Quest_TV_02_Huff_HouseTreasureMap = "PIC_HOUSE", Quest_TV_02_Rav_HouseTreasureMap = "PIC_HOUSE", Quest_TV_02_Sly_HouseTreasureMap = "PIC_HOUSE",
+  Quest_TV_03_AnotherMysteriousMap = true, Quest_TV_03_MysteriousMap = "PIC_STONES", Quest_TV_03_ThirdMysteriousMap = true,
+  Quest_TV_04_01_DeadPoachersMap = "PIC_POACHER", Quest_TV_04_PoachersTreasureMap = true, Systemic_HouseMap_Gryff = "PIC_GRYFF",
+  Systemic_HouseMap_Huff = "PIC_HUFF", Systemic_HouseMap_Rav = "PIC_RAV", Systemic_HouseMap_Sly = "PIC_SLY" }
+M.PICTURES = PICTURES
 
 function M.paper(id)
-  if not PICTURES[id] then return "" end
+  local picture = PICTURES[id]
+  if not picture then return "" end
   local function text(key) return Game.gameText(key) or Game.gameText(key:upper()) or "" end
   local about = text(id .. "_desc")
   if about == "" then about = text(id .. "_Desc") end
-  return Text.join({ text(id), about, Loc.get("PICTURE_ONLY") })
+  local beasts = {}
+  if picture == "PIC_BEASTS" then for n = 0, 9 do beasts[#beasts + 1] = n .. " " .. Loc.get("BEAST_" .. n) end end
+  return Text.join({ text(id), about, picture == true and Loc.get("PICTURE_ONLY") or picture ~= "" and Loc.get(picture, table.concat(beasts, ", ")) or "" })
 end
 
 -- The question before a character is deleted names nobody.

@@ -86,7 +86,7 @@ function M.init()
     state = val(state)
     if state == SUCCEEDED then rescue = nil Speech.sound("arrived") Speech.output(word("Menu_BeastCaptured"), true)
     elseif state == CANCELLED or state == INTERRUPTED or state == FAILING then
-      if rescue then Speech.sound("dodge", 0, 0.8) end
+      if rescue then Speech.sound("wrong", 0, 0.8) end
       rescue = nil
     end
   end)

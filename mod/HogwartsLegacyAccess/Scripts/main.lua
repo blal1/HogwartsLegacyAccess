@@ -4,9 +4,9 @@ local Menus, Hud, Guide, Keys = require("menus"), require("hud"), require("guide
 local Puzzles, Scan, Walk = require("puzzles"), require("scan"), require("walk")
 local Combat, Flight, Stealth = require("combat"), require("flight"), require("stealth")
 local World, Parts, Interact, Scenes = require("world"), require("parts"), require("interact"), require("scenes")
-local Places, Care, Rooms = require("places"), require("care"), require("rooms")
+local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.4.0"
+local VERSION = "0.5.0"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -51,6 +51,9 @@ Interact.init()
 Scenes.init()
 Care.init()
 Rooms.init()
+Events.init()
+Events.describe = Guide.describe
+Events.rerouted = function() Guide.route, Guide.routeAt = nil, nil end
 
 for _, k in ipairs(Keys) do
   RegisterKeyBind(Key[k.key], k.alt and { ModifierKey.ALT } or {}, function()
@@ -65,6 +68,7 @@ local polls = { { "health", Hud.pollHealth }, { "menus", Menus.poll }, { "fight"
 LoopInGameThreadWithDelay(500, function()
   Game.guard("tick", function()
     ticks = ticks + 1
+    if started and ticks % 2 == 0 then Game.guard("events", Events.poll) Game.guard("film", Scenes.film) end
     if ticks % 4 == 1 then
       Game.refreshHooks()
       local lang = Loc.file(Game.language())

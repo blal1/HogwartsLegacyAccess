@@ -234,7 +234,6 @@ S_BRIDGEDOWN	baissé, on peut passer
 S_BRIDGEUP	levé	
 S_WRONGTURN	mal orienté	
 S_NEEDSMOTH	il faut un papillon	
-S_FACE	face {0} sur {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	l'œil vous voit	
 S_EYELOCKED	verrouillé par l'œil, éloignez-vous en restant caché	
 ROTATE	tourner	
@@ -338,3 +337,75 @@ DROP	Vide, {0} mètres	0 metres
 DROP_DEEP	Vide très profond	
 HELP_SPELLS	Menu des sorts. Entrée sur un sort le prend ; haut et bas choisissent sa touche ; Entrée le place.	
 HELP_MAP	Carte. Gauche et droite : feux de Cheminette, quêtes, lieux. Haut et bas : choisir. Entrée : voyager, suivre ou guider.	
+BEAST_0	singe à longs poils	
+BEAST_1	licorne	
+BEAST_2	bête à deux longues cornes	
+BEAST_3	serpent à trois têtes	
+BEAST_4	oiseau à huppe	
+BEAST_5	bête poilue à cinq pattes	
+BEAST_6	salamandre	
+BEAST_7	tête ronde à tentacules enroulés	
+BEAST_8	araignée	
+BEAST_9	hydre à nombreux cous	
+QMARK_1	un point d'interrogation	
+QMARK_2	deux points d'interrogation	
+DIE_BOARD	Deux triangles sur la porte. Premier : coins {0}, {1} et un point d'interrogation, centre {2}. Second : coins {3}, {4} et deux points d'interrogation, centre {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	triangle avec des rayons	
+SYM_CIRCLES	deux cercles l'un dans l'autre et un trait	
+SYM_TRICIRCLE	triangle avec un petit cercle barré	
+SYM_SQUARE	carré sur la pointe, traversé par deux traits	
+BOWL_AT	symbole au mur : {0} ; chiffre affiché : {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	gravé : 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	en haut à gauche	place in a group seen from above, the player comes from the bottom
+AT_2	en haut	
+AT_3	en haut à droite	
+AT_4	à gauche	
+AT_5	à droite	
+AT_6	en bas à gauche	
+AT_7	en bas	
+AT_8	en bas à droite	
+W_SNITCH	un Vif d'or en liberté	
+W_DANCE	des veaux de lune qui dansent	
+W_CHASE	des fantômes qui se poursuivent	
+W_DUEL	des fantômes en duel	
+W_PARTY	une fête de fantômes	
+W_KITES	un combat de cerfs-volants magiques	
+W_FIREWORKS	un feu d'artifice	
+W_FIREFLIES	un ballet de lucioles	
+W_TRAP	une bête en cage	
+W_BAND	des instruments qui jouent tout seuls	
+W_HELP	quelqu'un qui demande de l'aide	
+W_TRAIN	le Poudlard Express	
+W_DRAGON	un dragon dans le ciel	
+W_PLANTS	des plantes qui dansent	
+W_PEEVES	Peeves, qui lance des objets	
+N_DIVESPOT	endroit où plonger	
+MAZE_UP	Les haies s'élèvent : un labyrinthe vous entoure.	
+MAZE_DOWN	Le labyrinthe a disparu.	
+TILES	Les dalles du sol se fissurent : plus vous restez sur l'une d'elles, plus vite elle casse. Continuez d'avancer.	
+FILM_SF	Film sans paroles : l'été fait place à l'automne à Poudlard.	
+FILM_FW	Film sans paroles : l'automne fait place à l'hiver à Poudlard.	
+FILM_WS	Film sans paroles : l'hiver fait place au printemps à Poudlard.	
+FILM_OWL	Film sans paroles : les examens de fin d'année.	
+FILM_TL	Film sans paroles : le temps passe.	
+FILM_HW	Film sans paroles : le château de Poudlard apparaît.	
+FILM_HM	Film sans paroles : scènes de vos premiers jours à Poudlard.	
+REGION_SEEN	Sur la carte, à la dernière ouverture : {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Dessin de dix bêtes avec leur numéro : {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Quatre dessins. En haut à gauche : une colonne où s'enroule une tête de dragon tournée vers le bas. En haut à droite : le squelette d'une bête à cornes sur un socle, une flèche autour de la tête. En bas à gauche : une cour avec un globe d'anneaux sur un pied dans un bassin, et sur le côté une grille à barreaux entourée. En bas à droite : un grand cadre orné montrant une cabane entre les jambes d'un géant ; à côté, une main et une flèche vers la gauche.	
+PIC_FOREST	Dessin : un château en ruine avec une tour ; une flèche rouge mène à une arche au pied de la terrasse. Dessous, un cercle vu d'en haut, une statue ailée au centre et huit emplacements autour. Avec une flamme : en haut, à droite, en bas à droite, à gauche. Vides : en haut à droite, en bas, en bas à gauche, en haut à gauche. À côté : une flamme et un flocon de neige reliés par des flèches.	
+PIC_SWAMP	Dessin : une côte avec une île et une croix. Une arche de pierre avec neuf cloches, cinq dans la colonne de gauche, quatre à droite ; une portée montre que les cloches de gauche sont les cinq lignes et celles de droite les quatre interlignes. Dessous, un air de huit notes. En comptant lignes et interlignes depuis la ligne du bas, elles sont en 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Dessin sur une page sombre et déchirée couverte de runes : des symboles en anneau, chacun autour d'une flamme. Celui de gauche a une pointe en haut, un plus petit est dessous, le plus grand à droite a trois pointes. Une boussole indique le nord.	
+PIC_ARCH	Dessin : un panneau de pierre en arc, en trois parties, sculpté de visages qui souffrent. Des flèches montent vers le haut à droite, où un bras percé de clous est entouré.	
+PIC_RELIC	Dessin : une relique en forme de pyramide, faite de trois squelettes qui en tiennent les arêtes, sur fond noir.	
+PIC_PAGES	Deux pages manuscrites illisibles, avec des dessins : un livre dont la couverture montre une silhouette en robe, une salle ronde au-dessus d'un château, et une colonne torsadée ornée de personnages, surmontée d'une flamme.	
+PIC_DRILL	Dessin technique d'une machine sur roues à trois têtes de forage dentées, vue de côté, de face, de derrière et du dessus.	
+PIC_ROWLAND	Carte : un chemin rouge part d'une spirale près d'un camp en haut à droite, descend le long d'une rivière, passe un rocher en strates, puis une tour en ruine, jusqu'à une croix devant une grille dans la roche, en bas à gauche.	
+PIC_THIEF	Trois dessins. En haut : des ruines des deux côtés d'un vide, un moulin à vent derrière, une flèche vers la gauche par-dessus le vide. En bas à droite : une tour en ruine et un mur avec un petit arbre entre les deux, une plume au-dessus et une flèche vers le bas. En bas à gauche : une petite carte avec une croix dans un cercle de ruines.	
+PIC_HOUSE	Feuille déchirée avec des dessins : une épaisse forêt de sapins sous un croissant de lune, un village en ruine, une arche en ruine couverte de signes, une baguette avec une flèche menant à deux bougies, et en bas un pont de pierre à une arche.	
+PIC_STONES	Trois dessins. En haut à gauche : une cascade entre des falaises avec des pierres de gué, une flèche rouge vers elle. À droite : une côte avec une croix rouge. En bas à gauche : neuf cases en trois rangées, un disque dans celle du milieu. Trois cases portent une marque : en haut, en bas à gauche et en bas à droite ; les autres sont vides. Des flèches rondes montrent que les cases se retournent.	
+PIC_POACHER	Carte d'un hameau près d'un rivage, avec une croix au milieu des maisons. À côté : une main avec une flèche vers la gauche, une cabane marquée d'une croix, et des flèches qui mènent de là à un coffre.	
+PIC_GRYFF	Page d'astronomie aux armes de Gryffondor : des globes reliés par des flèches rouges, chacun avec un chiffre. Dans l'ordre des flèches, depuis le haut à droite : un globe, 2 ; un globe d'anneaux en forme d'étoile, 1 ; un globe bleu étoilé, 4 ; un petit globe brun, 1 ; un globe d'anneaux jaune, 3 ; un globe brun en bas à gauche, 1.	
+PIC_HUFF	Carte aux armes de Poufsouffle, avec des navires et des baleines. Une boussole avec des fleurs rouges à ses pointes. Nord : une fleur à quelques pétales pointus. Est : un bouton rond quadrillé, comme un chardon. Sud : une grande fleur ronde à nombreux pétales. Ouest : un bouton fermé avec des feuilles.	
+PIC_RAV	Croquis aux armes de Serdaigle : une boîte comme une cage ou une lanterne sur un poteau, avec au-dessus un levier en forme d'oiseau. Un cercle contient huit bâtons de comptage, cinq puis trois, avec une flèche vers le levier. Un cercle rouge contient une rune.	
+PIC_SLY	Page aux armes de Serpentard. Au centre : un cadran dont l'aiguille est un serpent enroulé. Autour, quatre images numérotées. 1 : des poissons dans l'eau. 2 : une personne sous un rebord, une flèche vers le haut. 3 : une colonnade à arcs pointus. 4 : des disques ronds comme des feuilles de nénuphar.	

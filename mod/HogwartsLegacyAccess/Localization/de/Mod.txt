@@ -234,7 +234,6 @@ S_BRIDGEDOWN	unten, begehbar
 S_BRIDGEUP	hochgezogen	
 S_WRONGTURN	falsch gedreht	
 S_NEEDSMOTH	braucht eine Motte	
-S_FACE	Seite {0} von {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	das Auge sieht dich	
 S_EYELOCKED	vom Auge verriegelt, geh getarnt weg	
 ROTATE	drehen	
@@ -338,3 +337,75 @@ DROP	Abgrund, {0} Meter	0 metres
 DROP_DEEP	Sehr tiefer Abgrund	
 HELP_SPELLS	Zaubermenü. Enter nimmt einen Zauber; Hoch und Runter wählen die Taste; Enter legt ihn ab.	
 HELP_MAP	Karte. Links und rechts: Flohflammen, Aufgaben, Orte. Hoch und runter: wählen. Enter: reisen, verfolgen oder führen.	
+BEAST_0	langhaariger Affe	
+BEAST_1	Einhorn	
+BEAST_2	Tier mit zwei langen Hörnern	
+BEAST_3	dreiköpfige Schlange	
+BEAST_4	Vogel mit Haube	
+BEAST_5	haariges Tier mit fünf Beinen	
+BEAST_6	Salamander	
+BEAST_7	runder Kopf mit gewundenen Fangarmen	
+BEAST_8	Spinne	
+BEAST_9	Hydra mit vielen Hälsen	
+QMARK_1	ein Fragezeichen	
+QMARK_2	zwei Fragezeichen	
+DIE_BOARD	Zwei Dreiecke auf der Tür. Erstes: Ecken {0}, {1} und ein Fragezeichen, Mitte {2}. Zweites: Ecken {3}, {4} und zwei Fragezeichen, Mitte {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	Dreieck mit Strahlen	
+SYM_CIRCLES	zwei Kreise ineinander und eine Linie	
+SYM_TRICIRCLE	Dreieck mit kleinem durchgestrichenem Kreis	
+SYM_SQUARE	Quadrat auf der Spitze, von zwei Linien gekreuzt	
+BOWL_AT	Zeichen an der Wand: {0}; gezeigte Zahl: {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	eingraviert: 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	oben links	place in a group seen from above, the player comes from the bottom
+AT_2	oben	
+AT_3	oben rechts	
+AT_4	links	
+AT_5	rechts	
+AT_6	unten links	
+AT_7	unten	
+AT_8	unten rechts	
+W_SNITCH	ein entflogener Goldener Schnatz	
+W_DANCE	tanzende Mondkälber	
+W_CHASE	Geister, die einander jagen	
+W_DUEL	Geister im Duell	
+W_PARTY	ein Geisterfest	
+W_KITES	ein Kampf magischer Drachen aus Papier	
+W_FIREWORKS	Feuerwerk	
+W_FIREFLIES	ein Tanz der Glühwürmchen	
+W_TRAP	ein Tier in einem Käfig	
+W_BAND	Instrumente, die von selbst spielen	
+W_HELP	jemand, der um Hilfe bittet	
+W_TRAIN	der Hogwarts-Express	
+W_DRAGON	ein Drache am Himmel	
+W_PLANTS	tanzende Pflanzen	
+W_PEEVES	Peeves, der Sachen wirft	
+N_DIVESPOT	Tauchstelle	
+MAZE_UP	Die Hecken wachsen: Um dich ist ein Irrgarten.	
+MAZE_DOWN	Der Irrgarten ist verschwunden.	
+TILES	Die Bodenplatten brechen: Je länger du auf einer stehst, desto eher gibt sie nach. Bleib in Bewegung.	
+FILM_SF	Film ohne Worte: In Hogwarts wird aus Sommer Herbst.	
+FILM_FW	Film ohne Worte: In Hogwarts wird aus Herbst Winter.	
+FILM_WS	Film ohne Worte: In Hogwarts wird aus Winter Frühling.	
+FILM_OWL	Film ohne Worte: die Prüfungen am Ende des Schuljahres.	
+FILM_TL	Film ohne Worte: Die Zeit vergeht.	
+FILM_HW	Film ohne Worte: Schloss Hogwarts kommt in Sicht.	
+FILM_HM	Film ohne Worte: Szenen deiner ersten Tage in Hogwarts.	
+REGION_SEEN	Auf der Karte beim letzten Öffnen: {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Zeichnung von zehn Tieren mit ihren Zahlen: {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Vier Zeichnungen. Oben links: eine Säule, um die sich ein Drachenkopf nach unten windet. Oben rechts: das Skelett eines gehörnten Tieres auf einem Sockel, ein Pfeil um den Kopf. Unten links: ein Hof mit einer Kugel aus Ringen auf einem Ständer in einem Becken, daneben ein eingekreistes Gitter. Unten rechts: ein hoher verzierter Rahmen mit einer Hütte zwischen den Beinen eines Riesen; daneben eine Hand und ein Pfeil nach links.	
+PIC_FOREST	Zeichnung: eine Burgruine mit Turm; ein roter Pfeil führt zu einem Bogen am Fuß der Terrasse. Darunter ein Kreis von oben, in der Mitte eine geflügelte Statue, ringsum acht Plätze. Mit Flamme: oben, rechts, unten rechts, links. Leer: oben rechts, unten, unten links, oben links. Daneben: eine Flamme und eine Schneeflocke, mit Pfeilen verbunden.	
+PIC_SWAMP	Zeichnung: eine Küste mit Insel und Kreuz. Ein Steinbogen mit neun Glocken, fünf in der linken Reihe, vier in der rechten; ein Notensystem zeigt, dass die linken Glocken die fünf Linien und die rechten die vier Zwischenräume sind. Darunter eine Melodie aus acht Noten. Von der untersten Linie an gezählt, Linien und Zwischenräume zusammen, stehen sie auf 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Zeichnung auf einer zerrissenen dunklen Seite voller Runen: Ringzeichen, jedes um eine Flamme. Das linke hat oben eine Spitze, darunter ist ein kleineres, das größere rechts hat drei Spitzen. Ein Kompass zeigt nach Norden.	
+PIC_ARCH	Zeichnung: eine dreiteilige Steintafel mit Bogen, voller leidender Gesichter. Pfeile zeigen nach oben rechts, wo ein von Nägeln durchbohrter Arm eingekreist ist.	
+PIC_RELIC	Zeichnung: ein Relikt in Form einer Pyramide aus drei Skeletten, die ihre Kanten halten, auf schwarzem Grund.	
+PIC_PAGES	Zwei unleserliche handgeschriebene Seiten mit Zeichnungen: ein Buch mit einer Gestalt im Umhang auf dem Einband, eine runde Kammer über einem Schloss und eine gewundene Säule mit Figuren und einer Flamme obenauf.	
+PIC_DRILL	Technische Zeichnung einer Maschine auf Rädern mit drei gezahnten Bohrköpfen, von der Seite, von vorn, von hinten und von oben.	
+PIC_ROWLAND	Karte: Ein roter Weg beginnt an einer Spirale bei einem Lager oben rechts, führt an einem Fluss entlang hinab, an einem geschichteten Felsen und einem Turm in Ruinen vorbei bis zu einem Kreuz an einem Gitter im Fels unten links.	
+PIC_THIEF	Drei Zeichnungen. Oben: Ruinen auf beiden Seiten einer Kluft, dahinter eine Windmühle, ein Pfeil nach links über die Kluft. Unten rechts: ein verfallener Turm und eine Mauer, dazwischen ein kleiner Baum, darüber eine Feder und ein Pfeil nach unten. Unten links: eine kleine Karte mit einem Kreuz in einem Kreis aus Ruinen.	
+PIC_HOUSE	Zerrissenes Blatt mit Zeichnungen: ein dichter Tannenwald unter einer Mondsichel, ein verfallenes Dorf, ein verfallener Bogen voller Zeichen, ein Zauberstab mit einem Pfeil zu zwei Kerzen und unten eine Steinbrücke mit einem Bogen.	
+PIC_STONES	Drei Zeichnungen. Oben links: ein Wasserfall zwischen Klippen mit Trittsteinen, ein roter Pfeil dorthin. Rechts: eine Küste mit einem roten Kreuz. Unten links: neun Felder in drei Reihen, im mittleren eine Scheibe. Drei Felder tragen ein Zeichen: oben, unten links und unten rechts; die anderen sind leer. Runde Pfeile zeigen, dass sich die Felder umdrehen.	
+PIC_POACHER	Karte eines Weilers am Ufer mit einem Kreuz zwischen den Häusern. Daneben: eine Hand mit einem Pfeil nach links, eine Hütte mit einem Kreuz und Pfeile, die von dort zu einer Truhe führen.	
+PIC_GRYFF	Astronomieseite mit dem Wappen von Gryffindor: Globen, durch rote Pfeile verbunden, jeder mit einer Zahl. In der Reihenfolge der Pfeile, von oben rechts: ein Globus, 2; ein sternförmiger Globus aus Ringen, 1; ein blauer Globus mit Sternen, 4; ein kleiner brauner Globus, 1; ein gelber Globus aus Ringen, 3; ein brauner Globus unten links, 1.	
+PIC_HUFF	Karte mit dem Wappen von Hufflepuff, Schiffen und Walen. Ein Kompass mit roten Blumen an den Spitzen. Norden: eine Blume mit wenigen spitzen Blütenblättern. Osten: eine runde Knospe mit Netzmuster, wie eine Distel. Süden: eine große runde Blume mit vielen Blütenblättern. Westen: eine geschlossene Knospe mit Blättern.	
+PIC_RAV	Skizze mit dem Wappen von Ravenclaw: ein Kasten wie ein Käfig oder eine Laterne auf einem Pfosten, obenauf ein Hebel in Form eines Vogels. In einem Kreis stehen acht Zählstriche, fünf und drei, mit einem Pfeil zum Hebel. In einem roten Kreis steht eine Rune.	
+PIC_SLY	Seite mit dem Wappen von Slytherin. In der Mitte: ein Zifferblatt, dessen Zeiger eine gewundene Schlange ist. Ringsum vier nummerierte Bilder. 1: Fische im Wasser. 2: eine Person unter einem Vorsprung, ein Pfeil nach oben. 3: eine Säulenreihe mit Spitzbögen. 4: runde Scheiben wie Seerosenblätter.	

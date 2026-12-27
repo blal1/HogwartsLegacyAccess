@@ -234,7 +234,6 @@ S_BRIDGEDOWN	bajado, se puede cruzar
 S_BRIDGEUP	levantado	
 S_WRONGTURN	mal orientado	
 S_NEEDSMOTH	necesita una polilla	
-S_FACE	cara {0} de {1}	0 number of the side shown, 1 number of sides
 S_EYEAWAKE	el ojo te ve	
 S_EYELOCKED	bloqueado por el ojo, aléjate oculto	
 ROTATE	girar	
@@ -338,3 +337,75 @@ DROP	Caída, {0} metros	0 metres
 DROP_DEEP	Caída muy profunda	
 HELP_SPELLS	Menú de hechizos. Intro coge un hechizo; arriba y abajo eligen la tecla; Intro lo coloca.	
 HELP_MAP	Mapa. Izquierda y derecha: llamas flu, misiones, lugares. Arriba y abajo: elegir. Intro: viajar, seguir o guiar.	
+BEAST_0	simio de pelo largo	
+BEAST_1	unicornio	
+BEAST_2	bestia de dos cuernos largos	
+BEAST_3	serpiente de tres cabezas	
+BEAST_4	pájaro con cresta	
+BEAST_5	bestia peluda de cinco patas	
+BEAST_6	salamandra	
+BEAST_7	cabeza redonda con tentáculos enroscados	
+BEAST_8	araña	
+BEAST_9	hidra de muchos cuellos	
+QMARK_1	un signo de interrogación	
+QMARK_2	dos signos de interrogación	
+DIE_BOARD	Dos triángulos en la puerta. Primero: esquinas {0}, {1} y un signo de interrogación, centro {2}. Segundo: esquinas {3}, {4} y dos signos de interrogación, centro {5}.	0, 1 corners and 2 centre of the first triangle; 3, 4, 5 of the second
+SYM_RAYS	triángulo con rayos	
+SYM_CIRCLES	dos círculos, uno dentro de otro, y una línea	
+SYM_TRICIRCLE	triángulo con un pequeño círculo tachado	
+SYM_SQUARE	cuadrado sobre un vértice, cruzado por dos líneas	
+BOWL_AT	símbolo en la pared: {0}; número mostrado: {1}	0 symbol on the wall, 1 number the bowl shows
+COVER_AT	grabado: 1, {0}. 2, {1}. 3, {2}. 4, {3}.	symbols that stand next to the numbers 1 to 4 on the cover
+AT_1	arriba a la izquierda	place in a group seen from above, the player comes from the bottom
+AT_2	arriba	
+AT_3	arriba a la derecha	
+AT_4	izquierda	
+AT_5	derecha	
+AT_6	abajo a la izquierda	
+AT_7	abajo	
+AT_8	abajo a la derecha	
+W_SNITCH	una snitch dorada suelta	
+W_DANCE	mooncalves bailando	
+W_CHASE	fantasmas persiguiéndose	
+W_DUEL	fantasmas en duelo	
+W_PARTY	una fiesta de fantasmas	
+W_KITES	una batalla de cometas mágicas	
+W_FIREWORKS	fuegos artificiales	
+W_FIREFLIES	un espectáculo de luciérnagas	
+W_TRAP	una bestia enjaulada	
+W_BAND	instrumentos que tocan solos	
+W_HELP	alguien que pide ayuda	
+W_TRAIN	el expreso de Hogwarts	
+W_DRAGON	un dragón en el cielo	
+W_PLANTS	plantas que bailan	
+W_PEEVES	Peeves, que lanza cosas	
+N_DIVESPOT	lugar para bucear	
+MAZE_UP	Los setos se alzan: te rodea un laberinto.	
+MAZE_DOWN	El laberinto ha desaparecido.	
+TILES	Las losas del suelo se agrietan: cuanto más tiempo pises una, antes se rompe. No te detengas.	
+FILM_SF	Vídeo sin palabras: el verano da paso al otoño en Hogwarts.	
+FILM_FW	Vídeo sin palabras: el otoño da paso al invierno en Hogwarts.	
+FILM_WS	Vídeo sin palabras: el invierno da paso a la primavera en Hogwarts.	
+FILM_OWL	Vídeo sin palabras: los exámenes de fin de curso.	
+FILM_TL	Vídeo sin palabras: pasa el tiempo.	
+FILM_HW	Vídeo sin palabras: aparece el castillo de Hogwarts.	
+FILM_HM	Vídeo sin palabras: escenas de tus primeros días en Hogwarts.	
+REGION_SEEN	En el mapa, la última vez que lo abriste: {0}	0 what the map listed for this region: collections found and total
+PIC_BEASTS	Dibujo de diez bestias con su número: {0}.	0 the ten beasts with their numbers
+PIC_SIGGS	Cuatro dibujos. Arriba a la izquierda: una columna con una cabeza de dragón enroscada hacia abajo. Arriba a la derecha: el esqueleto de una bestia con cuernos sobre un pedestal, con una flecha alrededor de la cabeza. Abajo a la izquierda: un patio con un globo de anillos sobre un pie en un estanque y, al lado, una reja rodeada con un círculo. Abajo a la derecha: un marco alto y adornado con una cabaña entre las piernas de un gigante; al lado, una mano y una flecha a la izquierda.	
+PIC_FOREST	Dibujo: un castillo en ruinas con una torre; una flecha roja lleva a un arco al pie de la terraza. Debajo, un círculo visto desde arriba, una estatua alada en el centro y ocho lugares alrededor. Con llama: arriba, derecha, abajo a la derecha, izquierda. Vacíos: arriba a la derecha, abajo, abajo a la izquierda, arriba a la izquierda. Al lado: una llama y un copo de nieve unidos por flechas.	
+PIC_SWAMP	Dibujo: una costa con una isla y una cruz. Un arco de piedra con nueve campanas, cinco en la columna izquierda y cuatro en la derecha; un pentagrama muestra que las de la izquierda son las cinco líneas y las de la derecha los cuatro espacios. Debajo, una melodía de ocho notas. Contando líneas y espacios desde la línea inferior, están en 2, 5, 7, 6, 5, 9, 8, 6.	
+PIC_RUNES	Dibujo en una página oscura y rota cubierta de runas: símbolos en forma de anillo, cada uno alrededor de una llama. El de la izquierda tiene una punta arriba, debajo hay uno más pequeño y el mayor, a la derecha, tiene tres puntas. Una brújula señala el norte.	
+PIC_ARCH	Dibujo: un panel de piedra en arco, de tres partes, tallado con rostros que sufren. Unas flechas suben hacia la parte superior derecha, donde hay un brazo atravesado por clavos rodeado con un círculo.	
+PIC_RELIC	Dibujo: una reliquia con forma de pirámide, hecha de tres esqueletos que sujetan sus aristas, sobre fondo negro.	
+PIC_PAGES	Dos páginas manuscritas ilegibles con dibujos: un libro con una figura con túnica en la cubierta, una cámara redonda sobre un castillo y una columna retorcida con figuras y una llama encima.	
+PIC_DRILL	Dibujo técnico de una máquina con ruedas y tres cabezales de perforación dentados, vista de lado, de frente, por detrás y desde arriba.	
+PIC_ROWLAND	Mapa: un camino rojo sale de una espiral junto a un campamento arriba a la derecha, baja a lo largo de un río, pasa una roca en capas y una torre en ruinas, hasta una cruz ante una reja en la roca, abajo a la izquierda.	
+PIC_THIEF	Tres dibujos. Arriba: ruinas a ambos lados de un vacío, un molino detrás, una flecha a la izquierda sobre el vacío. Abajo a la derecha: una torre en ruinas y un muro con un arbolito en medio, una pluma encima y una flecha hacia abajo. Abajo a la izquierda: un mapa pequeño con una cruz en un círculo de ruinas.	
+PIC_HOUSE	Hoja rota con dibujos: un espeso bosque de abetos bajo una luna creciente, una aldea en ruinas, un arco en ruinas cubierto de signos, una varita con una flecha que lleva a dos velas y, abajo, un puente de piedra con un arco.	
+PIC_STONES	Tres dibujos. Arriba a la izquierda: una cascada entre acantilados con piedras para cruzar, una flecha roja hacia ella. A la derecha: una costa con una cruz roja. Abajo a la izquierda: nueve casillas en tres filas, un disco en la central. Tres casillas llevan una marca: arriba, abajo a la izquierda y abajo a la derecha; las demás están vacías. Flechas redondas muestran que las casillas se dan la vuelta.	
+PIC_POACHER	Mapa de una aldea junto a la orilla con una cruz entre las casas. Al lado: una mano con una flecha a la izquierda, una cabaña con una cruz y flechas que llevan de ella a un cofre.	
+PIC_GRYFF	Página de astronomía con el escudo de Gryffindor: globos unidos por flechas rojas, cada uno con un número. En el orden de las flechas, desde arriba a la derecha: un globo, 2; un globo de anillos como una estrella, 1; un globo azul con estrellas, 4; un pequeño globo marrón, 1; un globo de anillos amarillo, 3; un globo marrón abajo a la izquierda, 1.	
+PIC_HUFF	Mapa con el escudo de Hufflepuff, barcos y ballenas. Una brújula con flores rojas en sus puntas. Norte: una flor de pocos pétalos puntiagudos. Este: un capullo redondo con dibujo de red, como un cardo. Sur: una gran flor redonda de muchos pétalos. Oeste: un capullo cerrado con hojas.	
+PIC_RAV	Boceto con el escudo de Ravenclaw: una caja como una jaula o farol sobre un poste, con una palanca en forma de pájaro encima. Un círculo contiene ocho rayas de conteo, cinco y tres, con una flecha a la palanca. Un círculo rojo contiene una runa.	
+PIC_SLY	Página con el escudo de Slytherin. En el centro: una esfera cuya aguja es una serpiente enroscada. Alrededor, cuatro imágenes numeradas. 1: peces en el agua. 2: una persona bajo un saliente, una flecha hacia arriba. 3: una columnata con arcos apuntados. 4: discos redondos como hojas de nenúfar.	

@@ -1,6 +1,6 @@
 -- Where the player is, and what the map shows: Floo Flames, quests and places as lists. Up and down choose, left and right change the list.
 local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
-local Guide, Travel, Walk = require("guide"), require("travel"), require("walk")
+local Guide, Travel, Walk, Events = require("guide"), require("travel"), require("walk"), require("events")
 local M = { list = 1 }
 
 local function map() return Game.first("MapSubSystem") end
@@ -96,6 +96,7 @@ function M.whereAmI()
     local season = SEASONS[Game.call(s, "GetCurrentSeason")]
     if season then parts[#parts + 1] = Game.gameText(season) or "" end
   end
+  parts[#parts + 1] = Events.region(region)
   Speech.output(Text.join(parts), true, false)
 end
 
