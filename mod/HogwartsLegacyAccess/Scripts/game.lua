@@ -115,12 +115,47 @@ function M.controller()
   return M.first("Biped_PlayerController")
 end
 
+local BIPED = "/Script/Phoenix.Biped_Player"
+-- The player character carried by this pawn, when the pawn is a mount.
+local function riderOf(pawn)
+  local rider
+  if M.isA(pawn, "/Script/Phoenix.FlyingBroom") then
+    rider = M.field(pawn, "MountedCharacter")
+  elseif not M.isA(pawn, BIPED) then
+    local class = StaticFindObject("/Script/Phoenix.Creature_MountComponent")
+    local c = M.valid(class) and M.try(function() return pawn:GetComponentByClass(class) end)
+    rider = M.valid(c) and M.field(c, "RiderCharacter")
+  end
+  return M.valid(rider) and M.isA(rider, BIPED) and rider or nil
+end
+
 -- The player character, or nil in the front end.
 function M.player()
   local ui = M.first("UIManager")
   if not ui or M.try(function() return ui:IsInFrontendLevel() end) then return nil end
   local p = M.try(function() return ui:GetPlayerPawn() end)
-  return M.valid(p) and p or nil
+  if not M.valid(p) then return nil end
+  return riderOf(p) or p
+end
+
+-- The broom or creature under the player, or nil. The game may control the mount or the rider; both are handled.
+function M.mount()
+  local ui = M.first("UIManager")
+  if not ui or M.try(function() return ui:IsInFrontendLevel() end) then return nil end
+  local pawn = M.try(function() return ui:GetPlayerPawn() end)
+  if not M.valid(pawn) then return nil end
+  if riderOf(pawn) then return pawn end
+  if not M.isA(pawn, BIPED) or M.try(function() return pawn:GetIsOnAMountOrInTransition() end) ~= true then return nil end
+  local id = M.address(pawn)
+  for _, b in ipairs(M.all("FlyingBroom")) do
+    if M.address(M.field(b, "MountedCharacter")) == id then return b end
+  end
+  for _, h in ipairs(M.all("Creature_MountComponent")) do
+    if M.address(M.field(h, "RiderCharacter")) == id then
+      local owner = M.try(function() return h:GetOwner() end)
+      if M.valid(owner) then return owner end
+    end
+  end
 end
 
 function M.widgetText(w)

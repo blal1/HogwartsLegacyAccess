@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.2.0
+# Project Status: Hogwarts Legacy Access 0.3.0
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -16,10 +16,14 @@
 
 - Character creator (2026-12-27): 30 presets, faces, 52 hairstyles, eyebrows, marks, glasses, tab names, first/last name entry (looks.lua). Names were checked on the live widgets; navigation, tabs, name entry and sliders are NOT confirmed in game.
 
+- Flight (flight.lua): start and end, hovering or forward, height, boost, obstacle ahead, forbidden zone, race countdown, next ring by sound, missed ring, result. Broom and flying creatures.
+- Stealth (stealth.lua): Disillusionment on and off, who is suspicious and where, spotted, calm again, ticks from watchers (pitch = facing), facing of enemies in Page Up / Page Down.
+- To confirm first in game: UIManager:GetPlayerPawn while mounted (rider or mount), LineTraceSingle results (height, obstacles), CallOutComponent.CurrentAwareStateInfo values, that the race HUD events fire.
+
 ## Known gaps
 - Mods menu (UI_BP_Mod*): classes could not be loaded, not analysed.
 - Map: only fast travel; no missions, regions, or way marks. Spell learning minigame: sounds only, no path.
-- Not covered: spell cooldowns (meaning of GetCooldownPercent unknown), stealth detection, broom flight and races, wizard chess style fights, Arithmancy doors, Parseltongue, conjuration placement, photo mode, creature capture.
+- Not covered: spell cooldowns (meaning of GetCooldownPercent unknown), balloon sets and landing platforms from the air (MapSubSystem.OverlandBroomBalloonLocationList not read yet), wizard chess style fights, Arithmancy doors, Parseltongue, conjuration placement, photo mode, creature capture.
 - Translations other than French and English were not reviewed by native speakers.
 
 ## Risk outside the mod

@@ -129,3 +129,20 @@ A_JAW_R	prawa szczęka	character creator picture
 A_EYE_L	lewe oko	character creator picture
 A_EYE_R	prawe oko	character creator picture
 TYPING	Wpisz tekst i naciśnij Enter.	
+FLIGHT_ON	W powietrzu. F9: pomoc.	
+FLIGHT_OFF	Na ziemi.	
+HEIGHT	{0} metrów nad ziemią	metres above the ground
+SPEED	{0} kilometrów na godzinę	speed
+RING	Pierścień {0} z {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	Pierścień pominięty.	
+HELP_FLIGHT	Lot. F5: wysokość, prędkość i przyspieszenie. F7: prowadzenie dźwiękiem. F8: obrót w stronę celu. W wyścigu następny pierścień słychać z jego kierunku: wysoko, gdy jest wyżej, nisko, gdy jest niżej, dwa razy szybciej, gdy jest na wprost. Dźwięk kamienia oznacza przeszkodę z przodu.	
+SPELL_ON	{0}: aktywne	0 spell name
+SPELL_OFF	{0}: koniec	0 spell name
+FACING_YOU	zwrócony do ciebie	
+FACING_SIDE	bokiem	
+FACING_AWAY	tyłem	
+WATCH_AWARE	Ktoś nabiera podejrzeń	
+WATCH_ALERT	Ktoś cię szuka	
+WATCH_SPOTTED	Zauważono cię	
+WATCH_CALM	Nikt już nic nie podejrzewa.	
+WATCHERS	Osoby, które mogą cię zauważyć: {0}	0 number

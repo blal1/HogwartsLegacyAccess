@@ -28,10 +28,11 @@ function M.health()
   return h, max
 end
 
-function M.readStatus()
+-- extra: more texts, for example height or stealth.
+function M.readStatus(...)
   local h, max = M.health()
   if not h then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
-  Speech.output(Text.join({ Loc.get("HEALTH", math.floor(h + 0.5), math.floor(max + 0.5)), Combat.status() }), true, false)
+  Speech.output(Text.join({ Loc.get("HEALTH", math.floor(h + 0.5), math.floor(max + 0.5)), Text.join({ ... }), Combat.status() }), true, false)
 end
 
 local lastBand = 0

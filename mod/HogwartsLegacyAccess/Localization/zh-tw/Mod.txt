@@ -129,3 +129,20 @@ A_JAW_R	右下顎	character creator picture
 A_EYE_L	左眼	character creator picture
 A_EYE_R	右眼	character creator picture
 TYPING	輸入文字，然後按 Enter。	
+FLIGHT_ON	飛行中。F9 查看說明。	
+FLIGHT_OFF	已著地。	
+HEIGHT	離地 {0} 公尺	metres above the ground
+SPEED	時速 {0} 公里	speed
+RING	圓環 {0}/{1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	錯過圓環。	
+HELP_FLIGHT	飛行。F5：高度、速度和加速能量。F7：聲音引導。F8：轉向目標。比賽中，下一個圓環從它的方向發聲：比你高時音調高，比你低時音調低，在正前方時速度加倍。石頭聲表示前方有障礙。	
+SPELL_ON	{0}：生效中	0 spell name
+SPELL_OFF	{0}：已結束	0 spell name
+FACING_YOU	面向你	
+FACING_SIDE	側面	
+FACING_AWAY	背對你	
+WATCH_AWARE	有人起疑	
+WATCH_ALERT	有人在找你	
+WATCH_SPOTTED	你被發現了	
+WATCH_CALM	沒有人再起疑。	
+WATCHERS	可能注意到你的人：{0}	0 number

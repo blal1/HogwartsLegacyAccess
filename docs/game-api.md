@@ -49,3 +49,14 @@
 - UI_BP_GenderTextButton_C: IsActive = chosen (voice, dormitory, difficulty).
 - UI_BP_InputButton_C: InputText is an EditableTextBox, null on widget templates; IsPassword.
 - Icons can be seen by drawing them: CreateRenderTarget2D, BeginDrawCanvasToRenderTarget, K2_DrawTexture, ExportRenderTarget (linear colours, no blue channel in the export).
+
+## Flight
+- Broom: FlyingBroom (a Pawn). MountedCharacter = rider. IsInHoverMode, IsInBoost, IsInTurbo, GetBoostMeterAmount / GetMaxBoostMeter.
+- Creature: Creature_MountComponent on the creature: IsFlying, GetFlyingDistanceAboveGround(out), RiderCharacter. Player: Biped_Player:GetIsOnAMountOrInTransition.
+- Race: RaceManager:Get():GetActiveRace() -> Race.SpawnedGates (RaceGate:IsGateActive), GetTimeElapsed. Events on UI_BP_BroomRaceHUD_C: OnHitGate, OnMissedGatePenalty, OnRaceCountdownUpdate, OnRaceFinished.
+- Forbidden zone: UI_BP_PhoenixHUDWidget_C:ShowNoFlyHUD(ErrorMessageKey).
+- Height and obstacles: KismetSystemLibrary:LineTraceSingle, channel 0.
+
+## Stealth
+- CallOutComponent.CurrentAwareStateInfo { AwareState, AlertPercent }. ENPC_TargetAwareState: 0 none, 1 unaware, 2 aware, 3 alert, 4 attack. NPC_Character:GetShowPerceptionIndicator = the game shows the eye.
+- Player: ObjectStateInfo:IsDisillusioned. Biped_Player.InStealthMode exists, meaning not checked.

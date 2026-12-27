@@ -1,12 +1,12 @@
 -- Walking against something: a stone sound from the side of the obstacle.
-local Text, Speech, Game = require("text"), require("speech"), require("game")
+local Text, Speech, Game, Flight = require("text"), require("speech"), require("game"), require("flight")
 local M = {}
 local SLOW = 40  -- cm/s
 local blocked = 0
 
 function M.tick()
   local pos, yaw = Game.where()
-  if not pos then return end
+  if not pos or Flight.on then return end
   local p = Game.player()
   local push = Game.vec(Game.try(function() return p:GetLastMovementInputVector() end))
   local speed = Game.vec(Game.try(function() return p:GetVelocity() end))

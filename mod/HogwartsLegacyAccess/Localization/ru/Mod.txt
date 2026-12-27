@@ -129,3 +129,20 @@ A_JAW_R	правая челюсть	character creator picture
 A_EYE_L	левый глаз	character creator picture
 A_EYE_R	правый глаз	character creator picture
 TYPING	Введите текст и нажмите Enter.	
+FLIGHT_ON	В воздухе. F9: справка.	
+FLIGHT_OFF	На земле.	
+HEIGHT	{0} метров над землёй	metres above the ground
+SPEED	{0} километров в час	speed
+RING	Кольцо {0} из {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	Кольцо пропущено.	
+HELP_FLIGHT	Полёт. F5: высота, скорость и запас ускорения. F7: звуковой проводник. F8: повернуться к цели. В гонке следующее кольцо звучит со своей стороны: высоко, если оно выше вас, низко, если ниже, вдвое чаще, если оно прямо впереди. Звук камня означает препятствие впереди.	
+SPELL_ON	{0}: действует	0 spell name
+SPELL_OFF	{0}: закончилось	0 spell name
+FACING_YOU	лицом к вам	
+FACING_SIDE	боком	
+FACING_AWAY	спиной	
+WATCH_AWARE	Кто-то насторожился	
+WATCH_ALERT	Кто-то вас ищет	
+WATCH_SPOTTED	Вас заметили	
+WATCH_CALM	Больше никто не насторожен.	
+WATCHERS	Могут вас заметить: {0}	0 number

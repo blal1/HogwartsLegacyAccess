@@ -129,3 +129,20 @@ A_JAW_R	mascella destra	character creator picture
 A_EYE_L	occhio sinistro	character creator picture
 A_EYE_R	occhio destro	character creator picture
 TYPING	Scrivi il testo, poi premi Invio.	
+FLIGHT_ON	In volo. F9 per l'aiuto.	
+FLIGHT_OFF	A terra.	
+HEIGHT	{0} metri dal suolo	metres above the ground
+SPEED	{0} chilometri all'ora	speed
+RING	Anello {0} di {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	Anello mancato.	
+HELP_FLIGHT	Volo. F5: altezza, velocità e spinta. F7: guida sonora. F8: girarsi verso l'obiettivo. In gara, il prossimo anello suona dalla sua direzione: acuto se è più in alto, grave se è più in basso, due volte più veloce se è dritto davanti. Un suono di pietra indica un ostacolo davanti.	
+SPELL_ON	{0}: attivo	0 spell name
+SPELL_OFF	{0}: terminato	0 spell name
+FACING_YOU	rivolto verso di te	
+FACING_SIDE	di profilo	
+FACING_AWAY	di spalle	
+WATCH_AWARE	Qualcuno è sospettoso	
+WATCH_ALERT	Qualcuno ti sta cercando	
+WATCH_SPOTTED	Ti hanno scoperto	
+WATCH_CALM	Nessuno è più sospettoso.	
+WATCHERS	Persone che possono notarti: {0}	0 number

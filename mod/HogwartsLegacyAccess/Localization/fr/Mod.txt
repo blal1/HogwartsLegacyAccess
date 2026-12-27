@@ -129,3 +129,20 @@ A_JAW_R	mâchoire droite	character creator picture
 A_EYE_L	œil gauche	character creator picture
 A_EYE_R	œil droit	character creator picture
 TYPING	Tapez le texte, puis appuyez sur Entrée.	
+FLIGHT_ON	En vol. F9 pour l'aide.	
+FLIGHT_OFF	Au sol.	
+HEIGHT	{0} mètres au-dessus du sol	metres above the ground
+SPEED	{0} kilomètres par heure	speed
+RING	Anneau {0} sur {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	Anneau manqué.	
+HELP_FLIGHT	Vol. F5 : hauteur, vitesse et réserve d'accélération. F7 : guidage sonore. F8 : se tourner vers la cible. En course, l'anneau suivant s'entend dans sa direction : aigu s'il est plus haut que vous, grave s'il est plus bas, deux fois plus rapide quand il est droit devant. Un son de pierre signale un obstacle devant.	
+SPELL_ON	{0} : actif	0 spell name
+SPELL_OFF	{0} : terminé	0 spell name
+FACING_YOU	tourné vers vous	
+FACING_SIDE	de profil	
+FACING_AWAY	de dos	
+WATCH_AWARE	Quelqu'un se méfie	
+WATCH_ALERT	Quelqu'un vous cherche	
+WATCH_SPOTTED	Vous êtes repéré	
+WATCH_CALM	Plus personne ne se méfie.	
+WATCHERS	Personnes pouvant vous remarquer : {0}	0 number

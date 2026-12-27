@@ -2,9 +2,9 @@
 local Config, Loc, Speech, Game = require("config"), require("loc"), require("speech"), require("game")
 local Menus, Hud, Guide, Keys = require("menus"), require("hud"), require("guide"), require("keys")
 local Puzzles, Scan, Walk = require("puzzles"), require("scan"), require("walk")
-local Combat = require("combat")
+local Combat, Flight, Stealth = require("combat"), require("flight"), require("stealth")
 
-local VERSION = "0.2.0"
+local VERSION = "0.3.0"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -14,7 +14,7 @@ local actions = {
   left = function() Menus.adjust(-1) end,
   right = function() Menus.adjust(1) end,
   click = function() Menus.click() end,
-  status = Hud.readStatus,
+  status = function() Hud.readStatus(Flight.status(), Stealth.status()) end,
   objective = Guide.readObjective,
   guide = Guide.toggle,
   face = Guide.face,
@@ -27,7 +27,7 @@ local actions = {
     if Menus.isOpen() then
       Menus.readScreen()
       Speech.output(Loc.get("HELP_MENU"), false, false)
-    else
+    elseif not Flight.help() then
       local puzzle = Puzzles.help()
       Speech.output(Loc.get("HELP_GAME"), not puzzle, false)
     end
@@ -41,6 +41,7 @@ Menus.init()
 Hud.init()
 Puzzles.init()
 Combat.init()
+Flight.init()
 
 for _, k in ipairs(Keys) do
   RegisterKeyBind(Key[k.key], k.alt and { ModifierKey.ALT } or {}, function()
@@ -69,6 +70,7 @@ LoopInGameThreadWithDelay(500, function()
       Hud.pollHealth()
       Menus.poll()
       Combat.poll()
+      Flight.poll()
       Puzzles.poll()
     end
   end)
@@ -83,6 +85,14 @@ LoopInGameThreadWithDelay(60, function()
 end)
 
 LoopInGameThreadWithDelay(150, function() Game.guard("combat", Combat.tick) end)
+
+LoopInGameThreadWithDelay(250, function()
+  if Flight.on then Game.guard("flight", function() Flight.tick(Menus.isOpen()) end) end
+end)
+
+LoopInGameThreadWithDelay(500, function()
+  if started then Game.guard("stealth", function() Stealth.tick(Menus.isOpen()) end) end
+end)
 
 LoopInGameThreadWithDelay(350, function()
   if started and Config.wall_sound then Game.guard("walk", Walk.tick) end

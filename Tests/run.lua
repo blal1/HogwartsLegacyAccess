@@ -41,7 +41,7 @@ for _, lang in ipairs({ "fr", "de", "es", "it", "pt", "pl", "ru", "ja", "ko", "z
   for k in pairs(Loc.tables[lang]) do eq("en has " .. k, Loc.tables.en[k] ~= nil, true) end
 end
 Loc.load("mod/HogwartsLegacyAccess", "fr")
-for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks" }) do
+for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for k in src:gmatch('"([A-Z][A-Z_]*[A-Z])"') do
     if k:match("^[NP]_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
@@ -192,8 +192,102 @@ do
   os.clock = clock
 end
 
+-- Flight, race and stealth against a fake world.
+do
+  local Game, Flight, Stealth, Guide = require("game"), require("flight"), require("stealth"), require("guide")
+  local save = { StaticFindObject, FindAllOf, FindFirstOf, Game.gameText, os.clock }
+  local now = 100; os.clock = function() now = now + 1 return now end
+  Game.gameText = function(k) return ({ TUT_display_BroomFlight_title1 = "Vol stationnaire", TUT_display_BroomFlight_title4 = "Vol en avant",
+    Spell_Disillusionment = "Désillusion", TUT_display_BroomFlight_desc1 = "Avancer : Z", TUT_display_BroomFlight_desc2 = "{MountVertical}" })[k] end
+  local at, pitch, yaw = { X = 0, Y = 0, Z = 10000 }, nil, 0
+  local rider, broom = W("Biped_Player"), W("FlyingBroom", { hover = true })
+  function rider:K2_GetActorLocation() return at end
+  function rider:GetObjectStateInfo() return self.info end
+  function rider:InCombatMode() return false end
+  function rider:GetIsOnAMountOrInTransition() return broom.MountedCharacter ~= nil end
+  rider.info = W("Info"); function rider.info:IsDisillusioned() return self.on == true end
+  function broom:IsInHoverMode() return self.hover end
+  function broom:GetBoostMeterAmount() return 1 end
+  function broom:GetMaxBoostMeter() return 2 end
+  local pawn = rider
+  local ui = W("UIManager"); function ui:IsInFrontendLevel() return false end; function ui:GetPlayerPawn() return pawn end
+  ui.GamePlayerController = W("PC", { PlayerCameraManager = { GetCameraRotation = function() return { Yaw = yaw } end } })
+  function ui.GamePlayerController:SetControlRotation(r) pitch = r.Pitch yaw = r.Yaw end
+  FindFirstOf = function(c) return c == "UIManager" and ui or nil end
+  -- the ground is at height 0, a cliff stands at X = 5000
+  local lib = W("Lib"); function lib:LineTraceSingle(_, a, b, _, _, _, _, out)
+    if b.Z <= 0 then out.Distance = a.Z return true end
+    if a.X < 5000 and b.X >= 5000 then out.Distance = 5000 - a.X return true end
+    return false
+  end
+  local gates = {}
+  local track = W("Race", { SpawnedGates = { ForEach = function(_, f) for i, g in ipairs(gates) do f(i, { get = function() return g end }) end end } })
+  function track:GetTimeElapsed() return 83.4 end
+  local racing
+  local manager = W("RaceManager"); function manager:Get() return self end; function manager:GetActiveRace() return racing end
+  local types = {}
+  StaticFindObject = function(p)
+    if p:find("Default__KismetSystemLibrary") then return lib elseif p:find("Default__RaceManager") then return manager end
+    local n = p:match("%.([%w_]+)$"); types[n] = types[n] or n; return n
+  end
+  local realValid = Game.valid; Game.valid = function(o) return type(o) == "string" or realValid(o) end
+  local broomsLoaded = {}
+  FindAllOf = function(c) return c == "FlyingBroom" and broomsLoaded or nil end
+
+  eq("on foot", Game.mount(), nil); Flight.poll(); eq("walking", Flight.on, false); eq("no help on foot", Flight.help(), false)
+  broom.MountedCharacter = rider; broomsLoaded = { broom }
+  eq("mount, rider controlled", Game.mount(), broom)
+  pawn = broom
+  eq("mount, broom controlled", Game.mount(), broom); eq("player is the rider", Game.player(), rider)
+  take(); Flight.poll(); eq("take off", take(), Loc.get("FLIGHT_ON"))
+  Flight.poll(); take(); at = { X = 0, Y = 0, Z = 2000 }
+  Flight.poll(); eq("height must last", take(), ""); Flight.poll(); eq("new height", take(), "20 mètres au-dessus du sol")
+  broom.hover = false; Flight.poll(); eq("forward flight", take(), "Vol en avant")
+  eq("status", Flight.status():find("50 %%") ~= nil, true)
+  Flight.help(); eq("help skips unfilled keys", take():find("MountVertical"), nil)
+  played = {}; Flight.tick(); at = { X = 2000, Y = 0, Z = 2000 }; Flight.tick(); eq("far cliff", table.concat(played, " "), "wall")
+  played = {}; at = { X = -50000, Y = 0, Z = 2000 }; Flight.tick(); eq("teleport is no flight", #played, 0)
+  -- a ring, higher and to the right
+  local function gate(x, y, z, active) local g = W("RaceGate"); function g:K2_GetActorLocation() return { X = x, Y = y, Z = z } end; function g:IsGateActive() return active end; return g end
+  gates = { gate(1, 1, 1, false), gate(-50000, 10000, 12000, true) }; racing = track
+  take(); eq("ring said", Flight.sayRing(true), true); eq("ring text", take(), "!Anneau 2 sur 2, à 3 heures, 141 mètres, 100 mètres plus haut")
+  eq("elevation", math.floor(Flight.elevation(o, { X = 100, Y = 0, Z = 100 }) + 0.5), 45)
+  played = {}; for _ = 1, 4 do Flight.tick() end; eq("ring pulse", table.concat(played, " "), "ring ring")
+  Guide.face(); eq("camera on the ring", math.floor(pitch + 0.5) .. " " .. math.floor(yaw + 0.5), "45 90"); take()
+  at = { X = -50000, Y = 0, Z = 12000 }; Flight.tick(); Flight.tick()  -- climbed to its height
+  played = {}; for _ = 1, 4 do Flight.tick() end; eq("faster when lined up", #played >= 3, true)
+  Guide.on = true; played = {}; Guide.tick(false); eq("one beacon at a time", #played, 0); Guide.on = false
+  eq("race time", Flight.status():find("1:23") ~= nil, true)
+  racing = nil; broom.MountedCharacter = nil; broomsLoaded = {}; pawn = rider
+  Flight.poll(); eq("landed", take(), Loc.get("FLIGHT_OFF")); eq("no ring on foot", Flight.ring(), nil)
+
+  -- stealth: a guard on the right, back turned, then suspicious, then calm
+  at, yaw = { X = 0, Y = 0, Z = 0 }, 0
+  local guard, eye, look = W("Enemy_Character"), W("CallOutComponent", { CurrentAwareStateInfo = { AwareState = 1, AlertPercent = 0 } }), 90
+  function guard:K2_GetActorLocation() return { X = 0, Y = 1000, Z = 0 } end
+  function guard:K2_GetActorRotation() return { Yaw = look } end
+  function guard:IsDead() return false end; function guard:IsCompanion() return false end
+  function eye:GetOwner() return guard end
+  local pupil, eye2 = W("NPC_Character"), W("CallOutComponent", { CurrentAwareStateInfo = { AwareState = 2, AlertPercent = 50 } })
+  function pupil:K2_GetActorLocation() return { X = 100, Y = 0, Z = 0 } end; function pupil:GetShowPerceptionIndicator() return false end
+  function eye2:GetOwner() return pupil end
+  FindAllOf = function(c) return c == "CallOutComponent" and { eye, eye2 } or nil end
+  eq("pupils do not count", #Stealth.watchers(at), 1)
+  rider.info.on = true; Stealth.tick(); eq("invisible", take(), "Désillusion : actif")
+  eq("back turned", Stealth.status(), "Désillusion : actif, Personnes pouvant vous remarquer : 1, à 3 heures, 10 mètres, de dos")
+  look = -90; eq("facing", Stealth.facing(guard, guard:K2_GetActorLocation(), at), "front")
+  played = {}; Stealth.tick(); eq("sentry", table.concat(played, " "), "sentry")
+  eye.CurrentAwareStateInfo = { AwareState = 2, AlertPercent = 0.4 }; Stealth.tick(); eq("suspicious", take(), "Quelqu'un se méfie, à 3 heures, 10 mètres")
+  Stealth.tick(); eq("said once", take(), "")
+  eye.CurrentAwareStateInfo = { AwareState = 4, AlertPercent = 1 }; Stealth.tick(); eq("spotted", take(), "!Vous êtes repéré, à 3 heures, 10 mètres")
+  eye.CurrentAwareStateInfo = { AwareState = 1, AlertPercent = 0 }; Stealth.tick(); eq("calm", take(), Loc.get("WATCH_CALM"))
+  rider.info.on = false; Stealth.tick(); eq("visible", take(), "Désillusion : terminé")
+  Game.valid = realValid
+  StaticFindObject, FindAllOf, FindFirstOf, Game.gameText, os.clock = table.unpack(save)
+end
+
 -- Every sound named in the code has its file, mono 44100 Hz 16 bit.
-for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat" }) do
+for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat", "flight", "stealth" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for name in src:gmatch('Speech%.sound%("(%w+)"') do
     local w = io.open("mod/HogwartsLegacyAccess/Sounds/" .. name .. ".wav", "rb")
@@ -201,7 +295,7 @@ for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat
     eq("sound " .. name, #h == 36 and string.unpack("<I2I2I4", h, 21) == 1 and select(2, string.unpack("<I2I2I4", h, 21)) == 1 and select(3, string.unpack("<I2I2I4", h, 21)) == 44100, true)
   end
 end
-for _, k in ipairs({ "chest", "door", "enemy", "plant", "person", "item", "place", "puzzle", "tick" }) do
+for _, k in ipairs({ "chest", "door", "enemy", "plant", "person", "item", "place", "puzzle", "tick", "ring", "guide", "boost" }) do
   local w = io.open("mod/HogwartsLegacyAccess/Sounds/" .. k .. ".wav", "rb"); eq("sound " .. k, w ~= nil, true); if w then w:close() end
 end
 

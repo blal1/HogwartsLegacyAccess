@@ -129,3 +129,20 @@ A_JAW_R	오른쪽 턱	character creator picture
 A_EYE_L	왼쪽 눈	character creator picture
 A_EYE_R	오른쪽 눈	character creator picture
 TYPING	글자를 입력한 뒤 엔터를 누르세요.	
+FLIGHT_ON	비행 중. F9 도움말.	
+FLIGHT_OFF	지상입니다.	
+HEIGHT	지상 {0}미터	metres above the ground
+SPEED	시속 {0}킬로미터	speed
+RING	고리 {0}/{1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	고리를 놓쳤습니다.	
+HELP_FLIGHT	비행. F5: 높이, 속도, 부스트. F7: 소리 안내. F8: 목표 쪽으로 돌기. 경주에서는 다음 고리의 소리가 그 방향에서 들립니다. 위에 있으면 높은 소리, 아래에 있으면 낮은 소리, 정면이면 두 배로 빠르게 울립니다. 돌 소리는 앞쪽 장애물입니다.	
+SPELL_ON	{0}: 활성	0 spell name
+SPELL_OFF	{0}: 끝남	0 spell name
+FACING_YOU	당신을 향함	
+FACING_SIDE	옆모습	
+FACING_AWAY	등을 돌림	
+WATCH_AWARE	누군가 의심합니다	
+WATCH_ALERT	누군가 당신을 찾고 있습니다	
+WATCH_SPOTTED	발각되었습니다	
+WATCH_CALM	이제 아무도 의심하지 않습니다.	
+WATCHERS	당신을 알아챌 수 있는 사람: {0}	0 number

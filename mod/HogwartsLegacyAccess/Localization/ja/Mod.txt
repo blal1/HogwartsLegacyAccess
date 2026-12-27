@@ -129,3 +129,20 @@ A_JAW_R	右あご	character creator picture
 A_EYE_L	左目	character creator picture
 A_EYE_R	右目	character creator picture
 TYPING	文字を入力してエンターを押してください。	
+FLIGHT_ON	飛行中。F9でヘルプ。	
+FLIGHT_OFF	着地しました。	
+HEIGHT	地上{0}メートル	metres above the ground
+SPEED	時速{0}キロ	speed
+RING	リング{0}/{1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	リングを逃しました。	
+HELP_FLIGHT	飛行。F5：高さ、速度、ブースト。F7：音による案内。F8：目標の方を向く。レースでは次のリングの音がその方向から聞こえます。自分より上なら高い音、下なら低い音、正面なら倍の速さで鳴ります。石の音は前方の障害物です。	
+SPELL_ON	{0}：発動中	0 spell name
+SPELL_OFF	{0}：終了	0 spell name
+FACING_YOU	こちら向き	
+FACING_SIDE	横向き	
+FACING_AWAY	後ろ向き	
+WATCH_AWARE	誰かが怪しんでいます	
+WATCH_ALERT	誰かがあなたを探しています	
+WATCH_SPOTTED	見つかりました	
+WATCH_CALM	もう誰も怪しんでいません。	
+WATCHERS	あなたに気づく可能性のある人：{0}	0 number

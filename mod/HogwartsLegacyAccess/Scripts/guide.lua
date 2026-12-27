@@ -1,8 +1,8 @@
 -- Finding the way: spoken direction of the destination, and tones that follow the game's own route.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
-local Hud = require("hud")
+local Hud, Flight = require("hud"), require("flight")
 local M = { on = false, chosen = nil }  -- chosen: { name, position() } picked with Page Up / Page Down
-local STEP_AHEAD, ARRIVED = 4, 3  -- metres
+local STEP_AHEAD, ARRIVED, ARRIVED_FLYING = 4, 3, 15  -- metres
 
 local vec, where = Game.vec, Game.where
 
@@ -26,6 +26,8 @@ end
 
 -- Next point to walk to; follows the route, or points straight at the destination when there is none.
 local function nextTarget(pos)
+  local ring = Flight.ring()
+  if ring then return ring, ring, true end
   if M.chosen then
     local p = M.chosen.position()
     if p then return p, p, true end
@@ -33,22 +35,21 @@ local function nextTarget(pos)
   end
   local dest, nav = destination()
   if not dest then return nil end
+  if Flight.on then return dest, dest, false end  -- the route is made for walking
   local path = pathOf(nav)
   return path and Text.nextPoint(path, pos, STEP_AHEAD) or dest, dest, path ~= nil
 end
 
 -- "3 o'clock, 12 metres, 4 metres above"
 function M.describe(pos, yaw, to)
-  local s = Loc.get("DIRECTION", Text.clock(Text.relativeAngle(pos, to, yaw)), math.floor(Text.distance(pos, to) + 0.5))
-  local dz = (to.Z - pos.Z) / 100
-  if math.abs(dz) <= 2 then return s end
-  return Text.join({ s, Loc.get(dz > 0 and "ABOVE" or "BELOW", math.floor(math.abs(dz) + 0.5)) })
+  return Flight.describe(pos, yaw, to)
 end
 
 function M.readObjective()
   local pos, yaw = where()
   if not pos then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
   M.chosen = nil
+  if Flight.sayRing(true) then return end
   local parts = { Hud.mission, Hud.objective }
   local dest = destination()
   if dest then
@@ -66,8 +67,10 @@ function M.face()
   local target = nextTarget(pos)
   if not target then Speech.output(Loc.get("NO_DESTINATION"), true, false) return end
   local yaw = math.deg(math.atan(target.Y - pos.Y, target.X - pos.X))
-  pc:SetControlRotation({ Pitch = 0, Yaw = yaw, Roll = 0 })
+  local ring = Flight.ring()
+  pc:SetControlRotation({ Pitch = ring and Flight.elevation(pos, ring) or 0, Yaw = yaw, Roll = 0 })
   local metres = math.floor(Text.distance(pos, target) + 0.5)
+  if ring then Flight.sayRing(true) return end
   Speech.output(M.chosen and Loc.get("FACING_TO", M.chosen.name, metres) or Loc.get("FACING", metres), true, false)
 end
 
@@ -91,6 +94,19 @@ function M.tick(menuOpen)
   if not pos then return end
   local target, dest = nextTarget(pos)
   if not target then M.on = false Speech.notify(Loc.get("NO_DESTINATION")) return end
+  if Flight.on then
+    if Flight.ring() then return end  -- the ring has its own sound
+    -- From the air only the place under the player matters; the thing itself can be far below.
+    local flat = Text.distance({ X = pos.X, Y = pos.Y, Z = 0 }, { X = dest.X, Y = dest.Y, Z = 0 })
+    if flat < ARRIVED_FLYING then
+      M.on = false
+      Speech.sound("arrived")
+      Speech.notify(Text.join({ Loc.get("ARRIVED"), Flight.describe(pos, yaw, dest) }))
+      return
+    end
+    Flight.beacon("guide", pos, yaw, target, M.chosen == nil)
+    return
+  end
   if Text.distance(pos, dest) < ARRIVED then M.on = false Speech.sound("arrived") Speech.notify(Loc.get("ARRIVED")) return end
   local a = Text.relativeAngle(pos, target, yaw)
   local aside = math.abs(a)

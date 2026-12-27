@@ -129,3 +129,20 @@ A_JAW_R	الفك الأيمن	character creator picture
 A_EYE_L	العين اليسرى	character creator picture
 A_EYE_R	العين اليمنى	character creator picture
 TYPING	اكتب النص ثم اضغط Enter.	
+FLIGHT_ON	في الجو. F9 للمساعدة.	
+FLIGHT_OFF	على الأرض.	
+HEIGHT	{0} متر فوق الأرض	metres above the ground
+SPEED	{0} كيلومتر في الساعة	speed
+RING	الحلقة {0} من {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	فاتتك الحلقة.	
+HELP_FLIGHT	الطيران. F5: الارتفاع والسرعة والتسارع. F7: التوجيه الصوتي. F8: الاستدارة نحو الهدف. في السباق تسمع الحلقة التالية من جهتها: صوت حاد إذا كانت أعلى منك، وغليظ إذا كانت أسفل منك، وأسرع مرتين إذا كانت أمامك تماما. صوت الحجر يعني عائقا أمامك.	
+SPELL_ON	{0}: فعال	0 spell name
+SPELL_OFF	{0}: انتهى	0 spell name
+FACING_YOU	يواجهك	
+FACING_SIDE	من الجانب	
+FACING_AWAY	ظهره إليك	
+WATCH_AWARE	أحدهم يشك	
+WATCH_ALERT	أحدهم يبحث عنك	
+WATCH_SPOTTED	لقد انكشفت	
+WATCH_CALM	لم يعد أحد يشك.	
+WATCHERS	من يمكنهم ملاحظتك: {0}	0 number

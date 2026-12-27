@@ -315,6 +315,98 @@
      "vel": 0.7
     }
    ]
+  },
+  {
+   "out": "ring.wav",
+   "duration": 0.24,
+   "layers": [
+    {
+     "type": "synth",
+     "inst": "vibraphone",
+     "notes": "E5",
+     "dur": 0.14,
+     "vel": 0.7
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.12,
+     "params": {
+      "dur": 0.04
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "boost.wav",
+   "duration": 0.4,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "kalimba",
+     "steps": "C5:0.06 E5:0.06 G5:0.2",
+     "vel": 0.7
+    }
+   ]
+  },
+  {
+   "out": "alert.wav",
+   "duration": 0.45,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "clarinet",
+     "steps": "D4:0.12 G#4:0.25",
+     "vel": 0.8
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.12,
+     "params": {
+      "dur": 0.04
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sentry.wav",
+   "duration": 0.16,
+   "layers": [
+    {
+     "type": "synth",
+     "inst": "marimba",
+     "notes": "C5",
+     "dur": 0.08,
+     "vel": 0.7
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.1,
+     "params": {
+      "dur": 0.04
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 3000
+      }
+     ]
+    }
+   ]
   }
  ]
 }

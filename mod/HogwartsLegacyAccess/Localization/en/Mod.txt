@@ -129,3 +129,20 @@ A_JAW_R	right jaw	character creator picture
 A_EYE_L	left eye	character creator picture
 A_EYE_R	right eye	character creator picture
 TYPING	Type the text, then press Enter.	
+FLIGHT_ON	In the air. F9 for help.	
+FLIGHT_OFF	On the ground.	
+HEIGHT	{0} metres above the ground	metres above the ground
+SPEED	{0} kilometres per hour	speed
+RING	Ring {0} of {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	Ring missed.	
+HELP_FLIGHT	Flight. F5: height, speed and boost. F7: sound guide. F8: turn towards the target. In a race, the next ring sounds from its direction: high when it is above you, low when it is below, twice as fast when it is straight ahead. A stone sound means an obstacle ahead.	
+SPELL_ON	{0}: active	0 spell name
+SPELL_OFF	{0}: over	0 spell name
+FACING_YOU	facing you	
+FACING_SIDE	seen from the side	
+FACING_AWAY	back turned	
+WATCH_AWARE	Someone is suspicious	
+WATCH_ALERT	Someone is searching for you	
+WATCH_SPOTTED	You have been spotted	
+WATCH_CALM	Nobody is suspicious any more.	
+WATCHERS	People who can notice you: {0}	0 number

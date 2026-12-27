@@ -1,7 +1,7 @@
 -- What is around: Page Up / Page Down go through the things near the player, nearest first.
 -- Source: the game's own "can be targeted" component (people, enemies, chests, doors, plants...), puzzle parts, map beacons.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
-local Guide, Puzzles = require("guide"), require("puzzles")
+local Guide, Puzzles, Flight, Stealth = require("guide"), require("puzzles"), require("flight"), require("stealth")
 local M = { items = {}, index = 0 }
 local KEEP_LIST = 6      -- seconds: pressing again within this time goes on in the same list
 local lastPress = -100
@@ -33,9 +33,12 @@ local function nameOf(component, kind)
   return Text.join({ text, action and Game.gameText(action) or "" })
 end
 
+-- Farther from the air.
+function M.range() return Flight.on and Config.flight_scan_range or Config.scan_range end
+
 local function build(pos)
   local items, seen = {}, {}
-  local range, me = Config.scan_range, Game.address(Game.player())
+  local range, me = M.range(), Game.address(Game.player())
   local function add(actor, kind, name, at)
     local id = actor and Game.address(actor) or name
     if seen[id] or name == "" then return end
@@ -44,7 +47,7 @@ local function build(pos)
     local d = Text.distance(pos, where)
     if d > range then return end
     seen[id] = true
-    items[#items + 1] = { kind = kind, name = name, distance = d,
+    items[#items + 1] = { kind = kind, name = name, distance = d, actor = actor,
       position = function() return at or Game.position(actor) end }
   end
   for _, part in ipairs(Puzzles.parts()) do add(part.actor, "puzzle", part.name) end
@@ -76,7 +79,7 @@ function M.move(step)
     if step < 0 then step = 1 end
   end
   lastPress = now
-  if #M.items == 0 then Speech.output(Loc.get("NOTHING_NEAR", Config.scan_range), true, false) return end
+  if #M.items == 0 then Speech.output(Loc.get("NOTHING_NEAR", M.range()), true, false) return end
   M.index = math.max(1, math.min(#M.items, M.index + step))
   local item = M.items[M.index]
   local at = item.position()
@@ -86,8 +89,9 @@ function M.move(step)
     return M.move(step)
   end
   Guide.chosen = item
-  Speech.sound(item.kind, Text.relativeAngle(pos, at, yaw), 1 - 0.6 * math.min(1, Text.distance(pos, at) / Config.scan_range))
-  Speech.output(Text.join({ item.name, Guide.describe(pos, yaw, at), Loc.get("POSITION", M.index, #M.items) }), true, false)
+  Speech.sound(item.kind, Text.relativeAngle(pos, at, yaw), 1 - 0.6 * math.min(1, Text.distance(pos, at) / M.range()))
+  Speech.output(Text.join({ item.name, Guide.describe(pos, yaw, at),
+    item.kind == "enemy" and Stealth.facingText(item.actor, at, pos) or "", Loc.get("POSITION", M.index, #M.items) }), true, false)
 end
 
 return M

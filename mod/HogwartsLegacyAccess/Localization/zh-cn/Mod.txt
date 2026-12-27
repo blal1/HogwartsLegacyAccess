@@ -129,3 +129,20 @@ A_JAW_R	右下颌	character creator picture
 A_EYE_L	左眼	character creator picture
 A_EYE_R	右眼	character creator picture
 TYPING	输入文字，然后按回车。	
+FLIGHT_ON	飞行中。F9 查看帮助。	
+FLIGHT_OFF	已着地。	
+HEIGHT	离地 {0} 米	metres above the ground
+SPEED	时速 {0} 公里	speed
+RING	圆环 {0}/{1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	错过圆环。	
+HELP_FLIGHT	飞行。F5：高度、速度和加速能量。F7：声音引导。F8：转向目标。比赛中，下一个圆环从它的方向发声：比你高时音调高，比你低时音调低，在正前方时速度加倍。石头声表示前方有障碍。	
+SPELL_ON	{0}：生效中	0 spell name
+SPELL_OFF	{0}：已结束	0 spell name
+FACING_YOU	面向你	
+FACING_SIDE	侧面	
+FACING_AWAY	背对你	
+WATCH_AWARE	有人起疑	
+WATCH_ALERT	有人在找你	
+WATCH_SPOTTED	你被发现了	
+WATCH_CALM	没有人再起疑。	
+WATCHERS	可能注意到你的人：{0}	0 number

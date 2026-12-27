@@ -129,3 +129,20 @@ A_JAW_R	rechter Kiefer	character creator picture
 A_EYE_L	linkes Auge	character creator picture
 A_EYE_R	rechtes Auge	character creator picture
 TYPING	Text eingeben, dann Eingabe drücken.	
+FLIGHT_ON	In der Luft. F9 für Hilfe.	
+FLIGHT_OFF	Am Boden.	
+HEIGHT	{0} Meter über dem Boden	metres above the ground
+SPEED	{0} Kilometer pro Stunde	speed
+RING	Ring {0} von {1}	broom race, 0 number of the ring, 1 total
+RING_MISSED	Ring verpasst.	
+HELP_FLIGHT	Flug. F5: Höhe, Tempo und Schub. F7: Klangführung. F8: zum Ziel drehen. Im Rennen klingt der nächste Ring aus seiner Richtung: hoch, wenn er über dir ist, tief, wenn er unter dir ist, doppelt so schnell, wenn er genau vor dir liegt. Ein Steinklang bedeutet ein Hindernis voraus.	
+SPELL_ON	{0}: aktiv	0 spell name
+SPELL_OFF	{0}: beendet	0 spell name
+FACING_YOU	dir zugewandt	
+FACING_SIDE	von der Seite	
+FACING_AWAY	von hinten	
+WATCH_AWARE	Jemand ist misstrauisch	
+WATCH_ALERT	Jemand sucht dich	
+WATCH_SPOTTED	Du wurdest entdeckt	
+WATCH_CALM	Niemand ist mehr misstrauisch.	
+WATCHERS	Personen, die dich bemerken können: {0}	0 number
