@@ -146,3 +146,17 @@ WATCH_ALERT	Кто-то вас ищет
 WATCH_SPOTTED	Вас заметили	
 WATCH_CALM	Больше никто не насторожен.	
 WATCHERS	Могут вас заметить: {0}	0 number
+HOLD	удерживать	added after a key that must be held
+HOLD_ENTER	долгое нажатие	a button that needs a long press; the mod does the long press
+CONFIRM	Нажмите Enter ещё раз для подтверждения.	second Enter needed for something that cannot be undone
+AMOUNT_HELP	Влево и вправо: изменить количество. Пробел: подтвердить. Escape: отмена.	window that asks how many
+HUNGRY	голоден	need of a magical beast
+UNBRUSHED	нужно расчесать	need of a magical beast
+PICTURE_ONLY	На этой бумаге только рисунок.	a paper of the game that shows only a drawing
+REVERT_IN	Изменение будет отменено через {0} с.	0 seconds; graphics settings
+BOUGHT	Куплено.	shop
+SOLD	Продано.	shop
+MONEY	Деньги: {0}	0 amount
+CHOICES	Вариантов: {0}	0 number of answers in a conversation
+ASKED	уже спрашивали	an answer the player has chosen before
+COLLECTED	получено	entry of a collection

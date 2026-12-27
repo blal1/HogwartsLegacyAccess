@@ -231,6 +231,37 @@ int l_status(lua_State* L) {
     lua_pushlstring(L, s.data(), s.size());
     return 1;
 }
+// While blocking, the up and down arrows never reach the game's window. UE4SS reads the keyboard state, so the mod still gets them.
+std::atomic<bool> g_block{false};
+bool g_swallowed[2] = {false, false};  // window thread only
+LRESULT CALLBACK MessageHook(int code, WPARAM removed, LPARAM l) {
+    if (code == HC_ACTION) {
+        MSG* m = reinterpret_cast<MSG*>(l);
+        if ((m->message == WM_KEYDOWN || m->message == WM_KEYUP) && (m->wParam == VK_UP || m->wParam == VK_DOWN)) {
+            bool& s = g_swallowed[m->wParam == VK_DOWN];
+            // A release is hidden only if its press was, so the game never keeps a key "down".
+            const bool hide = m->message == WM_KEYDOWN ? g_block.load() : s;
+            if (removed == PM_REMOVE) s = m->message == WM_KEYDOWN && hide;
+            if (hide) m->message = WM_NULL;
+        }
+    }
+    return CallNextHookEx(nullptr, code, removed, l);
+}
+// block(on) -> true when the hook is in place
+int l_block(lua_State* L) {
+    static HHOOK hook = nullptr;
+    static DWORD hooked = 0;
+    const bool on = lua_toboolean(L, 1) != 0;
+    DWORD pid = 0, tid = GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+    if (on && pid == GetCurrentProcessId() && tid != hooked) {
+        if (hook) UnhookWindowsHookEx(hook);
+        hook = SetWindowsHookExW(WH_GETMESSAGE, MessageHook, nullptr, tid);
+        hooked = hook ? tid : 0;
+    }
+    g_block = on && hook;
+    lua_pushboolean(L, hook != nullptr);
+    return 1;
+}
 float Num(lua_State* L, int i, float def, float lo, float hi) {
     int ok = 0; double v = lua_tonumberx(L, i, &ok);
     if (!ok || !(v == v)) return def;
@@ -279,7 +310,8 @@ int l_focused(lua_State* L) {
 
 extern "C" __declspec(dllexport) int luaopen_hla_bridge(lua_State* L) {
     std::call_once(g_once, Start);
-    lua_createtable(L, 0, 6);
+    lua_createtable(L, 0, 7);
+    lua_pushcclosure(L, l_block, 0); lua_setfield(L, -2, "block");
     lua_pushcclosure(L, l_focused, 0); lua_setfield(L, -2, "focused");
     lua_pushcclosure(L, l_speak, 0); lua_setfield(L, -2, "speak");
     lua_pushcclosure(L, l_stop, 0); lua_setfield(L, -2, "stop");

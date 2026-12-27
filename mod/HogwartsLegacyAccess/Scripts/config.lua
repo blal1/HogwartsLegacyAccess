@@ -5,6 +5,7 @@ return {
   read_targets = true,         -- name of the targeted enemy
   read_prompts = true,         -- "Open, F" when something can be used
   read_legend = true,          -- keys available when a new screen opens
+  move_cursor = true,          -- Room of Requirement: put the mouse cursor on the chosen button, some game keys need it
   parry_tones = true,          -- bell: Protego possible; low double note: dodge
   combat_info = true,          -- start and end of a fight, enemies left, ancient magic ready
   attack_sounds = true,        -- growl from the direction of an enemy that attacks

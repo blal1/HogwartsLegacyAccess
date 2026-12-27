@@ -146,3 +146,17 @@ WATCH_ALERT	Someone is searching for you
 WATCH_SPOTTED	You have been spotted	
 WATCH_CALM	Nobody is suspicious any more.	
 WATCHERS	People who can notice you: {0}	0 number
+HOLD	hold	added after a key that must be held
+HOLD_ENTER	long press	a button that needs a long press; the mod does the long press
+CONFIRM	Press Enter again to confirm.	second Enter needed for something that cannot be undone
+AMOUNT_HELP	Left and right: change the amount. Space: confirm. Escape: cancel.	window that asks how many
+HUNGRY	hungry	need of a magical beast
+UNBRUSHED	needs brushing	need of a magical beast
+PICTURE_ONLY	This paper only shows a drawing.	a paper of the game that shows only a drawing
+REVERT_IN	The change is undone in {0} seconds.	0 seconds; graphics settings
+BOUGHT	Bought.	shop
+SOLD	Sold.	shop
+MONEY	Money: {0}	0 amount
+CHOICES	{0} choices	0 number of answers in a conversation
+ASKED	already asked	an answer the player has chosen before
+COLLECTED	collected	entry of a collection

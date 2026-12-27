@@ -146,3 +146,17 @@ WATCH_ALERT	有人在找你
 WATCH_SPOTTED	你被發現了	
 WATCH_CALM	沒有人再起疑。	
 WATCHERS	可能注意到你的人：{0}	0 number
+HOLD	按住	added after a key that must be held
+HOLD_ENTER	長按按鈕	a button that needs a long press; the mod does the long press
+CONFIRM	再按一次 Enter 確認。	second Enter needed for something that cannot be undone
+AMOUNT_HELP	左右方向鍵：更改數量。空白鍵：確認。Esc：取消。	window that asks how many
+HUNGRY	飢餓	need of a magical beast
+UNBRUSHED	需要梳毛	need of a magical beast
+PICTURE_ONLY	這張紙上只有一幅圖。	a paper of the game that shows only a drawing
+REVERT_IN	變更將在 {0} 秒後復原。	0 seconds; graphics settings
+BOUGHT	已購買。	shop
+SOLD	已出售。	shop
+MONEY	金錢：{0}	0 amount
+CHOICES	{0} 個選項	0 number of answers in a conversation
+ASKED	已問過	an answer the player has chosen before
+COLLECTED	已收集	entry of a collection

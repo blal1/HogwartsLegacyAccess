@@ -146,3 +146,17 @@ WATCH_ALERT	누군가 당신을 찾고 있습니다
 WATCH_SPOTTED	발각되었습니다	
 WATCH_CALM	이제 아무도 의심하지 않습니다.	
 WATCHERS	당신을 알아챌 수 있는 사람: {0}	0 number
+HOLD	길게 누르기	added after a key that must be held
+HOLD_ENTER	길게 누르는 버튼	a button that needs a long press; the mod does the long press
+CONFIRM	확인하려면 엔터를 다시 누르세요.	second Enter needed for something that cannot be undone
+AMOUNT_HELP	왼쪽과 오른쪽: 수량 변경. 스페이스: 확인. ESC: 취소.	window that asks how many
+HUNGRY	배고픔	need of a magical beast
+UNBRUSHED	빗질 필요	need of a magical beast
+PICTURE_ONLY	이 종이에는 그림만 있습니다.	a paper of the game that shows only a drawing
+REVERT_IN	{0}초 후 변경이 취소됩니다.	0 seconds; graphics settings
+BOUGHT	구매했습니다.	shop
+SOLD	판매했습니다.	shop
+MONEY	소지금: {0}	0 amount
+CHOICES	선택지 {0}개	0 number of answers in a conversation
+ASKED	이미 물어봄	an answer the player has chosen before
+COLLECTED	획득함	entry of a collection

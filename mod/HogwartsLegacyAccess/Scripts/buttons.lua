@@ -1,0 +1,165 @@
+-- What a menu button needs (click, long press, confirmation) and what it shows without words (state, kind).
+-- Class and field names: docs/research/menus.md and options_shops_mods.md.
+local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
+local M = {}
+local HOLD_MS = 1300   -- the game asks for 1 second
+local CONFIRM = 6      -- seconds in which the second Enter counts
+
+local function text(key) return Game.gameText(key) or "" end
+local function flag(o, name) return Game.field(o, name) == true end
+local function shown(o, name)
+  local w = Game.field(o, name)
+  return Game.valid(w) and Game.try(function() return w:IsVisible() end) == true
+end
+local function number(o, name)
+  local v = Game.field(o, name)
+  return type(v) == "number" and v or nil
+end
+
+-- How the button wants to be pressed: "click", "hold", or "off" (nothing would happen).
+-- ask: the action cannot be undone, so a second Enter is needed; text says what it does.
+function M.kind(item)
+  local o, path = item.owner, item.path or ""
+  local class = Game.className(o)
+  if class == "UI_BP_InventoryIconButton_C" and path:find("UI_BP_Vendor_C", 1, true) then return "hold" end
+  if class == "UI_BP_Loom_TraitButton_C" then return "hold" end
+  if class == "UI_BP_Loom_C" then return "hold" end   -- its only own button: the upgrade
+  if class == "UI_BP_FG_TalentButton_C" then
+    local s = number(o, "TalentState")
+    if s == 1 then return "hold" end
+    if s == 2 then return "hold", true, text("Menu_Talents_Reset") end
+    return "off"
+  end
+  if class == "UI_BP_SavedGameButton_C" and path:find("UI_BP_SaveMenu_C", 1, true) then
+    if Game.try(function() return o.SaveInfo.bIsUsed end) == true then return "hold", true, text("LEGEND_SAVEGAME_OVERWRITE") end
+  end
+  return "click"
+end
+
+local function later(ms, f)
+  ExecuteWithDelay(ms, function() ExecuteInGameThread(function() Game.guard("press", f) end) end)
+end
+
+-- The same events, in the same order, as a real mouse click. A click may close the page: check before each step.
+local function fire(b, event)
+  if Game.valid(b) then Game.try(function() b[event]:Broadcast() end) end
+end
+
+local asked, askedAt = nil, -100
+-- Returns the milliseconds until the action has happened, or nil when nothing was pressed.
+function M.press(item)
+  local kind, ask, what = M.kind(item)
+  if kind == "off" then Speech.output(Loc.get("DISABLED"), true, false) return nil end
+  if ask then
+    local now = os.time()
+    if asked ~= item.id or now - askedAt > CONFIRM then
+      asked, askedAt = item.id, now
+      Speech.output(Text.join({ what, Loc.get("CONFIRM") }), true, false)
+      return nil
+    end
+  end
+  asked = nil
+  local b = item.button
+  fire(b, "OnPressed")
+  if kind == "hold" then
+    later(HOLD_MS, function() fire(b, "OnReleased") end)
+    return HOLD_MS + 300
+  end
+  fire(b, "OnReleased")
+  fire(b, "OnClicked")
+  return 350
+end
+
+-- Magical beast of a button or an actor: kind, sex, needs.
+function M.beast(state, short)
+  if not Game.valid(state) then return "" end
+  local function ask(name, arg) return Game.try(function() return state[name](state, arg) end) end
+  local parts = { Speech.clean(Game.str(ask("GetTranslatedCreatureDisplayName"))) }
+  local male = ask("GetIsMale")
+  if type(male) == "boolean" then parts[#parts + 1] = text(male and "Male" or "Female") end
+  if ask("IsAlbino") == true then parts[#parts + 1] = text("Creature_Albino") end
+  if not short and ask("IsCreatureCaptured") == true then
+    if ask("IsNeedMet", 0) == false then parts[#parts + 1] = Loc.get("HUNGRY") end
+    if ask("IsNeedMet", 1) == false then parts[#parts + 1] = Loc.get("UNBRUSHED") end
+    if ask("GetIsByproductReady") == true then parts[#parts + 1] = text("Action_Harvest") end
+  end
+  return Text.join(parts)
+end
+
+-- Fields that say "this one is chosen", "nothing in here", "new". Classes use different names for the same thing.
+local CHOSEN = { "IsSelected", "IsButtonSelected", "currentlyActive", "isSelectedItem", "isCheckmarkChecked", "IsFocusMission", "isFocusShowing" }
+local ACTIVE = { UI_BP_GenderTextButton_C = "IsActive", UI_BP_PhxComboBoxItem_C = "IsActive", UI_BP_BreedPairTextButton_C = "isActive",
+                 UI_BP_WandCore_C = "Selected" }
+local EMPTY = { "IsEmpty", "isEmptyButton", "isEmptySlot" }
+
+local function talent(o, parts)
+  local s = number(o, "TalentState")
+  if s == 2 then parts[#parts + 1] = Loc.get("DONE")
+  elseif s == 0 or s == 3 then parts[#parts + 1] = Loc.get("DISABLED") end
+  local n, max = number(o, "currentUpgrade"), number(o, "maxUpgrade")
+  if n and max and max > 1 then parts[#parts + 1] = n .. "/" .. max end
+end
+
+-- A card in the mods browser. All of this is pictures on the screen.
+local function modCard(o, parts)
+  for f, key in pairs({ downloadsStats = "TotalInstalls", likesStats = "Rating", diskSpaceStates = "FileSize" }) do
+    local n = shown(o, "cardStats") and M.statText and M.statText(Game.field(o, f)) or ""
+    if n ~= "" then parts[#parts + 1] = text("MOD_Browser_TxtProjectDetails" .. key) .. " " .. n end
+  end
+  local add = function(key) parts[#parts + 1] = text(key) end
+  if flag(o, "isInstalling") then add("MOD_Browser_BtnLabelInstalling")
+  elseif flag(o, "isInstalled") then add("MOD_Browser_ModCardTxtInstalled") end
+  local s = Game.try(function() return o.InstallProgressMod.installStatus end)
+  if s == 3 or s == 6 then add("MOD_Browser_FilterNeedsUpdate") end
+  if flag(o, "isActiveMod") then add("MOD_Browser_ModFELabelActiveMods") end
+  if flag(o, "isFavorited") then add("MOD_Browser_HeaderFavMods") end
+  if flag(o, "isErrorNotification") then add("MOD_Browser_ModalTextError") end
+end
+
+local function modStage(o, parts)
+  local staged = flag(o, "IsStaged")
+  parts[#parts + 1] = text(staged and "MOD_Browser_ModFELabelActiveMods" or "MOD_Browser_SavesHeaderInactiveMods")
+  local n = number(o, "StageOrder")
+  if staged and n then parts[#parts + 1] = tostring(n + 1) end
+  if number(o, "IssueStatus") == 2 then parts[#parts + 1] = text("MOD_Browser_ModalTextError") end
+end
+
+-- What the picture shows by colour or a small mark.
+function M.state(item)
+  local o, parts = item.owner, {}
+  if not o then return "" end
+  local class = Game.className(o)
+  local chosen = ACTIVE[class] ~= nil and flag(o, ACTIVE[class])
+  for _, f in ipairs(CHOSEN) do chosen = chosen or flag(o, f) end
+  if chosen then parts[1] = Loc.get("SELECTED") end
+  if flag(o, "IsLocked") then parts[#parts + 1] = text("Action_Locked") end
+  for _, f in ipairs(EMPTY) do if flag(o, f) then parts[#parts + 1] = text("Empty") break end end
+  if shown(o, "newIndicator") or shown(o, "new") or flag(o, "newItem") then parts[#parts + 1] = Loc.get("NEW") end
+  if class == "UI_BP_FG_TalentButton_C" then talent(o, parts)
+  elseif class == "UI_BP_ContentCard_C" then modCard(o, parts)
+  elseif class == "UI_BP_Loom_TraitButton_C" and Game.field(o, "isUnlocked") == false then parts[#parts + 1] = text("Action_Locked")
+  elseif class == "UI_BP_InteractButton_C" and Game.field(o, "isOptionAvailable") == false then parts[#parts + 1] = Loc.get("DISABLED")
+  elseif class == "UI_BP_InteractButton_C" and (Game.try(function() return o.OptionColor.R end) or 1) < 0.5 then parts[#parts + 1] = Loc.get("ASKED")
+  elseif class == "UI_BP_CollectionItemButton_C" and Game.str(Game.field(o, "ItemState")) == "Obtained" then parts[#parts + 1] = Loc.get("COLLECTED") end
+  local stage = item.stage
+  if stage then modStage(stage, parts) end
+  if Game.try(function() return item.button:GetIsEnabled() end) == false then parts[#parts + 1] = Loc.get("DISABLED") end
+  if M.kind(item) == "hold" then parts[#parts + 1] = Loc.get("HOLD_ENTER") end
+  return Text.join(parts)
+end
+
+-- Collection entries the player has not found yet show "Unknown": the mod must not tell more.
+function M.secret(item)
+  return Game.className(item.owner) == "UI_BP_CollectionItemButton_C" and Game.str(Game.field(item.owner, "ItemState")) == "Unknown"
+end
+
+-- Buttons without any text whose meaning comes from an object they hold.
+function M.name(item)
+  local o = item.owner
+  if M.secret(item) then return text("Unknown") ~= "" and text("Unknown") or text("UNKNOWN") end
+  local class = Game.className(o)
+  if class == "UI_BP_CreatureToBreedButton_C" or class == "UI_BP_CreatureButton_C" then return M.beast(Game.field(o, "CreatureState")) end
+  if class == "UI_BP_Loom_C" then return text("Menu_Loom_Upgrades") end
+end
+
+return M

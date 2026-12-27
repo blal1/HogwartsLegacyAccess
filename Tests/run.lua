@@ -9,7 +9,7 @@ local real_print = print
 local said, played = {}, {}
 print = function() end
 package.preload["hla_bridge"] = function() return { speak = function(t, i) said[#said + 1] = (i and "!" or "") .. t end,
-  play = function(n) played[#played + 1] = n return true end, status = function() return "ok" end, focused = function() return true end } end
+  play = function(n) played[#played + 1] = n return true end, status = function() return "ok" end, focused = function() return true end, block = function(on) blocked = on return true end } end
 
 local Text, Loc = require("text"), require("loc")
 Loc.load("mod/HogwartsLegacyAccess", "fr")
@@ -41,7 +41,7 @@ for _, lang in ipairs({ "fr", "de", "es", "it", "pt", "pl", "ru", "ja", "ko", "z
   for k in pairs(Loc.tables[lang]) do eq("en has " .. k, Loc.tables.en[k] ~= nil, true) end
 end
 Loc.load("mod/HogwartsLegacyAccess", "fr")
-for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth" }) do
+for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for k in src:gmatch('"([A-Z][A-Z_]*[A-Z])"') do
     if k:match("^[NP]_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
@@ -73,6 +73,7 @@ local function button(label, opt)
   local u = W("UserWidget", { vis = opt.vis, WidgetTree = W("Tree", { RootWidget = b }) })
   function u:GatherMenuReaderStrings() return { label } end
   b.OnHovered = { Broadcast = function() end }; b.OnUnhovered = b.OnHovered
+  b.OnPressed, b.OnReleased = b.OnHovered, b.OnHovered
   b.OnClicked = { Broadcast = function() clicked = clicked + 1 end }
   return u
 end
@@ -173,10 +174,37 @@ do
   Travel.entries = function() return { { id = "floo x", label = "Tour d'astronomie", run = function() went = true end } } end
   open = { W("UI_BP_HogwartsMapScreen_C", { ScreenType = 0, FocusInputPriority = 1, bHasFocus = true, kinds = { "UserWidget" }, WidgetTree = W("Tree", { RootWidget = W("PanelWidget") }) }) }
   open[1].GatherMenuReaderStrings = function() return {} end
+  local mapOpen = Travel.mapOpen; Travel.mapOpen = function() return true end
   Menus.poll(); take()
   Menus.move(1); eq("floo", take(), "!Tour d'astronomie / 1 sur 1")
   Menus.click(); eq("travel", went, true); take()
-  Travel.entries, Game.gameText, open = entries, realText, {}
+  Travel.entries, Travel.mapOpen, open = entries, mapOpen, {}
+  -- vendor: press, hold, release; talent: a second Enter; what a colour shows
+  local log = {}
+  local function real(class, props)
+    local u = button(class); local b = u.WidgetTree.RootWidget
+    u.GetClass = W(class).GetClass
+    for k, v in pairs(props or {}) do u[k] = v end
+    for _, e in ipairs({ "OnPressed", "OnReleased", "OnClicked" }) do b[e] = { Broadcast = function() log[#log + 1] = e end } end
+    return u
+  end
+  local function within(class, u) open = { screen({ u }) } open[1].GetClass = W(class).GetClass Menus.poll() Menus.move(1) take() log = {} end
+  within("UI_BP_Vendor_C", real("UI_BP_InventoryIconButton_C")); Menus.click(); eq("shop hold", table.concat(log, " "), "OnPressed OnReleased"); take()
+  within("UI_BP_Inventory_C", real("UI_BP_InventoryIconButton_C")); Menus.click(); eq("plain click", table.concat(log, " "), "OnPressed OnReleased OnClicked"); take()
+  local talent = real("UI_BP_FG_TalentButton_C", { TalentState = 2 })
+  within("UI_BP_Talents_C", talent); Menus.click(); eq("asks first", #log, 0); eq("confirm", take(), "!" .. Loc.get("CONFIRM"))
+  Menus.click(); eq("then does it", table.concat(log, " "), "OnPressed OnReleased"); take()
+  talent.TalentState = 0; within("UI_BP_Talents_C", talent); Menus.click(); eq("locked talent", #log, 0); take()
+  local asked = real("UI_BP_InteractButton_C", { isOptionAvailable = true, OptionColor = { R = 0.35 } })
+  within("Dialog_C", asked); Menus.move(1); eq("already asked", take():find(Loc.get("ASKED"), 1, true) ~= nil, true)
+  local Screens = require("screens")
+  eq("no picture", Screens.paper("Quest_Letter"), ""); eq("picture", Screens.paper("Quest_TR_Map"), Loc.get("PICTURE_ONLY"))
+  open = { W("UI_BP_FG_SettingsScreen_C", { InAcceptGraphicsChangeMode = true, AcceptTimeRemaining = 14.2 }) }
+  local settings = { widget = open[1], name = "UI_BP_FG_SettingsScreen_C" }
+  Screens.countdown(settings); eq("countdown", take(), Loc.get("REVERT_IN", 15)); Screens.countdown(settings); eq("once", take(), "")
+  open[1].AcceptTimeRemaining = 4.5; Screens.countdown(settings); eq("last seconds", take(), Loc.get("REVERT_IN", 5))
+  open = {}; Menus.poll(); eq("arrows back to the game", blocked, false)
+  Game.gameText = realText
   -- attack from the right
   local Combat = require("combat")
   local find, where, player = FindAllOf, Game.where, Game.player

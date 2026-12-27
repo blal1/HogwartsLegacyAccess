@@ -146,3 +146,17 @@ WATCH_ALERT	أحدهم يبحث عنك
 WATCH_SPOTTED	لقد انكشفت	
 WATCH_CALM	لم يعد أحد يشك.	
 WATCHERS	من يمكنهم ملاحظتك: {0}	0 number
+HOLD	اضغط مطولًا	added after a key that must be held
+HOLD_ENTER	ضغط مطول	a button that needs a long press; the mod does the long press
+CONFIRM	اضغط Enter مرة أخرى للتأكيد.	second Enter needed for something that cannot be undone
+AMOUNT_HELP	اليسار واليمين: تغيير الكمية. المسافة: تأكيد. Escape: إلغاء.	window that asks how many
+HUNGRY	جائع	need of a magical beast
+UNBRUSHED	يحتاج إلى تمشيط	need of a magical beast
+PICTURE_ONLY	هذه الورقة لا تعرض سوى رسم.	a paper of the game that shows only a drawing
+REVERT_IN	سيُلغى التغيير خلال {0} ثانية.	0 seconds; graphics settings
+BOUGHT	تم الشراء.	shop
+SOLD	تم البيع.	shop
+MONEY	المال: {0}	0 amount
+CHOICES	{0} خيارات	0 number of answers in a conversation
+ASKED	سبق السؤال عنه	an answer the player has chosen before
+COLLECTED	تم جمعه	entry of a collection

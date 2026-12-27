@@ -34,4 +34,18 @@ function M.entries()
   return out
 end
 
+-- The game's map, or nil. MapSubSystem is a subsystem of the game instance: it always exists while the game runs.
+local function maps() return Game.first("MapSubSystem") end
+function M.mapOpen()
+  local m = maps()
+  return m ~= nil and Game.try(function() return m:IsMapActive() end) == true
+end
+
+function M.mapWidget()
+  local m = maps()
+  local map = m and Game.try(function() return m:GetActiveMap() end)
+  local w = Game.valid(map) and Game.try(function() return map:GetMapWidget() end)
+  return Game.valid(w) and w or nil
+end
+
 return M

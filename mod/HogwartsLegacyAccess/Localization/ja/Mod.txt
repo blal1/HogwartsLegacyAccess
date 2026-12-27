@@ -146,3 +146,17 @@ WATCH_ALERT	誰かがあなたを探しています
 WATCH_SPOTTED	見つかりました	
 WATCH_CALM	もう誰も怪しんでいません。	
 WATCHERS	あなたに気づく可能性のある人：{0}	0 number
+HOLD	長押し	added after a key that must be held
+HOLD_ENTER	長押しボタン	a button that needs a long press; the mod does the long press
+CONFIRM	もう一度エンターを押すと確定します。	second Enter needed for something that cannot be undone
+AMOUNT_HELP	左右矢印：数の変更。スペース：決定。エスケープ：キャンセル。	window that asks how many
+HUNGRY	空腹	need of a magical beast
+UNBRUSHED	ブラッシングが必要	need of a magical beast
+PICTURE_ONLY	この紙には絵しか描かれていません。	a paper of the game that shows only a drawing
+REVERT_IN	{0}秒後に変更が元に戻ります。	0 seconds; graphics settings
+BOUGHT	購入しました。	shop
+SOLD	売却しました。	shop
+MONEY	所持金：{0}	0 amount
+CHOICES	選択肢{0}つ	0 number of answers in a conversation
+ASKED	質問済み	an answer the player has chosen before
+COLLECTED	入手済み	entry of a collection

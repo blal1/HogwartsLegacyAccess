@@ -146,3 +146,17 @@ WATCH_ALERT	Qualcuno ti sta cercando
 WATCH_SPOTTED	Ti hanno scoperto	
 WATCH_CALM	Nessuno è più sospettoso.	
 WATCHERS	Persone che possono notarti: {0}	0 number
+HOLD	tenere premuto	added after a key that must be held
+HOLD_ENTER	pressione lunga	a button that needs a long press; the mod does the long press
+CONFIRM	Premi di nuovo Invio per confermare.	second Enter needed for something that cannot be undone
+AMOUNT_HELP	Sinistra e destra: cambiare la quantità. Spazio: confermare. Esc: annullare.	window that asks how many
+HUNGRY	ha fame	need of a magical beast
+UNBRUSHED	va spazzolato	need of a magical beast
+PICTURE_ONLY	Questo foglio mostra solo un disegno.	a paper of the game that shows only a drawing
+REVERT_IN	La modifica verrà annullata tra {0} secondi.	0 seconds; graphics settings
+BOUGHT	Acquistato.	shop
+SOLD	Venduto.	shop
+MONEY	Denaro: {0}	0 amount
+CHOICES	{0} scelte	0 number of answers in a conversation
+ASKED	già chiesto	an answer the player has chosen before
+COLLECTED	ottenuto	entry of a collection

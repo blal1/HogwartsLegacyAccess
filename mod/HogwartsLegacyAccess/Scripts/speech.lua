@@ -18,6 +18,8 @@ function M.focused() return bridge ~= nil and bridge.focused() end
 function M.sound(name, angle, volume, pitch)
   if bridge and M.focused() then bridge.play(name, angle or 0, (volume or 1) * Config.sound_volume, pitch or 1) end
 end
+-- Keeps the up and down arrows for the mod, so the game's menus do not move at the same time.
+function M.blockArrows(on) if bridge and bridge.block then bridge.block(on == true) end end
 function M.clean(s) return Text.clean(s, Loc.keyName) end
 
 function M.output(text, interrupt, keep)
