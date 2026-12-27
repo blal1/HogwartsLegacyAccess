@@ -3,7 +3,7 @@
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
 - The user passed the accessibility options and the licence with the keyboard, physical keys, game focused.
-- Root cause of the block on "Link accounts": UI_BP_RewardNotification_C is added to the viewport but is not a Screen. Confirmed by clicking its ClaimRewardButton from the console: 22 rewards, then the flow went on.
+- Root cause of the block on "Link accounts": UI_BP_RewardNotification_C is added to the viewport but is not a Screen. Confirmed by clicking its ClaimRewardButton from the console: 21 rewards, then the flow went on.
 
 ## Written, tested offline only (1983 checks), never seen in the game
 - Reward windows and other windows that are not screens (Menus.windows). First thing to confirm at the next start.
