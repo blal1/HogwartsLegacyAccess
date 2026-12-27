@@ -1,0 +1,39 @@
+LOADED	Hogwarts Legacy Access {0} chargé. F9 pour l'aide.	0 version
+BROKEN	Attention : {0} fonctions du mod ne correspondent pas à cette version du jeu.	0 count
+POSITION	{0} sur {1}	position in list
+DISABLED	indisponible	greyed out item
+NO_LABEL	bouton sans nom	
+NOTHING_SELECTED	Rien n'est sélectionné. Utilisez les flèches haut et bas.	
+NO_HISTORY	Aucun message pour l'instant.	
+LEGEND	Touches : {0}	0 key legend of the screen
+NOT_IN_GAME	Indisponible hors de la partie.	
+HEALTH	Santé {0} sur {1}	
+HEALTH_LOW	Santé {0} pour cent	warning
+TARGET	Cible : {0}	
+ITEM_COUNT	{0}, {1}	0 item, 1 amount
+FAST_TRAVEL	Voyage rapide débloqué : {0}	
+MAIL	Nouveau courrier par hibou.	
+DIRECTION	à {0} heures, {1} mètres	0 clock direction
+ABOVE	{0} mètres plus haut	
+BELOW	{0} mètres plus bas	
+NO_DESTINATION	Aucune destination. Choisissez une quête dans le journal.	
+FACING	Tourné vers l'itinéraire, prochain point à {0} mètres.	
+GUIDE_ON	Guidage activé, suivi de l'itinéraire.	
+GUIDE_ON_STRAIGHT	Guidage activé en ligne droite : aucun itinéraire disponible.	
+GUIDE_OFF	Guidage désactivé.	
+ARRIVED	Vous êtes arrivé.	
+HELP_MENU	Flèches haut et bas : se déplacer. Entrée : sélectionner. Gauche et droite : régler un curseur. Suppr : répéter. Page précédente et page suivante : messages précédents. F9 : lire l'écran.	
+HELP_GAME	F5 : santé. F6 : objectif, direction et distance. F7 : activer ou couper le guidage sonore. F8 : se tourner vers l'itinéraire. Suppr : répéter. Page précédente et page suivante : messages précédents.	
+KEY_Keyboard_Space	Espace	key name
+KEY_Keyboard_Esc	Échap	key name
+KEY_Keyboard_Enter	Entrée	key name
+KEY_Keyboard_LeftShift	Maj gauche	key name
+KEY_Keyboard_LeftControl	Ctrl gauche	key name
+KEY_Keyboard_LeftAlt	Alt gauche	key name
+KEY_Keyboard_Tab	Tab	key name
+KEY_Keyboard_CapsLock	Verr Maj	key name
+KEY_Keyboard_BackSpace	Retour arrière	key name
+KEY_Keyboard_Unbound	aucune touche	key name
+KEY_Mouse_LeftClick	clic gauche	key name
+KEY_Mouse_RightClick	clic droit	key name
+KEY_Mouse_MiddleClick	clic molette	key name

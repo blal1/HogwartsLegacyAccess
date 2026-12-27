@@ -1,0 +1,29 @@
+# Game API (verified on game version 2206568)
+
+## Menu text
+- `/Script/Phoenix.PhoenixUserWidget:ReadMenu(DepthLevel, InterruptType, InterruptOwnerFilter)` is called on hover and on screen opening, even when the built-in menu reader is off.
+- `GatherMenuReaderStrings(DepthLevel)` returns localized strings; key images are `<img src="cbi_Keyboard_Space"/>`. About 150 widgets implement it.
+- InterruptType: 0 all, 1 self, 2 owner, 3 none (queue).
+
+## Menu control
+- Menus follow the mouse; arrows did nothing on the first accessibility screen.
+- Broadcasting `Button.OnHovered` / `OnClicked` runs the game's own handlers, also in the background.
+- Sliders: `StepUp` / `StepDown` on the owner widget. Dialogue choices: `UI_BP_OptionPanel_C` (the game confirms with Enter).
+- `GetCachedGeometry` is unusable from Lua: the struct has no reflected fields.
+
+## Other sources
+- `UIManager`: PhoenixTranslate (unknown key gives `[frFR:KEY]`), IsInFrontendLevel, GetPlayerPawn.
+- `PathNavigationManager`: HasDestinationLocation, GetPathDestinationLocation, GetGuidePath, GetPath. NOT YET TESTED in play.
+- Hooks in hud.lua: names verified and installed; behaviour NOT YET TESTED in play.
+
+## Localization
+- `KismetInternationalizationLibrary:GetCurrentLanguage` gives `fr-FR`.
+
+## Game Key Bindings (from Input.ini, QWERTY positions)
+- Letters, digits 1 to 8, Space, Tab, Shift, Ctrl, Caps Lock: used.
+- F1 to F4: spell sets. F10: settings. Home: HUD. End: close screen. Insert and most numpad keys: debug bindings.
+- Arrows: UMGUINavigate actions (no effect seen). Enter: dialogue confirm, key rebinding, save start.
+- Page Up and Page Down: UpdateAbleDebugTarget (debug binding).
+
+## Safe Mod Keys
+- F5, F6, F7, F8, F9, Delete. Avoid F11 (Unreal full screen), F12 (Steam screenshot), Insert (NVDA).

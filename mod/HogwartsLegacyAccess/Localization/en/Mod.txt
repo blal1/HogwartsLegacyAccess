@@ -1,0 +1,39 @@
+LOADED	Hogwarts Legacy Access {0} loaded. F9 for help.	0 version
+BROKEN	Warning: {0} mod functions do not match this game version.	0 count
+POSITION	{0} of {1}	position in list
+DISABLED	disabled	greyed out item
+NO_LABEL	unlabelled button	
+NOTHING_SELECTED	Nothing selected. Use the up and down arrows.	
+NO_HISTORY	No messages yet.	
+LEGEND	Keys: {0}	0 key legend of the screen
+NOT_IN_GAME	Not available outside the game.	
+HEALTH	Health {0} of {1}	
+HEALTH_LOW	Health {0} percent	warning
+TARGET	Target: {0}	
+ITEM_COUNT	{0}, {1}	0 item, 1 amount
+FAST_TRAVEL	Fast travel unlocked: {0}	
+MAIL	New owl post.	
+DIRECTION	{0} o'clock, {1} metres	0 clock direction
+ABOVE	{0} metres above	
+BELOW	{0} metres below	
+NO_DESTINATION	No destination. Choose a quest in the quest log.	
+FACING	Facing the route, next point in {0} metres.	
+GUIDE_ON	Guide on, following the route.	
+GUIDE_ON_STRAIGHT	Guide on, straight line: no route available.	
+GUIDE_OFF	Guide off.	
+ARRIVED	You have arrived.	
+HELP_MENU	Up and down arrows: move. Enter: select. Left and right: change a slider. Delete: repeat. Page up and page down: earlier messages. F9: read the screen.	
+HELP_GAME	F5: health. F6: objective, direction and distance. F7: sound guide on or off. F8: face the route. Delete: repeat. Page up and page down: earlier messages.	
+KEY_Keyboard_Space	Space	key name
+KEY_Keyboard_Esc	Escape	key name
+KEY_Keyboard_Enter	Enter	key name
+KEY_Keyboard_LeftShift	Left Shift	key name
+KEY_Keyboard_LeftControl	Left Control	key name
+KEY_Keyboard_LeftAlt	Left Alt	key name
+KEY_Keyboard_Tab	Tab	key name
+KEY_Keyboard_CapsLock	Caps Lock	key name
+KEY_Keyboard_BackSpace	Backspace	key name
+KEY_Keyboard_Unbound	no key	key name
+KEY_Mouse_LeftClick	left click	key name
+KEY_Mouse_RightClick	right click	key name
+KEY_Mouse_MiddleClick	middle click	key name

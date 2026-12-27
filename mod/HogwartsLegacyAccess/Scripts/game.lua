@@ -1,0 +1,116 @@
+-- Guarded access to the game: safe calls, strings, translation, frequently used objects, hooks.
+local Speech = require("speech")
+local M = { hooks = {}, errors = {} }
+
+-- Everything the game or UE4SS calls into goes through guard: a mod bug must never break the game.
+function M.guard(where, f, ...)
+  local r = table.pack(pcall(f, ...))
+  if r[1] then return table.unpack(r, 2, r.n) end
+  if not M.errors[where] then
+    M.errors[where] = true  -- log once, not every frame
+    Speech.log("ERROR " .. where .. ": " .. tostring(r[2]))
+  end
+end
+
+function M.try(f, ...)
+  local ok, v = pcall(f, ...)
+  if ok then return v end
+end
+
+function M.valid(o) return o ~= nil and M.try(function() return o:IsValid() end) == true end
+
+function M.str(v)
+  if v == nil then return "" end
+  if type(v) == "string" then return v end
+  if type(v) == "number" then return tostring(v) end
+  local s = M.try(function() return v:ToString() end)
+  if type(s) == "string" then return s end
+  s = M.try(function()
+    local g = v:get()
+    return type(g) == "string" and g or g:ToString()
+  end)
+  return type(s) == "string" and s or ""
+end
+
+function M.strings(array)
+  local out = {}
+  if type(array) == "table" then
+    for _, v in ipairs(array) do out[#out + 1] = M.str(v) end
+  elseif array ~= nil then
+    M.try(function() array:ForEach(function(_, v) out[#out + 1] = M.str(v) end) end)
+  end
+  return out
+end
+
+local cache = {}
+function M.first(class)
+  if not M.valid(cache[class]) then cache[class] = FindFirstOf(class) end
+  return M.valid(cache[class]) and cache[class] or nil
+end
+
+-- The game's own localized text for a key. Unknown keys come back as "[frFR:KEY]": then keep the original.
+function M.translate(key)
+  key = M.str(key)
+  if key == "" or key == "None" then return "" end
+  local ui = M.first("UIManager")
+  local s = ui and M.str(M.try(function() return ui:PhoenixTranslate(key, "") end)) or ""
+  if s == "" or s:match("^%[%a+:") then return key end
+  return s
+end
+
+function M.language()
+  local k = StaticFindObject("/Script/Engine.Default__KismetInternationalizationLibrary")
+  return (M.str(M.try(function() return k:GetCurrentLanguage() end)):match("^%a%a") or "en"):lower()
+end
+
+function M.className(o) return M.str(M.try(function() return o:GetClass():GetFName() end)) end
+function M.address(o) return M.try(function() return o:GetAddress() end) end
+
+function M.controller()
+  local ui = M.first("UIManager")
+  local pc = ui and M.try(function() return ui.GamePlayerController end)
+  if M.valid(pc) then return pc end
+  return M.first("Biped_PlayerController")
+end
+
+-- The player character, or nil in the front end.
+function M.player()
+  local ui = M.first("UIManager")
+  if not ui or M.try(function() return ui:IsInFrontendLevel() end) then return nil end
+  local p = M.try(function() return ui:GetPlayerPawn() end)
+  return M.valid(p) and p or nil
+end
+
+function M.widgetText(w)
+  return M.valid(w) and M.str(M.try(function() return w:GetText() end)) or ""
+end
+
+-- Declares a hook. Native functions (/Script/) run `f` before the original, Blueprint functions after it.
+-- Blueprint classes are loaded and unloaded by the game, so refreshHooks (re)installs them when they appear.
+function M.hook(path, f)
+  M.hooks[#M.hooks + 1] = { path = path, f = f }
+end
+
+function M.refreshHooks()
+  for _, h in ipairs(M.hooks) do
+    local fn = StaticFindObject(h.path)
+    local addr = M.valid(fn) and M.address(fn) or nil
+    if addr and addr ~= h.addr then
+      local ok, e = pcall(RegisterHook, h.path, function(...) M.guard(h.path, h.f, ...) end)
+      h.addr = addr
+      h.error = not ok and tostring(e) or nil
+      if ok then Speech.log("hook " .. h.path) else Speech.log("ERROR hook " .. h.path .. ": " .. h.error) end
+    end
+  end
+end
+
+-- A native function that is missing means a game update renamed it.
+function M.brokenHooks()
+  local n = 0
+  for _, h in ipairs(M.hooks) do
+    if h.error or (h.path:match("^/Script/") and not h.addr) then n = n + 1 end
+  end
+  return n
+end
+
+return M
