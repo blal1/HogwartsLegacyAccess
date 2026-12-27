@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	안내 켜짐, 직선 방향: 경로가 없습니다.
 GUIDE_OFF	안내 꺼짐.	
 ARRIVED	도착했습니다.	
 HELP_MENU	위아래 화살표: 이동. 엔터: 선택. 왼쪽과 오른쪽: 슬라이더 조절. 딜리트: 반복. 페이지 업과 페이지 다운: 이전 메시지. F9: 화면 읽기.	
-HELP_GAME	페이지 업과 페이지 다운: 주변 사물. F7: 선택한 것 또는 목표로 소리 안내. F8: 그쪽으로 돌기. F6: 목표, 방향, 거리. F5: HP. 딜리트: 반복. 알트와 페이지 업, 페이지 다운: 이전 메시지. F9: 도움말.	
+HELP_GAME	Page Up과 Page Down: 가까운 것. F7: 선택한 것이나 목표로 소리 안내. F8: 그쪽으로 돌기. F6: 목표, 방향, 거리. Alt F6: 퀘스트 설명. F5: 체력, 주문, 고대 마법. Alt F5: 현재 위치와 시각. Delete: 반복. Alt와 Page Up, Page Down: 이전 메시지. F9: 도움말.	
 READER_ON	게임의 메뉴 낭독 기능이 켜져 있어 두 목소리가 들립니다. 접근성 설정에서 끌 수 있습니다.	
 NOTHING_NEAR	{0}미터 안에 아무것도 없습니다.	
 GUIDE_TO	안내 켜짐, 목적지: {0}.	
@@ -60,11 +60,11 @@ P_E	{0} 같은 주문으로 바위를 받침대로 옮기세요.
 P_H	{0} 주문으로 돌을 모두 부수세요.	
 P_K	기호가 받침대와 맞을 때까지 {0} 주문으로 큐브를 돌리세요.	
 P_L	{0} 주문으로 부서진 조각상을 고치세요.	
-P_LOCK	자물쇠. 안내된 키로 두 고리를 돌리세요. 바깥 고리는 왼쪽, 안쪽 고리는 오른쪽에서 들립니다. 소리가 높을수록 가깝습니다.	
+P_LOCK	자물쇠. 키를 짧게 눌러 두 고리를 돌리세요. 바깥 고리는 왼쪽, 안쪽 고리는 오른쪽에서 들리며 소리가 높을수록 가깝습니다. 둘 다 맞으면 손을 떼고 2초 기다리세요. 스토리 난이도에서는 F로 자동으로 열립니다.	
 P_LOCK_OUTER	바깥 고리가 맞았습니다.	
 P_LOCK_INNER	안쪽 고리가 맞았습니다.	
-P_CABINET	날아다니는 열쇠. 나는 위치를 듣고 두 음이 들리면 스페이스 바를 누르세요.	
-P_TELESCOPE	망원경. 가운데: 방향, 마우스 사용. 왼쪽: 확대. 오른쪽: 회전. 소리가 높을수록 가깝습니다.	
+P_CABINET	날아다니는 열쇠. 날아가는 곳에서 들리며 높을수록 자물쇠에 가깝습니다. 경고음이 나면 곧 지나갑니다. 이중음에 스페이스바를 누르세요. 틀려도 거의 손해가 없습니다.	
+P_TELESCOPE	망원경. 마우스를 움직이지 마세요. W와 S: 확대/축소, 소리는 가운데. A와 D: 회전, 돌려야 할 쪽에서 소리. 높을수록 가깝습니다.	
 SELECTED	선택됨	
 NEW	새 항목	
 SPELLS	주문 세트 {0}: {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	소지금: {0}	0 amount
 CHOICES	선택지 {0}개	0 number of answers in a conversation
 ASKED	이미 물어봄	an answer the player has chosen before
 COLLECTED	획득함	entry of a collection
+N_MOTHDOOR	나방 문	
+N_EYEDOOR	눈이 달린 문	
+N_DIE	기호 주사위	
+N_FIREBOWL	기호 화로	
+N_MANHOLE	맨홀	
+N_PENDULUM	진자 문	
+N_FLYBOOK	날아다니는 책	
+N_HOUSEDOOR	휴게실 입구	
+N_RING	당기는 고리	
+N_WHEEL	돌리는 바퀴	
+N_PORTCULLIS	내리닫이 창살문	
+N_PULLBLOCK	당기는 블록	
+N_FLOAT	떠 있는 발판	
+N_SWITCH	마법 스위치	
+N_RUNE	룬	
+N_PLATE	마법 판	
+N_HEAVYDOOR	무거운 문	
+N_WEAKDOOR	부술 수 있는 문	
+N_WALL	숨겨진 벽	
+N_HANGING	매달린 짐	
+N_BONEHEAP	뼈 더미	
+N_BONE	뼈 조각	
+N_BONEPLACE	뼈를 놓는 자리	
+N_CUBEBASE	큐브 받침대	
+N_CHESSPIECE	체스 말	
+N_CHESSSQUARE	체스 칸	
+N_FLYSTONE	날아다니는 돌	
+N_PUSHBLOCK	옮길 수 있는 블록	
+N_TURNWALL	회전하는 벽	
+N_LIFTROCK	들어 올릴 바위	
+N_RUIN	고칠 수 있는 잔해	
+N_ARCH	아치	
+N_TURNTABLE	아치 회전대	
+N_LAMPHOOK	등불을 거는 손	
+N_LANTERN	떠다니는 등불	
+N_LEAVES	나뭇잎 소용돌이	
+N_DRAGON	용 화로	
+N_GUARDIAN	날개 달린 조각상	
+N_SNARE	악마의 덫	
+N_VINES	덩굴	
+N_EGGS	거미 알	
+N_TILE	뒤집는 타일	
+N_LEVERKEY	열쇠 블록	
+N_SEALED	봉인된 문	
+N_HANGCHEST	매달린 상자	
+N_BOILER	보일러	
+N_LIFT	승강기	
+N_CRANK	크랭크	
+N_LEVER	레버	
+N_VALVE	밸브	
+N_DRAWBRIDGE	도개교	
+N_LADDER	사다리	
+N_BEAST	동물	
+N_THING	물체	something without a name
+S_FOLLOWS	따라옴	
+S_LOST	놓침, 돌아감	
+S_LIT	켜짐	
+S_UNLIT	꺼짐	
+S_HELD	멈춰 있음	
+S_CANOPEN	열 수 있음	
+S_OPEN	열림	
+S_SHUT	닫힘	
+S_SYMBOL	기호 있음	
+S_TIMED	잠시 후 돌아감	
+S_NOPOWER	동력 없음	
+S_ABOARD	올라탐	
+S_MOVING	움직이는 중	
+S_ON	켜짐	
+S_TOP	위에 있음	
+S_BOTTOM	아래에 있음	
+S_BRIDGEDOWN	내려짐, 건널 수 있음	
+S_BRIDGEUP	올려짐	
+S_WRONGTURN	방향이 틀림	
+S_NEEDSMOTH	나방이 필요함	
+S_FACE	{1}면 중 {0}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	눈이 당신을 봄	
+S_EYELOCKED	눈이 잠금, 숨은 채 멀어지세요	
+ROTATE	돌리기	
+KEY_HAVE	열쇠 필요, 보유 중	
+KEY_NEEDED	열쇠 필요	
+OPENS_AT	{0}에 열림	0 time
+TIME_LEFT	{0} 남음	0 time
+GROWING	자라는 중	
+LADDER_UP	위로 {0}미터	0 metres
+LADDER_DOWN	아래로 {0}미터	0 metres
+LEADS_OUT	밖으로 나감	
+NOT_IN_FIGHT	전투 중에는 불가	
+TURN_TO_IT	그쪽으로 돌기, F8	
+COME_CLOSER	더 가까이	
+TUTORIALS_OFF	옵션에서 튜토리얼이 꺼져 있어 게임 힌트를 읽지 않습니다.	
+SECONDS	{0}초	0 number
+AREA_BACK	구역으로 돌아왔습니다.	
+AREA_LEFT	수색 구역을 벗어났습니다.	
+FORBIDDEN_IN	금지 구역: 들키지 마세요.	
+FORBIDDEN_OUT	금지 구역에서 나왔습니다.	
+WAVE	웨이브 {0}	0 number
+HOLD_SECONDS	{0}초 누르기	0 seconds
+MOVE_CLOCKWISE	마우스를 시계 방향으로 돌리기	
+MOVE_COUNTER	마우스를 반시계 방향으로 돌리기	
+MOVE_BACK_FORTH	마우스를 앞뒤로 움직이기	
+WAND_LINK	지팡이 연결: {0}을 빠르게 연타하세요.	0 key
+PLACE_SURFACE	표면 위에 놓아야 함	
+PLACE_OUTSIDE	방 밖	
+PLACE_OCCUPIED	자리가 차 있음	
+DEGREES	{0}도	0 number
+SHIELD	방패	
+SHIELD_GONE	방패가 깨졌습니다.	
+SOURCE	오염의 근원	part of the last boss
+BLAST	바닥 폭발, 피하세요!	
+VULNERABLE	취약함, 공격하세요!	
+INVINCIBLE	지금은 무적입니다.	
+PHASE	{0}단계	0 number
+LEVEL	레벨 {0}	0 number
+ORB	구슬	thrown by a boss
+ROUTE_UP	길이 위로 이어집니다.	
+ROUTE_DOWN	길이 아래로 이어집니다.	
+NO_ROUTE	알려진 길 없음, 직선	
+SEARCH_HERE	이 구역을 찾아보세요.	
+GUIDE_FOLLOW	목표가 움직입니다. 안내는 유지되며 가까우면 조용합니다.	
+GUIDE_READY	{0} 선택됨. 지도를 닫고 F7: 안내.	0 name
+TRACKED	추적 중	
+LIST_FLOO	플루 불꽃	
+LIST_QUESTS	퀘스트	
+LIST_PLACES	장소	
+COUNT	{0}개	0 number
+TIME	시각 {0}	0 time
+NIGHT	밤	
+DAY	낮	
+DIR_UP	위	
+DIR_DOWN	아래	
+DIR_LEFT	왼쪽	
+DIR_RIGHT	오른쪽	
+P_LOCK_TOUCH	이 고리를 한 번 움직이세요.	
+P_TELESCOPE_ZOOM	확대가 맞습니다.	
+P_TELESCOPE_TURN	회전이 맞습니다.	
+P_SNAKE	뱀 문. 여덟 위치의 다이얼 두 개와 제한 시간. Q와 E는 위쪽(왼쪽 소리), A와 D는 아래쪽(오른쪽 소리). 높을수록 가깝습니다. 시간이 다 되면 체력이 조금 줄고 다시 시작합니다.	
+P_SNAKE_TOP	위쪽 다이얼이 맞습니다.	
+P_SNAKE_BOTTOM	아래쪽 다이얼이 맞습니다.	
+P_AGAIN	처음부터 다시 시작합니다.	
+P_SPELL	모양을 그리세요. 안내된 방향으로 마우스를 크게 밀고 그대로 두세요. 둔탁한 소리는 틀린 방향입니다. 종소리에 안내된 키를 누르세요. 모양:	
+P_PENDULUM	진자 문. 가장 가까운 문에서 나는 똑딱 소리는 진자가 그 표시 위에 있다는 뜻입니다. 그 순간 아레스토 모멘텀으로 멈추면 문이 열린 채로 있습니다.	
+P_MOTH_NEAR	나방이 제자리 근처에 있습니다: 빛을 끄세요.	
+P_BELLS	종. 지도의 선율: {0}. 종을 치면 음을 말합니다.	0 list of notes
+PATH_SHOWN	길이 드러났습니다. 소리를 따라가세요. 경고음은 길을 벗어난다는 뜻입니다.	
+V_STACK	큐브를 올바른 방향으로 받침대에 올리세요.	
+V_GRID	기호가 있는 블록만 당기세요. 틀리면 모두 원위치됩니다.	
+V_PLATES	큐브를 마법 판에 놓고 판에 표시된 주문을 쓰세요.	
+V_TORCH	화로를 켜거나 꺼서 모두 맞추세요.	
+V_BONE	뼈 조각을 빈자리로 옮기세요.	
+V_CHESS	물건을 빠진 체스 말로 바꿔 제 칸에 놓으세요.	
+V_ARCH	아치를 여러 번 통과하세요.	
+V_SEQUENCE	나뭇잎 소용돌이를 따라 이동하세요.	
+V_VORTEX	소용돌이 속 돌을 모두 맞히세요.	
+V_WALL	벽이 길을 숨깁니다. 레벨리오로 찾으세요.	
+V_SHIFT	바퀴를 돌리세요. 물러서면 바위가 자리 잡습니다.	
+V_FLOOR	바닥을 건너야 합니다: 블록을 옮겨 길을 만드세요.	
+V_STEPS	보이지 않는 길. 레벨리오를 쓰고 발자국을 따라가세요. 벗어나면 되돌아갑니다.	
+OTHER_ROOM	방이 다른 모습으로 바뀌었습니다.	
+SCORE	점수 {0} 대 {1}	0 first player, 1 second player
+UNDER_LIFT	승강기가 머리 위에 있습니다, 피하세요!	
+WAY_SHUT	빛의 벽이 길을 막습니다.	
+WAY_OPEN	길이 다시 열렸습니다.	
+PAGE_NEAR	근처에 도감 페이지가 있습니다	
+SPELL_PLACE	{0}: 위아래로 키를 고르고 Enter.	0 spell
+SPELL_AT	세트 {0}, 키 {1}: {2}	0 set, 1 key, 2 spell
+SWIMMING	수영 중입니다.	
+SLIDING	미끄러지고 있습니다.	
+CART	광차를 타고 있습니다.	
+CLIMBING	기어오르고 있습니다.	
+LADDER_ON	사다리 위입니다.	
+LADDER_OFF	사다리에서 내려왔습니다.	
+THROUGH_WALL	벽이 돌아 반대편으로 옮겨졌습니다.	
+FELL_BACK	떨어져서 되돌아왔습니다.	
+MOVED	이제 다른 곳에 있습니다.	
+DROP	낭떠러지, {0}미터	0 metres
+DROP_DEEP	매우 깊은 낭떠러지	
+HELP_SPELLS	주문 메뉴. Enter로 주문을 집고 위아래로 키를 고른 뒤 Enter로 놓습니다.	
+HELP_MAP	지도. 좌우: 플루 불꽃, 퀘스트, 장소. 위아래: 선택. Enter: 이동, 추적 또는 안내.	

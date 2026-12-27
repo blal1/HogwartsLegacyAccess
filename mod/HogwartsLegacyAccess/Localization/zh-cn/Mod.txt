@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	引导已开启，直线方向：没有可用路线。
 GUIDE_OFF	引导已关闭。	
 ARRIVED	已到达。	
 HELP_MENU	上下方向键：移动。回车：选择。左右方向键：调整滑块。删除键：重复。上翻页和下翻页：以前的消息。F9：朗读屏幕。	
-HELP_GAME	上翻页和下翻页：附近的事物。F7：声音引导至所选事物或目标。F8：转向它。F6：目标、方向和距离。F5：生命值。删除键：重复。Alt 加上翻页和下翻页：以前的消息。F9：帮助。	
+HELP_GAME	Page Up 和 Page Down：附近的事物。F7：声音引导到所选事物或目标。F8：面向它。F6：目标、方向和距离。Alt F6：任务描述。F5：生命、咒语、古代魔法。Alt F5：我在哪里、时间。Delete：重复。Alt 加 Page Up、Page Down：之前的消息。F9：帮助。	
 READER_ON	游戏自带的菜单朗读已开启，所以会有两个声音。可在辅助功能设置中关闭。	
 NOTHING_NEAR	{0} 米内没有任何东西。	
 GUIDE_TO	引导已开启，前往：{0}。	
@@ -60,11 +60,11 @@ P_E	把岩石移到基座上，例如使用{0}。
 P_H	用{0}打碎所有石头。	
 P_K	用{0}转动方块，直到符号与基座一致。	
 P_L	用{0}修复破损的雕像。	
-P_LOCK	锁。用播报的按键转动两个圆环。外环的声音在左边，内环在右边。声音越高，越接近。	
+P_LOCK	锁。短按按键转动两个环。外环在左侧发声，内环在右侧；声音越高越接近。两个都到位后松手等待两秒。剧情难度下按 F 自动打开。	
 P_LOCK_OUTER	外环已到位。	
 P_LOCK_INNER	内环已到位。	
-P_CABINET	会飞的钥匙。听它飞到哪里，听到双音时按空格键。	
-P_TELESCOPE	望远镜。中间：方向，用鼠标。左边：缩放。右边：旋转。声音越高，越接近。	
+P_CABINET	飞行钥匙。你能听到它在哪里飞；声音越高越靠近锁。警告音：它即将飞过。听到双音时按空格键。按错几乎没有损失。	
+P_TELESCOPE	望远镜。不要移动鼠标。W 和 S：缩放，声音在中间。A 和 D：旋转，声音来自应转的一侧。声音越高越接近。	
 SELECTED	已选择	
 NEW	新	
 SPELLS	咒语组 {0}：{1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	金钱：{0}	0 amount
 CHOICES	{0} 个选项	0 number of answers in a conversation
 ASKED	已问过	an answer the player has chosen before
 COLLECTED	已收集	entry of a collection
+N_MOTHDOOR	飞蛾门	
+N_EYEDOOR	眼睛门	
+N_DIE	符号骰子	
+N_FIREBOWL	带符号的火盆	
+N_MANHOLE	地面盖板	
+N_PENDULUM	钟摆门	
+N_FLYBOOK	飞行的书	
+N_HOUSEDOOR	公共休息室入口	
+N_RING	可拉的环	
+N_WHEEL	可转动的轮子	
+N_PORTCULLIS	铁闸门	
+N_PULLBLOCK	可拉的方块	
+N_FLOAT	浮动平台	
+N_SWITCH	魔法开关	
+N_RUNE	符文	
+N_PLATE	魔法板	
+N_HEAVYDOOR	沉重的门	
+N_WEAKDOOR	可打破的门	
+N_WALL	暗墙	
+N_HANGING	悬挂的重物	
+N_BONEHEAP	骨头堆	
+N_BONE	骨头部件	
+N_BONEPLACE	放骨头的位置	
+N_CUBEBASE	立方体底座	
+N_CHESSPIECE	棋子	
+N_CHESSSQUARE	棋格	
+N_FLYSTONE	飞石	
+N_PUSHBLOCK	可移动的方块	
+N_TURNWALL	旋转墙	
+N_LIFTROCK	可抬起的岩石	
+N_RUIN	可修复的废墟	
+N_ARCH	拱门	
+N_TURNTABLE	拱门转盘	
+N_LAMPHOOK	提灯之手	
+N_LANTERN	漂浮的提灯	
+N_LEAVES	落叶旋风	
+N_DRAGON	龙形火盆	
+N_GUARDIAN	有翼雕像	
+N_SNARE	魔鬼网	
+N_VINES	藤蔓	
+N_EGGS	蜘蛛卵	
+N_TILE	可翻转的石板	
+N_LEVERKEY	钥匙方块	
+N_SEALED	封印的门	
+N_HANGCHEST	悬挂的宝箱	
+N_BOILER	锅炉	
+N_LIFT	升降机	
+N_CRANK	曲柄	
+N_LEVER	拉杆	
+N_VALVE	阀门	
+N_DRAWBRIDGE	吊桥	
+N_LADDER	梯子	
+N_BEAST	神奇动物	
+N_THING	物体	something without a name
+S_FOLLOWS	跟随你	
+S_LOST	走失，飞回原处	
+S_LIT	已点燃	
+S_UNLIT	未点燃	
+S_HELD	已定住	
+S_CANOPEN	可以打开	
+S_OPEN	开启	
+S_SHUT	关闭	
+S_SYMBOL	有符号	
+S_TIMED	一段时间后复位	
+S_NOPOWER	没有动力	
+S_ABOARD	你在上面	
+S_MOVING	移动中	
+S_ON	已激活	
+S_TOP	在上方	
+S_BOTTOM	在下方	
+S_BRIDGEDOWN	已放下，可通过	
+S_BRIDGEUP	已升起	
+S_WRONGTURN	方向不对	
+S_NEEDSMOTH	需要飞蛾	
+S_FACE	第 {0} 面，共 {1} 面	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	眼睛看见你了	
+S_EYELOCKED	被眼睛锁住，隐身后离开	
+ROTATE	转动	
+KEY_HAVE	需要钥匙，你有	
+KEY_NEEDED	需要钥匙	
+OPENS_AT	{0} 开放	0 time
+TIME_LEFT	剩余 {0}	0 time
+GROWING	生长中	
+LADDER_UP	向上 {0} 米	0 metres
+LADDER_DOWN	向下 {0} 米	0 metres
+LEADS_OUT	通往室外	
+NOT_IN_FIGHT	战斗中无法使用	
+TURN_TO_IT	转向它，F8	
+COME_CLOSER	再靠近一点	
+TUTORIALS_OFF	选项中已关闭教程：不会朗读游戏提示。	
+SECONDS	{0} 秒	0 number
+AREA_BACK	已回到区域内。	
+AREA_LEFT	你离开了搜索区域。	
+FORBIDDEN_IN	禁区：不要被发现。	
+FORBIDDEN_OUT	已离开禁区。	
+WAVE	第 {0} 波	0 number
+HOLD_SECONDS	按住 {0} 秒	0 seconds
+MOVE_CLOCKWISE	顺时针转动鼠标	
+MOVE_COUNTER	逆时针转动鼠标	
+MOVE_BACK_FORTH	来回移动鼠标	
+WAND_LINK	魔杖相连：快速连按 {0}。	0 key
+PLACE_SURFACE	必须放在表面上	
+PLACE_OUTSIDE	在房间外	
+PLACE_OCCUPIED	位置已被占用	
+DEGREES	{0} 度	0 number
+SHIELD	护盾	
+SHIELD_GONE	护盾已破。	
+SOURCE	腐化之源	part of the last boss
+BLAST	地面爆炸，快离开！	
+VULNERABLE	易受伤害，攻击！	
+INVINCIBLE	现在无敌。	
+PHASE	第 {0} 阶段	0 number
+LEVEL	等级 {0}	0 number
+ORB	法球	thrown by a boss
+ROUTE_UP	路往上走。	
+ROUTE_DOWN	路往下走。	
+NO_ROUTE	没有已知路线，直线引导	
+SEARCH_HERE	在此区域搜索。	
+GUIDE_FOLLOW	目标在移动。引导保持开启，靠近时静音。	
+GUIDE_READY	已选择 {0}。关闭地图后按 F7 引导。	0 name
+TRACKED	追踪中	
+LIST_FLOO	飞路火焰	
+LIST_QUESTS	任务	
+LIST_PLACES	地点	
+COUNT	{0} 项	0 number
+TIME	时间 {0}	0 time
+NIGHT	夜晚	
+DAY	白天	
+DIR_UP	上	
+DIR_DOWN	下	
+DIR_LEFT	左	
+DIR_RIGHT	右	
+P_LOCK_TOUCH	请转动一下这个环。	
+P_TELESCOPE_ZOOM	缩放到位。	
+P_TELESCOPE_TURN	旋转到位。	
+P_SNAKE	蛇门。两个八档转盘，有时间限制。Q 和 E 转上盘（左侧发声），A 和 D 转下盘（右侧）。声音越高越接近。超时会损失少量生命并重来。	
+P_SNAKE_TOP	上盘到位。	
+P_SNAKE_BOTTOM	下盘到位。	
+P_AGAIN	重新开始。	
+P_SPELL	画出图形。把鼠标朝提示方向大幅推过去并停住；沉闷的声音表示方向错误。听到铃声时按提示的键。图形：	
+P_PENDULUM	钟摆门。最近的门发出滴答声，表示钟摆正在它的标志上方。此时用减震止速停住钟摆：门会保持打开。	
+P_MOTH_NEAR	飞蛾靠近它的位置了：熄灭光亮。	
+P_BELLS	钟。地图上的曲调：{0}。敲钟时会说出音符。	0 list of notes
+PATH_SHOWN	小路已显现。跟随声音；警告音表示你正偏离小路。	
+V_STACK	把立方体按正确方向放到底座上。	
+V_GRID	只拉出有符号的方块。拉错会全部复位。	
+V_PLATES	把立方体放在魔法板上，并施放该板对应的咒语。	
+V_TORCH	点燃或熄灭火盆，直到全部符合要求。	
+V_BONE	把骨头部件搬到空位上。	
+V_CHESS	把物品变成缺少的棋子并放到它的格子上。	
+V_ARCH	多次穿过拱门。	
+V_SEQUENCE	跟随落叶旋风从一处到另一处。	
+V_VORTEX	击中旋涡中飞舞的所有石头。	
+V_WALL	一面墙藏着通道。用显形咒寻找。	
+V_SHIFT	转动轮子；你退开后岩石会就位。	
+V_FLOOR	要从地面通过：移动方块铺出路来。	
+V_STEPS	隐形的小路。施放显形咒并跟随脚印；偏离会被送回。	
+OTHER_ROOM	房间变了：另一个版本。	
+SCORE	比分 {0} 比 {1}	0 first player, 1 second player
+UNDER_LIFT	升降机在你上方，快离开！	
+WAY_SHUT	光墙封住了去路。	
+WAY_OPEN	去路重新打开。	
+PAGE_NEAR	附近有一页实用指南	
+SPELL_PLACE	{0}：用上下键选择按键，然后按回车。	0 spell
+SPELL_AT	第 {0} 组，按键 {1}：{2}	0 set, 1 key, 2 spell
+SWIMMING	你在游泳。	
+SLIDING	你在滑行。	
+CART	你在矿车上。	
+CLIMBING	你在攀爬。	
+LADDER_ON	在梯子上。	
+LADDER_OFF	离开梯子。	
+THROUGH_WALL	墙转动了，把你带到另一边。	
+FELL_BACK	你掉了下去，被送回。	
+MOVED	你现在在另一个地方。	
+DROP	落差 {0} 米	0 metres
+DROP_DEEP	非常深的落差	
+HELP_SPELLS	咒语菜单。回车拿起咒语；上下选择按键；回车放置。	
+HELP_MAP	地图。左右：飞路火焰、任务、地点。上下：选择。回车：旅行、追踪或引导。	

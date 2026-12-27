@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	ガイド開始、直線方向です。ルートがありま�
 GUIDE_OFF	ガイド終了。	
 ARRIVED	到着しました。	
 HELP_MENU	上下矢印：移動。エンター：決定。左右矢印：スライダー調整。デリート：繰り返し。ページアップとページダウン：以前のメッセージ。F9：画面を読む。	
-HELP_GAME	ページアップとページダウン：近くのもの。F7：選んだものか目的地への音声ガイド。F8：その方向を向く。F6：目標、方向、距離。F5：ライフ。デリート：繰り返し。Altとページアップ、ページダウン：以前のメッセージ。F9：ヘルプ。	
+HELP_GAME	Page UpとPage Down：近くの物。F7：選んだ物か目標への音の案内。F8：そちらを向く。F6：目標、方向、距離。Alt F6：クエストの説明。F5：体力、呪文、古代魔法。Alt F5：現在地と時刻。Delete：繰り返し。AltとPage Up、Page Down：以前のメッセージ。F9：ヘルプ。	
 READER_ON	ゲーム内のメニュー読み上げがオンなので、二つの声が聞こえます。アクセシビリティ設定でオフにできます。	
 NOTHING_NEAR	{0}メートル以内に何もありません。	
 GUIDE_TO	ガイド開始、行き先：{0}。	
@@ -60,11 +60,11 @@ P_E	{0}などで岩を台座まで運んでください。
 P_H	{0}で石を全部壊してください。	
 P_K	記号が台座と合うまで、{0}でキューブを回してください。	
 P_L	壊れた像を{0}で直してください。	
-P_LOCK	錠前。読み上げられたキーで二つの輪を回してください。外側の輪は左、内側の輪は右から聞こえます。音が高いほど正解に近いです。	
+P_LOCK	錠前。キーを短く押して二つの輪を回す。外の輪は左、内の輪は右から聞こえ、高い音ほど近い。両方が合ったら手を離して2秒待つ。難易度ストーリーではFで自動的に開く。	
 P_LOCK_OUTER	外側の輪が合いました。	
 P_LOCK_INNER	内側の輪が合いました。	
-P_CABINET	空飛ぶ鍵。飛ぶ位置を聞き、二つの音が鳴ったらスペースキーを押してください。	
-P_TELESCOPE	望遠鏡。中央：方向、マウスで操作。左：ズーム。右：回転。音が高いほど正解に近いです。	
+P_CABINET	空飛ぶ鍵。飛んでいる方向から聞こえ、高いほど鍵穴に近い。警告音の後に横切る。二重の音でスペースを押す。失敗してもほとんど損はない。	
+P_TELESCOPE	望遠鏡。マウスは動かさない。WとSで拡大縮小、音は中央。AとDで回転、音は回す側から。高いほど近い。	
 SELECTED	選択中	
 NEW	新規	
 SPELLS	呪文セット{0}：{1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	所持金：{0}	0 amount
 CHOICES	選択肢{0}つ	0 number of answers in a conversation
 ASKED	質問済み	an answer the player has chosen before
 COLLECTED	入手済み	entry of a collection
+N_MOTHDOOR	蛾の扉	
+N_EYEDOOR	目玉の扉	
+N_DIE	記号のサイコロ	
+N_FIREBOWL	記号の火鉢	
+N_MANHOLE	床の蓋	
+N_PENDULUM	振り子の扉	
+N_FLYBOOK	空飛ぶ本	
+N_HOUSEDOOR	談話室の入口	
+N_RING	引く輪	
+N_WHEEL	回す車輪	
+N_PORTCULLIS	落とし格子	
+N_PULLBLOCK	引くブロック	
+N_FLOAT	浮く足場	
+N_SWITCH	魔法のスイッチ	
+N_RUNE	ルーン	
+N_PLATE	魔法の床板	
+N_HEAVYDOOR	重い扉	
+N_WEAKDOOR	壊せる扉	
+N_WALL	隠し壁	
+N_HANGING	吊り荷	
+N_BONEHEAP	骨の山	
+N_BONE	骨の部品	
+N_BONEPLACE	骨を置く場所	
+N_CUBEBASE	立方体の台	
+N_CHESSPIECE	チェスの駒	
+N_CHESSSQUARE	チェスのマス	
+N_FLYSTONE	飛ぶ石	
+N_PUSHBLOCK	動かせるブロック	
+N_TURNWALL	回転する壁	
+N_LIFTROCK	持ち上げる岩	
+N_RUIN	直せる残骸	
+N_ARCH	アーチ	
+N_TURNTABLE	アーチの回転台	
+N_LAMPHOOK	ランタンを持つ手	
+N_LANTERN	浮くランタン	
+N_LEAVES	木の葉の渦	
+N_DRAGON	竜の火鉢	
+N_GUARDIAN	翼の像	
+N_SNARE	悪魔の罠	
+N_VINES	つる植物	
+N_EGGS	クモの卵	
+N_TILE	裏返すタイル	
+N_LEVERKEY	鍵のブロック	
+N_SEALED	封印された扉	
+N_HANGCHEST	吊られた宝箱	
+N_BOILER	ボイラー	
+N_LIFT	昇降機	
+N_CRANK	クランク	
+N_LEVER	レバー	
+N_VALVE	バルブ	
+N_DRAWBRIDGE	跳ね橋	
+N_LADDER	はしご	
+N_BEAST	動物	
+N_THING	物	something without a name
+S_FOLLOWS	ついてくる	
+S_LOST	はぐれて戻る	
+S_LIT	点火中	
+S_UNLIT	消えている	
+S_HELD	停止中	
+S_CANOPEN	開けられる	
+S_OPEN	開	
+S_SHUT	閉	
+S_SYMBOL	記号あり	
+S_TIMED	しばらくすると戻る	
+S_NOPOWER	動力なし	
+S_ABOARD	乗っている	
+S_MOVING	動いている	
+S_ON	作動中	
+S_TOP	上にある	
+S_BOTTOM	下にある	
+S_BRIDGEDOWN	下りている、渡れる	
+S_BRIDGEUP	上がっている	
+S_WRONGTURN	向きが違う	
+S_NEEDSMOTH	蛾が必要	
+S_FACE	{1}面中の{0}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	目があなたを見ている	
+S_EYELOCKED	目に閉ざされた、隠れて離れる	
+ROTATE	回す	
+KEY_HAVE	鍵が必要、所持している	
+KEY_NEEDED	鍵が必要	
+OPENS_AT	{0}に開く	0 time
+TIME_LEFT	残り{0}	0 time
+GROWING	成長中	
+LADDER_UP	上へ{0}メートル	0 metres
+LADDER_DOWN	下へ{0}メートル	0 metres
+LEADS_OUT	外へ出る	
+NOT_IN_FIGHT	戦闘中は使えない	
+TURN_TO_IT	そちらを向く、F8	
+COME_CLOSER	近づく	
+TUTORIALS_OFF	設定でチュートリアルが無効です。ゲームのヒントは読まれません。	
+SECONDS	{0}秒	0 number
+AREA_BACK	エリアに戻った。	
+AREA_LEFT	探索エリアを出た。	
+FORBIDDEN_IN	立入禁止区域。見つからないように。	
+FORBIDDEN_OUT	立入禁止区域を出た。	
+WAVE	ウェーブ{0}	0 number
+HOLD_SECONDS	{0}秒長押し	0 seconds
+MOVE_CLOCKWISE	マウスを時計回りに回す	
+MOVE_COUNTER	マウスを反時計回りに回す	
+MOVE_BACK_FORTH	マウスを前後に動かす	
+WAND_LINK	杖がつながった：{0}を素早く連打。	0 key
+PLACE_SURFACE	面の上に置く	
+PLACE_OUTSIDE	部屋の外	
+PLACE_OCCUPIED	場所がふさがっている	
+DEGREES	{0}度	0 number
+SHIELD	盾	
+SHIELD_GONE	盾が壊れた。	
+SOURCE	穢れの源	part of the last boss
+BLAST	地面が爆発、離れて！	
+VULNERABLE	弱っている、攻撃！	
+INVINCIBLE	今は無敵。	
+PHASE	第{0}段階	0 number
+LEVEL	レベル{0}	0 number
+ORB	オーブ	thrown by a boss
+ROUTE_UP	道は上へ続く。	
+ROUTE_DOWN	道は下へ続く。	
+NO_ROUTE	道が不明、直線で案内	
+SEARCH_HERE	この辺りを探す。	
+GUIDE_FOLLOW	目標は移動中。案内は続き、近くでは鳴らない。	
+GUIDE_READY	{0}を選択。地図を閉じてF7で案内。	0 name
+TRACKED	追跡中	
+LIST_FLOO	煙突飛行の炎	
+LIST_QUESTS	クエスト	
+LIST_PLACES	場所	
+COUNT	{0}件	0 number
+TIME	時刻{0}	0 time
+NIGHT	夜	
+DAY	昼	
+DIR_UP	上	
+DIR_DOWN	下	
+DIR_LEFT	左	
+DIR_RIGHT	右	
+P_LOCK_TOUCH	この輪を一度動かす。	
+P_TELESCOPE_ZOOM	倍率が合った。	
+P_TELESCOPE_TURN	回転が合った。	
+P_SNAKE	蛇の扉。八つの位置を持つ二つの円盤と制限時間。QとEで上（左から聞こえる）、AとDで下（右から）。高いほど近い。時間切れだと体力が少し減りやり直し。	
+P_SNAKE_TOP	上の円盤が合った。	
+P_SNAKE_BOTTOM	下の円盤が合った。	
+P_AGAIN	最初からやり直し。	
+P_SPELL	形を描く。告げられた方向へマウスを大きく動かしてそのままにする。鈍い音は方向違い。鐘の音で告げられたキーを押す。形：	
+P_PENDULUM	振り子の扉。最も近い扉からのカチッという音は、振り子がその印の上にある合図。その瞬間にアレスト・モメンタムで止めると扉が開いたままになる。	
+P_MOTH_NEAR	蛾が場所の近くにいる：明かりを消す。	
+P_BELLS	鐘。地図の曲：{0}。鐘を鳴らすと音名を読む。	0 list of notes
+PATH_SHOWN	道が現れた。音をたどる。警告音は道から外れている合図。	
+V_STACK	立方体を正しい向きで台に載せる。	
+V_GRID	記号のあるブロックだけを引き出す。間違えると全部戻る。	
+V_PLATES	立方体を魔法の床板に置き、床板で告げられた呪文をかける。	
+V_TORCH	火鉢をつけたり消したりして、すべてをそろえる。	
+V_BONE	骨の部品を空いている場所へ運ぶ。	
+V_CHESS	物を足りない駒に変え、そのマスに置く。	
+V_ARCH	アーチを何度もくぐる。	
+V_SEQUENCE	木の葉の渦を順に追う。	
+V_VORTEX	渦の中を飛ぶ石をすべて撃つ。	
+V_WALL	壁が道を隠している。レベリオで探す。	
+V_SHIFT	車輪を回す。離れると岩が落ち着く。	
+V_FLOOR	床を渡る：ブロックを動かして道を作る。	
+V_STEPS	見えない道。レベリオをかけて足跡をたどる。外れると戻される。	
+OTHER_ROOM	部屋が別の姿に変わった。	
+SCORE	得点 {0} 対 {1}	0 first player, 1 second player
+UNDER_LIFT	昇降機が真上にある、離れて！	
+WAY_SHUT	光の壁が道をふさいだ。	
+WAY_OPEN	道が再び開いた。	
+PAGE_NEAR	近くに図鑑のページがある	
+SPELL_PLACE	{0}：上下でキーを選びEnter。	0 spell
+SPELL_AT	セット{0}、キー{1}：{2}	0 set, 1 key, 2 spell
+SWIMMING	泳いでいる。	
+SLIDING	滑っている。	
+CART	トロッコに乗っている。	
+CLIMBING	よじ登っている。	
+LADDER_ON	はしごにいる。	
+LADDER_OFF	はしごを離れた。	
+THROUGH_WALL	壁が回転し反対側に運ばれた。	
+FELL_BACK	落ちて戻された。	
+MOVED	別の場所に移動した。	
+DROP	段差、{0}メートル	0 metres
+DROP_DEEP	とても深い段差	
+HELP_SPELLS	呪文メニュー。Enterで呪文を取り、上下でキーを選び、Enterで置く。	
+HELP_MAP	地図。左右：煙突飛行、クエスト、場所。上下：選択。Enter：移動、追跡、案内。	

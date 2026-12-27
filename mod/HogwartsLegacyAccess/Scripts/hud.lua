@@ -1,22 +1,51 @@
--- Things that happen during play: objectives, places, items, hints, subtitles, targets, parry cues, health.
+-- Things that happen during play: quests, places, items, progress, hints, subtitles, targets, health.
 local Loc, Speech, Game, Config = require("loc"), require("speech"), require("game"), require("config")
 local Text, Combat = require("text"), require("combat")
-local M = { objective = "", mission = "" }
+local M = { objective = "", mission = "", description = "" }
 local HUD = "/Game/UI/HUD/UI_BP_PhoenixHUDWidget.UI_BP_PhoenixHUDWidget_C:"
 local BANNER = "/Game/UI/HUD/Mission/UI_BP_MissionBanner_New.UI_BP_MissionBanner_New_C:"
 local SUBTITLE = "/Game/UI/HUD/Subtitles/UI_BP_Subtitle.UI_BP_Subtitle_C:"
-local PARRY = "/Game/UI/HUD/CombatParry/UI_BP_CombatParry_ButtonCallout.UI_BP_CombatParry_ButtonCallout_C:"
 local ZONE = "/Game/UI/HUD/HudZoneNotification/UI_BP_HUD_ZoneNotification.UI_BP_HUD_ZoneNotification_C:"
-local BLIP = "/Game/UI/Actor/UI_BP_InteractBlip.UI_BP_InteractBlip_C:"
-local DODGE = 1
+local ERRORS = "/Game/UI/HUD/Notifications/UI_BP_ErrorMessage.UI_BP_ErrorMessage_C:"
+local MINIMAP = "/Game/UI/HUD/MiniMap/UI_BP_MiniMap.UI_BP_MiniMap_C:"
+local VASES = "/Game/UI/HUD/Challenges/UI_BP_VaseCounter.UI_BP_VaseCounter_C:"
+local WAVES = "/Game/UI/HUD/Challenges/UI_BP_ChallengeHud.UI_BP_ChallengeHud_C:"
 
 local function val(p) return p and p:get() end
-local function translated(p) return Speech.clean(Game.translate(val(p))) end
+local function text(key) return Speech.clean(Game.withKeys(Game.translate(key))) end
+local function translated(p) return text(val(p)) end
 
-local function steps(array)
+-- Objectives of a quest step as the game shows them: numbers filled in, those finished earlier left out, new ones marked as done.
+local function steps(texts, checked, changed, first, second)
   local out = {}
-  for _, k in ipairs(Game.strings(val(array))) do out[#out + 1] = Speech.clean(Game.translate(k)) end
-  return Text.join(out)
+  checked, changed = Game.values(val(checked)), Game.values(val(changed))
+  first, second = Game.values(val(first)), Game.values(val(second))
+  for i, k in ipairs(Game.strings(val(texts))) do
+    local s = Speech.clean(Text.format(Game.withKeys(Game.translate(k)), first[i] or 0, second[i] or 0))
+    if checked[i] ~= true then out[#out + 1] = s
+    elseif changed[i] == true then out[#out + 1] = Text.join({ s, Loc.get("DONE") }) end
+  end
+  return out
+end
+
+-- The finished texts of the quest banner; they stay there while it is hidden, also after loading a game.
+function M.readBanner()
+  local hud = Game.first("UI_BP_PhoenixHUDWidget_C")
+  local w = Game.field(hud, "UI_BP_MissionBanner_New")
+  if not Game.valid(w) then return "" end
+  local parts = { Speech.clean(Game.widgetText(Game.field(w, "StepTitleText"))) }
+  local list = Game.field(w, "ObjectiveList")
+  for i = 0, (Game.call(list, "GetChildrenCount") or 0) - 1 do
+    parts[#parts + 1] = Speech.clean(Game.widgetText(Game.field(Game.call(list, "GetChildAt", i), "CheckboxText")))
+  end
+  local d = Speech.clean(Game.widgetText(Game.field(w, "MissionDesc_Text")))
+  if d ~= "" then M.description = d end
+  return Text.join(parts)
+end
+
+function M.quest()
+  local now = M.readBanner()
+  return now ~= "" and now or Text.join({ M.mission, M.objective })
 end
 
 function M.health()
@@ -49,35 +78,48 @@ function M.pollHealth()
   lastBand = band
 end
 
-local function nameOfTarget(actor)
-  for _, w in ipairs(FindAllOf("UI_BP_EnemyCallout_C") or {}) do
-    if Game.valid(w) and Game.address(w.NPC_Character) == Game.address(actor) then
-      return Speech.clean(Game.widgetText(w.TargetName_Label))
-    end
-  end
-  return ""
+-- Options of the game that hide what the mod reads: said once per start.
+local checked = false
+function M.checkSettings()
+  if checked or not Game.player() then return end
+  checked = true
+  local s = Game.call(Game.default("PhoenixGameSettings"), "GetPhoenixGameSettings")
+  if Game.valid(s) and Game.call(s, "GetShowTutorialElements") == false then Speech.output(Loc.get("TUTORIALS_OFF"), false, false) end
 end
 
 function M.init()
-  local function banner(_, _, title, text1, text2, _, objectives)
-    local mission = translated(title)
-    local list = steps(objectives)
-    if list ~= "" then M.objective = list end
+  Game.hook(BANNER .. "ShowBPMissionBanner", function(_, _, header, title, _, _, a, b, c, d, e)
+    local mission, list = translated(title), Text.join(steps(a, b, c, d, e))
     if mission ~= "" then M.mission = mission end
-    Speech.notify(Text.join({ mission, translated(text1), translated(text2), list }))
-  end
-  Game.hook(BANNER .. "ShowBPMissionBanner", banner)
-  Game.hook(BANNER .. "ShowBPStepBanner", banner)
-  Game.hook(BANNER .. "ShowBPCelebrationBanner", banner)
-  Game.hook(BANNER .. "UpdateExistingStepBanner", function(_, objectives)
-    local list = steps(objectives)
-    if list ~= "" and list ~= M.objective then M.objective = list Speech.notify(list) end
+    if list ~= "" then M.objective = list end
+    Speech.notify(Text.join({ translated(header), mission, list }))
+  end)
+  -- Here the title is the step; the header and the quest id are not shown by the game.
+  Game.hook(BANNER .. "ShowBPStepBanner", function(_, _, _, title, _, _, a, b, c, d, e, description)
+    local list = Text.join(steps(a, b, c, d, e))
+    if list ~= "" then M.objective = list end
+    local more = Game.str(val(description))
+    if more ~= "" and more ~= "BroomRace_Desc" then M.description = text(more) end
+    Speech.notify(Text.join({ translated(title), list }))
+  end)
+  Game.hook(BANNER .. "ShowBPCelebrationBanner", function(_, _, header, title) Speech.notify(Text.join({ translated(header), translated(title) })) end)
+  local before = {}
+  Game.hook(BANNER .. "UpdateExistingStepBanner", function(_, a, b, c, d, e)
+    local list, now, new = steps(a, b, c, d, e), {}, {}
+    for _, s in ipairs(list) do
+      now[s] = true
+      if not before[s] and not M.objective:find(s, 1, true) then new[#new + 1] = s end
+    end
+    before = now
+    if #list > 0 then M.objective = Text.join(list) end
+    Speech.notify(Text.join(new))
   end)
   Game.hook(ZONE .. "DisplayNotificationBP", function(ctx)
     local w = ctx:get()
     Speech.notify(Text.join({ Speech.clean(Game.widgetText(w.ZoneNotification_Header)),
                               Speech.clean(Game.widgetText(w.ZoneNotification_Label)) }))
   end)
+
   local function item(_, name, _, count)
     if not Config.read_pickups then return end
     local n = val(count) or 1
@@ -90,53 +132,63 @@ function M.init()
     Speech.notify(Loc.get("FAST_TRAVEL", translated(name)))
   end)
   Game.hook(HUD .. "OnMailRecieved", function() Speech.notify(Loc.get("MAIL")) end)
-  Game.hook(HUD .. "ShowOutOfAreaAlert", function(_, message) Speech.output(translated(message), true) end)
   Game.hook(HUD .. "SetAndShowHintMessage", function(_, key) Speech.notify(translated(key)) end)
-
-  local lastTarget
-  Game.hook(HUD .. "SetCurrentTargetActor", function(_, target)
-    if not Config.read_targets then return end
-    local actor = val(target)
-    local id = Game.valid(actor) and Game.address(actor) or nil
-    if id == lastTarget then return end
-    lastTarget = id
-    if not id then return end
-    local name = nameOfTarget(actor)
-    if name ~= "" then
-      local hp = Combat.healthOf(actor)
-      Speech.output(Text.join({ Loc.get("TARGET", name), hp and Loc.get("HEALTH_LOW", hp) or "" }), true, false)
+  local function challenge(id, n, all) return Text.format(translated(id), val(all) or "") .. (n and ", " .. Loc.get("POSITION", n, val(all)) or "") end
+  Game.hook(HUD .. "OnAddChallengeUpdatedNotification", function(_, id, _, n, all) Speech.notify(challenge(id, val(n), all)) end)
+  Game.hook(HUD .. "OnAddChallengeCompleteNotification", function(_, id, _, _, _, all)
+    Speech.notify(Text.join({ challenge(id, nil, all), Game.gameText("Complete") or "" }))
+  end)
+  Game.hook(HUD .. "OnAddCollectionObtainedNotification", function(_, id) Speech.notify(Text.join({ translated(id), Loc.get("COLLECTED") })) end)
+  Game.hook(HUD .. "OnAddCompanionLevelUpNotification", function(_, name)
+    Speech.notify(Text.join({ translated(name), Game.gameText("Menu_LevelUp") or "" }))
+  end)
+  Game.hook(HUD .. "ExperienceChangedBP", function(_, data)
+    if Game.try(function() return data:get().ExperienceLevelChanged end) == true then
+      Speech.sound("arrived")
+      Speech.notify(Game.gameText("Menu_LevelUp") or "")
     end
   end)
 
-  -- Things that can be used. The game shows the prompt and its key on the "interact blip" when the player is close enough.
-  local shown = {}
-  Game.hook(BLIP .. "ShowButtonInfo", function(ctx, condition)
-    local w = ctx:get()
-    local id = Game.address(w)
-    if not val(condition) then shown[id] = nil return end
-    if not Config.read_prompts then return end
-    local s = Text.join({ Speech.clean(Game.widgetText(w.descriptionText)), Speech.clean(Game.widgetText(w.ActionText)),
-                          Speech.clean(Game.widgetText(w.ButtonCallout)) })
-    if s == "" or shown[id] == s then return end
-    shown[id] = s
-    Speech.sound("interact", 0, 0.6)
-    Speech.output(s, false)
+  -- The place the quest does not allow to leave.
+  local left
+  Game.hook(HUD .. "ShowOutOfAreaAlert", function(_, message, time)
+    left = nil
+    local s = val(time)
+    Speech.output(Text.join({ translated(message), type(s) == "number" and s > 0 and Loc.get("SECONDS", math.floor(s + 0.5)) or "" }), true)
   end)
+  local SAY = { [10] = true, [5] = true, [3] = true, [2] = true, [1] = true }
+  Game.hook(HUD .. "UpdateOutOfAreaAlertTimer", function(_, time)
+    local s = val(time)
+    s = type(s) == "number" and math.ceil(s)
+    if s and s ~= left and SAY[s] then Speech.output(tostring(s), true, false) end
+    left = s or left
+  end)
+  Game.hook(HUD .. "HideOutOfAreaAlert", function() if left then left = nil Speech.notify(Loc.get("AREA_BACK")) end end)
 
-  local function subtitle(text)
-    if Config.read_subtitles then Speech.notify(Game.str(val(text))) end
+  local said, at = "", -10
+  local function failed(key)
+    local s, now = text(key), os.clock()
+    if s == said and now - at < 2 then return end
+    said, at = s, now
+    Speech.notify(s)
   end
-  Game.hook(SUBTITLE .. "BPAddSubtitleEvent", function(_, _, text) subtitle(text) end)
-  Game.hook(SUBTITLE .. "BPAddStandaloneSubtitle", function(_, text) subtitle(text) end)
+  Game.hook(ERRORS .. "DisplayErrorMessage", function(_, key) failed(val(key)) end)
+  Game.hook(ERRORS .. "HermesDisplayErrorMessage", function(_, _, key) failed(val(key)) end)
 
-  Game.hook(PARRY .. "BlueprintSetParryType", function(_, kind)
-    if not Config.parry_tones then return end
-    if val(kind) == DODGE then
-      Speech.sound("dodge")
-    else
-      Speech.sound("parry")
-    end
+  Game.hook(MINIMAP .. "SetIntrusionAlertOnBP", function(_, on)
+    on = val(on) == true
+    if on ~= (M.intruder == true) then M.intruder = on Speech.notify(Loc.get(on and "FORBIDDEN_IN" or "FORBIDDEN_OUT")) end
   end)
+  Game.hook(VASES .. "VaseBroken", function(_, _, n, all) Speech.notify(Loc.get("POSITION", val(n), val(all))) end)
+  Game.hook(WAVES .. "ShowWave", function(_, n) Speech.notify(Loc.get("WAVE", val(n))) end)
+  Game.hook(WAVES .. "ShowVictory", function() Speech.sound("arrived") Speech.notify(Loc.get("COMBAT_END")) end)
+
+  local function subtitle(t)
+    if Config.read_subtitles then Speech.notify(Game.str(val(t))) end
+  end
+  Game.hook(SUBTITLE .. "BPAddSubtitleEvent", function(_, _, t) subtitle(t) end)
+  Game.hook(SUBTITLE .. "BPAddStandaloneSubtitle", function(_, t) subtitle(t) end)
+  Game.hook(SUBTITLE .. "BPUpdateStandaloneSubtitle", function(_, t) subtitle(t) end)
 end
 
 return M

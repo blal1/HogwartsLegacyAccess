@@ -407,6 +407,64 @@
      ]
     }
    ]
+  },
+  {
+   "out": "beast.wav",
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "flute",
+     "steps": "D5:0.09 G5:0.14",
+     "vel": 0.6
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.08,
+     "params": {
+      "dur": 0.05
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "ladder.wav",
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "marimba",
+     "steps": "C4:0.07 E4:0.07 G4:0.12",
+     "vel": 0.75
+    }
+   ]
+  },
+  {
+   "out": "edge.wav",
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "marimba",
+     "steps": "A4:0.07 E4:0.07 A3:0.2",
+     "vel": 0.85
+    }
+   ]
+  },
+  {
+   "out": "climb.wav",
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "kalimba",
+     "steps": "G4:0.08 C5:0.14",
+     "vel": 0.7
+    }
+   ]
   }
  ]
 }

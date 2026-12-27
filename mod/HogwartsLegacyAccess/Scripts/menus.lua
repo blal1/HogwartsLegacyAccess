@@ -3,7 +3,7 @@
 local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
 local Config, Travel = require("config"), require("travel")
 local Looks, Buttons, Wheel = require("looks"), require("buttons"), require("wheel")
-local Screens = require("screens")
+local Screens, Spells, Places = require("screens"), require("spellmenu"), require("places")
 local M = { current = nil }
 local COLLAPSED, HIDDEN = 1, 2
 local TYPE_MODAL_TUTORIAL = 2
@@ -89,6 +89,8 @@ end
 
 local TAB = "UI_BP_FG_CategoryBarButton_C"
 local function buttonsOf(screen)
+  local slots = Spells.entries(screen)  -- a spell is being put on a key
+  if slots then return slots end
   local items, tabs = {}, 0
   local titles = Game.strings(Game.field(screen.widget, "CustomizationPagesTitleKey"))  -- character creator
   local stage
@@ -98,7 +100,7 @@ local function buttonsOf(screen)
     if not w:IsA(classes().button) then return end
     local name, class = Game.str(Game.try(function() return w:GetFName() end)), Game.className(owner)
     -- The arrows beside a row of tabs only do what the tabs do; the others are helpers without a meaning of their own.
-    local skip = name:find("^NavBar") or name == "HiddenButtonForHoverEvents" or class == "UI_BP_ContentCardEmpty_C"
+    local skip = name:find("^NavBar") or name == "HiddenButtonForHoverEvents" or name == "ClickableBackButton" and class == "UI_BP_FastTravelSave_Interaction_C" or class == "UI_BP_ContentCardEmpty_C"
       or (class == "UI_BP_InventoryIconButton_C" and Game.field(owner, "isEmptyButton") == true)
       or (name == "invisibleButton" and Game.field(owner, "UpgradesShowing") ~= true)
     if not skip then
@@ -111,7 +113,7 @@ local function buttonsOf(screen)
     end
   end)
   if Travel.mapOpen() then
-    for _, e in ipairs(Travel.entries()) do items[#items + 1] = e end
+    for _, e in ipairs(Places.entries()) do items[#items + 1] = e end
   end
   return items
 end
@@ -225,7 +227,7 @@ function M.move(step)
   else target = math.max(1, math.min(#items, i + step)) end
   local item = items[target]
   if M.current and M.current.id ~= item.id and i then
-    Game.try(function() items[i].button.OnUnhovered:Broadcast() end)
+    if items[i].button then Game.try(function() items[i].button.OnUnhovered:Broadcast() end) end
   end
   M.current = { id = item.id }
   if item.label then
@@ -274,6 +276,12 @@ function M.moveCursor(item)
   end
 end
 
+function M.help()
+  local screen = find()
+  return Text.join({ Spells.isOpen(screen) and Text.join({ Loc.get("HELP_SPELLS"), Spells.summary() }) or Travel.mapOpen() and Loc.get("HELP_MAP") or "",
+    Loc.get("HELP_MENU") })
+end
+
 -- While the game waits for a new key, every key belongs to it.
 function M.keyWindow()
   for _, w in ipairs(Game.all("UI_BP_MKBInput_C")) do
@@ -304,6 +312,7 @@ function M.click()
     else Speech.output(Loc.get("NOTHING_SELECTED"), true, false) return true end
   end
   if item.run then item.run() return true end
+  if Spells.take(item.owner) then return true end
   local box = inputOf(item)
   if box then
     -- First Enter: write. Second Enter: the game takes the text, the mod reads it back.
@@ -338,6 +347,8 @@ function M.adjust(direction)
   if M.keyWindow() then return true end
   local screen, item = focused()
   if not screen then return false end
+  -- Map: Floo Flames, quests, places.
+  if Travel.mapOpen() and (not item or item.label) then M.current = nil Places.change(direction) return true end
   if item and item.owner and Game.className(item.owner):find("Slider") then
     local owner = item.owner
     -- A slider that has the focus also gets the arrow from the game: one press must stay one step.

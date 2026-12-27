@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	Prowadzenie włączone w linii prostej: brak trasy.
 GUIDE_OFF	Prowadzenie wyłączone.	
 ARRIVED	Jesteś na miejscu.	
 HELP_MENU	Strzałki w górę i w dół: poruszanie. Enter: wybór. Lewo i prawo: zmiana suwaka. Delete: powtórzenie. Page up i page down: wcześniejsze komunikaty. F9: odczytanie ekranu.	
-HELP_GAME	Page up i page down: rzeczy w pobliżu. F7: prowadzenie dźwiękiem do wybranej rzeczy lub celu. F8: obrót w jej stronę. F6: cel, kierunek i odległość. F5: zdrowie. Delete: powtórzenie. Alt z page up i page down: wcześniejsze komunikaty. F9: pomoc.	
+HELP_GAME	Page up i page down: rzeczy w pobliżu. F7: przewodnik dźwiękowy do wybranej rzeczy lub celu. F8: zwróć się ku niej. F6: cel, kierunek i odległość. Alt F6: opis zadania. F5: zdrowie, zaklęcia, starożytna magia. Alt F5: gdzie jestem, godzina. Delete: powtórz. Alt z page up i page down: wcześniejsze komunikaty. F9: pomoc.	
 READER_ON	Czytnik menu gry jest włączony, dlatego mówią dwa głosy. Możesz go wyłączyć w opcjach dostępności.	
 NOTHING_NEAR	Nic w promieniu {0} m.	
 GUIDE_TO	Prowadzenie włączone, cel: {0}.	
@@ -60,11 +60,11 @@ P_E	Przenieś głazy na podstawy, na przykład zaklęciem {0}.
 P_H	Rozbij wszystkie kamienie. Zaklęcie: {0}.	
 P_K	Obracaj sześciany zaklęciem {0}, aż symbole będą pasować do podstawy.	
 P_L	Napraw zniszczone posągi zaklęciem {0}.	
-P_LOCK	Zamek. Obracaj oba pierścienie podanymi klawiszami. Zewnętrzny słychać po lewej, wewnętrzny po prawej. Im wyższy dźwięk, tym bliżej.	
+P_LOCK	Zamek. Obracaj oba pierścienie krótkimi naciśnięciami. Zewnętrzny słychać po lewej, wewnętrzny po prawej; im wyższy dźwięk, tym bliżej. Gdy oba są na miejscu, puść klawisze i czekaj dwie sekundy. Na poziomie Fabuła klawisz F otwiera go sam.	
 P_LOCK_OUTER	Zewnętrzny pierścień na miejscu.	
 P_LOCK_INNER	Wewnętrzny pierścień na miejscu.	
-P_CABINET	Latający klucz. Słuchaj, gdzie leci, i naciśnij spację, gdy usłyszysz podwójną nutę.	
-P_TELESCOPE	Teleskop. Środek: kierunek, myszą. Lewo: powiększenie. Prawo: obrót. Im wyższy dźwięk, tym bliżej.	
+P_CABINET	Latający klucz. Słyszysz, gdzie leci; im wyższy dźwięk, tym bliżej zamka. Dźwięk ostrzegawczy: zaraz przeleci. Naciśnij spację przy podwójnej nucie. Pomyłka prawie nic nie kosztuje.	
+P_TELESCOPE	Teleskop. Nie ruszaj myszą. W i S: powiększenie, dźwięk pośrodku. A i D: obrót, dźwięk po stronie, w którą obracać. Im wyższy dźwięk, tym bliżej.	
 SELECTED	wybrane	
 NEW	nowe	
 SPELLS	Zaklęcia {0}: {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	Pieniądze: {0}	0 amount
 CHOICES	Opcje: {0}	0 number of answers in a conversation
 ASKED	już zadane	an answer the player has chosen before
 COLLECTED	zebrane	entry of a collection
+N_MOTHDOOR	drzwi z ćmami	
+N_EYEDOOR	drzwi z okiem	
+N_DIE	kostka z symbolami	
+N_FIREBOWL	misa ognia z symbolem	
+N_MANHOLE	właz	
+N_PENDULUM	drzwi wahadła	
+N_FLYBOOK	latająca książka	
+N_HOUSEDOOR	wejście do pokoju wspólnego	
+N_RING	pierścień do ciągnięcia	
+N_WHEEL	koło do obracania	
+N_PORTCULLIS	krata	
+N_PULLBLOCK	blok do ciągnięcia	
+N_FLOAT	unosząca się platforma	
+N_SWITCH	magiczny przełącznik	
+N_RUNE	runa	
+N_PLATE	magiczna płyta	
+N_HEAVYDOOR	ciężkie drzwi	
+N_WEAKDOOR	drzwi do rozbicia	
+N_WALL	ukryta ściana	
+N_HANGING	wiszący ładunek	
+N_BONEHEAP	stos kości	
+N_BONE	część z kości	
+N_BONEPLACE	miejsce na kości	
+N_CUBEBASE	podstawa kostki	
+N_CHESSPIECE	figura szachowa	
+N_CHESSSQUARE	pole szachowe	
+N_FLYSTONE	latający kamień	
+N_PUSHBLOCK	ruchomy blok	
+N_TURNWALL	obrotowa ściana	
+N_LIFTROCK	skała do uniesienia	
+N_RUIN	ruina do naprawy	
+N_ARCH	łuk	
+N_TURNTABLE	obrotnica łuku	
+N_LAMPHOOK	dłoń na latarnię	
+N_LANTERN	unosząca się latarnia	
+N_LEAVES	wir liści	
+N_DRAGON	smoczy kosz ogniowy	
+N_GUARDIAN	skrzydlaty posąg	
+N_SNARE	diabelskie sidła	
+N_VINES	pnącza	
+N_EGGS	jaja pająka	
+N_TILE	płytka do odwrócenia	
+N_LEVERKEY	blok-klucz	
+N_SEALED	zapieczętowane drzwi	
+N_HANGCHEST	wisząca skrzynia	
+N_BOILER	kocioł parowy	
+N_LIFT	winda	
+N_CRANK	korba	
+N_LEVER	dźwignia	
+N_VALVE	zawór	
+N_DRAWBRIDGE	most zwodzony	
+N_LADDER	drabina	
+N_BEAST	zwierzę	
+N_THING	przedmiot	something without a name
+S_FOLLOWS	podąża za tobą	
+S_LOST	zgubiona, wraca	
+S_LIT	zapalone	
+S_UNLIT	niezapalone	
+S_HELD	zatrzymane	
+S_CANOPEN	można otworzyć	
+S_OPEN	otwarte	
+S_SHUT	zamknięte	
+S_SYMBOL	z symbolem	
+S_TIMED	wraca po chwili	
+S_NOPOWER	bez zasilania	
+S_ABOARD	stoisz na tym	
+S_MOVING	w ruchu	
+S_ON	włączone	
+S_TOP	na górze	
+S_BOTTOM	na dole	
+S_BRIDGEDOWN	opuszczony, można przejść	
+S_BRIDGEUP	podniesiony	
+S_WRONGTURN	źle obrócona	
+S_NEEDSMOTH	potrzebuje ćmy	
+S_FACE	strona {0} z {1}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	oko cię widzi	
+S_EYELOCKED	zablokowane przez oko, odejdź w ukryciu	
+ROTATE	obróć	
+KEY_HAVE	wymaga klucza, masz go	
+KEY_NEEDED	wymaga klucza	
+OPENS_AT	otwierane o {0}	0 time
+TIME_LEFT	zostało {0}	0 time
+GROWING	rośnie	
+LADDER_UP	{0} metrów w górę	0 metres
+LADDER_DOWN	{0} metrów w dół	0 metres
+LEADS_OUT	prowadzi na zewnątrz	
+NOT_IN_FIGHT	niemożliwe w walce	
+TURN_TO_IT	odwróć się w jego stronę, F8	
+COME_CLOSER	podejdź bliżej	
+TUTORIALS_OFF	Samouczki są wyłączone w opcjach: podpowiedzi gry nie są czytane.	
+SECONDS	{0} sekund	0 number
+AREA_BACK	Z powrotem w obszarze.	
+AREA_LEFT	Opuszczono obszar poszukiwań.	
+FORBIDDEN_IN	Obszar zakazany: nie daj się zauważyć.	
+FORBIDDEN_OUT	Poza obszarem zakazanym.	
+WAVE	Fala {0}	0 number
+HOLD_SECONDS	przytrzymaj {0} s	0 seconds
+MOVE_CLOCKWISE	obracaj myszą zgodnie z zegarem	
+MOVE_COUNTER	obracaj myszą przeciwnie do zegara	
+MOVE_BACK_FORTH	poruszaj myszą tam i z powrotem	
+WAND_LINK	Różdżki połączone: szybko i ciągle naciskaj {0}.	0 key
+PLACE_SURFACE	musi stać na powierzchni	
+PLACE_OUTSIDE	poza pokojem	
+PLACE_OCCUPIED	miejsce zajęte	
+DEGREES	{0} stopni	0 number
+SHIELD	tarcza	
+SHIELD_GONE	Tarcza zniszczona.	
+SOURCE	Źródło skażenia	part of the last boss
+BLAST	Wybuch na ziemi, uciekaj!	
+VULNERABLE	Bezbronny, atakuj!	
+INVINCIBLE	Teraz niewrażliwy.	
+PHASE	Faza {0}	0 number
+LEVEL	poziom {0}	0 number
+ORB	Kula	thrown by a boss
+ROUTE_UP	Droga prowadzi w górę.	
+ROUTE_DOWN	Droga prowadzi w dół.	
+NO_ROUTE	brak znanej drogi, linia prosta	
+SEARCH_HERE	Przeszukaj ten obszar.	
+GUIDE_FOLLOW	Cel się porusza. Przewodnik działa dalej i milczy, gdy jesteś blisko.	
+GUIDE_READY	Wybrano: {0}. F7 po zamknięciu mapy: przewodnik.	0 name
+TRACKED	śledzone	
+LIST_FLOO	Płomienie Fiuu	
+LIST_QUESTS	Zadania	
+LIST_PLACES	Miejsca	
+COUNT	pozycje: {0}	0 number
+TIME	godzina {0}	0 time
+NIGHT	noc	
+DAY	dzień	
+DIR_UP	góra	
+DIR_DOWN	dół	
+DIR_LEFT	lewo	
+DIR_RIGHT	prawo	
+P_LOCK_TOUCH	Porusz tym pierścieniem raz.	
+P_TELESCOPE_ZOOM	Powiększenie dobre.	
+P_TELESCOPE_TURN	Obrót dobry.	
+P_SNAKE	Drzwi z wężami. Dwie tarcze po osiem pozycji i limit czasu. Q i E obracają górną, słyszaną po lewej; A i D dolną, po prawej. Im wyższy dźwięk, tym bliżej. Gdy czas minie, tracisz trochę zdrowia i zaczynasz od nowa.	
+P_SNAKE_TOP	Górna tarcza na miejscu.	
+P_SNAKE_BOTTOM	Dolna tarcza na miejscu.	
+P_AGAIN	Zaczyna się od nowa.	
+P_SPELL	Narysuj kształt. Przesuń mysz daleko w podanym kierunku i zostaw; głuchy dźwięk oznacza zły kierunek. Przy dzwonku naciśnij podany klawisz. Kształt:	
+P_PENDULUM	Drzwi wahadła. Tyknięcie z najbliższych drzwi oznacza, że wahadło jest nad ich znakiem. Zatrzymaj je wtedy Arresto Momentum: drzwi pozostaną otwarte.	
+P_MOTH_NEAR	Ćma jest blisko swojego miejsca: zgaś światło.	
+P_BELLS	Dzwony. Melodia z mapy: {0}. Przy uderzeniu w dzwon podawana jest nuta.	0 list of notes
+PATH_SHOWN	Ścieżka odkryta. Idź za dźwiękiem; ostrzeżenie oznacza zejście ze ścieżki.	
+V_STACK	Podnieś kostkę na podstawę, dobrze obróconą.	
+V_GRID	Wyciągaj tylko bloki z symbolem. Błąd cofa wszystkie.	
+V_PLATES	Połóż kostkę na magicznej płycie i rzuć zaklęcie podane przy płycie.	
+V_TORCH	Zapalaj lub gaś kosze ogniowe, aż wszystkie będą właściwe.	
+V_BONE	Przenieś części z kości na puste miejsca.	
+V_CHESS	Zmień przedmiot w brakującą figurę i postaw ją na jej polu.	
+V_ARCH	Przejdź kilka razy przez łuk.	
+V_SEQUENCE	Podążaj za wirem liści z miejsca na miejsce.	
+V_VORTEX	Traf wszystkie kamienie latające w wirze.	
+V_WALL	Ściana ukrywa przejście. Szukaj jej z Revelio.	
+V_SHIFT	Obróć koło; skały ułożą się, gdy się odsuniesz.	
+V_FLOOR	Droga wiedzie po podłodze: przesuń bloki, by zrobić przejście.	
+V_STEPS	Niewidzialna ścieżka. Rzuć Revelio i idź za śladami; zejście cofa cię.	
+OTHER_ROOM	Pokój się zmienił: inna wersja.	
+SCORE	Wynik {0} do {1}	0 first player, 1 second player
+UNDER_LIFT	Winda jest nad tobą, odejdź!	
+WAY_SHUT	Ściana światła zamyka przejście.	
+WAY_OPEN	Przejście znów otwarte.	
+PAGE_NEAR	W pobliżu jest strona przewodnika	
+SPELL_PLACE	{0}: wybierz klawisz strzałkami w górę i w dół, potem Enter.	0 spell
+SPELL_AT	Zestaw {0}, klawisz {1}: {2}	0 set, 1 key, 2 spell
+SWIMMING	Płyniesz.	
+SLIDING	Ześlizgujesz się.	
+CART	Jedziesz wagonikiem.	
+CLIMBING	Wspinasz się.	
+LADDER_ON	Na drabinie.	
+LADDER_OFF	Poza drabiną.	
+THROUGH_WALL	Ściana obróciła się i przeniosła cię na drugą stronę.	
+FELL_BACK	Upadek, wracasz do tyłu.	
+MOVED	Jesteś teraz w innym miejscu.	
+DROP	Przepaść, {0} metrów	0 metres
+DROP_DEEP	Bardzo głęboka przepaść	
+HELP_SPELLS	Menu zaklęć. Enter bierze zaklęcie; góra i dół wybierają klawisz; Enter je umieszcza.	
+HELP_MAP	Mapa. Lewo i prawo: płomienie Fiuu, zadania, miejsca. Góra i dół: wybór. Enter: podróż, śledzenie lub przewodnik.	

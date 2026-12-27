@@ -45,7 +45,7 @@ function M.more(screen, gather)
   local quest = Game.field(w, "selectedQuestDetails")
   if Game.valid(quest) then return gather(quest, 1) end
   local details = Game.field(w, "collectionDetails")
-  if Game.valid(details) and Game.try(function() return details.traitInfo:IsVisible() end) == true then
+  if Game.valid(details) and Game.call(Game.field(details, "traitInfo"), "IsVisible") == true then
     return Text.join({ shownText(details, "ingredientName"), shownText(details, "TraitIngredientAmount") })
   end
   return ""

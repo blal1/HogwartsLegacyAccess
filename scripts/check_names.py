@@ -13,7 +13,7 @@ def one(path):
                 m = re.match(r'function ([^:]+):(.*?)\((.*)', line)
                 if m: funcs.append([m[2], m[3].split(')  //')[0][:200]])
             elif cls is None and 'BlueprintGeneratedClass]' in line:
-                m = re.match(r'\[\w+\] (\S+) extends (\S+)', line)
+                m = re.match(r'\[\w+\] (\S+)(?: extends (\S+))?', line)
                 if m: cls, parent = m[1], m[2]
             elif line.startswith('  var ') and '>' not in line[:0]:
                 m = re.match(r'  var (.*)', line.rstrip())
@@ -73,9 +73,12 @@ if __name__ == '__main__':
         for c in set(re.findall(r'"((?:BP|UI_BP|VFX_BP)_\w+_C)"', s)):
             checked += 1
             if c not in ix: fail(p.name, 'class', c)
-        for c, fs in re.findall(r'class = "(\w+)"[^\n]*?fields = \{([^}]*)\}', s):
+        for c, rest in re.findall(r'\{ class = "(\w+)"([^\n]*)', s):
+            if c not in ix: continue
             names = fieldnames(ix, headers, c)
-            for f in re.findall(r'"([^"]+)"', fs):
+            wanted = re.findall(r'(?:done|gone) = "([^"]+)"', rest) + re.findall(r'\{ "([^"]+)", (?:true|false),', rest)
+            for m in re.findall(r'(?:count|fields) = \{([^}]*)\}', rest): wanted += re.findall(r'"([^"]+)"', m)
+            for f in wanted:
                 checked += 1
                 if not has(names, f): fail(p.name, c, 'field', f)
     print(checked, 'names checked,', bad, 'bad'); sys.exit(bad > 0)

@@ -1,7 +1,9 @@
 -- Flying on a broom or a creature: mode, height, boost, obstacles ahead, forbidden zones, and the rings of a race.
 -- The mod only informs: it never steers. Class and field names: docs/game-api.md, section Flight.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
+local World = require("world")
 local M = { on = false }
+World.want("BP_BroomRingCourse_C")
 local HUD = "/Game/UI/HUD/UI_BP_PhoenixHUDWidget.UI_BP_PhoenixHUDWidget_C:"
 local RACE = "/Game/UI/HUD/BroomFlight/UI_BP_BroomRaceHUD.UI_BP_BroomRaceHUD_C:"
 local BANDS = { 5, 15, 40, 80 }      -- metres above the ground at which the height is spoken
@@ -33,7 +35,7 @@ local function mount()
 end
 
 -- Metres to the first solid thing between two points, or nil.
-local function trace(actor, from, to)
+function M.trace(actor, from, to)
   local k = world("/Script/Engine.Default__KismetSystemLibrary")
   if not k then return nil end
   local none, out = { R = 0, G = 0, B = 0, A = 0 }, {}
@@ -43,6 +45,7 @@ local function trace(actor, from, to)
   return type(d) == "number" and d / 100 or nil
 end
 
+local trace = M.trace
 local function height(actor, creature, pos)
   if creature then
     local out = {}
@@ -72,7 +75,7 @@ end
 -- Next ring: position, number, total.
 function M.ring()
   if not M.on then return nil end
-  local r = race()
+  local r = race() or World.of("BP_BroomRingCourse_C")[1]  -- the flying lesson may not count as a race
   if not r then return nil end
   local gates = Game.objects(Game.field(r, "SpawnedGates"))
   for i, g in ipairs(gates) do

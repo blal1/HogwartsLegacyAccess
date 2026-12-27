@@ -64,7 +64,64 @@ function M.gameText(key)
 end
 
 function M.field(o, name)
-  return M.valid(o) and M.try(function() return o[name] end) or nil
+  if M.valid(o) then return M.try(function() return o[name] end) end
+end
+
+-- Texts with key names in braces, such as "{Protego}": the game fills in the key of the player.
+function M.withKeys(s)
+  s = M.str(s)
+  if not s:find("{%a") then return s end
+  local rich = M.first("PhoenixRichTextBlock")
+  local r = rich and M.str(M.try(function() return rich:ReplaceInputActions(s) end)) or ""
+  return r ~= "" and r or s
+end
+
+-- Name of the key of an action, or the default key when the game does not tell.
+function M.keyOf(action, default)
+  local s = Speech.clean(M.withKeys("{" .. action .. "}"))
+  return (s == "" or s:find("{", 1, true)) and default or s
+end
+
+-- Lua numbers, booleans and texts of an array that a hook receives or a table that a function filled.
+function M.values(array)
+  local out = {}
+  if type(array) == "table" then
+    for i, v in ipairs(array) do out[i] = v end
+  elseif array ~= nil then
+    M.try(function() array:ForEach(function(i, v) out[i] = v:get() end) end)
+  end
+  return out
+end
+
+-- Runs f a little later, in the game's thread.
+function M.later(ms, name, f, ...)
+  local args = table.pack(...)
+  ExecuteWithDelay(ms, function() ExecuteInGameThread(function() M.guard(name, f, table.unpack(args, 1, args.n)) end) end)
+end
+
+-- Calls a method in protected mode; nil when the object is not valid.
+function M.call(o, name, ...)
+  if not M.valid(o) then return nil end
+  local args = table.pack(...)
+  return M.try(function() return o[name](o, table.unpack(args, 1, args.n)) end)
+end
+
+-- Class default object, which carries the static functions of the game's libraries.
+function M.default(class)
+  local o = StaticFindObject("/Script/Phoenix.Default__" .. class)
+  return M.valid(o) and o or nil
+end
+
+-- Manager objects of the game: Class::Get().
+function M.manager(class)
+  local m = M.call(M.default(class), "Get")
+  return M.valid(m) and m or nil
+end
+
+function M.component(actor, path)
+  local class = StaticFindObject(path)
+  local c = M.valid(class) and M.call(actor, "GetComponentByClass", class)
+  return M.valid(c) and c or nil
 end
 
 -- Objects of a TArray property, invalid ones skipped.
@@ -96,7 +153,7 @@ function M.position(actor) return M.valid(actor) and M.vec(M.try(function() retu
 -- Player position, camera yaw and controller; nil in the front end.
 function M.where()
   local pos, pc = M.position(M.player()), M.controller()
-  local yaw = pc and M.try(function() return pc.PlayerCameraManager:GetCameraRotation().Yaw end)
+  local yaw = pc and M.try(function() return M.call(M.field(pc, "PlayerCameraManager"), "GetCameraRotation").Yaw end)
   if pos and type(yaw) == "number" then return pos, yaw, pc end
 end
 
@@ -105,8 +162,8 @@ function M.language()
   return M.str(M.try(function() return k:GetCurrentLanguage() end))
 end
 
-function M.className(o) return M.str(M.try(function() return o:GetClass():GetFName() end)) end
-function M.address(o) return M.try(function() return o:GetAddress() end) end
+function M.className(o) return M.str(M.call(M.call(o, "GetClass"), "GetFName")) end
+function M.address(o) return M.valid(o) and M.try(function() return o:GetAddress() end) or nil end
 
 function M.controller()
   local ui = M.first("UIManager")

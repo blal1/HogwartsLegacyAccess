@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	تم تشغيل الإرشاد بخط مستقيم: لا يو�
 GUIDE_OFF	تم إيقاف الإرشاد.	
 ARRIVED	لقد وصلت.	
 HELP_MENU	سهما الأعلى والأسفل: التنقل. Enter: اختيار. اليسار واليمين: تغيير شريط التمرير. Delete: تكرار. Page Up و Page Down: الرسائل السابقة. F9: قراءة الشاشة.	
-HELP_GAME	Page Up و Page Down: الأشياء القريبة. F7: إرشاد صوتي إلى الشيء المختار أو الهدف. F8: الالتفات نحوه. F6: الهدف والاتجاه والمسافة. F5: الصحة. Delete: تكرار. Alt مع Page Up و Page Down: الرسائل السابقة. F9: المساعدة.	
+HELP_GAME	Page Up وPage Down: الأشياء القريبة. F7: دليل صوتي إلى المختار أو الهدف. F8: استدر نحوه. F6: الهدف والاتجاه والمسافة. Alt F6: وصف المهمة. F5: الصحة والتعاويذ والسحر القديم. Alt F5: أين أنا والوقت. Delete: إعادة. Alt مع Page Up وPage Down: الرسائل السابقة. F9: مساعدة.	
 READER_ON	قارئ القوائم الخاص باللعبة يعمل، لذلك يتحدث صوتان. يمكنك إيقافه من إعدادات إمكانية الوصول.	
 NOTHING_NEAR	لا شيء ضمن {0} متر.	
 GUIDE_TO	تم تشغيل الإرشاد إلى: {0}.	
@@ -60,11 +60,11 @@ P_E	انقل الصخور إلى قواعدها، مثلا بتعويذة {0}.
 P_H	اكسر كل الأحجار بتعويذة {0}.	
 P_K	أدر المكعبات بتعويذة {0} حتى تتطابق رموزها مع القاعدة.	
 P_L	أصلح التماثيل المكسورة بتعويذة {0}.	
-P_LOCK	قفل. أدر الحلقتين بالمفاتيح المعلنة. تسمع الحلقة الخارجية من اليسار والداخلية من اليمين. كلما ارتفعت حدة الصوت اقتربت.	
+P_LOCK	قفل. أدر الحلقتين بضغطات قصيرة. الخارجية تسمع يسارا والداخلية يمينا، وكلما علا الصوت اقتربت. عندما تستقر الاثنتان اترك المفاتيح وانتظر ثانيتين. في صعوبة القصة يفتحه F تلقائيا.	
 P_LOCK_OUTER	الحلقة الخارجية في مكانها.	
 P_LOCK_INNER	الحلقة الداخلية في مكانها.	
-P_CABINET	مفتاح طائر. استمع إلى مكان طيرانه واضغط مفتاح المسافة عند سماع النغمة المزدوجة.	
-P_TELESCOPE	تلسكوب. الوسط: الاتجاه بالفأرة. اليسار: التقريب. اليمين: الدوران. كلما ارتفعت حدة الصوت اقتربت.	
+P_CABINET	مفتاح طائر. تسمع مكان طيرانه وكلما علا الصوت اقترب من القفل. صوت تحذير: سيعبر الآن. اضغط المسافة عند النغمة المزدوجة. الخطأ لا يكلف شيئا تقريبا.	
+P_TELESCOPE	تلسكوب. لا تحرك الفأرة. W وS: التكبير والصوت في الوسط. A وD: الدوران والصوت من الجهة المطلوبة. كلما علا الصوت اقتربت.	
 SELECTED	محدد	
 NEW	جديد	
 SPELLS	التعاويذ {0}: {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	المال: {0}	0 amount
 CHOICES	{0} خيارات	0 number of answers in a conversation
 ASKED	سبق السؤال عنه	an answer the player has chosen before
 COLLECTED	تم جمعه	entry of a collection
+N_MOTHDOOR	باب العث	
+N_EYEDOOR	باب بعين	
+N_DIE	نرد برموز	
+N_FIREBOWL	موقد برمز	
+N_MANHOLE	فتحة أرضية	
+N_PENDULUM	أبواب البندول	
+N_FLYBOOK	كتاب طائر	
+N_HOUSEDOOR	مدخل القاعة العامة	
+N_RING	حلقة للسحب	
+N_WHEEL	عجلة تدور	
+N_PORTCULLIS	بوابة شبكية	
+N_PULLBLOCK	كتلة للسحب	
+N_FLOAT	منصة طافية	
+N_SWITCH	مفتاح سحري	
+N_RUNE	رون	
+N_PLATE	لوحة سحرية	
+N_HEAVYDOOR	باب ثقيل	
+N_WEAKDOOR	باب قابل للكسر	
+N_WALL	جدار سري	
+N_HANGING	حمل معلق	
+N_BONEHEAP	كومة عظام	
+N_BONE	قطعة عظم	
+N_BONEPLACE	مكان للعظام	
+N_CUBEBASE	قاعدة المكعب	
+N_CHESSPIECE	قطعة شطرنج	
+N_CHESSSQUARE	مربع شطرنج	
+N_FLYSTONE	حجر طائر	
+N_PUSHBLOCK	كتلة متحركة	
+N_TURNWALL	جدار دوار	
+N_LIFTROCK	صخرة للرفع	
+N_RUIN	حطام للإصلاح	
+N_ARCH	قوس	
+N_TURNTABLE	قرص دوران القوس	
+N_LAMPHOOK	يد للفانوس	
+N_LANTERN	فانوس طاف	
+N_LEAVES	دوامة أوراق	
+N_DRAGON	موقد التنين	
+N_GUARDIAN	تمثال مجنح	
+N_SNARE	شرك الشيطان	
+N_VINES	كروم	
+N_EGGS	بيض عنكبوت	
+N_TILE	بلاطة تقلب	
+N_LEVERKEY	كتلة مفتاح	
+N_SEALED	باب مختوم	
+N_HANGCHEST	صندوق معلق	
+N_BOILER	مرجل	
+N_LIFT	مصعد	
+N_CRANK	ذراع تدوير	
+N_LEVER	رافعة	
+N_VALVE	صمام	
+N_DRAWBRIDGE	جسر متحرك	
+N_LADDER	سلم	
+N_BEAST	مخلوق	
+N_THING	شيء	something without a name
+S_FOLLOWS	يتبعك	
+S_LOST	ضاع ويعود	
+S_LIT	مشتعل	
+S_UNLIT	غير مشتعل	
+S_HELD	مثبت	
+S_CANOPEN	يمكن فتحه	
+S_OPEN	مفتوح	
+S_SHUT	مغلق	
+S_SYMBOL	برمز	
+S_TIMED	يعود بعد حين	
+S_NOPOWER	بلا طاقة	
+S_ABOARD	أنت فوقه	
+S_MOVING	يتحرك	
+S_ON	مفعل	
+S_TOP	في الأعلى	
+S_BOTTOM	في الأسفل	
+S_BRIDGEDOWN	منخفض ويمكن العبور	
+S_BRIDGEUP	مرفوع	
+S_WRONGTURN	اتجاهه خاطئ	
+S_NEEDSMOTH	يحتاج عثة	
+S_FACE	الوجه {0} من {1}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	العين تراك	
+S_EYELOCKED	أقفلته العين، ابتعد متخفيا	
+ROTATE	تدوير	
+KEY_HAVE	يحتاج مفتاحا وهو معك	
+KEY_NEEDED	يحتاج مفتاحا	
+OPENS_AT	يفتح في {0}	0 time
+TIME_LEFT	متبقي {0}	0 time
+GROWING	ينمو	
+LADDER_UP	يصعد {0} أمتار	0 metres
+LADDER_DOWN	ينزل {0} أمتار	0 metres
+LEADS_OUT	يؤدي إلى الخارج	
+NOT_IN_FIGHT	غير ممكن أثناء القتال	
+TURN_TO_IT	استدر نحوه، F8	
+COME_CLOSER	اقترب أكثر	
+TUTORIALS_OFF	الشروحات معطلة في الخيارات: لن تقرأ تلميحات اللعبة.	
+SECONDS	{0} ثوان	0 number
+AREA_BACK	عدت إلى المنطقة.	
+AREA_LEFT	غادرت منطقة البحث.	
+FORBIDDEN_IN	منطقة محظورة: لا تدع أحدا يراك.	
+FORBIDDEN_OUT	خرجت من المنطقة المحظورة.	
+WAVE	الموجة {0}	0 number
+HOLD_SECONDS	اضغط مطولا {0} ثوان	0 seconds
+MOVE_CLOCKWISE	حرك الفأرة باتجاه عقارب الساعة	
+MOVE_COUNTER	حرك الفأرة عكس عقارب الساعة	
+MOVE_BACK_FORTH	حرك الفأرة ذهابا وإيابا	
+WAND_LINK	اتصلت العصوان: اضغط {0} بسرعة وبلا توقف.	0 key
+PLACE_SURFACE	يجب وضعه على سطح	
+PLACE_OUTSIDE	خارج الغرفة	
+PLACE_OCCUPIED	المكان مشغول	
+DEGREES	{0} درجة	0 number
+SHIELD	درع	
+SHIELD_GONE	انكسر الدرع.	
+SOURCE	مصدر الفساد	part of the last boss
+BLAST	انفجار على الأرض، ابتعد!	
+VULNERABLE	مكشوف، هاجم!	
+INVINCIBLE	لا يمكن إيذاؤه الآن.	
+PHASE	المرحلة {0}	0 number
+LEVEL	المستوى {0}	0 number
+ORB	كرة	thrown by a boss
+ROUTE_UP	الطريق يصعد.	
+ROUTE_DOWN	الطريق ينزل.	
+NO_ROUTE	لا مسار معروف، خط مستقيم	
+SEARCH_HERE	ابحث في هذه المنطقة.	
+GUIDE_FOLLOW	الهدف يتحرك. يبقى الدليل مفعلا ويصمت وأنت قريب.	
+GUIDE_READY	تم اختيار {0}. بعد إغلاق الخريطة F7: الدليل.	0 name
+TRACKED	متابَعة	
+LIST_FLOO	نيران الفلو	
+LIST_QUESTS	المهام	
+LIST_PLACES	الأماكن	
+COUNT	{0} عناصر	0 number
+TIME	الوقت {0}	0 time
+NIGHT	ليل	
+DAY	نهار	
+DIR_UP	أعلى	
+DIR_DOWN	أسفل	
+DIR_LEFT	يسار	
+DIR_RIGHT	يمين	
+P_LOCK_TOUCH	حرك هذه الحلقة مرة.	
+P_TELESCOPE_ZOOM	التكبير صحيح.	
+P_TELESCOPE_TURN	الدوران صحيح.	
+P_SNAKE	باب الأفاعي. قرصان بثمانية مواضع ووقت محدود. Q وE يديران العلوي ويسمع يسارا، وA وD السفلي ويسمع يمينا. كلما علا الصوت اقتربت. إذا انتهى الوقت تفقد بعض الصحة وتبدأ من جديد.	
+P_SNAKE_TOP	القرص العلوي صحيح.	
+P_SNAKE_BOTTOM	القرص السفلي صحيح.	
+P_AGAIN	يبدأ من جديد.	
+P_SPELL	ارسم الشكل. ادفع الفأرة بعيدا في الاتجاه المعلن واتركها هناك؛ الصوت المكتوم يعني اتجاها خاطئا. عند الجرس اضغط المفتاح المعلن. الشكل:	
+P_PENDULUM	أبواب البندول. تكة من أقرب باب تعني أن البندول فوق علامته. أوقفه حينها بـ Arresto Momentum فيبقى الباب مفتوحا.	
+P_MOTH_NEAR	العثة قريبة من مكانها: أطفئ الضوء.	
+P_BELLS	أجراس. لحن الخريطة: {0}. تنطق النغمة عند قرع الجرس.	0 list of notes
+PATH_SHOWN	ظهر الطريق. اتبع الصوت؛ التحذير يعني أنك تخرج عنه.	
+V_STACK	ارفع المكعب إلى قاعدته بالاتجاه الصحيح.	
+V_GRID	اسحب الكتل ذات الرمز فقط. الخطأ يعيدها كلها.	
+V_PLATES	ضع المكعب على اللوحة السحرية وألق التعويذة المذكورة لها.	
+V_TORCH	أشعل المواقد أو أطفئها حتى تتوافق كلها.	
+V_BONE	انقل قطع العظم إلى الأماكن الفارغة.	
+V_CHESS	حول شيئا إلى القطعة الناقصة وضعها في مربعها.	
+V_ARCH	اعبر القوس عدة مرات.	
+V_SEQUENCE	اتبع دوامة الأوراق من مكان لآخر.	
+V_VORTEX	أصب كل الأحجار الطائرة في الدوامة.	
+V_WALL	جدار يخفي الممر. ابحث عنه بـ Revelio.	
+V_SHIFT	أدر العجلة؛ تستقر الصخور حين تبتعد.	
+V_FLOOR	الطريق عبر الأرضية: حرك الكتل لصنع ممر.	
+V_STEPS	طريق خفي. ألق Revelio واتبع الخطى؛ الخروج عنه يعيدك.	
+OTHER_ROOM	تغيرت الغرفة: نسخة أخرى.	
+SCORE	النتيجة {0} مقابل {1}	0 first player, 1 second player
+UNDER_LIFT	المصعد فوقك، ابتعد!	
+WAY_SHUT	جدار من نور يسد الطريق.	
+WAY_OPEN	الطريق مفتوح من جديد.	
+PAGE_NEAR	صفحة من الدليل قريبة	
+SPELL_PLACE	{0}: اختر مفتاحا بالأعلى والأسفل ثم Enter.	0 spell
+SPELL_AT	المجموعة {0}، المفتاح {1}: {2}	0 set, 1 key, 2 spell
+SWIMMING	أنت تسبح.	
+SLIDING	أنت تنزلق.	
+CART	أنت في عربة منجم.	
+CLIMBING	أنت تتسلق.	
+LADDER_ON	على السلم.	
+LADDER_OFF	نزلت عن السلم.	
+THROUGH_WALL	دار الجدار ونقلك إلى الجهة الأخرى.	
+FELL_BACK	سقطت وأعدت إلى الخلف.	
+MOVED	أنت الآن في مكان آخر.	
+DROP	هاوية، {0} أمتار	0 metres
+DROP_DEEP	هاوية عميقة جدا	
+HELP_SPELLS	قائمة التعاويذ. Enter يأخذ تعويذة؛ الأعلى والأسفل يختاران المفتاح؛ Enter يضعها.	
+HELP_MAP	الخريطة. يسار ويمين: نيران الفلو والمهام والأماكن. أعلى وأسفل: اختيار. Enter: سفر أو متابعة أو إرشاد.	

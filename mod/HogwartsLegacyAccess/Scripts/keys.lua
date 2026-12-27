@@ -11,6 +11,8 @@ return {
   { key = "F8",          action = "face" },
   { key = "F9",          action = "help" },
   { key = "DEL",         action = "repeatLast" },
+  { key = "F5",          action = "whereAmI",       alt = true },
+  { key = "F6",          action = "description",    alt = true },
   { key = "PAGE_UP",     action = "previousNear" },
   { key = "PAGE_DOWN",   action = "nextNear" },
   { key = "PAGE_UP",     action = "historyBack",    alt = true },

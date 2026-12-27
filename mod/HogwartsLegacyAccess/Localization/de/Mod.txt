@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	Führung an, gerade Linie: keine Route verfügbar.
 GUIDE_OFF	Führung aus.	
 ARRIVED	Du bist angekommen.	
 HELP_MENU	Pfeil hoch und runter: bewegen. Eingabe: auswählen. Links und rechts: Regler ändern. Entf: wiederholen. Bild auf und Bild ab: frühere Meldungen. F9: Bildschirm vorlesen.	
-HELP_GAME	Bild auf und Bild ab: Dinge in der Nähe. F7: Tonführung zum gewählten Ding oder zum Ziel. F8: dorthin drehen. F6: Ziel, Richtung und Entfernung. F5: Gesundheit. Entf: wiederholen. Alt mit Bild auf und Bild ab: frühere Meldungen. F9: Hilfe.	
+HELP_GAME	Bild auf und Bild ab: Dinge in der Nähe. F7: Klangführung zum gewählten Ding oder Ziel. F8: hindrehen. F6: Ziel, Richtung und Entfernung. Alt F6: Beschreibung der Aufgabe. F5: Gesundheit, Zauber, uralte Magie. Alt F5: Wo bin ich, Uhrzeit. Entf: wiederholen. Alt mit Bild auf und Bild ab: frühere Meldungen. F9: Hilfe.	
 READER_ON	Die Menüvorlesefunktion des Spiels ist an, daher sprechen zwei Stimmen. Du kannst sie in den Barrierefreiheitsoptionen ausschalten.	
 NOTHING_NEAR	Nichts im Umkreis von {0} Metern.	
 GUIDE_TO	Führung an, zu: {0}.	
@@ -60,11 +60,11 @@ P_E	Bringe die losen Felsen zu ihren Sockeln, zum Beispiel mit {0}.
 P_H	Zerbrich alle Steine mit {0}.	
 P_K	Drehe die Würfel mit {0}, bis ihre Symbole zum Sockel passen.	
 P_L	Repariere die zerbrochenen Statuen mit {0}.	
-P_LOCK	Schloss. Drehe beide Ringe mit den angesagten Tasten. Der äußere Ring klingt links, der innere rechts. Je höher der Ton, desto näher bist du.	
+P_LOCK	Schloss. Drehe beide Ringe mit kurzen Tastendrücken. Der äußere Ring klingt links, der innere rechts; je höher der Ton, desto näher. Sind beide richtig, loslassen und zwei Sekunden warten. Im Schwierigkeitsgrad Geschichte öffnet F es von selbst.	
 P_LOCK_OUTER	Äußerer Ring sitzt.	
 P_LOCK_INNER	Innerer Ring sitzt.	
-P_CABINET	Fliegender Schlüssel. Höre, wo er fliegt, und drücke die Leertaste beim Doppelton.	
-P_TELESCOPE	Teleskop. Mitte: Richtung, mit der Maus. Links: Zoom. Rechts: Drehung. Je höher der Ton, desto näher bist du.	
+P_CABINET	Fliegender Schlüssel. Du hörst, wo er fliegt; je höher der Ton, desto näher am Schloss. Ein Warnton: Er fliegt gleich hinüber. Drücke beim Doppelton die Leertaste. Ein Fehler kostet fast nichts.	
+P_TELESCOPE	Teleskop. Maus nicht bewegen. W und S: Zoom, Ton in der Mitte. A und D: Drehung, Ton auf der Seite, zu der du drehen musst. Je höher der Ton, desto näher.	
 SELECTED	ausgewählt	
 NEW	neu	
 SPELLS	Zauber {0}: {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	Geld: {0}	0 amount
 CHOICES	{0} Antworten	0 number of answers in a conversation
 ASKED	schon gefragt	an answer the player has chosen before
 COLLECTED	gesammelt	entry of a collection
+N_MOTHDOOR	Mottentür	
+N_EYEDOOR	Tür mit Auge	
+N_DIE	Würfel mit Zeichen	
+N_FIREBOWL	Feuerschale mit Zeichen	
+N_MANHOLE	Bodenluke	
+N_PENDULUM	Pendeltüren	
+N_FLYBOOK	fliegendes Buch	
+N_HOUSEDOOR	Eingang zum Gemeinschaftsraum	
+N_RING	Ring zum Ziehen	
+N_WHEEL	Drehrad	
+N_PORTCULLIS	Fallgitter	
+N_PULLBLOCK	Block zum Ziehen	
+N_FLOAT	schwebende Plattform	
+N_SWITCH	magischer Schalter	
+N_RUNE	Rune	
+N_PLATE	magische Platte	
+N_HEAVYDOOR	schwere Tür	
+N_WEAKDOOR	zerbrechliche Tür	
+N_WALL	geheime Wand	
+N_HANGING	hängende Last	
+N_BONEHEAP	Knochenhaufen	
+N_BONE	Knochenteil	
+N_BONEPLACE	Platz für Knochen	
+N_CUBEBASE	Sockel für den Würfel	
+N_CHESSPIECE	Schachfigur	
+N_CHESSSQUARE	Schachfeld	
+N_FLYSTONE	fliegender Stein	
+N_PUSHBLOCK	beweglicher Block	
+N_TURNWALL	Drehwand	
+N_LIFTROCK	Fels zum Anheben	
+N_RUIN	reparierbare Ruine	
+N_ARCH	Torbogen	
+N_TURNTABLE	Drehscheibe des Torbogens	
+N_LAMPHOOK	Hand für eine Laterne	
+N_LANTERN	schwebende Laterne	
+N_LEAVES	Blätterwirbel	
+N_DRAGON	Drachen-Feuerschale	
+N_GUARDIAN	geflügelte Statue	
+N_SNARE	Teufelsschlinge	
+N_VINES	Ranken	
+N_EGGS	Spinneneier	
+N_TILE	Kippplatte	
+N_LEVERKEY	schwebender Schlüsselblock	
+N_SEALED	versiegelte Tür	
+N_HANGCHEST	hängende Truhe	
+N_BOILER	Dampfkessel	
+N_LIFT	Aufzug	
+N_CRANK	Kurbel	
+N_LEVER	Hebel	
+N_VALVE	Ventil	
+N_DRAWBRIDGE	Zugbrücke	
+N_LADDER	Leiter	
+N_BEAST	Tierwesen	
+N_THING	Gegenstand	something without a name
+S_FOLLOWS	folgt dir	
+S_LOST	verloren, fliegt heim	
+S_LIT	brennt	
+S_UNLIT	brennt nicht	
+S_HELD	festgehalten	
+S_CANOPEN	kann geöffnet werden	
+S_OPEN	offen	
+S_SHUT	geschlossen	
+S_SYMBOL	mit Zeichen	
+S_TIMED	kehrt nach einer Weile zurück	
+S_NOPOWER	ohne Antrieb	
+S_ABOARD	du stehst darauf	
+S_MOVING	in Bewegung	
+S_ON	aktiviert	
+S_TOP	oben	
+S_BOTTOM	unten	
+S_BRIDGEDOWN	unten, begehbar	
+S_BRIDGEUP	hochgezogen	
+S_WRONGTURN	falsch gedreht	
+S_NEEDSMOTH	braucht eine Motte	
+S_FACE	Seite {0} von {1}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	das Auge sieht dich	
+S_EYELOCKED	vom Auge verriegelt, geh getarnt weg	
+ROTATE	drehen	
+KEY_HAVE	braucht einen Schlüssel, du hast ihn	
+KEY_NEEDED	braucht einen Schlüssel	
+OPENS_AT	öffnet um {0}	0 time
+TIME_LEFT	noch {0}	0 time
+GROWING	wächst	
+LADDER_UP	{0} Meter hinauf	0 metres
+LADDER_DOWN	{0} Meter hinunter	0 metres
+LEADS_OUT	führt nach draußen	
+NOT_IN_FIGHT	im Kampf nicht möglich	
+TURN_TO_IT	dreh dich dorthin, F8	
+COME_CLOSER	geh näher heran	
+TUTORIALS_OFF	Tutorials sind in den Optionen aus: Hinweise des Spiels werden nicht vorgelesen.	
+SECONDS	{0} Sekunden	0 number
+AREA_BACK	Wieder im Gebiet.	
+AREA_LEFT	Du hast das Suchgebiet verlassen.	
+FORBIDDEN_IN	Verbotener Bereich: Lass dich nicht sehen.	
+FORBIDDEN_OUT	Verbotenen Bereich verlassen.	
+WAVE	Welle {0}	0 number
+HOLD_SECONDS	{0} Sekunden halten	0 seconds
+MOVE_CLOCKWISE	Maus im Uhrzeigersinn drehen	
+MOVE_COUNTER	Maus gegen den Uhrzeigersinn drehen	
+MOVE_BACK_FORTH	Maus vor und zurück bewegen	
+WAND_LINK	Zauberstäbe verbunden: {0} schnell und immer wieder drücken.	0 key
+PLACE_SURFACE	muss auf einer Fläche stehen	
+PLACE_OUTSIDE	außerhalb des Raums	
+PLACE_OCCUPIED	Platz belegt	
+DEGREES	{0} Grad	0 number
+SHIELD	Schild	
+SHIELD_GONE	Schild zerbrochen.	
+SOURCE	Quelle der Verderbnis	part of the last boss
+BLAST	Explosion am Boden, geh weg!	
+VULNERABLE	Verwundbar, greif an!	
+INVINCIBLE	Zurzeit unverwundbar.	
+PHASE	Phase {0}	0 number
+LEVEL	Stufe {0}	0 number
+ORB	Kugel	thrown by a boss
+ROUTE_UP	Der Weg führt hinauf.	
+ROUTE_DOWN	Der Weg führt hinab.	
+NO_ROUTE	kein bekannter Weg, Luftlinie	
+SEARCH_HERE	Durchsuche dieses Gebiet.	
+GUIDE_FOLLOW	Das Ziel bewegt sich. Die Führung bleibt an und schweigt, solange du nah bist.	
+GUIDE_READY	{0} gewählt. F7 nach dem Schließen der Karte: Führung.	0 name
+TRACKED	verfolgt	
+LIST_FLOO	Flohflammen	
+LIST_QUESTS	Aufgaben	
+LIST_PLACES	Orte	
+COUNT	{0} Einträge	0 number
+TIME	Uhrzeit {0}	0 time
+NIGHT	Nacht	
+DAY	Tag	
+DIR_UP	hoch	
+DIR_DOWN	runter	
+DIR_LEFT	links	
+DIR_RIGHT	rechts	
+P_LOCK_TOUCH	Bewege diesen Ring einmal.	
+P_TELESCOPE_ZOOM	Zoom stimmt.	
+P_TELESCOPE_TURN	Drehung stimmt.	
+P_SNAKE	Schlangentür. Zwei Scheiben mit acht Stellungen und Zeitlimit. Q und E drehen die obere, links zu hören; A und D die untere, rechts. Je höher der Ton, desto näher. Läuft die Zeit ab, verlierst du etwas Gesundheit und beginnst neu.	
+P_SNAKE_TOP	Obere Scheibe stimmt.	
+P_SNAKE_BOTTOM	Untere Scheibe stimmt.	
+P_AGAIN	Es beginnt von vorn.	
+P_SPELL	Zeichne die Form. Schieb die Maus weit in die angesagte Richtung und lass sie dort; ein dumpfer Ton heißt falsche Richtung. Bei der Glocke die angesagte Taste drücken. Form:	
+P_PENDULUM	Pendeltüren. Ein Tick von der nächsten Tür heißt: Das Pendel steht über ihrem Zeichen. Halte es dann mit Arresto Momentum an: Die Tür bleibt offen.	
+P_MOTH_NEAR	Die Motte ist nah an ihrem Platz: Lösche das Licht.	
+P_BELLS	Glocken. Die Melodie der Karte: {0}. Beim Läuten wird die Note angesagt.	0 list of notes
+PATH_SHOWN	Pfad enthüllt. Folge dem Ton; die Warnung heißt, du verlässt den Pfad.	
+V_STACK	Hebe den Würfel richtig gedreht auf seinen Sockel.	
+V_GRID	Zieh nur die Blöcke mit Zeichen heraus. Ein falscher setzt alle zurück.	
+V_PLATES	Stell den Würfel auf die magische Platte und wirke den bei der Platte genannten Zauber.	
+V_TORCH	Zünde die Feuerschalen an oder lösche sie, bis alle stimmen.	
+V_BONE	Bring die Knochenteile zu den leeren Plätzen.	
+V_CHESS	Verwandle einen Gegenstand in die fehlende Schachfigur und stell sie auf ihr Feld.	
+V_ARCH	Geh mehrmals durch den Bogen.	
+V_SEQUENCE	Folge dem Blätterwirbel von Ort zu Ort.	
+V_VORTEX	Triff alle Steine, die im Wirbel fliegen.	
+V_WALL	Eine Wand verbirgt den Weg. Such sie mit Revelio.	
+V_SHIFT	Dreh das Rad; die Felsen ordnen sich, wenn du zurücktrittst.	
+V_FLOOR	Der Weg führt über den Boden: Verschieb die Blöcke zu einem Pfad.	
+V_STEPS	Ein unsichtbarer Pfad. Wirke Revelio und folge den Schritten; wer abkommt, wird zurückgebracht.	
+OTHER_ROOM	Der Raum hat sich verändert: andere Fassung.	
+SCORE	Stand {0} zu {1}	0 first player, 1 second player
+UNDER_LIFT	Der Aufzug ist über dir, geh weg!	
+WAY_SHUT	Eine Lichtwand versperrt den Weg.	
+WAY_OPEN	Der Weg ist wieder frei.	
+PAGE_NEAR	Eine Seite des Handbuchs ist nah	
+SPELL_PLACE	{0}: Taste mit Hoch und Runter wählen, dann Enter.	0 spell
+SPELL_AT	Satz {0}, Taste {1}: {2}	0 set, 1 key, 2 spell
+SWIMMING	Du schwimmst.	
+SLIDING	Du rutschst.	
+CART	Du fährst in einer Lore.	
+CLIMBING	Du kletterst.	
+LADDER_ON	Auf der Leiter.	
+LADDER_OFF	Von der Leiter herunter.	
+THROUGH_WALL	Die Wand hat dich auf die andere Seite gedreht.	
+FELL_BACK	Du bist gefallen und wurdest zurückgesetzt.	
+MOVED	Du bist jetzt an einem anderen Ort.	
+DROP	Abgrund, {0} Meter	0 metres
+DROP_DEEP	Sehr tiefer Abgrund	
+HELP_SPELLS	Zaubermenü. Enter nimmt einen Zauber; Hoch und Runter wählen die Taste; Enter legt ihn ab.	
+HELP_MAP	Karte. Links und rechts: Flohflammen, Aufgaben, Orte. Hoch und runter: wählen. Enter: reisen, verfolgen oder führen.	

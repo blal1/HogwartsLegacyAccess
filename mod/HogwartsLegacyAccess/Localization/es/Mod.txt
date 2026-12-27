@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	Guía activada en línea recta: no hay ruta disponible.
 GUIDE_OFF	Guía desactivada.	
 ARRIVED	Has llegado.	
 HELP_MENU	Flechas arriba y abajo: moverse. Intro: seleccionar. Izquierda y derecha: cambiar un control deslizante. Supr: repetir. Página arriba y página abajo: mensajes anteriores. F9: leer la pantalla.	
-HELP_GAME	Página arriba y página abajo: cosas cercanas. F7: guía sonora hacia lo elegido o el objetivo. F8: girarse hacia ello. F6: objetivo, dirección y distancia. F5: salud. Supr: repetir. Alt con página arriba y página abajo: mensajes anteriores. F9: ayuda.	
+HELP_GAME	Re Pág y Av Pág: cosas cercanas. F7: guía sonora hacia lo elegido o el objetivo. F8: girarse hacia ello. F6: objetivo, dirección y distancia. Alt F6: descripción de la misión. F5: salud, hechizos, magia ancestral. Alt F5: dónde estoy, hora. Supr: repetir. Alt con Re Pág y Av Pág: mensajes anteriores. F9: ayuda.	
 READER_ON	El lector de menús del juego está activado, por eso hablan dos voces. Puedes desactivarlo en las opciones de accesibilidad.	
 NOTHING_NEAR	Nada a menos de {0} metros.	
 GUIDE_TO	Guía activada hacia: {0}.	
@@ -60,11 +60,11 @@ P_E	Lleva las rocas a sus bases, por ejemplo con {0}.
 P_H	Rompe todas las piedras con {0}.	
 P_K	Gira los cubos con {0} hasta que sus símbolos coincidan con la base.	
 P_L	Repara las estatuas rotas con {0}.	
-P_LOCK	Cerradura. Gira los dos anillos con las teclas anunciadas. El anillo exterior suena a la izquierda y el interior a la derecha. Cuanto más agudo, más cerca estás.	
+P_LOCK	Cerradura. Gira los dos anillos con pulsaciones cortas. El exterior suena a la izquierda, el interior a la derecha; cuanto más agudo, más cerca. Con los dos en su sitio, suelta y espera dos segundos. En dificultad Historia, F la abre sola.	
 P_LOCK_OUTER	Anillo exterior en su sitio.	
 P_LOCK_INNER	Anillo interior en su sitio.	
-P_CABINET	Llave voladora. Escucha por dónde vuela y pulsa la barra espaciadora cuando oigas la nota doble.	
-P_TELESCOPE	Telescopio. Centro: dirección, con el ratón. Izquierda: zoom. Derecha: rotación. Cuanto más agudo, más cerca estás.	
+P_CABINET	Llave voladora. Oyes por dónde vuela; cuanto más agudo, más cerca de la cerradura. Un aviso: va a cruzar. Pulsa la barra espaciadora con la nota doble. Fallar casi no cuesta nada.	
+P_TELESCOPE	Telescopio. No muevas el ratón. W y S: zoom, sonido en el centro. A y D: rotación, sonido en el lado hacia el que girar. Cuanto más agudo, más cerca.	
 SELECTED	seleccionado	
 NEW	nuevo	
 SPELLS	Hechizos {0}: {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	Dinero: {0}	0 amount
 CHOICES	{0} opciones	0 number of answers in a conversation
 ASKED	ya preguntado	an answer the player has chosen before
 COLLECTED	conseguido	entry of a collection
+N_MOTHDOOR	puerta de polillas	
+N_EYEDOOR	puerta con un ojo	
+N_DIE	dado con símbolos	
+N_FIREBOWL	pebetero con símbolo	
+N_MANHOLE	trampilla	
+N_PENDULUM	puertas del péndulo	
+N_FLYBOOK	libro volador	
+N_HOUSEDOOR	entrada a la sala común	
+N_RING	anilla para tirar	
+N_WHEEL	rueda giratoria	
+N_PORTCULLIS	rastrillo	
+N_PULLBLOCK	bloque para tirar	
+N_FLOAT	plataforma flotante	
+N_SWITCH	interruptor mágico	
+N_RUNE	runa	
+N_PLATE	placa mágica	
+N_HEAVYDOOR	puerta pesada	
+N_WEAKDOOR	puerta rompible	
+N_WALL	muro secreto	
+N_HANGING	carga colgante	
+N_BONEHEAP	montón de huesos	
+N_BONE	pieza de hueso	
+N_BONEPLACE	lugar para los huesos	
+N_CUBEBASE	base del cubo	
+N_CHESSPIECE	pieza de ajedrez	
+N_CHESSSQUARE	casilla de ajedrez	
+N_FLYSTONE	piedra voladora	
+N_PUSHBLOCK	bloque móvil	
+N_TURNWALL	muro giratorio	
+N_LIFTROCK	roca para levantar	
+N_RUIN	ruina reparable	
+N_ARCH	arco	
+N_TURNTABLE	plataforma giratoria del arco	
+N_LAMPHOOK	mano para un farol	
+N_LANTERN	farol flotante	
+N_LEAVES	remolino de hojas	
+N_DRAGON	brasero de dragón	
+N_GUARDIAN	estatua alada	
+N_SNARE	lazo del diablo	
+N_VINES	enredaderas	
+N_EGGS	huevos de araña	
+N_TILE	losa para voltear	
+N_LEVERKEY	bloque llave	
+N_SEALED	puerta sellada	
+N_HANGCHEST	cofre colgante	
+N_BOILER	caldera	
+N_LIFT	ascensor	
+N_CRANK	manivela	
+N_LEVER	palanca	
+N_VALVE	válvula	
+N_DRAWBRIDGE	puente levadizo	
+N_LADDER	escalera de mano	
+N_BEAST	criatura	
+N_THING	objeto	something without a name
+S_FOLLOWS	te sigue	
+S_LOST	perdida, vuelve a su sitio	
+S_LIT	encendido	
+S_UNLIT	apagado	
+S_HELD	inmovilizado	
+S_CANOPEN	se puede abrir	
+S_OPEN	abierto	
+S_SHUT	cerrado	
+S_SYMBOL	con símbolo	
+S_TIMED	vuelve tras un rato	
+S_NOPOWER	sin energía	
+S_ABOARD	estás encima	
+S_MOVING	en movimiento	
+S_ON	activado	
+S_TOP	arriba	
+S_BOTTOM	abajo	
+S_BRIDGEDOWN	bajado, se puede cruzar	
+S_BRIDGEUP	levantado	
+S_WRONGTURN	mal orientado	
+S_NEEDSMOTH	necesita una polilla	
+S_FACE	cara {0} de {1}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	el ojo te ve	
+S_EYELOCKED	bloqueado por el ojo, aléjate oculto	
+ROTATE	girar	
+KEY_HAVE	necesita llave, la tienes	
+KEY_NEEDED	necesita llave	
+OPENS_AT	abre a las {0}	0 time
+TIME_LEFT	quedan {0}	0 time
+GROWING	creciendo	
+LADDER_UP	sube {0} metros	0 metres
+LADDER_DOWN	baja {0} metros	0 metres
+LEADS_OUT	lleva al exterior	
+NOT_IN_FIGHT	imposible en combate	
+TURN_TO_IT	gírate hacia ello, F8	
+COME_CLOSER	acércate	
+TUTORIALS_OFF	Los tutoriales están desactivados en las opciones: no se leen los consejos del juego.	
+SECONDS	{0} segundos	0 number
+AREA_BACK	De vuelta en la zona.	
+AREA_LEFT	Has salido de la zona de búsqueda.	
+FORBIDDEN_IN	Zona prohibida: que no te vean.	
+FORBIDDEN_OUT	Fuera de la zona prohibida.	
+WAVE	Oleada {0}	0 number
+HOLD_SECONDS	mantener {0} segundos	0 seconds
+MOVE_CLOCKWISE	gira el ratón en sentido horario	
+MOVE_COUNTER	gira el ratón en sentido antihorario	
+MOVE_BACK_FORTH	mueve el ratón de un lado a otro	
+WAND_LINK	Varitas unidas: pulsa {0} rápido y sin parar.	0 key
+PLACE_SURFACE	debe ir sobre una superficie	
+PLACE_OUTSIDE	fuera de la sala	
+PLACE_OCCUPIED	lugar ocupado	
+DEGREES	{0} grados	0 number
+SHIELD	escudo	
+SHIELD_GONE	Escudo roto.	
+SOURCE	Fuente de corrupción	part of the last boss
+BLAST	Explosión en el suelo, ¡apártate!	
+VULNERABLE	Vulnerable, ¡ataca!	
+INVINCIBLE	Ahora es invulnerable.	
+PHASE	Fase {0}	0 number
+LEVEL	nivel {0}	0 number
+ORB	Orbe	thrown by a boss
+ROUTE_UP	El camino sube.	
+ROUTE_DOWN	El camino baja.	
+NO_ROUTE	sin ruta conocida, línea recta	
+SEARCH_HERE	Busca en esta zona.	
+GUIDE_FOLLOW	El objetivo se mueve. La guía sigue activa y calla cuando estás cerca.	
+GUIDE_READY	{0} elegido. F7 tras cerrar el mapa: guía.	0 name
+TRACKED	en seguimiento	
+LIST_FLOO	Llamas flu	
+LIST_QUESTS	Misiones	
+LIST_PLACES	Lugares	
+COUNT	{0} entradas	0 number
+TIME	hora {0}	0 time
+NIGHT	noche	
+DAY	día	
+DIR_UP	arriba	
+DIR_DOWN	abajo	
+DIR_LEFT	izquierda	
+DIR_RIGHT	derecha	
+P_LOCK_TOUCH	Mueve este anillo una vez.	
+P_TELESCOPE_ZOOM	Zoom correcto.	
+P_TELESCOPE_TURN	Rotación correcta.	
+P_SNAKE	Puerta de serpientes. Dos discos de ocho posiciones y tiempo limitado. Q y E giran el superior, a la izquierda; A y D el inferior, a la derecha. Cuanto más agudo, más cerca. Si se acaba el tiempo, pierdes algo de salud y empiezas de nuevo.	
+P_SNAKE_TOP	Disco superior en su sitio.	
+P_SNAKE_BOTTOM	Disco inferior en su sitio.	
+P_AGAIN	Empieza de nuevo.	
+P_SPELL	Traza la forma. Empuja bien el ratón en la dirección anunciada y déjalo ahí; un sonido sordo indica dirección errónea. Con la campana, pulsa la tecla anunciada. Forma:	
+P_PENDULUM	Puertas del péndulo. Un tic desde la puerta más cercana indica que el péndulo está sobre su signo. Detenlo entonces con Arresto Momentum: la puerta queda abierta.	
+P_MOTH_NEAR	La polilla está cerca de su sitio: apaga la luz.	
+P_BELLS	Campanas. La melodía del mapa: {0}. Al tocar una campana se dice la nota.	0 list of notes
+PATH_SHOWN	Camino revelado. Sigue el sonido; el aviso indica que te sales.	
+V_STACK	Levanta el cubo a su base, bien orientado.	
+V_GRID	Saca solo los bloques con símbolo. Un error los reinicia todos.	
+V_PLATES	Pon el cubo en la placa mágica y lanza el hechizo indicado en la placa.	
+V_TORCH	Enciende o apaga los braseros hasta que todos estén como hace falta.	
+V_BONE	Lleva las piezas de hueso a los lugares vacíos.	
+V_CHESS	Transforma un objeto en la pieza que falta y ponla en su casilla.	
+V_ARCH	Pasa varias veces por el arco.	
+V_SEQUENCE	Sigue el remolino de hojas de un lugar a otro.	
+V_VORTEX	Golpea todas las piedras que vuelan en el remolino.	
+V_WALL	Un muro oculta el paso. Búscalo con Revelio.	
+V_SHIFT	Gira la rueda; las rocas se colocan cuando te apartas.	
+V_FLOOR	El paso es por el suelo: mueve los bloques para crear un camino.	
+V_STEPS	Un camino invisible. Lanza Revelio y sigue las huellas; salirte te devuelve atrás.	
+OTHER_ROOM	La sala ha cambiado: otra versión.	
+SCORE	Marcador {0} a {1}	0 first player, 1 second player
+UNDER_LIFT	El ascensor está sobre ti, ¡apártate!	
+WAY_SHUT	Un muro de luz cierra el paso.	
+WAY_OPEN	El paso vuelve a estar abierto.	
+PAGE_NEAR	Hay una página de la guía cerca	
+SPELL_PLACE	{0}: elige una tecla con arriba y abajo, luego Intro.	0 spell
+SPELL_AT	Grupo {0}, tecla {1}: {2}	0 set, 1 key, 2 spell
+SWIMMING	Estás nadando.	
+SLIDING	Te deslizas.	
+CART	Vas en una vagoneta.	
+CLIMBING	Estás trepando.	
+LADDER_ON	En la escalera.	
+LADDER_OFF	Fuera de la escalera.	
+THROUGH_WALL	El muro giró y te llevó al otro lado.	
+FELL_BACK	Has caído y has vuelto atrás.	
+MOVED	Ahora estás en otro lugar.	
+DROP	Caída, {0} metros	0 metres
+DROP_DEEP	Caída muy profunda	
+HELP_SPELLS	Menú de hechizos. Intro coge un hechizo; arriba y abajo eligen la tecla; Intro lo coloca.	
+HELP_MAP	Mapa. Izquierda y derecha: llamas flu, misiones, lugares. Arriba y abajo: elegir. Intro: viajar, seguir o guiar.	

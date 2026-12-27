@@ -41,10 +41,11 @@ for _, lang in ipairs({ "fr", "de", "es", "it", "pt", "pl", "ru", "ja", "ko", "z
   for k in pairs(Loc.tables[lang]) do eq("en has " .. k, Loc.tables.en[k] ~= nil, true) end
 end
 Loc.load("mod/HogwartsLegacyAccess", "fr")
-for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens" }) do
+for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens",
+  "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for k in src:gmatch('"([A-Z][A-Z_]*[A-Z])"') do
-    if k:match("^[NP]_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
+    if k:match("^[NPSV]_") or k:match("^DIR_") or k:match("^LIST_") or k:match("^MOVE_") or k:match("^PLACE_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
   end
 end
 
@@ -58,7 +59,7 @@ local function W(class, props)
   function w:GetVisibility() return self.vis end
   function w:GetAddress() return self.addr end
   function w:IsA(c) return kinds[c] == true end
-  function w:GetClass() return { GetFName = function() return { ToString = function() return class end } end } end
+  function w:GetClass() return { IsValid = function() return true end, GetFName = function() return { ToString = function() return class end } end } end
   function w:GetChildrenCount() return #(self.children or {}) end
   function w:GetChildAt(i) return self.children[i + 1] end
   function w:GetIsEnabled() return self.enabled ~= false end
@@ -178,7 +179,30 @@ do
   Menus.poll(); take()
   Menus.move(1); eq("floo", take(), "!Tour d'astronomie / 1 sur 1")
   Menus.click(); eq("travel", went, true); take()
+  local Places = require("places")
+  Menus.adjust(1); eq("map lists", take(), "!" .. Loc.get("LIST_QUESTS") .. ", " .. Loc.get("COUNT", 0) .. "") Places.change(-1) take()
   Travel.entries, Travel.mapOpen, open = entries, mapOpen, {}
+  -- spell menu: take a spell, choose its key, hear what the game kept
+  do
+    local first, default = Game.first, Game.default
+    local kept = { [0] = { "Accio", "None", "None", "None" }, { "None", "None", "None", "None" } }
+    local function set(i) local g = W("UI_BP_SpellSelectionGroup_C", { locked1 = W("Image", { vis = i > 1 and 0 or 1 }) })
+      function g:HandleSpellDrop(id, key) kept[i][key + 1] = id end return g end
+    local mkb = W("UI_BP_ActionSelection_MKB_C", { commonActionsPC = W("Common", { loadout1 = set(0), loadout2 = set(1), loadout3 = set(2), loadout4 = set(3) }) })
+    Game.first = function(c) return c == "UI_BP_ActionSelection_MKB_C" and mkb or nil end
+    local lib = W("Lib"); function lib:GetSpellsByGroup(i, out) for k, v in ipairs(kept[i] or {}) do out[k] = v end end
+    Game.default = function() return lib end
+    local spell = button("Incendio"); spell.GetClass = W("UI_BP_SpellIconButton_C").GetClass
+    spell.IconName, spell.IsDraggable, spell.spellIsUnlocked = "Incendio", true, true
+    open = { screen({ spell }) }; open[1].GetClass = W("UI_BP_ActionSelection_PC_C").GetClass
+    Menus.poll(); Menus.move(1); take()
+    Menus.click(); eq("spell taken", take(), "!" .. Loc.get("SPELL_PLACE", "Incendio"))
+    Menus.move("first"); eq("first key", take(), "!" .. Loc.get("SPELL_AT", 1, 1, "Accio") .. " / 1 sur 9")
+    Menus.move(1); take(); Menus.click(); eq("spell placed", take(), "!" .. Loc.get("SPELL_AT", 1, 2, "Incendio")); eq("the game has it", kept[0][2], "Incendio")
+    eq("nothing held", require("spellmenu").holding, nil)
+    spell.IsDraggable = false; Menus.move("first"); take(); Menus.click(); eq("spell not free", take(), "!" .. Loc.get("DISABLED"))
+    Game.first, Game.default, open = first, default, {}
+  end
   -- vendor: press, hold, release; talent: a second Enter; what a colour shows
   local log = {}
   local function real(class, props)
@@ -210,12 +234,15 @@ do
   local find, where, player = FindAllOf, Game.where, Game.player
   local foe = W("Enemy_Character"); function foe:K2_GetActorLocation() return { X = 0, Y = 500, Z = 0 } end; function foe:IsDead() return false end; function foe:IsCompanion() return false end
   local ai = W("EnemyAIComponent"); function ai:GetOwner() return foe end; function ai:IsAttacking() return self.hit end
+  function foe:GetComponentByClass(c) return c == "EnemyAIComponent" and ai or nil end
+  local realValid = Game.valid; Game.valid = function(o) return type(o) == "string" or realValid(o) end
   local me = W("Player"); function me:InCombatMode() return self.fight end; function me:IsFinisherAvailable() return false end
   FindAllOf = function(c) return c == "Enemy_Character" and { foe } or c == "EnemyAIComponent" and { ai } or nil end
   Game.where = function() return { X = 0, Y = 0, Z = 0 }, 0 end; Game.player = function() return me end
   me.fight = true; Combat.poll(); eq("fight", take(), "Combat, ennemis : 1")
   played = {}; Combat.tick(); ai.hit = true; Combat.tick(); Combat.tick(); eq("one growl", table.concat(played, " "), "enemy")
   me.fight = false; Combat.poll(); eq("fight over", take(), "Combat terminé.")
+  Game.valid = realValid
   FindAllOf, Game.where, Game.player, Loc.gameText = find, where, player, real
   os.clock = clock
 end
@@ -239,7 +266,7 @@ do
   function broom:GetMaxBoostMeter() return 2 end
   local pawn = rider
   local ui = W("UIManager"); function ui:IsInFrontendLevel() return false end; function ui:GetPlayerPawn() return pawn end
-  ui.GamePlayerController = W("PC", { PlayerCameraManager = { GetCameraRotation = function() return { Yaw = yaw } end } })
+  ui.GamePlayerController = W("PC", { PlayerCameraManager = { IsValid = function() return true end, GetCameraRotation = function() return { Yaw = yaw } end } })
   function ui.GamePlayerController:SetControlRotation(r) pitch = r.Pitch yaw = r.Yaw end
   FindFirstOf = function(c) return c == "UIManager" and ui or nil end
   -- the ground is at height 0, a cliff stands at X = 5000
@@ -324,7 +351,8 @@ do
 end
 
 -- Every sound named in the code has its file, mono 44100 Hz 16 bit.
-for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat", "flight", "stealth" }) do
+for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat", "flight", "stealth",
+  "parts", "interact", "scenes", "places", "spellmenu", "care", "rooms" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for name in src:gmatch('Speech%.sound%("(%w+)"') do
     local w = io.open("mod/HogwartsLegacyAccess/Sounds/" .. name .. ".wav", "rb")
@@ -332,7 +360,7 @@ for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat
     eq("sound " .. name, #h == 36 and string.unpack("<I2I2I4", h, 21) == 1 and select(2, string.unpack("<I2I2I4", h, 21)) == 1 and select(3, string.unpack("<I2I2I4", h, 21)) == 44100, true)
   end
 end
-for _, k in ipairs({ "chest", "door", "enemy", "plant", "person", "item", "place", "puzzle", "tick", "ring", "guide", "boost" }) do
+for _, k in ipairs({ "chest", "door", "enemy", "plant", "person", "item", "place", "puzzle", "tick", "ring", "guide", "boost", "beast", "ladder", "edge", "climb" }) do
   local w = io.open("mod/HogwartsLegacyAccess/Sounds/" .. k .. ".wav", "rb"); eq("sound " .. k, w ~= nil, true); if w then w:close() end
 end
 
@@ -349,6 +377,111 @@ do
   P.tick(); eq("said once", take(), "")
   lock.PuzzleComplete = true; P.tick(); eq("lock closed", P.active, nil)
   FindAllOf, Game.player = real, player
+end
+
+-- Parts, list of things, quests and places, hidden path, drawing of spells, falling back: against a small world of actors.
+do
+  local Game, World, Guide = require("game"), require("world"), require("guide")
+  local Parts, Scan, Places, Rooms, P = require("parts"), require("scan"), require("places"), require("rooms"), require("puzzles")
+  local save = { Game.where, Game.player, Game.manager, Game.first, Game.gameText, Game.default, World.of, World.now, FName, os.clock, FindAllOf, Game.valid, StaticFindObject, Game.hook }
+  local now = 5000; os.clock = function() now = now + 0.5 return now end
+  FName = function(s) return s end
+  local pos = { X = 0, Y = 0, Z = 0 }
+  local me = W("Player"); function me:InCombatMode() return false end
+  Game.where = function() return pos, 0 end; Game.player = function() return me end
+  Game.gameText = function(k) return ({ Map_TreasureVault = "Caveau", Spell_Revelio = "Revelio", Door = "Porte" })[k] end
+  FindAllOf = function() return nil end; StaticFindObject = function() return nil end
+  local actors = {}
+  World.now = function() end; World.of = function(c) return actors[c] or {} end
+  local function put(class, x, y, props)
+    local a = W(class, props); a.x, a.y = x, y
+    function a:K2_GetActorLocation() return { X = self.x, Y = self.y, Z = self.z or 0 } end
+    actors[class] = actors[class] or {}; table.insert(actors[class], a); return a
+  end
+  local function list(t)
+    local l = { table.unpack(t) }
+    function l:ForEach(f) for i, v in ipairs(t) do f(i, { get = function() return v end }) end end
+    return l
+  end
+  -- a ladder ahead, a cube base that is solved while the player is near
+  local ladder = put("Ladder", 500, 0); function ladder:GetLadderBottomZ() return 0 end; function ladder:GetLadderTopZ() return 400 end
+  local base = put("BP_StackLock_C", 300, 0, { On = false })
+  Parts.poll(); take(); played = {}
+  Scan.move(1); eq("cube base first", take(), "!socle du cube, à 12 heures, 3 mètres, 1 sur 2"); eq("chosen for the guide", Guide.chosen.name, "socle du cube")
+  Scan.move(1); eq("ladder", take(), "!échelle, monte de 4 mètres, à 12 heures, 5 mètres, 2 sur 2"); eq("ladder sound", played[2], "ladder")
+  base.On = true; Parts.poll(); eq("part solved", take(), "socle du cube, " .. Loc.get("DONE"))
+  -- hidden path: nothing before Revelio, then sounds, then a warning beside it
+  local hooks = {}; Game.hook = function(p, f) hooks[p:match("[^:]*$")] = f end; Rooms.init()
+  local spots = {}; for i = 0, 10 do spots[i + 1] = { Translation = { X = i * 100, Y = 0, Z = 0 } } end
+  local way = put("BP_PathPuzzle_C", 0, 0, { active = true, Locations = list(spots) })
+  played = {}; Rooms.poll(); eq("path is a secret", #played, 0)
+  hooks.OnBeginRevealFade({ get = function() return way end }); eq("path told", take(), Loc.get("PATH_SHOWN"))
+  Rooms.poll(); eq("on the path", played[1], "guide"); pos = { X = 300, Y = 250, Z = 0 }; Rooms.poll(); eq("off the path", played[2], "alert")
+  way.active = false; played = {}; Rooms.poll(); eq("path over", #played, 0); pos = { X = 0, Y = 0, Z = 0 }
+  -- quests and places
+  local focus
+  local quest = { MissionID = "M1", MissionTitle = "Chez Ollivander", IsComplete = false }
+  local missions = W("MissionManager"); function missions:GetMissionLogDataBP() return list({ quest, { MissionID = "M2", MissionTitle = "Finie", IsComplete = true } }) end
+  function missions:GetMissionBeaconWorldLocationBP(_, out) out.WorldLocation = { X = 0, Y = 1000, Z = 0 } return true end
+  function missions:IsFocusMissionBP(id) return focus == id end; function missions:SetMissionLogFocusMissionBP(id) focus = id end
+  Game.manager = function(c) return c == "MissionManager" and missions or nil end
+  local q = Places.quests(); eq("quests", #q, 1); eq("quest", q[1].label, "Chez Ollivander, à 3 heures, 10 mètres")
+  q[1].run(); eq("tracked", focus, "M1"); take(); eq("says tracked", Places.quests()[1].label:find(Loc.get("TRACKED"), 1, true) ~= nil, true)
+  local beacon = W("Beacon", { BeaconState = 0, BeaconLocName = "Nord", BeaconWorldPosition = { X = 2000, Y = 0, Z = 0 } })
+  local fog = W("Beacon", { BeaconState = 1, BeaconLocName = "Secret", BeaconWorldPosition = { X = 100, Y = 0, Z = 0 } })
+  local maps = W("MapSubSystem", { OverlandTreasureVaultLocationList = list({ beacon, fog }) })
+  Game.first = function(c) return c == "MapSubSystem" and maps or nil end
+  local places = Places.places(); eq("hidden places stay hidden", #places, 1); eq("place", places[1].label, "Caveau, Nord, à 12 heures, 20 mètres")
+  places[1].run(); eq("place chosen", Guide.chosen.name, "Caveau, Nord"); take()
+  -- drops, walls, water, being moved
+  local Walk, Flight = require("walk"), require("flight")
+  local trace, ground, wallAt = Flight.trace, function() return 0 end, nil
+  Flight.trace = function(_, a, b)
+    if a.X == b.X then local g = ground(a.X); return g > b.Z and (a.Z - g) / 100 or nil end
+    return wallAt and b.X >= wallAt and a.Z < wallAt * 100 and 0.5 or nil
+  end
+  local push, speed = { X = 1, Y = 0, Z = 0 }, { X = 300, Y = 0, Z = 0 }
+  function me:GetLastMovementInputVector() return push end; function me:GetVelocity() return speed end
+  pos = { X = 0, Y = 0, Z = 88 }; actors = {}
+  Walk.tick(); played = {}; Walk.tick(); eq("flat ground", #played, 0); eq("nothing said", take(), "")
+  ground = function(x) return x > 50 and -900 or 0 end; Walk.tick(); eq("drop sound", played[1], "edge"); eq("drop", take(), "!" .. Loc.get("DROP", 9))
+  ground = function(x) return x > 50 and -9000 or 0 end; Walk.tick(); Walk.tick(); now = now + 10; Walk.tick(); take()
+  ground = function() return -99999 end; played = {}; Walk.tick(); eq("no measure, no warning", #played, 0)
+  ground = function() return 0 end; speed = { X = 0, Y = 0, Z = 0 }; wallAt = 30; played = {}; Walk.tick(); Walk.tick(); eq("wall", played[1], "wall"); wallAt = nil; take()
+  me.BehaviorComp_Primary = W("Comp", { LeafNodeTag = { TagName = "Biped.Swim.Swimming" } }); Walk.tick(); eq("water", take(), Loc.get("SWIMMING")); eq("state", Walk.state(), Loc.get("SWIMMING"))
+  me.BehaviorComp_Primary = nil; Walk.tick(); take()
+  pos = { X = 5000, Y = 0, Z = 88 }; Walk.tick(); eq("moved", take(), Loc.get("MOVED"))
+  Flight.trace = trace
+  -- the guide: arrives at a thing, stays with somebody who walks
+  local goal = { X = 6000, Y = 0, Z = 88 }
+  Guide.choose({ kind = "item", name = "Coffre", position = function() return goal end })
+  Guide.on = true; played = {}; Guide.tick(false); eq("guide sounds", played[1], "guide"); pos = { X = 5950, Y = 0, Z = 88 }; Guide.tick(false); eq("arrived", Guide.on, false); take()
+  Guide.on = true; pos = { X = 0, Y = 0, Z = 88 }; for i = 1, 6 do goal = { X = 6000 + i * 50, Y = 0, Z = 88 } Guide.tick(false) end
+  pos = goal; Guide.tick(false); eq("stays with a walker", Guide.on, true); eq("says it once", take(), Loc.get("GUIDE_FOLLOW")); Guide.tick(false); eq("then silent", take(), ""); Guide.on, Guide.chosen = false, nil
+  -- drawing a spell: shape, each direction, the key, the end
+  local drawn = {}; Game.hook = function(p, f) drawn[p:match("[^:]*$")] = f end; P.init()
+  local spark = W("Spark", { NormalizedPerformanceSpeed = 1, IsRunning = true, at = 0 }); function spark:GetTotalDistanceAsPercent() return self.at end
+  local board = W("UI_BP_SpellMiniGame_C", { SpellName = "Lumos", PlayerSparkBP = spark, live = false }); function board:GetIsMiniGameActive() return self.live end
+  function board:GetIsInInputWindow() return self.window == true end
+  local ctx = { get = function() return board end }
+  drawn.AddInputButton(ctx, { get = function() return "F" end }); drawn.OnMinigameFullyLoaded(ctx); eq("shape told", take():find(Loc.get("P_SPELL"), 1, true) ~= nil, true)
+  local steps = P.shape("Lumos"); board.live = true; P.tick(); eq("first direction", take(), "!" .. steps[1].words)
+  if steps[2] then spark.at = steps[2].start; P.tick(); eq("second direction", take(), "!" .. steps[2].words) end
+  board.window = true; played = {}; P.tick(); eq("bell", played[1], "parry"); eq("key", take(), "!InputAction_F"); drawn.OnMinigameSuccess(ctx); eq("drawing over", P.active, nil)
+  -- rescuing a beast: ready, gate, too far, done
+  local rescue = {}; Game.hook = function(p, f) rescue[p:match("[^:]*$")] = f end; local Care = require("care"); Care.init()
+  local sack = W("CaptureDevice", { CurrentDistance = 500 }); function sack:GetNumGatesPassed() return 1 end; function sack:GetTotalNumGates() return 3 end
+  function sack:GetMaxCapturingDistance() return 1000 end; function sack:GetTargetActor() return nil end
+  local ring = { get = function() return W("UI_BP_CapturingWidget_C", { CaptureDevice = sack }) end }
+  played = {}; rescue.OnButtonPressBecomeAvailable(ring); eq("press now", played[1], "parry"); eq("key told once", take(), "!F")
+  rescue.OnCompleteIntermediateGate(ring); eq("gate", take(), "1 sur 3"); sack.CurrentDistance = 950; played = {}; Care.poll(); eq("nearly lost", played[1], "alert")
+  rescue.OnCaptureStateChanged(ring, nil, { get = function() return 4 end }); played = {}; Care.poll(); eq("rescued", #played, 0); take()
+  -- every spell of the drawing game
+  local shapes = require("shapes"); local n = 0
+  for name in pairs(shapes) do n = n + 1; local s = P.shape(name); eq("shape " .. name, #s > 0 and s[1].start < 0.05, true)
+    for _, part in ipairs(s) do eq(name .. " words", part.words ~= "", true) end end
+  eq("spells to draw", n, 29)
+  Game.where, Game.player, Game.manager, Game.first, Game.gameText, Game.default, World.of, World.now, FName, os.clock, FindAllOf, Game.valid, StaticFindObject, Game.hook = table.unpack(save, 1, 14)
 end
 
 -- Keys: unique, known actions, none used by the game during play.

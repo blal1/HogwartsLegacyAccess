@@ -22,7 +22,7 @@
 ## Game Key Bindings (from Input.ini, QWERTY positions)
 - Letters, digits 1 to 8, Space, Tab, Shift, Ctrl, Caps Lock: used.
 - F1 to F4: spell sets. F10: settings. Home: HUD. End: close screen. Insert and most numpad keys: debug bindings.
-- Arrows: UMGUINavigate actions (no effect seen). Enter: dialogue confirm, key rebinding, save start.
+- Arrows: UMGUINavigate actions in menus; during play they also turn the camera. Enter: dialogue confirm, key rebinding, save start.
 - Page Up and Page Down: UpdateAbleDebugTarget (debug binding).
 
 ## Safe Mod Keys
@@ -66,3 +66,13 @@
 ## Blueprint code
 - decompiled/blueprints, made by scripts/bpdump (see its README).
 - Player from anywhere: Biped_Player:GetTheBipedPlayer (static).
+
+## Added in 0.4.0 (from the decompiled game, not confirmed while it runs)
+- Spell menu: UI_BP_ActionSelection_MKB_C.commonActionsPC.loadout1..4 (UI_BP_SpellSelectionGroup_C): HandleSpellDrop(SpellName, index 0 to 3) is what a mouse drop calls. Read back with SpellManagerBPInterface:GetSpellsByGroup(set, out).
+- Quests: MissionManager:GetMissionLogDataBP, GetMissionBeaconWorldLocationBP, IsFocusMissionBP, SetMissionLogFocusMissionBP. Places: lists of MapSubSystem (Overland...LocationList), BeaconState 1, 2, 11, 14 are not drawn.
+- Route to any point: PathNavigationManager:FindPath.
+- Merlin trials: field State, 34 solved, 4 and 33 running.
+- Beasts: UI_BP_CapturingWidget_C, BP_Capture_Device_New_C:OnCaptureStateChanged (4 done, 6 to 8 lost).
+- Enemy parts: EnemyAIComponent.ProtegoDefenseLevel (shield colour), CharacterStateInfo IsVulnerable, IsInvincible, GetBossState.
+- Actors: world.lua makes one FindAllOf("Actor") at most every 6 s and sorts it in small steps.
+- More by subject: docs/research/. Uncovered areas and open questions: docs/research/coverage.md.

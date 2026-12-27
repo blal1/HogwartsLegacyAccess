@@ -1,25 +1,9 @@
 -- Puzzles and minigames. The game shows closeness with sparks, light and rumble; the mod plays it as sound.
 -- The mod never solves anything. Class and field names: docs/game-api.md, section Puzzles.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
+local World, SHAPES = require("world"), require("shapes")
 local M = { active = nil }
 local MERLIN_RANGE = 35  -- metres
-
--- Parts a player has to find: class, name, and the field that tells the part is done.
-local PARTS = {
-  { "BP_Merlin_Gazebo_C", "N_GAZEBO", "bSolved" },
-  { "BP_Sphinx_Puzzle_A_Crystal_C", "N_CRYSTAL", "bCompleted" }, { "BP_Sphinx_Puzzle_A_GlowBugs_C", "N_GLOWBUGS", "bComplete" },
-  { "BP_Sphinx_Puzzle_B_Part_C", "N_BRAZIER", "bIsLit" }, { "BP_Sphinx_Puzzle_C_Part_C", "N_PLATFORM", "bActivated" },
-  { "BP_Sphinx_Puzzle_D_Part_C", "N_BALL", "bFinished" }, { "BP_Sphinx_Puzzle_D_Bowl_C", "N_BOWL" },
-  { "BP_Sphinx_Puzzle_E_Rock_C", "N_ROCK", "bSolved" }, { "BP_Sphinx_Puzzle_E_Base_C", "N_ROCKBASE", "bSolved" },
-  { "BP_Sphinx_Puzzle_H_Part_C", "N_TARGET" }, { "BP_Sphinx_Puzzle_I_Part_C", "N_TARGET" },
-  { "BP_Sphinx_Puzzle_K_Block_C", "N_CUBE" }, { "BP_Sphinx_Puzzle_L_Part_C", "N_BROKEN" },
-  { "BP_Moth_C", "N_MOTH" }, { "BP_MothTarget_C", "N_MOTHSOCKET", "Occupied" }, { "BP_MothPictureFrame_C", "N_PAINTING", "Complete" },
-  { "BP_MothSpinner2_C", "N_SPINNER" }, { "BP_AstroDoorPillar_C", "N_PILLAR" },
-  { "BP_FlyingKeySplineFollower_C", "N_FLYKEY" }, { "BP_HW_FlyingKey_Cabinet_C", "N_KEYCABINET", "PuzzleComplete" },
-  { "BP_Disillusionment_Chest_C", "N_EYECHEST", "Open" }, { "BP_MerlinBlocks_C", "N_CUBE" },
-  { "BP_PuzzleCube_Glacius_C", "N_CUBE" }, { "BP_PuzzleCube_Incendio_C", "N_CUBE" }, { "BP_PuzzleCube_Levioso_C", "N_CUBE" },
-  { "BP_Arithmancy_Door_C", "N_SYMBOLDOOR" }, { "BP_Parseltongue_Puzzle_C", "N_SNAKEDOOR" },
-}
 
 -- Merlin trials: explanation, the spell it needs, and where the game counts the parts (on the manager, or on the trial).
 local TRIALS = {
@@ -34,17 +18,6 @@ local TRIALS = {
   BP_Sphinx_Puzzle_L_ReparoTrail_C = { "P_L", "Reparo", "CompletedTargets", "NumTargets" },
 }
 
-function M.parts()
-  local out = {}
-  for _, p in ipairs(PARTS) do
-    for _, a in ipairs(Game.all(p[1])) do
-      local done = p[3] and Game.field(a, p[3]) == true
-      out[#out + 1] = { actor = a, name = Loc.get(p[2]) .. (done and ", " .. Loc.get("DONE") or "") }
-    end
-  end
-  return out
-end
-
 local function nearestTrial()
   local pos = Game.where()
   local best, bestD = nil, MERLIN_RANGE
@@ -57,25 +30,42 @@ local function nearestTrial()
   return best
 end
 
+-- EInteractiveState of the trial: open, running, solved. Anything else: the stone still waits for mallowsweet.
+local SOLVED, STARTED = 34, { [4] = true, [33] = true }
+
+local function manager(trial, field)
+  local m = Game.field(trial, field)
+  return Game.field(m, "ChildActor") or m
+end
+
+-- Braziers and rocks have no counter: count the parts.
+local COUNT = {
+  BP_Sphinx_Puzzle_B_Brazier_C = function(trial)
+    local all = Game.objects(Game.field(manager(trial, "ManagerActor"), "Columns"))
+    local lit = 0
+    for _, c in ipairs(all) do if Game.field(c, "bIsLit") == true then lit = lit + 1 end end
+    return lit, #all
+  end,
+  BP_Sphinx_Puzzle_E_RockStack_C = function(trial) return Game.field(trial, "NumSolved"), #Game.objects(Game.field(trial, "RockBases")) end,
+}
 local function progress(trial)
-  local t = TRIALS[Game.className(trial)]
-  if not t[3] then return nil end
-  local m = Game.field(trial, "Manager")
-  m = Game.field(m, "ChildActor") or m
-  local done, all = Game.field(m, t[3]), Game.field(m, t[4])
+  local class = Game.className(trial)
+  local t, done, all = TRIALS[class], nil, nil
+  if COUNT[class] then done, all = COUNT[class](trial)
+  elseif t[3] then
+    local m = manager(trial, "Manager")
+    done, all = Game.field(m, t[3]), Game.field(m, t[4])
+  end
   if type(done) == "number" and type(all) == "number" and all > 0 then return done, all end
 end
 
-local function gazebo(trial)
-  local g = Game.field(trial, "Gazebo") or Game.field(trial, "BP_Merlin_Gazebo")
-  return Game.field(g, "ChildActor") or g
-end
-
 local function explain(trial, interrupt)
-  local t = TRIALS[Game.className(trial)]
-  local parts = { Game.gameText("SphinxSingular") or "", Loc.get(t[1], t[2] and Game.gameText(t[2]) or t[2]), Loc.get("P_START") }
+  local t, state = TRIALS[Game.className(trial)], Game.field(trial, "State")
+  local parts = { Game.gameText("SphinxSingular") or "", Loc.get(t[1], t[2] and Game.gameText(t[2]) or t[2]) }
+  if state == SOLVED then parts[#parts + 1] = Loc.get("DONE")
+  elseif not STARTED[state] then parts[#parts + 1] = Loc.get("P_START") end
   local done, all = progress(trial)
-  if done then parts[#parts + 1] = Loc.get("PROGRESS", done, all) end
+  if done and state ~= SOLVED then parts[#parts + 1] = Loc.get("PROGRESS", done, all) end
   Speech.output(Text.join(parts), interrupt)
 end
 
@@ -86,11 +76,12 @@ local function warmer(name, angle, distance, worst, volume)
 end
 
 -- Alohomora: two rings to turn. The outer one sounds on the left, the inner one on the right; higher means closer.
-local LOCK_RINGS = { { angle = -70, now = "CurrentOuterDegrees", off = "DistanceToOuterWin", name = "P_LOCK_OUTER" },
-                     { angle = 70, now = "CurrentInnerDegrees", off = "DistanceToInnerWin", name = "P_LOCK_INNER" } }
+local LOCK_RINGS = { { angle = -70, now = "CurrentOuterDegrees", touched = "Outer KB Pressed", off = "DistanceToOuterWin", name = "P_LOCK_OUTER" },
+                     { angle = 70, now = "CurrentInnerDegrees", touched = "Inner KB Pressed", off = "DistanceToInnerWin", name = "P_LOCK_INNER" } }
 local function lock(state, l, now)
   if Game.field(l, "PuzzleComplete") == true or Game.field(l, "ExitingPuzzle") == true then return false end
   local limit = Game.field(l, "MaxErrorToWin") or 5
+  local both = true
   for i, r in ipairs(LOCK_RINGS) do
     local s = state[i] or { at = 0 }
     state[i] = s
@@ -105,58 +96,202 @@ local function lock(state, l, now)
         warmer("tick", r.angle, off, 180)
         s.at = now
       end
+      if s.good and not good then Speech.sound("dodge", r.angle, 0.6) end  -- it slipped out again
       s.good, s.turn = good, turn
+      both = both and good
+      -- The game wants every ring moved once, even one that was right from the start.
+      if good and Game.field(l, r.touched) == false and Game.field(l, "UsingKeyboard") == true and not s.told then
+        s.told = true
+        Speech.output(Loc.get("P_LOCK_TOUCH"), false, false)
+      end
     end
   end
+  -- Both right: two seconds of patience, with a calm pulse.
+  if both and now - (state.wait or 0) > 0.5 then state.wait = now Speech.sound("guide", 0, 0.6) end
   return true
 end
 
--- Cabinet with a flying key: press Space when the key flies in front of the lock. It sounds where the key is.
+-- Cabinet with a flying key: press when the key flies in front of the lock. It sounds where the key is; higher means closer.
 local function cabinet(state, c, now)
   if Game.field(c, "InteractInitiated") ~= true or Game.field(c, "PuzzleComplete") == true then return false end
   local key = Game.field(c, "FlyingKey")
-  local at = key and Game.vec(Game.try(function() return key:K2_GetComponentLocation() end))
-  local base, right = Game.position(c), Game.vec(Game.try(function() return c:GetActorRightVector() end))
-  if not (at and base and right) then return true end
-  local side = (at.X - base.X) * right.X + (at.Y - base.Y) * right.Y
-  local ready = math.abs(side) < (Game.field(c, "DistToWin") or 10)
+  local at = Game.vec(Game.call(Game.field(key, "SkeletalMeshComponent"), "GetSocketLocation", FName("KeyCenter"))) or Game.position(key)
+  local lock = Game.vec(Game.call(Game.field(c, "SK_TreasureCabinet_Wall"), "GetSocketLocation", FName("KeySocket")))
+  local along = Game.vec(Game.call(c, "GetActorForwardVector"))
+  if not (at and lock and along) then return true end
+  local side = (at.X - lock.X) * along.X + (at.Y - lock.Y) * along.Y
+  local off = math.sqrt(side ^ 2 + (at.Z - lock.Z) ^ 2)
+  -- The key changes sides: it is about to cross.
+  local left = Game.field(c, "OnLeftSide")
+  if state.left ~= nil and left ~= state.left then Speech.sound("alert", 0, 0.8) end
+  state.left = left
+  local ready = off < (Game.field(c, "DistToWin") or 13)
   if ready and not state.ready then Speech.sound("right")
   elseif not ready and now - (state.at or 0) > 0.15 then
     state.at = now
-    warmer("tick", side > 0 and 70 or -70, side, 60)
+    warmer("tick", side > 0 and 70 or -70, off, 150)
   end
   state.ready = ready
   return true
 end
 
--- Telescope: three things to match. Centre: direction (mouse). Left: zoom. Right: rotation. Higher means closer.
-local function telescopeLib() return StaticFindObject("/Script/Phoenix.Default__AstronomyMiniGameSolutions") end
-local function telescopeValue(name, field)
-  local out = {}
-  Game.try(function() local lib = telescopeLib() lib["GetAstronomyMiniGame" .. name](lib, out) end)
-  return out[field]
-end
-local STARS = { { "guide", 0, "ApproachRotationPitchYawLerp" }, { "tick", -70, "ApproachFOVLerp" }, { "tick", 70, "ApproachRotationRollLerp" } }
-local function telescope(state, _, now)
-  if telescopeValue("IsRunning", "bIsRunning") ~= true then return false end
-  if telescopeValue("Solved", "bIsSolved") == true then return true end
-  if now - (state.at or 0) < 0.3 then return true end
-  state.at, state.i = now, (state.i or 0) % 3 + 1
-  local s = STARS[state.i]
-  local v = telescopeValue(s[3], s[3])
-  if type(v) == "number" then Speech.sound(s[1], s[2], 0.8, 0.6 + 1.2 * math.max(0, math.min(1, v))) end
+-- Telescope: zoom and rotation. The rotation sounds on the side to turn to, the zoom in the centre; higher means closer.
+local function telescope(state, t, now)
+  local cam = Game.field(t, "TelescopeGame")
+  if not Game.valid(cam) then return false end
+  local want = Game.field(cam, "SolutionEntry")
+  local fov, turn = Game.field(cam, "FOV"), Game.try(function() return cam.ExtraRot.Yaw end)
+  local wantFov, wantTurn = Game.try(function() return want.FOV end), Game.try(function() return want.Rotator.Yaw end)
+  if type(fov) ~= "number" or type(turn) ~= "number" or type(wantFov) ~= "number" or type(wantTurn) ~= "number" then return true end
+  if now - (state.at or 0) < 0.35 then return true end
+  state.at, state.i = now, (state.i or 0) % 2 + 1
+  if state.i == 1 then
+    local off = fov - wantFov
+    local good = math.abs(off) <= math.max(0.5, Game.try(function() return want.FOVTolerance end) or 0)
+    local key = not good and (off > 0 and "Legend_TelescopeZoomIn" or "Legend_TelescopeZoomOut") or nil
+    if good and not state.zoom then Speech.sound("right") Speech.output(Loc.get("P_TELESCOPE_ZOOM"), false, false)
+    elseif key and key ~= state.key then Speech.output(Text.join({ Game.gameText(key) or "", off > 0 and "W" or "S" }), false, false) end
+    if not good then warmer("tick", 0, off, 40) end
+    state.zoom, state.key = good, key
+  else
+    local off = (wantTurn - turn + 180) % 360 - 180
+    local good = math.abs(off) <= math.max(1, Game.try(function() return want.RotationTolerance end) or 0)
+    if good and not state.turn then Speech.sound("right") Speech.output(Loc.get("P_TELESCOPE_TURN"), false, false) end
+    if not good then warmer("guide", off > 0 and 70 or -70, off, 180) end
+    state.turn = good
+  end
   return true
 end
 
+-- Snake door: two dials in steps of 45 degrees and a time limit. Top dial on the left, bottom dial on the right.
+local DIALS = { { "Top", -70, "P_SNAKE_TOP" }, { "Bottom", 70, "P_SNAKE_BOTTOM" } }
+local function snake(state, d, now)
+  if Game.field(d, "InteractInitiated") ~= true or Game.field(d, "PuzzleSolved") == true then return false end
+  if Game.field(d, "PuzzleFailed") == true then
+    if not state.failed then Speech.sound("dodge") Speech.output(Loc.get("P_AGAIN"), true) end
+    state.failed, state.start = true, nil
+    return true
+  end
+  state.failed = false
+  for i, dial in ipairs(DIALS) do
+    local now_, goal = Game.field(d, "Desired" .. dial[1] .. "Rotation"), Game.field(d, dial[1] .. "UnlockRotation")
+    if type(now_) == "number" and type(goal) == "number" then
+      local steps = math.floor(((now_ - goal) % 360) / 45 + 0.5) % 8
+      steps = math.min(steps, 8 - steps)
+      if steps ~= state[i] then
+        if state[i] then state.start = state.start or now end
+        state[i] = steps
+        if steps == 0 then Speech.sound("right", dial[2]) Speech.output(Loc.get(dial[3]), false, false)
+        else Speech.sound("tick", dial[2], 0.9, 0.7 + 0.3 * (4 - steps)) end
+      end
+    end
+  end
+  local scale, limit = Game.field(d, "TimeScale"), Game.field(d, "TimeToSolvePuzzle")
+  state.start = state.start or now
+  if type(scale) == "number" and type(limit) == "number" and scale < 1000 then
+    local left = limit * scale - (now - state.start)
+    if left < 5 and now - (state.hurry or 0) > 0.6 then state.hurry = now Speech.sound("alert", 0, 0.7) end
+  end
+  return true
+end
+
+-- Clock tower: the doors open while the pendulum is over their sign. A tick when it comes over the sign of the nearest door.
+local function pendulum(state, c, now)
+  local pos, yaw = Game.where()
+  if not pos then return false end
+  if now - (state.look or -10) > 1 then
+    state.look, state.door = now, nil
+    local best = 25
+    for _, n in ipairs({ "A", "B", "C", "D" }) do
+      local door = Game.field(c, "Door" .. n)
+      local at = Game.position(door)
+      local d = at and Text.distance(pos, at) or math.huge
+      if d < best then best, state.door = d, { name = n, actor = door, at = at } end
+    end
+  end
+  if not state.door then return false end
+  local over = Game.field(c, "bDoor" .. state.door.name .. "_Overlap") == true
+  if over and not state.over then Speech.sound("tick", Text.relativeAngle(pos, state.door.at, yaw), 0.9, 1.3) end
+  state.over = over
+  return true
+end
+
+-- Learning a spell. The spark follows the shape by itself; pointing the mouse the right way makes it fast.
+-- Said: the shape before the start, each new direction just before it comes, and the key to press.
+local WORDS = { u = "DIR_UP", d = "DIR_DOWN", l = "DIR_LEFT", r = "DIR_RIGHT" }
+local function direction(code)
+  local out = {}
+  for c in code:gmatch(".") do out[#out + 1] = Loc.get(WORDS[c]) end
+  return table.concat(out, " ")
+end
+-- Turns "u32 ur11" into a list of { code, start } with start from 0 to 1. Very short bits are only corners of a curve.
+function M.shape(name)
+  local out, at = {}, 0
+  for code, share in (SHAPES[name] or ""):gmatch("(%a+)(%d+)") do
+    share = tonumber(share)
+    if share > 3 and (not out[#out] or out[#out].code ~= code) then out[#out + 1] = { code = code, start = at / 100, words = direction(code) } end
+    at = at + share
+  end
+  return out
+end
+local drawing = { keys = {}, next = 1 }
+local function drawingOf(w)
+  local id = Game.address(w)
+  if drawing.id ~= id then drawing = { id = id, keys = {}, next = 1 } end
+  return drawing
+end
+local function spell(state, w, now)
+  if Game.call(w, "GetIsMiniGameActive") ~= true then return true end  -- loaded, or waiting for the start key; success ends it
+  local spark = Game.field(w, "PlayerSparkBP")
+  local p = Game.call(spark, "GetTotalDistanceAsPercent")
+  if type(p) ~= "number" then return true end
+  if p > 1.5 then p = p / 100 end
+  if p < (state.p or 0) - 0.1 then state.said, drawing.next = nil, 1 end  -- started again
+  state.p = p
+  local shape = drawing.shape or {}
+  local current
+  for i, s in ipairs(shape) do if p + 0.045 >= s.start then current = i end end
+  if current and current ~= state.said then
+    state.said = current
+    Speech.output(shape[current].words, true, false)
+  end
+  -- A low tone while the spark is slow: the mouse points the wrong way.
+  local speed = Game.field(spark, "NormalizedPerformanceSpeed")
+  if type(speed) == "number" and speed < 0.75 and Game.field(spark, "IsRunning") == true and now - (state.slow or 0) > 0.5 then
+    state.slow = now
+    Speech.sound("wall", 0, 0.5)
+  end
+  local window = Game.call(w, "GetIsInInputWindow") == true
+  if window and not state.window then
+    Speech.sound("parry")
+    Speech.output(drawing.keys[drawing.next] or "", true, false)
+  elseif state.window and not window then drawing.next = drawing.next + 1 end
+  state.window = window
+  return true
+end
+
+local function drawingHelp()
+  local words = {}
+  for _, s in ipairs(drawing.shape or {}) do words[#words + 1] = s.words end
+  return Text.join({ Loc.get("P_SPELL"), table.concat(words, ", ") })
+end
+
 local MINIGAMES = {
-  { class = "BP_AlohomoraLock_C", tick = lock, help = "P_LOCK" },
+  { class = "BP_AlohomoraLock_C", tick = lock, help = "P_LOCK", fresh = true },
   { class = "BP_HW_FlyingKey_Cabinet_C", tick = cabinet, help = "P_CABINET" },
   { class = "BP_Telescope_C", tick = telescope, help = "P_TELESCOPE" },
+  { class = "BP_Parseltongue_Puzzle_C", tick = snake, help = "P_SNAKE" },
+  { class = "UI_BP_SpellMiniGame_C", tick = spell, text = drawingHelp, hooked = true },
+  -- Not a screen of its own: any other game takes its place.
+  { class = "BP_HW_ClockTower_Doors_C", tick = pendulum, help = "P_PENDULUM", background = true },
 }
+local function helpOf(g) return g.text and g.text() or Loc.get(g.help) end
 
-local function findMinigame()
+local function findMinigame(current)
   for _, g in ipairs(MINIGAMES) do
-    for _, o in ipairs(Game.all(g.class)) do
+    -- The lock appears when it is used, so it cannot wait for the regular list of the world.
+    local list = (g.hooked or current and g.background) and {} or g.fresh and Game.all(g.class) or World.of(g.class)
+    for _, o in ipairs(list) do
       local state = {}
       if g.tick(state, o, os.clock()) then return { game = g, object = o, state = state } end
     end
@@ -171,39 +306,112 @@ end
 
 -- Called twice a second: notices minigames and Merlin trials, and reports progress.
 local trialId, trialDone, explained = nil, nil, {}
-function M.poll()
-  if not M.active and Game.player() then
-    M.active = findMinigame()
-    if M.active and Config.puzzle_help then Speech.output(Loc.get(M.active.game.help), false) end
+-- Moths and pillars need more than a list entry.
+local mothSaid, pillars = {}, {}
+local function hints(pos, yaw)
+  for _, moth in ipairs(World.of("BP_Moth_C")) do
+    local at = Game.field(moth, "CurrentState") == 1 and Game.position(moth)
+    for _, t in ipairs(at and World.of("BP_MothTarget_C") or {}) do
+      local place, id = Game.position(t), Game.address(t)
+      if place and Game.field(t, "Occupied") ~= true and not mothSaid[id] and Text.distance(at, place) < 14 then
+        mothSaid[id] = true
+        Speech.notify(Loc.get("P_MOTH_NEAR"))
+      end
+    end
   end
-  if not Config.puzzle_help then return end
+  -- Star pillars: 150 means no valid place near, 0 means exactly right.
+  for _, a in ipairs(World.of("BP_AstroDoorPillar_C")) do
+    local at, off, id = Game.position(a), Game.field(a, "RotationScale"), Game.address(a)
+    if at and type(off) == "number" and Text.distance(pos, at) < 20 then
+      if pillars[id] and math.abs(pillars[id] - off) > 0.5 then warmer("tick", Text.relativeAngle(pos, at, yaw), off, 150) end
+      pillars[id] = off
+    end
+  end
+end
+
+function M.poll()
+  local pos, yaw = Game.where()
+  local background = M.active and M.active.game.background
+  if Game.player() and (not M.active or background) then
+    local found = findMinigame(background)
+    if found then
+      M.active = found
+      local id = found.game.class
+      -- The pendulum is explained once, the others every time they start.
+      if Config.puzzle_help and not (found.game.background and explained[id]) then Speech.output(helpOf(found.game), false) end
+      explained[id] = true
+    end
+  end
+  if not Config.puzzle_help or not pos then return end
+  hints(pos, yaw)
   local trial = nearestTrial()
   local id = trial and Game.address(trial)
   if id ~= trialId then trialId, trialDone = id, nil end
-  if not trial or Game.field(gazebo(trial), "bCollected") == true then return end
+  if not trial then return end
+  local over = Game.field(trial, "State") == SOLVED
+  if over then trialDone = nil explained[id] = true return end
   if not explained[id] then explained[id] = true explain(trial, false) end
   local done, all = progress(trial)
   if done and trialDone and done > trialDone then
     Speech.sound("right")
     Speech.notify(Loc.get("PROGRESS", done, all))
+  elseif done and trialDone and done < trialDone then
+    Speech.sound("dodge", 0, 0.7)
+    Speech.notify(Loc.get("P_AGAIN"))
   end
   trialDone = done
 end
 
+-- The tune the bells must play, as drawn on the map of the quest.
+function M.bells()
+  local pos = Game.where()
+  for _, b in ipairs(pos and World.of("BP_MusicPuzzle_C") or {}) do
+    local at = Game.position(b)
+    if at and Text.distance(pos, at) < 60 then
+      local notes = Game.strings(Game.field(b, "SongNotes"))
+      if #notes > 0 then return Loc.get("P_BELLS", table.concat(notes, ", ")) end
+    end
+  end
+  return ""
+end
+
 -- F9 in play: explains the puzzle at hand. False when there is none.
 function M.help()
-  if M.active then Speech.output(Loc.get(M.active.game.help), true) return true end
+  if M.active then Speech.output(helpOf(M.active.game), true) return true end
+  local bells = M.bells()
+  if bells ~= "" then Speech.output(bells, true) return true end
   local trial = nearestTrial()
   if trial then explain(trial, true) return true end
   return false
 end
 
--- Learning a spell: the game asks for keys at points of the drawn shape.
 function M.init()
+  for _, n in ipairs({ "BP_MusicPuzzle_C", "BP_Moth_C", "BP_MothTarget_C", "BP_AstroDoorPillar_C" }) do World.want(n) end
+  for _, g in ipairs(MINIGAMES) do if not (g.fresh or g.hooked) then World.want(g.class) end end
   local GAME = "/Game/UI/SpellUnlockMiniGame/UI_BP_SpellMiniGame.UI_BP_SpellMiniGame_C:"
-  Game.hook(GAME .. "OnEnterInputWindow", function() Speech.sound("parry") end)
+  local function val(p) return p and p:get() end
+  Game.hook(GAME .. "AddInputButton", function(ctx, key)
+    local keys = drawingOf(ctx:get()).keys
+    keys[#keys + 1] = Speech.clean(Game.withKeys(Game.translate("InputAction_" .. Game.str(val(key)))))
+  end)
+  Game.hook(GAME .. "OnMinigameFullyLoaded", function(ctx)
+    local w = ctx:get()
+    local name = Game.str(Game.field(w, "SpellName")):gsub("^Spell_", "")
+    drawingOf(w).shape = M.shape(name)
+    M.active = { game = MINIGAMES[5], object = w, state = {} }
+    Speech.output(Text.join({ Game.gameText("Spell_" .. name) or name, drawingHelp() }), true)
+  end)
+  Game.hook(GAME .. "OnPreDrawComplete", function()
+    Speech.sound("interact")
+    Speech.output(Text.join({ Game.gameText("SpellMinigame_Start") or "", Game.keyOf("UMGStartSpellMiniGame", "Space") }), false)
+  end)
   Game.hook(GAME .. "OnInputSuccess", function() Speech.sound("right") end)
-  Game.hook(GAME .. "OnMinigameSuccess", function() Speech.sound("arrived") end)
+  Game.hook(GAME .. "OnInputFailure", function() Speech.sound("dodge") end)
+  Game.hook(GAME .. "OnMinigameFailure", function() drawing.next = 1 Speech.output(Loc.get("P_AGAIN"), true) end)
+  Game.hook(GAME .. "OnMinigameSuccess", function() Speech.sound("arrived") M.active = nil end)
+  Game.hook("/Game/Gameplay/Blueprints/Overland/BP_MusicPuzzle.BP_MusicPuzzle_C:BellHit", function(_, note)
+    Speech.output(Game.str(val(note)), true, false)
+  end)
 end
 
 return M

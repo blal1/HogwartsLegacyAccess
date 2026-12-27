@@ -6,11 +6,13 @@ return {
   read_prompts = true,         -- "Open, F" when something can be used
   read_legend = true,          -- keys available when a new screen opens
   move_cursor = true,          -- Room of Requirement: put the mouse cursor on the chosen button, some game keys need it
-  parry_tones = true,          -- bell: Protego possible; low double note: dodge
+  parry_tones = true,          -- bell: Protego possible; low double note: dodge; high tick: perfect moment
+  cooldown_sound = true,       -- in a fight: tick when a spell is ready again, higher for each key 1 to 4
   combat_info = true,          -- start and end of a fight, enemies left, ancient magic ready
   attack_sounds = true,        -- growl from the direction of an enemy that attacks
   health_alerts = true,        -- warning at 50, 25 and 10 percent health
   wall_sound = true,           -- stone sound when walking against an obstacle
+  edge_warning = true,         -- falling tone before a drop of more than 2 metres
   flight_info = true,          -- on a mount: start, end, height, hovering or forward flight
   flight_obstacles = true,     -- stone sound when flying towards something solid
   race_sound = true,           -- broom race: sound from the next ring

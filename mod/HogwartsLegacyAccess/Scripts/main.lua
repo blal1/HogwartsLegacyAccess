@@ -3,8 +3,10 @@ local Config, Loc, Speech, Game = require("config"), require("loc"), require("sp
 local Menus, Hud, Guide, Keys = require("menus"), require("hud"), require("guide"), require("keys")
 local Puzzles, Scan, Walk = require("puzzles"), require("scan"), require("walk")
 local Combat, Flight, Stealth = require("combat"), require("flight"), require("stealth")
+local World, Parts, Interact, Scenes = require("world"), require("parts"), require("interact"), require("scenes")
+local Places, Care, Rooms = require("places"), require("care"), require("rooms")
 
-local VERSION = "0.3.0"
+local VERSION = "0.4.0"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -14,8 +16,10 @@ local actions = {
   left = function() Menus.adjust(-1) end,
   right = function() Menus.adjust(1) end,
   click = function() Menus.click() end,
-  status = function() Hud.readStatus(Flight.status(), Stealth.status()) end,
+  status = function() Hud.readStatus(Flight.status(), Stealth.status(), Walk.state()) end,
   objective = Guide.readObjective,
+  whereAmI = Places.whereAmI,
+  description = Guide.readDescription,
   guide = Guide.toggle,
   face = Guide.face,
   repeatLast = function() if not Menus.typing then Speech.browse(0) end end,
@@ -26,9 +30,10 @@ local actions = {
   help = function()
     if Menus.isOpen() then
       Menus.readScreen()
-      Speech.output(Loc.get("HELP_MENU"), false, false)
+      Speech.output(Menus.help(), false, false)
     elseif not Flight.help() then
-      local puzzle = Puzzles.help()
+      local puzzle, room = Puzzles.help(), Rooms.help()
+      if room ~= "" then Speech.output(room, not puzzle) puzzle = true end
       Speech.output(Loc.get("HELP_GAME"), not puzzle, false)
     end
   end,
@@ -42,6 +47,10 @@ Hud.init()
 Puzzles.init()
 Combat.init()
 Flight.init()
+Interact.init()
+Scenes.init()
+Care.init()
+Rooms.init()
 
 for _, k in ipairs(Keys) do
   RegisterKeyBind(Key[k.key], k.alt and { ModifierKey.ALT } or {}, function()
@@ -51,6 +60,8 @@ for _, k in ipairs(Keys) do
 end
 
 local started, ticks = false, 0
+local polls = { { "health", Hud.pollHealth }, { "menus", Menus.poll }, { "fight", Combat.poll }, { "mount", Flight.poll }, { "puzzles", Puzzles.poll },
+  { "parts", Parts.poll }, { "area", Guide.poll }, { "settings", Hud.checkSettings } }
 LoopInGameThreadWithDelay(500, function()
   Game.guard("tick", function()
     ticks = ticks + 1
@@ -67,11 +78,8 @@ LoopInGameThreadWithDelay(500, function()
       if broken > 0 then Speech.output(Loc.get("BROKEN", broken), false, false) end
     end
     if started then
-      Hud.pollHealth()
-      Menus.poll()
-      Combat.poll()
-      Flight.poll()
-      Puzzles.poll()
+      -- Each one guarded by itself: a fault in one must not silence the others.
+      for _, p in ipairs(polls) do Game.guard(p[1], p[2]) end
     end
   end)
 end)
@@ -81,12 +89,15 @@ LoopInGameThreadWithDelay(math.max(200, Config.guide_interval_ms), function()
 end)
 
 LoopInGameThreadWithDelay(60, function()
+  if started then Game.guard("world", World.tick) end
   if Puzzles.active then Game.guard("puzzle", Puzzles.tick) end
 end)
 
 LoopInGameThreadWithDelay(150, function() Game.guard("combat", Combat.tick) end)
 
 LoopInGameThreadWithDelay(250, function()
+  if started and not Menus.isOpen() then Game.guard("interact", Interact.poll) end
+  if started then Game.guard("care", Care.poll) Game.guard("rooms", Rooms.poll) end
   if Flight.on then Game.guard("flight", function() Flight.tick(Menus.isOpen()) end) end
 end)
 
@@ -95,7 +106,7 @@ LoopInGameThreadWithDelay(500, function()
 end)
 
 LoopInGameThreadWithDelay(350, function()
-  if started and Config.wall_sound then Game.guard("walk", Walk.tick) end
+  if started then Game.guard("walk", Walk.tick) end
 end)
 
 HLA = { actions = actions, Speech = Speech, Game = Game, Menus = Menus, Hud = Hud, Guide = Guide }

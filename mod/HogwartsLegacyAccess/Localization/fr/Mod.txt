@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	Guidage activé en ligne droite : aucun itinéraire disponible
 GUIDE_OFF	Guidage désactivé.	
 ARRIVED	Vous êtes arrivé.	
 HELP_MENU	Flèches haut et bas : se déplacer. Entrée : sélectionner. Gauche et droite : régler un curseur. Suppr : répéter. Page précédente et page suivante : messages précédents. F9 : lire l'écran.	
-HELP_GAME	Page précédente et page suivante : ce qui est proche. F7 : guidage sonore vers l'élément choisi ou l'objectif. F8 : se tourner vers lui. F6 : objectif, direction et distance. F5 : santé. Suppr : répéter. Alt avec page précédente et page suivante : messages précédents. F9 : aide.	
+HELP_GAME	Page précédente et page suivante : ce qui est proche. F7 : guidage sonore vers l'élément choisi ou l'objectif. F8 : se tourner vers lui. F6 : objectif, direction et distance. Alt F6 : description de la quête. F5 : santé, sorts, magie ancestrale. Alt F5 : où suis-je, heure. Suppr : répéter. Alt avec page précédente et page suivante : messages précédents. F9 : aide.	
 READER_ON	Le lecteur de menu du jeu est activé, donc deux voix parlent. Vous pouvez le désactiver dans les options d'accessibilité.	
 NOTHING_NEAR	Rien à moins de {0} mètres.	
 GUIDE_TO	Guidage activé vers : {0}.	
@@ -60,11 +60,11 @@ P_E	Amenez les rochers sur leurs socles, par exemple avec {0}.
 P_H	Brisez toutes les pierres avec {0}.	
 P_K	Tournez les cubes avec {0} jusqu'à ce que leurs symboles correspondent au socle.	
 P_L	Réparez les statues brisées avec {0}.	
-P_LOCK	Serrure. Tournez les deux anneaux avec les touches annoncées. L'anneau extérieur s'entend à gauche, l'anneau intérieur à droite. Plus le son est aigu, plus vous êtes proche.	
+P_LOCK	Serrure. Tournez les deux anneaux par petites pressions sur les touches. L'anneau extérieur s'entend à gauche, l'anneau intérieur à droite ; plus le son est aigu, plus vous êtes près. Quand les deux sont en place, lâchez tout et attendez deux secondes. En difficulté Histoire, F l'ouvre automatiquement.	
 P_LOCK_OUTER	Anneau extérieur en place.	
 P_LOCK_INNER	Anneau intérieur en place.	
-P_CABINET	Clé volante. Écoutez où elle vole et appuyez sur la barre d'espace quand vous entendez la double note.	
-P_TELESCOPE	Télescope. Au centre : la direction, avec la souris. À gauche : le zoom. À droite : la rotation. Plus le son est aigu, plus vous êtes proche.	
+P_CABINET	Clé volante. Vous entendez où elle vole ; plus le son est aigu, plus elle est près de la serrure. Un son d'alerte : elle va traverser. Appuyez sur Espace à la double note. Une erreur ne coûte presque rien.	
+P_TELESCOPE	Télescope. Ne bougez pas la souris. Zoom : touches W et S (Z et S en AZERTY), son au centre. Rotation : touches A et D (Q et D en AZERTY), son du côté où tourner. Plus le son est aigu, plus vous êtes près.	
 SELECTED	sélectionné	
 NEW	nouveau	
 SPELLS	Sorts {0} : {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	Argent : {0}	0 amount
 CHOICES	{0} choix	0 number of answers in a conversation
 ASKED	déjà demandé	an answer the player has chosen before
 COLLECTED	obtenu	entry of a collection
+N_MOTHDOOR	porte aux papillons	
+N_EYEDOOR	porte avec un œil	
+N_DIE	dé à symboles	
+N_FIREBOWL	vasque de feu à symbole	
+N_MANHOLE	trappe au sol	
+N_PENDULUM	portes du pendule	
+N_FLYBOOK	livre volant	
+N_HOUSEDOOR	entrée de salle commune	
+N_RING	anneau à tirer	
+N_WHEEL	roue à tourner	
+N_PORTCULLIS	herse	
+N_PULLBLOCK	bloc à tirer	
+N_FLOAT	plateforme flottante	
+N_SWITCH	interrupteur magique	
+N_RUNE	rune	
+N_PLATE	plaque magique	
+N_HEAVYDOOR	porte lourde	
+N_WEAKDOOR	porte cassable	
+N_WALL	mur secret	
+N_HANGING	charge suspendue	
+N_BONEHEAP	tas d'os	
+N_BONE	morceau d'os	
+N_BONEPLACE	emplacement des os	
+N_CUBEBASE	socle du cube	
+N_CHESSPIECE	pièce d'échecs	
+N_CHESSSQUARE	case d'échiquier	
+N_FLYSTONE	pierre volante	
+N_PUSHBLOCK	bloc à déplacer	
+N_TURNWALL	mur pivotant	
+N_LIFTROCK	rocher à soulever	
+N_RUIN	ruine à réparer	
+N_ARCH	arche	
+N_TURNTABLE	plateau tournant de l'arche	
+N_LAMPHOOK	main porte-lanterne	
+N_LANTERN	lanterne flottante	
+N_LEAVES	tourbillon de feuilles	
+N_DRAGON	brasero dragon	
+N_GUARDIAN	statue ailée	
+N_SNARE	filet du diable	
+N_VINES	plantes grimpantes	
+N_EGGS	œufs d'araignée	
+N_TILE	dalle à retourner	
+N_LEVERKEY	bloc-clé à soulever	
+N_SEALED	porte scellée	
+N_HANGCHEST	coffre suspendu	
+N_BOILER	chaudière	
+N_LIFT	ascenseur	
+N_CRANK	manivelle	
+N_LEVER	levier	
+N_VALVE	vanne	
+N_DRAWBRIDGE	pont-levis	
+N_LADDER	échelle	
+N_BEAST	créature	
+N_THING	objet	something without a name
+S_FOLLOWS	vous suit	
+S_LOST	perdu, retourne chez lui	
+S_LIT	allumé	
+S_UNLIT	éteint	
+S_HELD	immobilisé	
+S_CANOPEN	peut être ouvert	
+S_OPEN	ouvert	
+S_SHUT	fermé	
+S_SYMBOL	avec un symbole	
+S_TIMED	revient après un moment	
+S_NOPOWER	sans énergie	
+S_ABOARD	vous êtes dessus	
+S_MOVING	en mouvement	
+S_ON	activé	
+S_TOP	en haut	
+S_BOTTOM	en bas	
+S_BRIDGEDOWN	baissé, on peut passer	
+S_BRIDGEUP	levé	
+S_WRONGTURN	mal orienté	
+S_NEEDSMOTH	il faut un papillon	
+S_FACE	face {0} sur {1}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	l'œil vous voit	
+S_EYELOCKED	verrouillé par l'œil, éloignez-vous en restant caché	
+ROTATE	tourner	
+KEY_HAVE	il faut une clé, vous l'avez	
+KEY_NEEDED	il faut une clé	
+OPENS_AT	ouvre à {0}	0 time
+TIME_LEFT	reste {0}	0 time
+GROWING	en croissance	
+LADDER_UP	monte de {0} mètres	0 metres
+LADDER_DOWN	descend de {0} mètres	0 metres
+LEADS_OUT	mène dehors	
+NOT_IN_FIGHT	impossible pendant un combat	
+TURN_TO_IT	tournez-vous vers l'objet, F8	
+COME_CLOSER	approchez-vous	
+TUTORIALS_OFF	Les tutoriels sont désactivés dans les options : les conseils du jeu ne sont pas lus.	
+SECONDS	{0} secondes	0 number
+AREA_BACK	De retour dans la zone.	
+AREA_LEFT	Vous avez quitté la zone de recherche.	
+FORBIDDEN_IN	Zone interdite : ne vous faites pas voir.	
+FORBIDDEN_OUT	Sorti de la zone interdite.	
+WAVE	Vague {0}	0 number
+HOLD_SECONDS	maintenir {0} secondes	0 seconds
+MOVE_CLOCKWISE	tournez la souris dans le sens horaire	
+MOVE_COUNTER	tournez la souris dans le sens antihoraire	
+MOVE_BACK_FORTH	bougez la souris d'avant en arrière	
+WAND_LINK	Baguettes liées : appuyez très vite et sans arrêt sur {0}.	0 key
+PLACE_SURFACE	doit être posé sur une surface	
+PLACE_OUTSIDE	hors de la pièce	
+PLACE_OCCUPIED	place occupée	
+DEGREES	{0} degrés	0 number
+SHIELD	bouclier	
+SHIELD_GONE	Bouclier brisé.	
+SOURCE	Source de corruption	part of the last boss
+BLAST	Explosion au sol, écartez-vous !	
+VULNERABLE	Vulnérable, attaquez !	
+INVINCIBLE	Invulnérable pour l'instant.	
+PHASE	Phase {0}	0 number
+LEVEL	niveau {0}	0 number
+ORB	Orbe	thrown by a boss
+ROUTE_UP	Le chemin monte.	
+ROUTE_DOWN	Le chemin descend.	
+NO_ROUTE	pas de chemin connu, ligne droite	
+SEARCH_HERE	Cherchez dans cette zone.	
+GUIDE_FOLLOW	La cible se déplace. Le guide reste actif et se tait quand vous êtes près.	
+GUIDE_READY	{0} choisi. F7 après avoir fermé la carte : guidage.	0 name
+TRACKED	suivie	
+LIST_FLOO	Feux de Cheminette	
+LIST_QUESTS	Quêtes	
+LIST_PLACES	Lieux	
+COUNT	{0} éléments	0 number
+TIME	il est {0}	0 time
+NIGHT	nuit	
+DAY	jour	
+DIR_UP	haut	
+DIR_DOWN	bas	
+DIR_LEFT	gauche	
+DIR_RIGHT	droite	
+P_LOCK_TOUCH	Bougez cet anneau une fois.	
+P_TELESCOPE_ZOOM	Zoom en place.	
+P_TELESCOPE_TURN	Rotation en place.	
+P_SNAKE	Porte aux serpents. Deux cadrans à huit positions et un temps limité. A et E en AZERTY (Q et E en QWERTY) tournent celui du haut, entendu à gauche ; Q et D en AZERTY (A et D en QWERTY) celui du bas, à droite. Plus le son est aigu, plus vous êtes près. Si le temps est écoulé, vous perdez un peu de santé et recommencez.	
+P_SNAKE_TOP	Cadran du haut en place.	
+P_SNAKE_BOTTOM	Cadran du bas en place.	
+P_AGAIN	Ça recommence.	
+P_SPELL	Tracez la forme. Poussez franchement la souris dans la direction annoncée et laissez-la ; un son sourd signale une mauvaise direction. À la cloche, appuyez sur la touche annoncée. Forme :	
+P_PENDULUM	Portes du pendule. Un tic venant de la porte la plus proche signifie que le pendule est sur son signe. Arrêtez-le à cet instant avec Arresto Momentum : la porte reste ouverte.	
+P_MOTH_NEAR	Le papillon est près de sa place : éteignez la lumière.	
+P_BELLS	Cloches. L'air de la carte : {0}. La note est dite quand vous sonnez une cloche.	0 list of notes
+PATH_SHOWN	Chemin révélé. Suivez le son ; l'alerte signifie que vous quittez le chemin.	
+V_STACK	Soulevez le cube sur son socle, dans le bon sens.	
+V_GRID	Ne tirez que les blocs portant un symbole. Une erreur les remet tous en place.	
+V_PLATES	Placez le cube sur la plaque magique et lancez le sort indiqué pour la plaque.	
+V_TORCH	Allumez ou éteignez les braseros jusqu'à ce que tous soient comme il faut.	
+V_BONE	Apportez les morceaux d'os aux emplacements vides.	
+V_CHESS	Transformez un objet en la pièce d'échecs manquante et posez-la sur sa case.	
+V_ARCH	Passez plusieurs fois sous l'arche.	
+V_SEQUENCE	Suivez le tourbillon de feuilles d'un endroit à l'autre.	
+V_VORTEX	Touchez toutes les pierres qui volent dans le tourbillon.	
+V_WALL	Un mur cache le passage. Cherchez-le avec Revelio.	
+V_SHIFT	Tournez la roue ; les rochers se placent quand vous vous écartez.	
+V_FLOOR	Le passage se fait par le sol : déplacez les blocs pour créer un chemin.	
+V_STEPS	Un chemin invisible. Lancez Revelio et suivez les traces ; s'en écarter vous ramène au début.	
+OTHER_ROOM	La pièce a changé : autre version.	
+SCORE	Score {0} à {1}	0 first player, 1 second player
+UNDER_LIFT	L'ascenseur est au-dessus de vous, écartez-vous !	
+WAY_SHUT	Un mur de lumière ferme le passage.	
+WAY_OPEN	Le passage est de nouveau ouvert.	
+PAGE_NEAR	Une page du guide du sorcier est proche	
+SPELL_PLACE	{0} : choisissez une touche avec haut et bas, puis Entrée.	0 spell
+SPELL_AT	Série {0}, touche {1} : {2}	0 set, 1 key, 2 spell
+SWIMMING	Vous nagez.	
+SLIDING	Vous glissez.	
+CART	Vous êtes dans un wagonnet.	
+CLIMBING	Vous grimpez.	
+LADDER_ON	Sur l'échelle.	
+LADDER_OFF	Descendu de l'échelle.	
+THROUGH_WALL	Le mur a pivoté et vous a emmené de l'autre côté.	
+FELL_BACK	Vous êtes tombé, retour en arrière.	
+MOVED	Vous êtes maintenant ailleurs.	
+DROP	Vide, {0} mètres	0 metres
+DROP_DEEP	Vide très profond	
+HELP_SPELLS	Menu des sorts. Entrée sur un sort le prend ; haut et bas choisissent sa touche ; Entrée le place.	
+HELP_MAP	Carte. Gauche et droite : feux de Cheminette, quêtes, lieux. Haut et bas : choisir. Entrée : voyager, suivre ou guider.	

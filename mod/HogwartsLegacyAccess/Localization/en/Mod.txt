@@ -22,7 +22,7 @@ GUIDE_ON_STRAIGHT	Guide on, straight line: no route available.
 GUIDE_OFF	Guide off.	
 ARRIVED	You have arrived.	
 HELP_MENU	Up and down arrows: move. Enter: select. Left and right: change a slider. Delete: repeat. Page up and page down: earlier messages. F9: read the screen.	
-HELP_GAME	Page up and page down: things nearby. F7: sound guide to the chosen thing or the objective. F8: face it. F6: objective, direction and distance. F5: health. Delete: repeat. Alt with page up and page down: earlier messages. F9: help.	
+HELP_GAME	Page up and page down: things nearby. F7: sound guide to the chosen thing or the objective. F8: face it. F6: objective, direction and distance. Alt F6: description of the quest. F5: health, spells, ancient magic. Alt F5: where am I, time. Delete: repeat. Alt with page up and page down: earlier messages. F9: help.	
 READER_ON	The game's own menu reader is on, so two voices speak. You can turn it off in the accessibility settings.	
 NOTHING_NEAR	Nothing within {0} metres.	
 GUIDE_TO	Guide on, to {0}.	
@@ -60,11 +60,11 @@ P_E	Bring the loose rocks to their bases, for example with {0}.
 P_H	Break all the stones with {0}.	
 P_K	Turn the cubes with {0} until their symbols match the base.	
 P_L	Repair the broken statues with {0}.	
-P_LOCK	Lock. Turn both rings with the keys announced. The outer ring sounds on the left, the inner ring on the right. The higher the sound, the closer you are.	
+P_LOCK	Lock. Tap the keys briefly to turn both rings. The outer ring sounds on the left, the inner ring on the right; the higher the sound, the closer you are. When both are in place, let go and wait two seconds. In Story difficulty, F opens it by itself.	
 P_LOCK_OUTER	Outer ring in place.	
 P_LOCK_INNER	Inner ring in place.	
-P_CABINET	Flying key. Listen to where it flies and press the space bar when you hear the double note.	
-P_TELESCOPE	Telescope. Centre: direction, with the mouse. Left: zoom. Right: rotation. The higher the sound, the closer you are.	
+P_CABINET	Flying key. You hear where it flies; the higher the sound, the closer it is to the lock. A warning sound: it is about to cross. Press the space bar on the double note. A wrong press costs almost nothing.	
+P_TELESCOPE	Telescope. Do not move the mouse. W and S: zoom, heard in the centre. A and D: rotation, heard on the side to turn to. The higher the sound, the closer you are.	
 SELECTED	selected	
 NEW	new	
 SPELLS	Spells {0}: {1}	0 number of the spell set, 1 spell names
@@ -160,3 +160,181 @@ MONEY	Money: {0}	0 amount
 CHOICES	{0} choices	0 number of answers in a conversation
 ASKED	already asked	an answer the player has chosen before
 COLLECTED	collected	entry of a collection
+N_MOTHDOOR	moth door	
+N_EYEDOOR	door with an eye	
+N_DIE	die with symbols	
+N_FIREBOWL	fire bowl with a symbol	
+N_MANHOLE	manhole	
+N_PENDULUM	pendulum doors	
+N_FLYBOOK	flying book	
+N_HOUSEDOOR	common room entrance	
+N_RING	ring to pull	
+N_WHEEL	wheel to turn	
+N_PORTCULLIS	portcullis	
+N_PULLBLOCK	block to pull	
+N_FLOAT	floating platform	
+N_SWITCH	magic switch	
+N_RUNE	rune	
+N_PLATE	magic plate	
+N_HEAVYDOOR	heavy door	
+N_WEAKDOOR	breakable door	
+N_WALL	hidden wall	
+N_HANGING	hanging load	
+N_BONEHEAP	heap of bones	
+N_BONE	bone part	
+N_BONEPLACE	place for bones	
+N_CUBEBASE	base for the cube	
+N_CHESSPIECE	chess piece	
+N_CHESSSQUARE	chess square	
+N_FLYSTONE	flying stone	
+N_PUSHBLOCK	movable block	
+N_TURNWALL	turning wall	
+N_LIFTROCK	rock to lift	
+N_RUIN	ruin to repair	
+N_ARCH	archway	
+N_TURNTABLE	turntable of the archway	
+N_LAMPHOOK	hand for a lantern	
+N_LANTERN	floating lantern	
+N_LEAVES	swirl of leaves	
+N_DRAGON	dragon brazier	
+N_GUARDIAN	winged statue	
+N_SNARE	Devil's Snare	
+N_VINES	vines	
+N_EGGS	spider eggs	
+N_TILE	tile to flip	
+N_LEVERKEY	floating key block	
+N_SEALED	sealed door	
+N_HANGCHEST	hanging chest	
+N_BOILER	boiler	
+N_LIFT	lift	
+N_CRANK	crank	
+N_LEVER	lever	
+N_VALVE	valve	
+N_DRAWBRIDGE	drawbridge	
+N_LADDER	ladder	
+N_BEAST	beast	
+N_THING	object	something without a name
+S_FOLLOWS	follows you	
+S_LOST	lost, flies home	
+S_LIT	lit	
+S_UNLIT	not lit	
+S_HELD	held still	
+S_CANOPEN	can be opened	
+S_OPEN	open	
+S_SHUT	closed	
+S_SYMBOL	with a symbol	
+S_TIMED	goes back after a while	
+S_NOPOWER	without power	
+S_ABOARD	you are on it	
+S_MOVING	moving	
+S_ON	on	
+S_TOP	at the top	
+S_BOTTOM	at the bottom	
+S_BRIDGEDOWN	lowered, can be crossed	
+S_BRIDGEUP	raised	
+S_WRONGTURN	turned the wrong way	
+S_NEEDSMOTH	needs a moth	
+S_FACE	side {0} of {1}	0 number of the side shown, 1 number of sides
+S_EYEAWAKE	the eye sees you	
+S_EYELOCKED	locked by the eye, go away while hidden	
+ROTATE	turn	
+KEY_HAVE	needs a key, you have it	
+KEY_NEEDED	needs a key	
+OPENS_AT	opens at {0}	0 time
+TIME_LEFT	{0} left	0 time
+GROWING	growing	
+LADDER_UP	{0} metres up	0 metres
+LADDER_DOWN	{0} metres down	0 metres
+LEADS_OUT	leads outside	
+NOT_IN_FIGHT	not possible during a fight	
+TURN_TO_IT	turn towards it, F8	
+COME_CLOSER	come closer	
+TUTORIALS_OFF	Tutorials are switched off in the options: the hints of the game are not read.	
+SECONDS	{0} seconds	0 number
+AREA_BACK	Back in the area.	
+AREA_LEFT	You left the search area.	
+FORBIDDEN_IN	Forbidden area: do not be seen.	
+FORBIDDEN_OUT	Out of the forbidden area.	
+WAVE	Wave {0}	0 number
+HOLD_SECONDS	hold for {0} seconds	0 seconds
+MOVE_CLOCKWISE	turn the mouse clockwise	
+MOVE_COUNTER	turn the mouse anticlockwise	
+MOVE_BACK_FORTH	move the mouse back and forth	
+WAND_LINK	Wands linked: press {0} again and again, fast.	0 key
+PLACE_SURFACE	must stand on a surface	
+PLACE_OUTSIDE	outside the room	
+PLACE_OCCUPIED	place taken	
+DEGREES	{0} degrees	0 number
+SHIELD	shield	
+SHIELD_GONE	Shield broken.	
+SOURCE	Source of corruption	part of the last boss
+BLAST	Blast on the ground, move away!	
+VULNERABLE	Vulnerable, attack!	
+INVINCIBLE	Cannot be hurt now.	
+PHASE	Phase {0}	0 number
+LEVEL	level {0}	0 number
+ORB	Orb	thrown by a boss
+ROUTE_UP	The way leads up.	
+ROUTE_DOWN	The way leads down.	
+NO_ROUTE	no known route, straight line	
+SEARCH_HERE	Search this area.	
+GUIDE_FOLLOW	The goal moves. The guide stays on and is silent while you are near.	
+GUIDE_READY	{0} chosen. F7 after closing the map: guide.	0 name
+TRACKED	tracked	
+LIST_FLOO	Floo Flames	
+LIST_QUESTS	Quests	
+LIST_PLACES	Places	
+COUNT	{0} entries	0 number
+TIME	time {0}	0 time
+NIGHT	night	
+DAY	day	
+DIR_UP	up	
+DIR_DOWN	down	
+DIR_LEFT	left	
+DIR_RIGHT	right	
+P_LOCK_TOUCH	Move this ring once.	
+P_TELESCOPE_ZOOM	Zoom in place.	
+P_TELESCOPE_TURN	Rotation in place.	
+P_SNAKE	Snake door. Two dials with eight positions and a time limit. Q and E turn the upper one, heard on the left; A and D the lower one, on the right. The higher the sound, the closer you are. If time runs out, you lose some health and start again.	
+P_SNAKE_TOP	Upper dial in place.	
+P_SNAKE_BOTTOM	Lower dial in place.	
+P_AGAIN	It starts again.	
+P_SPELL	Draw the shape. Push the mouse far in the direction announced and leave it there; a dull sound means the wrong way. On the bell, press the key announced. Shape:	
+P_PENDULUM	Pendulum doors. A tick from the nearest door means the pendulum is over its sign. Stop it at that moment with Arresto Momentum: the door stays open.	
+P_MOTH_NEAR	The moth is close to its place: put out the light.	
+P_BELLS	Bells. The tune on the map: {0}. The note is said when you ring a bell.	0 list of notes
+PATH_SHOWN	Path revealed. Follow the sound; the warning means you are leaving the path.	
+V_STACK	Lift the cube onto its base, turned the right way.	
+V_GRID	Pull out only the blocks with a symbol. A wrong one resets them all.	
+V_PLATES	Put the cube on the magic plate and cast the spell named for the plate.	
+V_TORCH	Light or put out the braziers until all are the same as needed.	
+V_BONE	Bring the bone parts to the empty places.	
+V_CHESS	Turn an object into the missing chess piece and put it on its square.	
+V_ARCH	Go through the arch several times.	
+V_SEQUENCE	Follow the swirl of leaves from place to place.	
+V_VORTEX	Hit all the stones flying in the whirl.	
+V_WALL	A wall hides the way. Look for it with Revelio.	
+V_SHIFT	Turn the wheel; the rocks settle when you stand back.	
+V_FLOOR	The way is across the floor: move the blocks to make a path.	
+V_STEPS	An invisible path. Cast Revelio and follow the footsteps; leaving the path brings you back.	
+OTHER_ROOM	The room has changed: other version.	
+SCORE	Score {0} to {1}	0 first player, 1 second player
+UNDER_LIFT	The lift is above you, move away!	
+WAY_SHUT	A wall of light closes the way.	
+WAY_OPEN	The way is open again.	
+PAGE_NEAR	A field guide page is near	
+SPELL_PLACE	{0}: choose a key with up and down, then Enter.	0 spell
+SPELL_AT	Set {0}, key {1}: {2}	0 set, 1 key, 2 spell
+SWIMMING	You are swimming.	
+SLIDING	You are sliding.	
+CART	You are riding a mine cart.	
+CLIMBING	You are climbing.	
+LADDER_ON	On the ladder.	
+LADDER_OFF	Off the ladder.	
+THROUGH_WALL	The wall turned and carried you to the other side.	
+FELL_BACK	You fell and were put back.	
+MOVED	You are in another place now.	
+DROP	Drop, {0} metres	0 metres
+DROP_DEEP	Very deep drop	
+HELP_SPELLS	Spell menu. Enter on a spell takes it; up and down choose its key; Enter puts it there.	
+HELP_MAP	Map. Left and right: Floo Flames, quests, places. Up and down: choose. Enter: travel, track or guide.	

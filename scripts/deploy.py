@@ -3,7 +3,8 @@ import pathlib, shutil, subprocess, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 mods = pathlib.Path(r'D:\SteamLibrary\steamapps\common\Hogwarts Legacy\Phoenix\Binaries\Win64\ue4ss\Mods')
 if not mods.is_dir(): sys.exit('UE4SS is not installed')
-if subprocess.run([str(root / 'build/lua.exe'), 'Tests/run.lua'], cwd=root).returncode: sys.exit('tests failed, not deployed')
+for t in ('Tests/run.lua', 'Tests/chaos.lua'):
+    if subprocess.run([str(root / 'build/lua.exe'), t], cwd=root).returncode: sys.exit('tests failed, not deployed')
 dst = mods / 'HogwartsLegacyAccess'
 shutil.copytree(root / 'mod/HogwartsLegacyAccess', dst, dirs_exist_ok=True)
 for f in ('hla_bridge.dll', 'prism.dll'):

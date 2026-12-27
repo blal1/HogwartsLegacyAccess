@@ -1,72 +1,135 @@
 -- What is around: Page Up / Page Down go through the things near the player, nearest first.
--- Source: the game's own "can be targeted" component (people, enemies, chests, doors, plants...), puzzle parts, map beacons.
+-- Sources: the game's own "can be targeted" component (people, enemies, chests, plants...), doors and ladders, puzzle parts, map beacons.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
-local Guide, Puzzles, Flight, Stealth = require("guide"), require("puzzles"), require("flight"), require("stealth")
+local Guide, Flight, Stealth = require("guide"), require("flight"), require("stealth")
+local World, Parts, Things = require("world"), require("parts"), require("things")
 local M = { items = {}, index = 0 }
 local KEEP_LIST = 6      -- seconds: pressing again within this time goes on in the same list
 local lastPress = -100
-
--- kind -> game text key, used when the thing has no name of its own
-local WORDS = { chest = "Chest", door = "Door", enemy = "Enemy", plant = "Plant", person = "Category_Character" }
-local KINDS = { { "chest", "chest" }, { "chest", "container" }, { "door", "door" }, { "plant", "plant" }, { "plant", "forag" },
-                { "plant", "herb" }, { "item", "pickup" }, { "item", "page" }, { "item", "item" }, { "item", "collect" } }
-
-local function kindOf(actor, class)
-  if Game.isA(actor, "/Script/Phoenix.Enemy_Character") then return "enemy" end
-  if Game.isA(actor, "/Script/Phoenix.NPC_Character") then return "person" end
-  class = class:lower()
-  for _, k in ipairs(KINDS) do if class:find(k[2], 1, true) then return k[1] end end
-  return "place"
-end
-
--- ECalloutActions, in order from 1: these names are also keys of the game's texts.
-local ACTIONS = { "Action_Interact", "Action_Loot", "Menu_Pickup", "Action_Steal", "Action_Open", "Action_Close", "Action_Locked",
-  "Action_Enter", "Action_Join", "Action_Use", "Action_Search", "Action_Sleep", "Action_Place", "Action_To", "Action_ReadMail",
-  "Action_Sit", "Action_PickPlant", "Action_ForcePlant", "Action_Empty", "Action_Pet", "ActionID_Water", "ActionID_HarvestByproduct",
-  "Action_LightTorch", "Action_WhisperPassword", "Action_Exit", "Action_TicklePear", "Action_Collect", "Action_Rotate",
-  "Action_Unlock", "Action_Reveal", "Action_Roll", "Action_Travel", "Action_Wait" }
-
-local function nameOf(component, kind)
-  local text = Speech.clean(Game.translate(Game.field(component, "TargetText")))
-  if text == "" and WORDS[kind] then text = Game.gameText(WORDS[kind]) or "" end
-  local action = kind ~= "enemy" and kind ~= "person" and ACTIONS[Game.field(component, "CalloutAction") or 0]
-  return Text.join({ text, action and Game.gameText(action) or "" })
-end
+for _, n in ipairs({ "Door", "Ladder", "FieldGuideHotSpot", "BP_BroomBalloon_C", "BP_FlyingBroom_Platform_C",
+                     "BP_AncientMagic_Pickup_C", "BP_CooldownPickup_All_C" }) do World.want(n) end
 
 -- Farther from the air.
 function M.range() return Flight.on and Config.flight_scan_range or Config.scan_range end
 
-local function build(pos)
-  local items, seen = {}, {}
-  local range, me = M.range(), Game.address(Game.player())
-  local function add(actor, kind, name, at)
-    local id = actor and Game.address(actor) or name
-    if seen[id] or name == "" then return end
-    local where = at or Game.position(actor)
-    if not where then return end
-    local d = Text.distance(pos, where)
-    if d > range then return end
-    seen[id] = true
-    items[#items + 1] = { kind = kind, name = name, distance = d, actor = actor,
-      position = function() return at or Game.position(actor) end }
+-- A thing that is used up stays in the world, but the game no longer lets the player notice it.
+local SENSES = { "Interact", "AutoTarget", "Aim", "TargetOfInterest" }
+local function noticed(component)
+  local answer
+  for _, s in ipairs(SENSES) do
+    local class = StaticFindObject("/Script/Phoenix.AISense_CogGroup_" .. s)
+    local v = Game.valid(class) and Game.call(component, "IsRegisteredForSense", class)
+    if v == true then return true end
+    if v == false then answer = false end
   end
-  for _, part in ipairs(Puzzles.parts()) do add(part.actor, "puzzle", part.name) end
+  return answer
+end
+
+-- "ladder up", "ladder down"
+local function ladder(a, pos)
+  local low, high = Game.call(a, "GetLadderBottomZ"), Game.call(a, "GetLadderTopZ")
+  if type(low) ~= "number" or type(high) ~= "number" or high <= low then return Loc.get("N_LADDER"), nil end
+  local up = pos.Z < (low + high) / 2
+  local at = Game.position(a)
+  return Text.join({ Loc.get("N_LADDER"), Loc.get(up and "LADDER_UP" or "LADDER_DOWN", math.floor((high - low) / 100 + 0.5)) }), at and { X = at.X, Y = at.Y, Z = up and low or high }
+end
+
+local function build(pos)
+  World.now()
+  local items, seen = {}, {}
+  local range, me, behind = M.range(), Game.address(Game.player()), Parts.behind()
+  -- what: a text, or a function that returns it; only asked for things that are near enough.
+  local function add(actor, kind, what, at, minor)
+    local id = actor and Game.address(actor)
+    if id and (seen[id] or behind[id] or id == me) then return end
+    local where = at or Game.position(actor)
+    local d = where and Text.distance(pos, where)
+    if not d or d > range then return end
+    if type(what) == "function" then
+      local text, known = what()
+      what, minor = text, minor or known == false
+    end
+    id = id or what
+    if seen[id] or not what or what == "" then return end
+    seen[id] = true
+    local item = { kind = kind, name = what, distance = d, actor = actor, minor = minor,
+      position = function() return at or Game.position(actor) end }
+    items[#items + 1] = item
+    return item
+  end
+
+  for _, t in ipairs(Parts.all()) do add(t.actor, "puzzle", function() return Parts.describe(t.part, t.actor) end) end
+  for _, a in ipairs(World.of("Ladder")) do
+    if Game.field(a, "bPlayerClimbingEnabled") ~= false then
+      local text, at = ladder(a, pos)
+      add(a, "ladder", text, at)
+    end
+  end
+  local doors = {}
+  for _, a in ipairs(World.of("Door")) do
+    if not doors[Game.address(a)] then
+      local other = Game.field(a, "ChildDoor")  -- the second wing of the same door
+      if Game.valid(other) then doors[Game.address(other)] = true end
+      add(a, "door", function()
+        local open = Game.field(a, "Open") == true
+        local out = Game.field(a, "FrontIsExterior") == true or Game.field(a, "BackIsExterior") == true
+        return Text.join({ Game.gameText("Door") or "", open and Loc.get("S_OPEN") or Things.lock(a), out and Loc.get("LEADS_OUT") or "" })
+      end)
+    end
+  end
+  for id in pairs(doors) do seen[id] = true end
+  for _, a in ipairs(World.of("FieldGuideHotSpot")) do
+    seen[Game.address(a)] = true
+    if Game.field(a, "bPageCollected") ~= true and Game.field(a, "bInsideOuterRadius") == true then
+      seen[Game.address(a)] = nil
+      add(a, "item", Text.join({ Game.gameText("FieldGuidePage") or "",
+        Game.field(a, "FieldGuidePageRevealed") ~= true and Parts.spell("Revelio") or "" }))
+    end
+  end
+  for _, a in ipairs(World.of("BP_BroomBalloon_C")) do
+    if Game.field(a, "IsHidden") ~= true then add(a, "item", Game.gameText("Balloons") or "") end
+  end
+  for _, a in ipairs(World.of("BP_FlyingBroom_Platform_C")) do
+    if Game.field(a, "PlatformActive") == true then add(a, "place", Game.gameText("BroomPlatform") or "") end
+  end
+  for _, a in ipairs(World.of("BP_AncientMagic_Pickup_C")) do
+    if Game.field(a, "bBroken") ~= true and Game.field(a, "bHidden") ~= true then add(a, "item", Game.gameText("FGC_Ancient_Magic") or "") end
+  end
+  for _, a in ipairs(World.of("BP_CooldownPickup_All_C")) do
+    if Game.field(a, "bHidden") ~= true and Game.call(a, "CanPickup") ~= false then add(a, "item", Game.gameText("Category_AncientMagic") or "") end
+  end
+
+  local found, any = {}, false
   for _, c in ipairs(Game.all("CognitionStimuliSourceComponent")) do
-    local actor = Game.try(function() return c:GetOwner() end)
-    if Game.valid(actor) and Game.address(actor) ~= me and Game.field(actor, "bHidden") ~= true then
-      local kind = kindOf(actor, Game.className(actor))
-      if kind ~= "enemy" or Game.try(function() return actor:IsDead() end) ~= true then
-        add(actor, kind, nameOf(c, kind))
+    local actor = Game.call(c, "GetOwner")
+    if Game.valid(actor) and Game.field(actor, "bHidden") ~= true then
+      local at = Game.position(actor)
+      if at and Text.distance(pos, at) <= range then
+        local n = noticed(c)
+        any = any or n == true
+        found[#found + 1] = { c = c, actor = actor, noticed = n }
       end
     end
   end
-  local beacons = StaticFindObject("/Script/Phoenix.Default__BeaconManager")
-  beacons = Game.valid(beacons) and Game.try(function() return beacons:Get() end)
-  for _, b in ipairs(Game.objects(Game.field(beacons, "CurrentProximityHudBeacons"))) do
-    local s = Speech.clean(Game.translate(Game.field(b, "BeaconLocName")))
-    add(nil, "place", s, Game.vec(Game.field(b, "BeaconWorldPosition")))
+  for _, f in ipairs(found) do
+    -- When the game answers "no" for everything around, the question was not understood: then keep all.
+    if f.noticed ~= false or not any then
+      local kind = Things.kindOf(f.actor)
+      local dead = kind == "enemy" and Game.call(f.actor, "IsDead") == true
+      if not dead and not Things.used(f.actor, kind) then
+        add(f.actor, kind, function() return Things.describe(f.c, f.actor, kind) end)
+      end
+    end
   end
-  table.sort(items, function(a, b) return a.distance < b.distance end)
+
+  for _, b in ipairs(Game.objects(Game.field(Game.manager("BeaconManager"), "CurrentProximityHudBeacons"))) do
+    add(nil, "place", Speech.clean(Game.translate(Game.field(b, "BeaconLocName"))), Game.vec(Game.field(b, "BeaconWorldPosition")))
+  end
+  -- Things without any name come last.
+  table.sort(items, function(a, b)
+    if (a.minor or false) ~= (b.minor or false) then return not a.minor end
+    return a.distance < b.distance
+  end)
   return items
 end
 
@@ -88,10 +151,11 @@ function M.move(step)
     M.index = M.index - (step > 0 and 1 or 0)
     return M.move(step)
   end
-  Guide.chosen = item
+  Guide.choose(item)
   Speech.sound(item.kind, Text.relativeAngle(pos, at, yaw), 1 - 0.6 * math.min(1, Text.distance(pos, at) / M.range()))
   Speech.output(Text.join({ item.name, Guide.describe(pos, yaw, at),
     item.kind == "enemy" and Stealth.facingText(item.actor, at, pos) or "", Loc.get("POSITION", M.index, #M.items) }), true, false)
 end
 
+M.build = build
 return M
