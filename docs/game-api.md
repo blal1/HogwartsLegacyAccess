@@ -53,10 +53,16 @@
 ## Flight
 - Broom: FlyingBroom (a Pawn). MountedCharacter = rider. IsInHoverMode, IsInBoost, IsInTurbo, GetBoostMeterAmount / GetMaxBoostMeter.
 - Creature: Creature_MountComponent on the creature: IsFlying, GetFlyingDistanceAboveGround(out), RiderCharacter. Player: Biped_Player:GetIsOnAMountOrInTransition.
+- UI_BP_BroomRaceHUD: OnHitGate gives the index of the ring from 0. Results: PlayerTimeResult and BestTimeResults, or BestTimeAmount for a record.
 - Race: RaceManager:Get():GetActiveRace() -> Race.SpawnedGates (RaceGate:IsGateActive), GetTimeElapsed. Events on UI_BP_BroomRaceHUD_C: OnHitGate, OnMissedGatePenalty, OnRaceCountdownUpdate, OnRaceFinished.
 - Forbidden zone: UI_BP_PhoenixHUDWidget_C:ShowNoFlyHUD(ErrorMessageKey).
 - Height and obstacles: KismetSystemLibrary:LineTraceSingle, channel 0.
 
 ## Stealth
 - CallOutComponent.CurrentAwareStateInfo { AwareState, AlertPercent }. ENPC_TargetAwareState: 0 none, 1 unaware, 2 aware, 3 alert, 4 attack. NPC_Character:GetShowPerceptionIndicator = the game shows the eye.
-- Player: ObjectStateInfo:IsDisillusioned. Biped_Player.InStealthMode exists, meaning not checked.
+- Player: ObjectStateInfo:IsDisillusioned. Biped_Player.InStealthMode: in this mode the game marks unaware people too.
+- UI_BP_TargetBlip:AwareStateChange: states 0 and 1 hide the meter, 2 grey, 3 orange, 4 red.
+
+## Blueprint code
+- decompiled/blueprints, made by scripts/bpdump (see its README).
+- Player from anywhere: Biped_Player:GetTheBipedPlayer (static).

@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>..\..\build\bpdump\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

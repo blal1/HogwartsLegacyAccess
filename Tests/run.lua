@@ -282,6 +282,15 @@ do
   eye.CurrentAwareStateInfo = { AwareState = 4, AlertPercent = 1 }; Stealth.tick(); eq("spotted", take(), "!Vous êtes repéré, à 3 heures, 10 mètres")
   eye.CurrentAwareStateInfo = { AwareState = 1, AlertPercent = 0 }; Stealth.tick(); eq("calm", take(), Loc.get("WATCH_CALM"))
   rider.info.on = false; Stealth.tick(); eq("visible", take(), "Désillusion : terminé")
+  eq("nothing when standing", Stealth.status(), "")
+  rider.InStealthMode = true; Stealth.tick(); take(); eq("stealth mode without the spell", Stealth.status(), "Personnes pouvant vous remarquer : 1, à 3 heures, 10 mètres, tourné vers vous")
+  rider.InStealthMode = nil; Stealth.tick(); take()
+  -- the game controls something else: ask the game who the player is
+  local find = StaticFindObject
+  local default = W("Default"); function default:GetTheBipedPlayer() return rider end
+  StaticFindObject = function(q) return q:find("Default__Biped_Player") and default or find(q) end
+  pawn = W("SomethingElse"); eq("player behind another pawn", Game.player(), rider)
+  pawn = rider; StaticFindObject = find
   Game.valid = realValid
   StaticFindObject, FindAllOf, FindFirstOf, Game.gameText, os.clock = table.unpack(save)
 end

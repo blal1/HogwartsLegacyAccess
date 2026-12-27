@@ -5,7 +5,7 @@ local M = { hidden = false }
 local RANGE = 35                    -- metres
 local AWARE, ALERT, ATTACK = 2, 3, 4  -- ENPC_TargetAwareState; 0 none, 1 unaware
 local WORDS = { [AWARE] = "WATCH_AWARE", [ALERT] = "WATCH_ALERT", [ATTACK] = "WATCH_SPOTTED" }
-local known, turn, calls, worst = {}, 0, 0, 0
+local known, turn, calls, worst, sneaking = {}, 0, 0, 0, false
 
 local function call(o, name, ...)
   local args = { ... }
@@ -57,15 +57,17 @@ local function spell() return Game.gameText("Spell_Disillusionment") or "" end
 -- Twice a second. While nobody is suspicious and the player does not sneak, only every fourth call looks around.
 function M.tick(menuOpen)
   local p = Game.player()
-  if not p then known, worst, M.hidden = {}, 0, false return end
+  if not p then known, worst, M.hidden, sneaking = {}, 0, false, false return end
   local info = call(p, "GetObjectStateInfo")
   local invisible = Game.valid(info) and call(info, "IsDisillusioned") == true
   if invisible ~= M.hidden then
     M.hidden = invisible
     if Config.stealth_info then Speech.notify(Loc.get(invisible and "SPELL_ON" or "SPELL_OFF", spell())) end
   end
+  -- InStealthMode: the game then also marks people who have noticed nothing yet (UI_BP_TargetBlip:AwareStateChange).
+  sneaking = invisible or Game.field(p, "InStealthMode") == true
   calls = calls + 1
-  if menuOpen or not Config.stealth_info or (not invisible and worst < AWARE and calls % 4 ~= 0) then return end
+  if menuOpen or not Config.stealth_info or (not sneaking and worst < AWARE and calls % 4 ~= 0) then return end
   if call(p, "InCombatMode") == true then known, worst = {}, 0 return end
   local pos, yaw = Game.where()
   if not pos then return end
@@ -85,7 +87,7 @@ function M.tick(menuOpen)
   known, worst = now, top
 
   -- One watcher per call, in turn: high when they look at the player, low when their back is turned, louder with suspicion.
-  if not Config.stealth_sounds or #list == 0 or not (invisible or top >= AWARE) then return end
+  if not Config.stealth_sounds or #list == 0 or not (sneaking or top >= AWARE) then return end
   turn = turn % math.min(3, #list) + 1
   local w = list[turn]
   local f = M.facing(w.actor, w.at, pos)
@@ -95,10 +97,10 @@ end
 
 -- For F5, while sneaking: how many can notice the player, and the nearest one.
 function M.status()
-  if not M.hidden then return "" end
+  if not sneaking then return "" end
   local pos, yaw = Game.where()
   if not pos then return "" end
-  local parts, list = { Loc.get("SPELL_ON", spell()) }, M.watchers(pos)
+  local parts, list = { M.hidden and Loc.get("SPELL_ON", spell()) or "" }, M.watchers(pos)
   parts[2] = Loc.get("WATCHERS", #list)
   local w = list[1]
   if w then

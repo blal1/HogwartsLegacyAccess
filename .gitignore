@@ -3,3 +3,4 @@ decompiled/
 recon-records/
 dev/repl.lua
 __pycache__/
+scripts/bpdump/obj/

@@ -135,7 +135,13 @@ function M.player()
   if not ui or M.try(function() return ui:IsInFrontendLevel() end) then return nil end
   local p = M.try(function() return ui:GetPlayerPawn() end)
   if not M.valid(p) then return nil end
-  return riderOf(p) or p
+  if M.isA(p, BIPED) then return p end
+  local rider = riderOf(p)
+  if rider then return rider end
+  -- The game's own Blueprints use this one everywhere.
+  local class = StaticFindObject("/Script/Phoenix.Default__Biped_Player")
+  local biped = M.valid(class) and M.try(function() return class:GetTheBipedPlayer() end)
+  return M.valid(biped) and biped or p
 end
 
 -- The broom or creature under the player, or nil. The game may control the mount or the rider; both are handled.
