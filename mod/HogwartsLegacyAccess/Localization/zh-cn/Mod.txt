@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} 已加载。按 F9 获取帮助。	
+BROKEN	注意：有 {0} 项模组功能与此游戏版本不符。	
+POSITION	第 {0} 项，共 {1} 项	position in a list
+DISABLED	不可用	
+NO_LABEL	无名称按钮	
+NOTHING_SELECTED	未选择任何内容。请使用上下方向键。	
+NO_HISTORY	还没有消息。	
+LEGEND	按键：{0}	
+NOT_IN_GAME	仅在游戏进行中可用。	
+HEALTH	生命值 {0}，上限 {1}	
+HEALTH_LOW	生命值百分之 {0}	
+TARGET	目标：{0}	
+FAST_TRAVEL	已解锁快速旅行：{0}	
+MAIL	有新的猫头鹰邮件。	
+DIRECTION	{0} 点钟方向，{1} 米	0 clock direction, 1 distance
+ABOVE	高 {0} 米	
+BELOW	低 {0} 米	
+NO_DESTINATION	没有目的地。请在任务日志中选择任务。	
+FACING	已面向路线，下一点距离 {0} 米。	
+GUIDE_ON	引导已开启，沿路线前进。	
+GUIDE_ON_STRAIGHT	引导已开启，直线方向：没有可用路线。	
+GUIDE_OFF	引导已关闭。	
+ARRIVED	已到达。	
+HELP_MENU	上下方向键：移动。回车：选择。左右方向键：调整滑块。删除键：重复。上翻页和下翻页：以前的消息。F9：朗读屏幕。	
+HELP_GAME	上翻页和下翻页：附近的事物。F7：声音引导至所选事物或目标。F8：转向它。F6：目标、方向和距离。F5：生命值。删除键：重复。Alt 加上翻页和下翻页：以前的消息。F9：帮助。	
+READER_ON	游戏自带的菜单朗读已开启，所以会有两个声音。可在辅助功能设置中关闭。	
+NOTHING_NEAR	{0} 米内没有任何东西。	
+GUIDE_TO	引导已开启，前往：{0}。	
+FACING_TO	已面向：{0}，{1} 米。	
+DONE	已完成	after the name of a puzzle part
+PROGRESS	已完成 {0}，共 {1}	puzzle parts done, total
+N_GAZEBO	梅林的石头漩涡	
+N_CRYSTAL	发光基座	
+N_GLOWBUGS	发光蝴蝶	
+N_BRAZIER	火盆	
+N_PLATFORM	平台	
+N_BALL	大球	
+N_BOWL	放球的凹槽	
+N_ROCK	可移动的岩石	
+N_ROCKBASE	岩石基座	
+N_TARGET	要打碎的石头	
+N_CUBE	符号方块	
+N_BROKEN	破损的雕像	
+N_MOTH	机械飞蛾	
+N_MOTHSOCKET	飞蛾的位置	
+N_PAINTING	魔法画作	
+N_SPINNER	飞蛾转轮	
+N_PILLAR	可转动的柱子	
+N_FLYKEY	会飞的钥匙	
+N_KEYCABINET	钥匙柜	
+N_EYECHEST	眼睛宝箱	
+N_SYMBOLDOOR	符号门	
+N_SNAKEDOOR	蛇之门	
+P_START	在石头漩涡上放置锦葵即可开始试炼。	
+P_A	用{0}吸引蝴蝶，把它们带到发光基座。	0 spell name from the game
+P_B	在火盆沉入地下之前，用{0}点燃所有火盆。	
+P_C	从一个平台跳到另一个平台，不要碰到地面。	
+P_D	把大球移入凹槽，例如使用{0}。	
+P_E	把岩石移到基座上，例如使用{0}。	
+P_H	用{0}打碎所有石头。	
+P_K	用{0}转动方块，直到符号与基座一致。	
+P_L	用{0}修复破损的雕像。	
+P_LOCK	锁。用播报的按键转动两个圆环。外环的声音在左边，内环在右边。声音越高，越接近。	
+P_LOCK_OUTER	外环已到位。	
+P_LOCK_INNER	内环已到位。	
+P_CABINET	会飞的钥匙。听它飞到哪里，听到双音时按空格键。	
+P_TELESCOPE	望远镜。中间：方向，用鼠标。左边：缩放。右边：旋转。声音越高，越接近。	
+SELECTED	已选择	
+NEW	新	
+SPELLS	咒语组 {0}：{1}	0 number of the spell set, 1 spell names
+READY	{0}已就绪。	0 ancient magic
+COMBAT_START	战斗开始，敌人：{0}	0 number of enemies
+COMBAT_END	战斗结束。	
+ENEMIES_LEFT	剩余敌人：{0}	0 number
+TRAVEL_HELP	快速旅行：用上下方向键选择飞路火焰，按回车前往。	

@@ -1,7 +1,8 @@
 -- The only module that talks to the screen reader.
 local Text, Loc, Config = require("text"), require("loc"), require("config")
 local M = { count = 0, history = {}, cursor = 0 }
-local bridge, lastText, lastTime = nil, nil, 0
+local bridge, recent = nil, {}
+local REPEAT_WINDOW = 0.25  -- seconds: the game often sends the same text twice in one go
 
 function M.log(s) print("[HLA] " .. tostring(s) .. "\n") end
 
@@ -13,7 +14,10 @@ end
 
 function M.status() return bridge and bridge.status() or "error: no bridge" end
 function M.focused() return bridge ~= nil and bridge.focused() end
-function M.tone(freq, ms, pan, volume) if bridge then bridge.tone(freq, ms, pan, volume) end end
+-- Plays Sounds/<name>.wav. angle: degrees from straight ahead, positive to the right. volume and pitch default to 1.
+function M.sound(name, angle, volume, pitch)
+  if bridge and M.focused() then bridge.play(name, angle or 0, (volume or 1) * Config.sound_volume, pitch or 1) end
+end
 function M.clean(s) return Text.clean(s, Loc.keyName) end
 
 function M.output(text, interrupt, keep)
@@ -21,8 +25,9 @@ function M.output(text, interrupt, keep)
   if text == "" then return end
   M.count = M.count + 1
   local now = os.clock()
-  if text == lastText and now - lastTime < 0.25 then return end
-  lastText, lastTime = text, now
+  for t, at in pairs(recent) do if now - at > REPEAT_WINDOW then recent[t] = nil end end
+  if recent[text] then return end
+  recent[text] = now
   if keep ~= false then
     table.insert(M.history, text)
     if #M.history > 100 then table.remove(M.history, 1) end
@@ -38,7 +43,7 @@ function M.notify(text) M.output(text, false) end
 function M.browse(step)
   if #M.history == 0 then M.output(Loc.get("NO_HISTORY"), true, false) return end
   M.cursor = math.max(1, math.min(#M.history, M.cursor + step))
-  lastText = nil
+  recent = {}
   M.output(M.history[M.cursor], true, false)
 end
 

@@ -27,3 +27,18 @@
 
 ## Safe Mod Keys
 - F5, F6, F7, F8, F9, Delete. Avoid F11 (Unreal full screen), F12 (Steam screenshot), Insert (NVDA).
+
+## Windows that are not screens
+- Some windows are PhoenixUserWidget in the viewport, not Screen. UI_BP_RewardNotification_C: button `ClaimRewardButton.TheButton`, closing calls OnRewardNotificationClosed on UI_BP_WbGamesSignin_C, which shows the next reward.
+- FindAllOf("PhoenixUserWidget") plus IsInViewport on about 1600 widgets: 21 ms. Only on key presses.
+
+## Loading classes for inspection
+- AssetRegistryHelpers:GetAsset loads an unloaded Blueprint class. Skip test assets: they pull in whole levels of enemies.
+
+## Fast travel, spells, fights
+- FastTravelManager:Get(), GetAvailableFloos(out TravelLocation{LocationID,bIsFloo,...}), IsFastTravelUnlockedForLocation(id), StartFastTravelToNamedLocation({Name}, EFT_FromType 1 = map, EFT_TravelType 0). LocationID is a text key.
+- SpellManagerBPInterface (static): GetCurrentSpellLoadout(out names), GetCurrentSpellLoadoutIndex(). Name key: "Spell_" + id, then id.
+- Biped_Player: InCombatMode, IsFinisherAvailable, GetFocusPercent. EnemyAIComponent:IsAttacking. ObjectStateInfo:GetHealthPercentage.
+
+## Puzzles
+- Class and field names are in Scripts/puzzles.lua (PARTS, TRIALS, MINIGAMES).

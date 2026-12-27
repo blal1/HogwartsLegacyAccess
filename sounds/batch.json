@@ -1,0 +1,320 @@
+{
+ "out_dir": "D:/moding/HogwartsLegacyAccess/mod/HogwartsLegacyAccess/Sounds",
+ "normalize": -3.0,
+ "fx": [
+  {
+   "type": "mono"
+  }
+ ],
+ "sounds": [
+  {
+   "out": "guide.wav",
+   "duration": 0.22,
+   "layers": [
+    {
+     "type": "synth",
+     "inst": "marimba",
+     "notes": "A5",
+     "dur": 0.12,
+     "vel": 0.7
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.12,
+     "params": {
+      "dur": 0.03
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "arrived.wav",
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "celesta",
+     "steps": "E5:0.1 A5:0.1 C#6:0.3",
+     "vel": 0.7
+    }
+   ]
+  },
+  {
+   "out": "interact.wav",
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "kalimba",
+     "steps": "C5:0.07 G5:0.12",
+     "vel": 0.7
+    }
+   ]
+  },
+  {
+   "out": "parry.wav",
+   "duration": 0.3,
+   "layers": [
+    {
+     "type": "synth",
+     "inst": "glockenspiel",
+     "notes": "E6",
+     "dur": 0.15,
+     "vel": 0.7
+    },
+    {
+     "type": "sfx",
+     "kind": "clink",
+     "gain": 0.5,
+     "params": {
+      "object": "bell",
+      "size": 1.4
+     }
+    }
+   ]
+  },
+  {
+   "out": "dodge.wav",
+   "duration": 0.4,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "timpani",
+     "steps": "D3:0.13 D3:0.2",
+     "vel": 0.9
+    },
+    {
+     "type": "seq",
+     "inst": "clarinet",
+     "steps": "D4:0.1 -:0.03 D4:0.14",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "out": "health.wav",
+   "duration": 0.55,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "heartbeat",
+     "params": {
+      "rate": 2.0,
+      "dur": 0.5,
+      "tone": 1.6
+     }
+    },
+    {
+     "type": "seq",
+     "inst": "cello",
+     "steps": "D3:0.2 C3:0.3",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "out": "chest.wav",
+   "duration": 0.5,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "wood_panel",
+     "params": {
+      "size": 0.6
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "lock",
+     "at": 0.06,
+     "gain": 0.6,
+     "params": {
+      "kind": "loquet"
+     }
+    }
+   ]
+  },
+  {
+   "out": "person.wav",
+   "duration": 0.35,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "ocarina",
+     "steps": "A4:0.1 C5:0.15",
+     "vel": 0.7
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.06,
+     "params": {
+      "dur": 0.05
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "enemy.wav",
+   "duration": 0.4,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "trombone",
+     "steps": "F3:0.1 E3:0.2",
+     "vel": 0.8
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "gain": 0.12,
+     "params": {
+      "dur": 0.06
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2600
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "door.wav",
+   "duration": 0.4,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "knock",
+     "params": {
+      "count": 2,
+      "pace": 8
+     }
+    }
+   ]
+  },
+  {
+   "out": "plant.wav",
+   "duration": 0.35,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "foliage",
+     "params": {
+      "kind": "feuilles",
+      "dur": 0.35
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 3500,
+       "order": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "item.wav",
+   "duration": 0.35,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "clink",
+     "params": {
+      "object": "coin"
+     }
+    },
+    {
+     "type": "synth",
+     "inst": "celesta",
+     "notes": "G5",
+     "dur": 0.12,
+     "vel": 0.5,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "out": "puzzle.wav",
+   "duration": 0.5,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "harp",
+     "steps": "D5:0.07 F#5:0.07 A5:0.07 C#6:0.15",
+     "vel": 0.7
+    }
+   ]
+  },
+  {
+   "out": "place.wav",
+   "duration": 0.5,
+   "layers": [
+    {
+     "type": "synth",
+     "inst": "vibraphone",
+     "notes": "F5",
+     "dur": 0.3,
+     "vel": 0.7
+    }
+   ]
+  },
+  {
+   "out": "wall.wav",
+   "duration": 0.12,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "impact",
+     "params": {
+      "material": "stone"
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 2500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "out": "tick.wav",
+   "duration": 0.08,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "impact",
+     "params": {
+      "material": "wood"
+     }
+    }
+   ]
+  },
+  {
+   "out": "right.wav",
+   "duration": 0.35,
+   "layers": [
+    {
+     "type": "seq",
+     "inst": "marimba",
+     "steps": "G5:0.08 C6:0.2",
+     "vel": 0.7
+    }
+   ]
+  }
+ ]
+}

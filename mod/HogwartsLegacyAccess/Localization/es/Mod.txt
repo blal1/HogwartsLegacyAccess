@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} cargado. F9 para ayuda.	
+BROKEN	Atención: {0} funciones del mod no coinciden con esta versión del juego.	
+POSITION	{0} de {1}	position in a list
+DISABLED	no disponible	
+NO_LABEL	botón sin nombre	
+NOTHING_SELECTED	Nada seleccionado. Usa las flechas arriba y abajo.	
+NO_HISTORY	Todavía no hay mensajes.	
+LEGEND	Teclas: {0}	
+NOT_IN_GAME	No disponible fuera de la partida.	
+HEALTH	Salud {0} de {1}	
+HEALTH_LOW	Salud {0} por ciento	
+TARGET	Objetivo: {0}	
+FAST_TRAVEL	Viaje rápido desbloqueado: {0}	
+MAIL	Nuevo correo por lechuza.	
+DIRECTION	a las {0}, {1} metros	0 clock direction, 1 distance
+ABOVE	{0} metros más arriba	
+BELOW	{0} metros más abajo	
+NO_DESTINATION	Sin destino. Elige una misión en el diario.	
+FACING	Mirando a la ruta, siguiente punto a {0} metros.	
+GUIDE_ON	Guía activada, siguiendo la ruta.	
+GUIDE_ON_STRAIGHT	Guía activada en línea recta: no hay ruta disponible.	
+GUIDE_OFF	Guía desactivada.	
+ARRIVED	Has llegado.	
+HELP_MENU	Flechas arriba y abajo: moverse. Intro: seleccionar. Izquierda y derecha: cambiar un control deslizante. Supr: repetir. Página arriba y página abajo: mensajes anteriores. F9: leer la pantalla.	
+HELP_GAME	Página arriba y página abajo: cosas cercanas. F7: guía sonora hacia lo elegido o el objetivo. F8: girarse hacia ello. F6: objetivo, dirección y distancia. F5: salud. Supr: repetir. Alt con página arriba y página abajo: mensajes anteriores. F9: ayuda.	
+READER_ON	El lector de menús del juego está activado, por eso hablan dos voces. Puedes desactivarlo en las opciones de accesibilidad.	
+NOTHING_NEAR	Nada a menos de {0} metros.	
+GUIDE_TO	Guía activada hacia: {0}.	
+FACING_TO	Mirando a: {0}, {1} metros.	
+DONE	hecho	after the name of a puzzle part
+PROGRESS	{0} de {1} hechos	puzzle parts done, total
+N_GAZEBO	espiral de piedra de Merlín	
+N_CRYSTAL	pedestal de luz	
+N_GLOWBUGS	mariposas luminosas	
+N_BRAZIER	brasero	
+N_PLATFORM	plataforma	
+N_BALL	bola grande	
+N_BOWL	cuenco para la bola	
+N_ROCK	roca suelta	
+N_ROCKBASE	base para las rocas	
+N_TARGET	piedra para romper	
+N_CUBE	cubo con símbolos	
+N_BROKEN	estatua rota	
+N_MOTH	polilla mecánica	
+N_MOTHSOCKET	lugar para una polilla	
+N_PAINTING	cuadro encantado	
+N_SPINNER	rueda de polillas	
+N_PILLAR	pilar giratorio	
+N_FLYKEY	llave voladora	
+N_KEYCABINET	armario de la llave	
+N_EYECHEST	cofre con ojo	
+N_SYMBOLDOOR	puerta con símbolos	
+N_SNAKEDOOR	puerta de las serpientes	
+P_START	La prueba empieza al colocar malva dulce en la espiral de piedra.	
+P_A	Atrae las mariposas con {0} y llévalas a los pedestales de luz.	0 spell name from the game
+P_B	Enciende todos los braseros con {0} antes de que se hundan en el suelo.	
+P_C	Salta de plataforma en plataforma sin tocar el suelo.	
+P_D	Lleva la bola grande al cuenco, por ejemplo con {0}.	
+P_E	Lleva las rocas a sus bases, por ejemplo con {0}.	
+P_H	Rompe todas las piedras con {0}.	
+P_K	Gira los cubos con {0} hasta que sus símbolos coincidan con la base.	
+P_L	Repara las estatuas rotas con {0}.	
+P_LOCK	Cerradura. Gira los dos anillos con las teclas anunciadas. El anillo exterior suena a la izquierda y el interior a la derecha. Cuanto más agudo, más cerca estás.	
+P_LOCK_OUTER	Anillo exterior en su sitio.	
+P_LOCK_INNER	Anillo interior en su sitio.	
+P_CABINET	Llave voladora. Escucha por dónde vuela y pulsa la barra espaciadora cuando oigas la nota doble.	
+P_TELESCOPE	Telescopio. Centro: dirección, con el ratón. Izquierda: zoom. Derecha: rotación. Cuanto más agudo, más cerca estás.	
+SELECTED	seleccionado	
+NEW	nuevo	
+SPELLS	Hechizos {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0}: disponible.	0 ancient magic
+COMBAT_START	Combate, enemigos: {0}	0 number of enemies
+COMBAT_END	Combate terminado.	
+ENEMIES_LEFT	Enemigos restantes: {0}	0 number
+TRAVEL_HELP	Viaje rápido: elige una llama flu con las flechas arriba y abajo, Intro para viajar.	

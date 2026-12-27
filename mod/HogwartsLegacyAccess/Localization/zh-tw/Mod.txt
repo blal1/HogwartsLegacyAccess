@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} 已載入。按 F9 取得說明。	
+BROKEN	注意：有 {0} 項模組功能與此遊戲版本不符。	
+POSITION	第 {0} 項，共 {1} 項	position in a list
+DISABLED	無法使用	
+NO_LABEL	無名稱按鈕	
+NOTHING_SELECTED	未選擇任何項目。請使用上下方向鍵。	
+NO_HISTORY	還沒有訊息。	
+LEGEND	按鍵：{0}	
+NOT_IN_GAME	僅在遊戲進行中可用。	
+HEALTH	生命值 {0}，上限 {1}	
+HEALTH_LOW	生命值百分之 {0}	
+TARGET	目標：{0}	
+FAST_TRAVEL	已解鎖快速旅行：{0}	
+MAIL	有新的貓頭鷹郵件。	
+DIRECTION	{0} 點鐘方向，{1} 公尺	0 clock direction, 1 distance
+ABOVE	高 {0} 公尺	
+BELOW	低 {0} 公尺	
+NO_DESTINATION	沒有目的地。請在任務日誌中選擇任務。	
+FACING	已面向路線，下一點距離 {0} 公尺。	
+GUIDE_ON	引導已開啟，沿路線前進。	
+GUIDE_ON_STRAIGHT	引導已開啟，直線方向：沒有可用路線。	
+GUIDE_OFF	引導已關閉。	
+ARRIVED	已到達。	
+HELP_MENU	上下方向鍵：移動。Enter：選擇。左右方向鍵：調整滑桿。刪除鍵：重複。上一頁和下一頁：先前的訊息。F9：朗讀畫面。	
+HELP_GAME	上一頁和下一頁：附近的事物。F7：聲音引導至所選事物或目標。F8：轉向它。F6：目標、方向和距離。F5：生命值。刪除鍵：重複。Alt 加上一頁和下一頁：先前的訊息。F9：說明。	
+READER_ON	遊戲內建的選單朗讀已開啟，所以會有兩個聲音。可在協助工具設定中關閉。	
+NOTHING_NEAR	{0} 公尺內沒有任何東西。	
+GUIDE_TO	引導已開啟，前往：{0}。	
+FACING_TO	已面向：{0}，{1} 公尺。	
+DONE	已完成	after the name of a puzzle part
+PROGRESS	已完成 {0}，共 {1}	puzzle parts done, total
+N_GAZEBO	梅林的石頭漩渦	
+N_CRYSTAL	發光基座	
+N_GLOWBUGS	發光蝴蝶	
+N_BRAZIER	火盆	
+N_PLATFORM	平台	
+N_BALL	大球	
+N_BOWL	放球的凹槽	
+N_ROCK	可移動的岩石	
+N_ROCKBASE	岩石基座	
+N_TARGET	要打碎的石頭	
+N_CUBE	符號方塊	
+N_BROKEN	破損的雕像	
+N_MOTH	機械飛蛾	
+N_MOTHSOCKET	飛蛾的位置	
+N_PAINTING	魔法畫作	
+N_SPINNER	飛蛾轉輪	
+N_PILLAR	可轉動的柱子	
+N_FLYKEY	會飛的鑰匙	
+N_KEYCABINET	鑰匙櫃	
+N_EYECHEST	眼睛寶箱	
+N_SYMBOLDOOR	符號門	
+N_SNAKEDOOR	蛇之門	
+P_START	在石頭漩渦上放置錦葵即可開始試煉。	
+P_A	用{0}吸引蝴蝶，把牠們帶到發光基座。	0 spell name from the game
+P_B	在火盆沉入地下之前，用{0}點燃所有火盆。	
+P_C	從一個平台跳到另一個平台，不要碰到地面。	
+P_D	把大球移入凹槽，例如使用{0}。	
+P_E	把岩石移到基座上，例如使用{0}。	
+P_H	用{0}打碎所有石頭。	
+P_K	用{0}轉動方塊，直到符號與基座一致。	
+P_L	用{0}修復破損的雕像。	
+P_LOCK	鎖。用播報的按鍵轉動兩個圓環。外環的聲音在左邊，內環在右邊。聲音越高，越接近。	
+P_LOCK_OUTER	外環已到位。	
+P_LOCK_INNER	內環已到位。	
+P_CABINET	會飛的鑰匙。聽它飛到哪裡，聽到雙音時按空白鍵。	
+P_TELESCOPE	望遠鏡。中間：方向，用滑鼠。左邊：縮放。右邊：旋轉。聲音越高，越接近。	
+SELECTED	已選擇	
+NEW	新	
+SPELLS	咒語組 {0}：{1}	0 number of the spell set, 1 spell names
+READY	{0}已就緒。	0 ancient magic
+COMBAT_START	戰鬥開始，敵人：{0}	0 number of enemies
+COMBAT_END	戰鬥結束。	
+ENEMIES_LEFT	剩餘敵人：{0}	0 number
+TRAVEL_HELP	快速旅行：用上下方向鍵選擇呼嚕火焰，按 Enter 前往。	

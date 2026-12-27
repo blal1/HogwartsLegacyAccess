@@ -2,3 +2,4 @@ build/
 decompiled/
 recon-records/
 dev/repl.lua
+__pycache__/

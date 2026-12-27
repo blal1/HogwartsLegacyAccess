@@ -1,22 +1,10 @@
 -- Finding the way: spoken direction of the destination, and tones that follow the game's own route.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
 local Hud = require("hud")
-local M = { on = false }
+local M = { on = false, chosen = nil }  -- chosen: { name, position() } picked with Page Up / Page Down
 local STEP_AHEAD, ARRIVED = 4, 3  -- metres
 
-local function vec(v)
-  if v == nil then return nil end
-  local x, y, z = Game.try(function() return v.X end), Game.try(function() return v.Y end), Game.try(function() return v.Z end)
-  if type(x) == "number" and type(y) == "number" and type(z) == "number" then return { X = x, Y = y, Z = z } end
-end
-
-local function where()
-  local p = Game.player()
-  local pc = Game.controller()
-  local pos = p and vec(Game.try(function() return p:K2_GetActorLocation() end))
-  local yaw = pc and Game.try(function() return pc.PlayerCameraManager:GetCameraRotation().Yaw end)
-  if pos and type(yaw) == "number" then return pos, yaw, pc end
-end
+local vec, where = Game.vec, Game.where
 
 local function destination()
   local nav = Game.first("PathNavigationManager")
@@ -38,21 +26,33 @@ end
 
 -- Next point to walk to; follows the route, or points straight at the destination when there is none.
 local function nextTarget(pos)
+  if M.chosen then
+    local p = M.chosen.position()
+    if p then return p, p, true end
+    M.chosen = nil  -- picked up, destroyed or unloaded
+  end
   local dest, nav = destination()
   if not dest then return nil end
   local path = pathOf(nav)
   return path and Text.nextPoint(path, pos, STEP_AHEAD) or dest, dest, path ~= nil
 end
 
+-- "3 o'clock, 12 metres, 4 metres above"
+function M.describe(pos, yaw, to)
+  local s = Loc.get("DIRECTION", Text.clock(Text.relativeAngle(pos, to, yaw)), math.floor(Text.distance(pos, to) + 0.5))
+  local dz = (to.Z - pos.Z) / 100
+  if math.abs(dz) <= 2 then return s end
+  return Text.join({ s, Loc.get(dz > 0 and "ABOVE" or "BELOW", math.floor(math.abs(dz) + 0.5)) })
+end
+
 function M.readObjective()
   local pos, yaw = where()
   if not pos then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
+  M.chosen = nil
   local parts = { Hud.mission, Hud.objective }
   local dest = destination()
   if dest then
-    parts[#parts + 1] = Loc.get("DIRECTION", Text.clock(Text.relativeAngle(pos, dest, yaw)), math.floor(Text.distance(pos, dest) + 0.5))
-    local dz = (dest.Z - pos.Z) / 100
-    if math.abs(dz) > 3 then parts[#parts + 1] = Loc.get(dz > 0 and "ABOVE" or "BELOW", math.floor(math.abs(dz) + 0.5)) end
+    parts[#parts + 1] = M.describe(pos, yaw, dest)
   else
     parts[#parts + 1] = Loc.get("NO_DESTINATION")
   end
@@ -67,7 +67,8 @@ function M.face()
   if not target then Speech.output(Loc.get("NO_DESTINATION"), true, false) return end
   local yaw = math.deg(math.atan(target.Y - pos.Y, target.X - pos.X))
   pc:SetControlRotation({ Pitch = 0, Yaw = yaw, Roll = 0 })
-  Speech.output(Loc.get("FACING", math.floor(Text.distance(pos, target) + 0.5)), true, false)
+  local metres = math.floor(Text.distance(pos, target) + 0.5)
+  Speech.output(M.chosen and Loc.get("FACING_TO", M.chosen.name, metres) or Loc.get("FACING", metres), true, false)
 end
 
 function M.toggle()
@@ -77,7 +78,7 @@ function M.toggle()
     local target, _, routed = nextTarget(pos)
     if not target then Speech.output(Loc.get("NO_DESTINATION"), true, false) return end
     M.on = true
-    Speech.output(Loc.get(routed and "GUIDE_ON" or "GUIDE_ON_STRAIGHT"), true, false)
+    Speech.output(M.chosen and Loc.get("GUIDE_TO", M.chosen.name) or Loc.get(routed and "GUIDE_ON" or "GUIDE_ON_STRAIGHT"), true, false)
   else
     M.on = false
     Speech.output(Loc.get("GUIDE_OFF"), true, false)
@@ -90,12 +91,11 @@ function M.tick(menuOpen)
   if not pos then return end
   local target, dest = nextTarget(pos)
   if not target then M.on = false Speech.notify(Loc.get("NO_DESTINATION")) return end
-  if Text.distance(pos, dest) < ARRIVED then M.on = false Speech.notify(Loc.get("ARRIVED")) return end
+  if Text.distance(pos, dest) < ARRIVED then M.on = false Speech.sound("arrived") Speech.notify(Loc.get("ARRIVED")) return end
   local a = Text.relativeAngle(pos, target, yaw)
-  -- Ahead: high and centred. To the side: panned. Behind: low.
-  local pan = math.sin(math.rad(a))
-  local freq = math.abs(a) < 12 and 990 or math.abs(a) <= 90 and 660 or 330
-  Speech.tone(freq, 70, pan, Config.guide_volume)
+  local aside = math.abs(a)
+  -- Higher when the camera points the right way, lower behind; it also comes from that direction.
+  Speech.sound("guide", a, 0.7, aside < 12 and 1.5 or aside <= 90 and 1 or 0.75)
 end
 
 return M

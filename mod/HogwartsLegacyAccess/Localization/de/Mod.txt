@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} geladen. F9 für Hilfe.	
+BROKEN	Achtung: {0} Mod-Funktionen passen nicht zu dieser Spielversion.	
+POSITION	{0} von {1}	position in a list
+DISABLED	nicht verfügbar	
+NO_LABEL	Schalter ohne Namen	
+NOTHING_SELECTED	Nichts ausgewählt. Benutze die Pfeiltasten hoch und runter.	
+NO_HISTORY	Noch keine Meldungen.	
+LEGEND	Tasten: {0}	
+NOT_IN_GAME	Außerhalb des Spiels nicht verfügbar.	
+HEALTH	Gesundheit {0} von {1}	
+HEALTH_LOW	Gesundheit {0} Prozent	
+TARGET	Ziel: {0}	
+FAST_TRAVEL	Schnellreise freigeschaltet: {0}	
+MAIL	Neue Eulenpost.	
+DIRECTION	{0} Uhr, {1} Meter	0 clock direction, 1 distance
+ABOVE	{0} Meter höher	
+BELOW	{0} Meter tiefer	
+NO_DESTINATION	Kein Ziel. Wähle eine Quest im Questbuch.	
+FACING	Blick zur Route, nächster Punkt in {0} Metern.	
+GUIDE_ON	Führung an, folgt der Route.	
+GUIDE_ON_STRAIGHT	Führung an, gerade Linie: keine Route verfügbar.	
+GUIDE_OFF	Führung aus.	
+ARRIVED	Du bist angekommen.	
+HELP_MENU	Pfeil hoch und runter: bewegen. Eingabe: auswählen. Links und rechts: Regler ändern. Entf: wiederholen. Bild auf und Bild ab: frühere Meldungen. F9: Bildschirm vorlesen.	
+HELP_GAME	Bild auf und Bild ab: Dinge in der Nähe. F7: Tonführung zum gewählten Ding oder zum Ziel. F8: dorthin drehen. F6: Ziel, Richtung und Entfernung. F5: Gesundheit. Entf: wiederholen. Alt mit Bild auf und Bild ab: frühere Meldungen. F9: Hilfe.	
+READER_ON	Die Menüvorlesefunktion des Spiels ist an, daher sprechen zwei Stimmen. Du kannst sie in den Barrierefreiheitsoptionen ausschalten.	
+NOTHING_NEAR	Nichts im Umkreis von {0} Metern.	
+GUIDE_TO	Führung an, zu: {0}.	
+FACING_TO	Blick zu: {0}, {1} Meter.	
+DONE	erledigt	after the name of a puzzle part
+PROGRESS	{0} von {1} erledigt	puzzle parts done, total
+N_GAZEBO	Merlins Steinspirale	
+N_CRYSTAL	Lichtsockel	
+N_GLOWBUGS	leuchtende Schmetterlinge	
+N_BRAZIER	Feuerschale	
+N_PLATFORM	Plattform	
+N_BALL	große Kugel	
+N_BOWL	Mulde für die Kugel	
+N_ROCK	loser Felsen	
+N_ROCKBASE	Sockel für die Felsen	
+N_TARGET	Stein zum Zerbrechen	
+N_CUBE	Würfel mit Symbolen	
+N_BROKEN	zerbrochene Statue	
+N_MOTH	mechanischer Nachtfalter	
+N_MOTHSOCKET	Platz für einen Nachtfalter	
+N_PAINTING	verzaubertes Gemälde	
+N_SPINNER	Nachtfalterrad	
+N_PILLAR	drehbare Säule	
+N_FLYKEY	fliegender Schlüssel	
+N_KEYCABINET	Schlüsselschrank	
+N_EYECHEST	Augentruhe	
+N_SYMBOLDOOR	Tür mit Symbolen	
+N_SNAKEDOOR	Schlangentür	
+P_START	Die Prüfung beginnt, wenn Malvenkraut auf die Steinspirale gelegt wird.	
+P_A	Locke die Schmetterlinge mit {0} an und führe sie zu den Lichtsockeln.	0 spell name from the game
+P_B	Entzünde alle Feuerschalen mit {0}, bevor sie wieder im Boden versinken.	
+P_C	Springe von Plattform zu Plattform, ohne den Boden zu berühren.	
+P_D	Bewege die große Kugel in die Mulde, zum Beispiel mit {0}.	
+P_E	Bringe die losen Felsen zu ihren Sockeln, zum Beispiel mit {0}.	
+P_H	Zerbrich alle Steine mit {0}.	
+P_K	Drehe die Würfel mit {0}, bis ihre Symbole zum Sockel passen.	
+P_L	Repariere die zerbrochenen Statuen mit {0}.	
+P_LOCK	Schloss. Drehe beide Ringe mit den angesagten Tasten. Der äußere Ring klingt links, der innere rechts. Je höher der Ton, desto näher bist du.	
+P_LOCK_OUTER	Äußerer Ring sitzt.	
+P_LOCK_INNER	Innerer Ring sitzt.	
+P_CABINET	Fliegender Schlüssel. Höre, wo er fliegt, und drücke die Leertaste beim Doppelton.	
+P_TELESCOPE	Teleskop. Mitte: Richtung, mit der Maus. Links: Zoom. Rechts: Drehung. Je höher der Ton, desto näher bist du.	
+SELECTED	ausgewählt	
+NEW	neu	
+SPELLS	Zauber {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0} bereit.	0 ancient magic
+COMBAT_START	Kampf, Gegner: {0}	0 number of enemies
+COMBAT_END	Kampf vorbei.	
+ENEMIES_LEFT	Verbleibende Gegner: {0}	0 number
+TRAVEL_HELP	Schnellreise: Flohflamme mit den Pfeiltasten hoch und runter wählen, Eingabe zum Reisen.	

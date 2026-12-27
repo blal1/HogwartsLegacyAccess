@@ -1,20 +1,33 @@
-# Project Status: Hogwarts Legacy Access 0.1.0
+# Project Status: Hogwarts Legacy Access 0.2.0
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
-- Menu reading, arrow navigation, sliders, checkboxes, screen reading (F9), tested on the first accessibility screen only.
+- The user passed the accessibility options and the licence with the keyboard, physical keys, game focused.
+- Root cause of the block on "Link accounts": UI_BP_RewardNotification_C is added to the viewport but is not a Screen. Confirmed by clicking its ClaimRewardButton from the console: 22 rewards, then the flow went on.
 
-## Pending tests (need a game in progress)
-- Physical keys while the game has focus.
-- First start screens, main menu, character creator, field guide, map, dialogue choices.
-- F5 health, F6 objective, F7 guide, F8 camera, pickups, zones, targets, parry tones.
+## Written, tested offline only (1983 checks), never seen in the game
+- Reward windows and other windows that are not screens (Menus.windows). First thing to confirm at the next start.
+- Picture-only buttons, state (selected, locked, new, empty), texts that change on hover, screens the game does not read, key legend.
+- Map: unlocked Floo Flames as a list, Enter travels.
+- Fights: start, end, enemies left, attack sound from the enemy, ancient magic, spell sets, potions, target health.
+- Interaction prompts, nearby things (Page Up / Page Down), guide to a chosen thing, wall sound.
+- Puzzles: Alohomora, flying key, telescope, nine Merlin trials, moths. 13 language files (14 game languages).
+- F5 to F8 of 0.1.0.
 
-## Known limits
-- Not covered yet: free exploration (nearby objects, walls), interaction prompts, combat positions, map cursor, lock and spell minigames.
+## Known gaps
+- Mods menu (UI_BP_Mod*): classes could not be loaded, not analysed.
+- Map: only fast travel; no missions, regions, or way marks. Spell learning minigame: sounds only, no path.
+- Not covered: spell cooldowns (meaning of GetCooldownPercent unknown), stealth detection, broom flight and races, wizard chess style fights, Arithmancy doors, Parseltongue, conjuration placement, photo mode, creature capture.
+- Translations other than French and English were not reviewed by native speakers.
+
+## Risk outside the mod
+- Drive D: (external USB, JMicron) reports bad blocks (Windows System log, disk, event 7: 1046 events up to 2026-12-27). It holds the game and this project.
+- pakchunk0-WindowsNoEditor.pak is unreadable near offset 1804860285: enemies_inferi_akb.bnk. The game crashed when it was read (PanicSyncRead), so expect a crash when Inferi load.
 
 ## Next
-1. User goes through the first start screens and the main menu, reports what is silent.
-2. Check F5 to F8 in the prologue, then interaction prompts and nearby objects.
+1. Restart with 0.2.0, confirm the first start flow and the main menu, then character creator.
+2. In the prologue: prompts, nearby things, F5 to F8, first fight. Fix from the log.
+3. Then the gaps above. Interface inventory: scripts/ui_classes.py, decompiled/ui_classes.txt (512 classes).
 
 ## Removing the mod
 - Delete `dwmapi.dll` and the `ue4ss` folder in Phoenix\Binaries\Win64.

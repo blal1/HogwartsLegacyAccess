@@ -1,12 +1,13 @@
 -- Things that happen during play: objectives, places, items, hints, subtitles, targets, parry cues, health.
 local Loc, Speech, Game, Config = require("loc"), require("speech"), require("game"), require("config")
-local Text = require("text")
+local Text, Combat = require("text"), require("combat")
 local M = { objective = "", mission = "" }
 local HUD = "/Game/UI/HUD/UI_BP_PhoenixHUDWidget.UI_BP_PhoenixHUDWidget_C:"
 local BANNER = "/Game/UI/HUD/Mission/UI_BP_MissionBanner_New.UI_BP_MissionBanner_New_C:"
 local SUBTITLE = "/Game/UI/HUD/Subtitles/UI_BP_Subtitle.UI_BP_Subtitle_C:"
 local PARRY = "/Game/UI/HUD/CombatParry/UI_BP_CombatParry_ButtonCallout.UI_BP_CombatParry_ButtonCallout_C:"
 local ZONE = "/Game/UI/HUD/HudZoneNotification/UI_BP_HUD_ZoneNotification.UI_BP_HUD_ZoneNotification_C:"
+local BLIP = "/Game/UI/Actor/UI_BP_InteractBlip.UI_BP_InteractBlip_C:"
 local DODGE = 1
 
 local function val(p) return p and p:get() end
@@ -30,7 +31,7 @@ end
 function M.readStatus()
   local h, max = M.health()
   if not h then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
-  Speech.output(Loc.get("HEALTH", math.floor(h + 0.5), math.floor(max + 0.5)), true, false)
+  Speech.output(Text.join({ Loc.get("HEALTH", math.floor(h + 0.5), math.floor(max + 0.5)), Combat.status() }), true, false)
 end
 
 local lastBand = 0
@@ -41,7 +42,7 @@ function M.pollHealth()
   local r = h / max
   local band = r <= 0.10 and 3 or r <= 0.25 and 2 or r <= 0.50 and 1 or 0
   if band > lastBand then
-    for i = 1, band do Speech.tone(300, 90, 0, 0.4) end
+    Speech.sound("health", 0, 0.6 + band * 0.13)
     Speech.output(Loc.get("HEALTH_LOW", math.floor(r * 100 + 0.5)), true)
   end
   lastBand = band
@@ -79,7 +80,7 @@ function M.init()
   local function item(_, name, _, count)
     if not Config.read_pickups then return end
     local n = val(count) or 1
-    Speech.notify(n > 1 and Loc.get("ITEM_COUNT", translated(name), n) or translated(name))
+    Speech.notify(n > 1 and translated(name) .. ", " .. n or translated(name))
   end
   Game.hook(HUD .. "OnAddPickupNotification", item)
   Game.hook(HUD .. "OnAddSpecialItemNotification", item)
@@ -100,7 +101,25 @@ function M.init()
     lastTarget = id
     if not id then return end
     local name = nameOfTarget(actor)
-    if name ~= "" then Speech.output(Loc.get("TARGET", name), true, false) end
+    if name ~= "" then
+      local hp = Combat.healthOf(actor)
+      Speech.output(Text.join({ Loc.get("TARGET", name), hp and Loc.get("HEALTH_LOW", hp) or "" }), true, false)
+    end
+  end)
+
+  -- Things that can be used. The game shows the prompt and its key on the "interact blip" when the player is close enough.
+  local shown = {}
+  Game.hook(BLIP .. "ShowButtonInfo", function(ctx, condition)
+    local w = ctx:get()
+    local id = Game.address(w)
+    if not val(condition) then shown[id] = nil return end
+    if not Config.read_prompts then return end
+    local s = Text.join({ Speech.clean(Game.widgetText(w.descriptionText)), Speech.clean(Game.widgetText(w.ActionText)),
+                          Speech.clean(Game.widgetText(w.ButtonCallout)) })
+    if s == "" or shown[id] == s then return end
+    shown[id] = s
+    Speech.sound("interact", 0, 0.6)
+    Speech.output(s, false)
   end)
 
   local function subtitle(text)
@@ -112,9 +131,9 @@ function M.init()
   Game.hook(PARRY .. "BlueprintSetParryType", function(_, kind)
     if not Config.parry_tones then return end
     if val(kind) == DODGE then
-      Speech.tone(260, 70, 0, 0.6) Speech.tone(260, 70, 0, 0.6)
+      Speech.sound("dodge")
     else
-      Speech.tone(1200, 110, 0, 0.6)
+      Speech.sound("parry")
     end
   end)
 end

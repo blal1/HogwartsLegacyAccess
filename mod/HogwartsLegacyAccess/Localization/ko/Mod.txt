@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} 로드됨. F9는 도움말.	
+BROKEN	주의: 모드 기능 {0}개가 이 게임 버전과 맞지 않습니다.	
+POSITION	{1}개 중 {0}	position in a list
+DISABLED	사용 불가	
+NO_LABEL	이름 없는 버튼	
+NOTHING_SELECTED	선택된 항목이 없습니다. 위아래 화살표를 사용하세요.	
+NO_HISTORY	아직 메시지가 없습니다.	
+LEGEND	키: {0}	
+NOT_IN_GAME	게임 플레이 중에만 사용할 수 있습니다.	
+HEALTH	HP {1} 중 {0}	
+HEALTH_LOW	HP {0}퍼센트	
+TARGET	대상: {0}	
+FAST_TRAVEL	빠른 이동 해금: {0}	
+MAIL	새 부엉이 우편이 왔습니다.	
+DIRECTION	{0}시 방향, {1}미터	0 clock direction, 1 distance
+ABOVE	{0}미터 위	
+BELOW	{0}미터 아래	
+NO_DESTINATION	목적지가 없습니다. 퀘스트 목록에서 퀘스트를 선택하세요.	
+FACING	경로 쪽을 향했습니다. 다음 지점까지 {0}미터.	
+GUIDE_ON	안내 켜짐, 경로를 따라갑니다.	
+GUIDE_ON_STRAIGHT	안내 켜짐, 직선 방향: 경로가 없습니다.	
+GUIDE_OFF	안내 꺼짐.	
+ARRIVED	도착했습니다.	
+HELP_MENU	위아래 화살표: 이동. 엔터: 선택. 왼쪽과 오른쪽: 슬라이더 조절. 딜리트: 반복. 페이지 업과 페이지 다운: 이전 메시지. F9: 화면 읽기.	
+HELP_GAME	페이지 업과 페이지 다운: 주변 사물. F7: 선택한 것 또는 목표로 소리 안내. F8: 그쪽으로 돌기. F6: 목표, 방향, 거리. F5: HP. 딜리트: 반복. 알트와 페이지 업, 페이지 다운: 이전 메시지. F9: 도움말.	
+READER_ON	게임의 메뉴 낭독 기능이 켜져 있어 두 목소리가 들립니다. 접근성 설정에서 끌 수 있습니다.	
+NOTHING_NEAR	{0}미터 안에 아무것도 없습니다.	
+GUIDE_TO	안내 켜짐, 목적지: {0}.	
+FACING_TO	{0} 쪽을 향했습니다. {1}미터.	
+DONE	완료	after the name of a puzzle part
+PROGRESS	{1}개 중 {0}개 완료	puzzle parts done, total
+N_GAZEBO	멀린의 돌 소용돌이	
+N_CRYSTAL	빛의 받침대	
+N_GLOWBUGS	빛나는 나비	
+N_BRAZIER	화로	
+N_PLATFORM	발판	
+N_BALL	큰 공	
+N_BOWL	공을 넣을 그릇	
+N_ROCK	움직이는 바위	
+N_ROCKBASE	바위 받침대	
+N_TARGET	부술 돌	
+N_CUBE	기호 큐브	
+N_BROKEN	부서진 조각상	
+N_MOTH	기계 나방	
+N_MOTHSOCKET	나방 자리	
+N_PAINTING	마법 그림	
+N_SPINNER	나방 바퀴	
+N_PILLAR	돌리는 기둥	
+N_FLYKEY	날아다니는 열쇠	
+N_KEYCABINET	열쇠 보관장	
+N_EYECHEST	눈 달린 상자	
+N_SYMBOLDOOR	기호가 있는 문	
+N_SNAKEDOOR	뱀의 문	
+P_START	돌 소용돌이에 당아욱을 놓으면 시험이 시작됩니다.	
+P_A	{0} 주문으로 나비를 유인해 빛의 받침대로 데려가세요.	0 spell name from the game
+P_B	화로가 땅속으로 들어가기 전에 {0} 주문으로 모두 불을 붙이세요.	
+P_C	땅에 닿지 않고 발판에서 발판으로 뛰세요.	
+P_D	{0} 같은 주문으로 큰 공을 그릇에 넣으세요.	
+P_E	{0} 같은 주문으로 바위를 받침대로 옮기세요.	
+P_H	{0} 주문으로 돌을 모두 부수세요.	
+P_K	기호가 받침대와 맞을 때까지 {0} 주문으로 큐브를 돌리세요.	
+P_L	{0} 주문으로 부서진 조각상을 고치세요.	
+P_LOCK	자물쇠. 안내된 키로 두 고리를 돌리세요. 바깥 고리는 왼쪽, 안쪽 고리는 오른쪽에서 들립니다. 소리가 높을수록 가깝습니다.	
+P_LOCK_OUTER	바깥 고리가 맞았습니다.	
+P_LOCK_INNER	안쪽 고리가 맞았습니다.	
+P_CABINET	날아다니는 열쇠. 나는 위치를 듣고 두 음이 들리면 스페이스 바를 누르세요.	
+P_TELESCOPE	망원경. 가운데: 방향, 마우스 사용. 왼쪽: 확대. 오른쪽: 회전. 소리가 높을수록 가깝습니다.	
+SELECTED	선택됨	
+NEW	새 항목	
+SPELLS	주문 세트 {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0} 사용 가능.	0 ancient magic
+COMBAT_START	전투, 적: {0}	0 number of enemies
+COMBAT_END	전투 종료.	
+ENEMIES_LEFT	남은 적: {0}	0 number
+TRAVEL_HELP	빠른 이동: 위아래 화살표로 플루 불꽃을 고르고 엔터로 이동하세요.	

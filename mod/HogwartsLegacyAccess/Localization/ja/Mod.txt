@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} を読み込みました。F9でヘルプ。	
+BROKEN	注意：Modの機能 {0} 個がこのゲームのバージョンに対応していません。	
+POSITION	{1}中{0}	position in a list
+DISABLED	使用不可	
+NO_LABEL	名前のないボタン	
+NOTHING_SELECTED	何も選択されていません。上下の矢印キーを使ってください。	
+NO_HISTORY	まだメッセージはありません。	
+LEGEND	キー：{0}	
+NOT_IN_GAME	ゲームプレイ中のみ使用できます。	
+HEALTH	ライフ {1}中{0}	
+HEALTH_LOW	ライフ {0}パーセント	
+TARGET	ターゲット：{0}	
+FAST_TRAVEL	ファストトラベル解放：{0}	
+MAIL	新しいふくろう便です。	
+DIRECTION	{0}時の方向、{1}メートル	0 clock direction, 1 distance
+ABOVE	{0}メートル上	
+BELOW	{0}メートル下	
+NO_DESTINATION	目的地がありません。クエストログでクエストを選んでください。	
+FACING	ルートの方を向きました。次の地点まで{0}メートル。	
+GUIDE_ON	ガイド開始、ルートに沿って案内します。	
+GUIDE_ON_STRAIGHT	ガイド開始、直線方向です。ルートがありません。	
+GUIDE_OFF	ガイド終了。	
+ARRIVED	到着しました。	
+HELP_MENU	上下矢印：移動。エンター：決定。左右矢印：スライダー調整。デリート：繰り返し。ページアップとページダウン：以前のメッセージ。F9：画面を読む。	
+HELP_GAME	ページアップとページダウン：近くのもの。F7：選んだものか目的地への音声ガイド。F8：その方向を向く。F6：目標、方向、距離。F5：ライフ。デリート：繰り返し。Altとページアップ、ページダウン：以前のメッセージ。F9：ヘルプ。	
+READER_ON	ゲーム内のメニュー読み上げがオンなので、二つの声が聞こえます。アクセシビリティ設定でオフにできます。	
+NOTHING_NEAR	{0}メートル以内に何もありません。	
+GUIDE_TO	ガイド開始、行き先：{0}。	
+FACING_TO	{0}の方を向きました。{1}メートル。	
+DONE	完了	after the name of a puzzle part
+PROGRESS	{1}中{0}完了	puzzle parts done, total
+N_GAZEBO	マーリンの石の渦	
+N_CRYSTAL	光の台座	
+N_GLOWBUGS	光る蝶	
+N_BRAZIER	火鉢	
+N_PLATFORM	足場	
+N_BALL	大きな玉	
+N_BOWL	玉を入れるくぼみ	
+N_ROCK	動かせる岩	
+N_ROCKBASE	岩の台座	
+N_TARGET	壊す石	
+N_CUBE	記号のキューブ	
+N_BROKEN	壊れた像	
+N_MOTH	機械の蛾	
+N_MOTHSOCKET	蛾をとめる場所	
+N_PAINTING	魔法の絵	
+N_SPINNER	蛾の歯車	
+N_PILLAR	回す柱	
+N_FLYKEY	空飛ぶ鍵	
+N_KEYCABINET	鍵の戸棚	
+N_EYECHEST	目玉の宝箱	
+N_SYMBOLDOOR	記号の扉	
+N_SNAKEDOOR	蛇の扉	
+P_START	石の渦にアオイを置くと試練が始まります。	
+P_A	{0}で蝶を引き寄せ、光の台座まで導いてください。	0 spell name from the game
+P_B	火鉢が地面に沈む前に、{0}で全部に火をつけてください。	
+P_C	地面に触れずに足場から足場へ跳んでください。	
+P_D	{0}などで大きな玉をくぼみに入れてください。	
+P_E	{0}などで岩を台座まで運んでください。	
+P_H	{0}で石を全部壊してください。	
+P_K	記号が台座と合うまで、{0}でキューブを回してください。	
+P_L	壊れた像を{0}で直してください。	
+P_LOCK	錠前。読み上げられたキーで二つの輪を回してください。外側の輪は左、内側の輪は右から聞こえます。音が高いほど正解に近いです。	
+P_LOCK_OUTER	外側の輪が合いました。	
+P_LOCK_INNER	内側の輪が合いました。	
+P_CABINET	空飛ぶ鍵。飛ぶ位置を聞き、二つの音が鳴ったらスペースキーを押してください。	
+P_TELESCOPE	望遠鏡。中央：方向、マウスで操作。左：ズーム。右：回転。音が高いほど正解に近いです。	
+SELECTED	選択中	
+NEW	新規	
+SPELLS	呪文セット{0}：{1}	0 number of the spell set, 1 spell names
+READY	{0}が使用できます。	0 ancient magic
+COMBAT_START	戦闘開始、敵{0}体	0 number of enemies
+COMBAT_END	戦闘終了。	
+ENEMIES_LEFT	残りの敵：{0}	0 number
+TRAVEL_HELP	ファストトラベル：上下の矢印キーで煙突飛行の炎を選び、エンターで移動します。	

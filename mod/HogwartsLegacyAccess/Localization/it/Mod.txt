@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} caricato. F9 per l'aiuto.	
+BROKEN	Attenzione: {0} funzioni della mod non corrispondono a questa versione del gioco.	
+POSITION	{0} di {1}	position in a list
+DISABLED	non disponibile	
+NO_LABEL	pulsante senza nome	
+NOTHING_SELECTED	Niente selezionato. Usa le frecce su e giù.	
+NO_HISTORY	Ancora nessun messaggio.	
+LEGEND	Tasti: {0}	
+NOT_IN_GAME	Non disponibile fuori dalla partita.	
+HEALTH	Salute {0} di {1}	
+HEALTH_LOW	Salute {0} per cento	
+TARGET	Bersaglio: {0}	
+FAST_TRAVEL	Viaggio rapido sbloccato: {0}	
+MAIL	Nuova posta via gufo.	
+DIRECTION	a ore {0}, {1} metri	0 clock direction, 1 distance
+ABOVE	{0} metri più in alto	
+BELOW	{0} metri più in basso	
+NO_DESTINATION	Nessuna destinazione. Scegli una missione nel diario.	
+FACING	Rivolto al percorso, prossimo punto a {0} metri.	
+GUIDE_ON	Guida attiva, segue il percorso.	
+GUIDE_ON_STRAIGHT	Guida attiva in linea retta: nessun percorso disponibile.	
+GUIDE_OFF	Guida disattivata.	
+ARRIVED	Destinazione raggiunta.	
+HELP_MENU	Frecce su e giù: spostarsi. Invio: selezionare. Sinistra e destra: regolare un cursore. Canc: ripetere. Pagina su e pagina giù: messaggi precedenti. F9: leggere la schermata.	
+HELP_GAME	Pagina su e pagina giù: cose vicine. F7: guida sonora verso l'elemento scelto o l'obiettivo. F8: girarsi verso di esso. F6: obiettivo, direzione e distanza. F5: salute. Canc: ripetere. Alt con pagina su e pagina giù: messaggi precedenti. F9: aiuto.	
+READER_ON	Il lettore di menu del gioco è attivo, quindi parlano due voci. Puoi disattivarlo nelle opzioni di accessibilità.	
+NOTHING_NEAR	Niente entro {0} metri.	
+GUIDE_TO	Guida attiva verso: {0}.	
+FACING_TO	Rivolto a: {0}, {1} metri.	
+DONE	fatto	after the name of a puzzle part
+PROGRESS	{0} di {1} completati	puzzle parts done, total
+N_GAZEBO	spirale di pietra di Merlino	
+N_CRYSTAL	piedistallo di luce	
+N_GLOWBUGS	farfalle luminose	
+N_BRAZIER	braciere	
+N_PLATFORM	piattaforma	
+N_BALL	grande palla	
+N_BOWL	conca per la palla	
+N_ROCK	roccia da spostare	
+N_ROCKBASE	base per le rocce	
+N_TARGET	pietra da rompere	
+N_CUBE	cubo con simboli	
+N_BROKEN	statua rotta	
+N_MOTH	falena meccanica	
+N_MOTHSOCKET	posto per una falena	
+N_PAINTING	quadro incantato	
+N_SPINNER	ruota delle falene	
+N_PILLAR	pilastro girevole	
+N_FLYKEY	chiave volante	
+N_KEYCABINET	armadio della chiave	
+N_EYECHEST	forziere con occhio	
+N_SYMBOLDOOR	porta con simboli	
+N_SNAKEDOOR	porta dei serpenti	
+P_START	La prova inizia quando si mette della malva dolce sulla spirale di pietra.	
+P_A	Attira le farfalle con {0} e portale ai piedistalli di luce.	0 spell name from the game
+P_B	Accendi tutti i bracieri con {0} prima che rientrino nel terreno.	
+P_C	Salta da una piattaforma all'altra senza toccare terra.	
+P_D	Porta la grande palla nella conca, per esempio con {0}.	
+P_E	Porta le rocce sulle loro basi, per esempio con {0}.	
+P_H	Rompi tutte le pietre con {0}.	
+P_K	Gira i cubi con {0} finché i simboli corrispondono alla base.	
+P_L	Ripara le statue rotte con {0}.	
+P_LOCK	Serratura. Gira i due anelli con i tasti annunciati. L'anello esterno suona a sinistra, quello interno a destra. Più il suono è acuto, più sei vicino.	
+P_LOCK_OUTER	Anello esterno a posto.	
+P_LOCK_INNER	Anello interno a posto.	
+P_CABINET	Chiave volante. Ascolta dove vola e premi la barra spaziatrice quando senti la doppia nota.	
+P_TELESCOPE	Telescopio. Centro: direzione, con il mouse. Sinistra: zoom. Destra: rotazione. Più il suono è acuto, più sei vicino.	
+SELECTED	selezionato	
+NEW	nuovo	
+SPELLS	Incantesimi {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0}: disponibile.	0 ancient magic
+COMBAT_START	Combattimento, nemici: {0}	0 number of enemies
+COMBAT_END	Combattimento finito.	
+ENEMIES_LEFT	Nemici rimasti: {0}	0 number
+TRAVEL_HELP	Viaggio rapido: scegli una fiamma della Metropolvere con le frecce su e giù, Invio per partire.	

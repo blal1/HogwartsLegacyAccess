@@ -1,0 +1,75 @@
+LOADED	Wczytano Hogwarts Legacy Access {0}. F9: pomoc.	
+BROKEN	Uwaga: {0} funkcji moda nie pasuje do tej wersji gry.	
+POSITION	{0} z {1}	position in a list
+DISABLED	niedostępne	
+NO_LABEL	przycisk bez nazwy	
+NOTHING_SELECTED	Nic nie wybrano. Użyj strzałek w górę i w dół.	
+NO_HISTORY	Nie ma jeszcze komunikatów.	
+LEGEND	Klawisze: {0}	
+NOT_IN_GAME	Niedostępne poza grą.	
+HEALTH	Zdrowie {0} z {1}	
+HEALTH_LOW	Zdrowie {0} procent	
+TARGET	Cel: {0}	
+FAST_TRAVEL	Odblokowano szybką podróż: {0}	
+MAIL	Nowa sowia poczta.	
+DIRECTION	godzina {0}, odległość {1} m	0 clock direction, 1 distance
+ABOVE	{0} m wyżej	
+BELOW	{0} m niżej	
+NO_DESTINATION	Brak celu podróży. Wybierz zadanie w dzienniku.	
+FACING	Kierunek na trasę, następny punkt za {0} m.	
+GUIDE_ON	Prowadzenie włączone, wzdłuż trasy.	
+GUIDE_ON_STRAIGHT	Prowadzenie włączone w linii prostej: brak trasy.	
+GUIDE_OFF	Prowadzenie wyłączone.	
+ARRIVED	Jesteś na miejscu.	
+HELP_MENU	Strzałki w górę i w dół: poruszanie. Enter: wybór. Lewo i prawo: zmiana suwaka. Delete: powtórzenie. Page up i page down: wcześniejsze komunikaty. F9: odczytanie ekranu.	
+HELP_GAME	Page up i page down: rzeczy w pobliżu. F7: prowadzenie dźwiękiem do wybranej rzeczy lub celu. F8: obrót w jej stronę. F6: cel, kierunek i odległość. F5: zdrowie. Delete: powtórzenie. Alt z page up i page down: wcześniejsze komunikaty. F9: pomoc.	
+READER_ON	Czytnik menu gry jest włączony, dlatego mówią dwa głosy. Możesz go wyłączyć w opcjach dostępności.	
+NOTHING_NEAR	Nic w promieniu {0} m.	
+GUIDE_TO	Prowadzenie włączone, cel: {0}.	
+FACING_TO	Kierunek: {0}, {1} m.	
+DONE	gotowe	after the name of a puzzle part
+PROGRESS	gotowe {0} z {1}	puzzle parts done, total
+N_GAZEBO	kamienna spirala Merlina	
+N_CRYSTAL	świetlny postument	
+N_GLOWBUGS	świecące motyle	
+N_BRAZIER	koksownik	
+N_PLATFORM	platforma	
+N_BALL	duża kula	
+N_BOWL	misa na kulę	
+N_ROCK	luźny głaz	
+N_ROCKBASE	podstawa na głazy	
+N_TARGET	kamień do rozbicia	
+N_CUBE	sześcian z symbolami	
+N_BROKEN	zniszczony posąg	
+N_MOTH	mechaniczna ćma	
+N_MOTHSOCKET	miejsce na ćmę	
+N_PAINTING	zaczarowany obraz	
+N_SPINNER	koło ciem	
+N_PILLAR	obrotowy filar	
+N_FLYKEY	latający klucz	
+N_KEYCABINET	szafka na klucz	
+N_EYECHEST	skrzynia z okiem	
+N_SYMBOLDOOR	drzwi z symbolami	
+N_SNAKEDOOR	drzwi z wężami	
+P_START	Próba zaczyna się po położeniu ślazu na kamiennej spirali.	
+P_A	Zwab motyle zaklęciem {0} i zaprowadź je do świetlnych postumentów.	0 spell name from the game
+P_B	Zapal wszystkie koksowniki zaklęciem {0}, zanim schowają się w ziemi.	
+P_C	Skacz z platformy na platformę, nie dotykając ziemi.	
+P_D	Przenieś dużą kulę do misy, na przykład zaklęciem {0}.	
+P_E	Przenieś głazy na podstawy, na przykład zaklęciem {0}.	
+P_H	Rozbij wszystkie kamienie. Zaklęcie: {0}.	
+P_K	Obracaj sześciany zaklęciem {0}, aż symbole będą pasować do podstawy.	
+P_L	Napraw zniszczone posągi zaklęciem {0}.	
+P_LOCK	Zamek. Obracaj oba pierścienie podanymi klawiszami. Zewnętrzny słychać po lewej, wewnętrzny po prawej. Im wyższy dźwięk, tym bliżej.	
+P_LOCK_OUTER	Zewnętrzny pierścień na miejscu.	
+P_LOCK_INNER	Wewnętrzny pierścień na miejscu.	
+P_CABINET	Latający klucz. Słuchaj, gdzie leci, i naciśnij spację, gdy usłyszysz podwójną nutę.	
+P_TELESCOPE	Teleskop. Środek: kierunek, myszą. Lewo: powiększenie. Prawo: obrót. Im wyższy dźwięk, tym bliżej.	
+SELECTED	wybrane	
+NEW	nowe	
+SPELLS	Zaklęcia {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0}: gotowe.	0 ancient magic
+COMBAT_START	Walka, wrogowie: {0}	0 number of enemies
+COMBAT_END	Koniec walki.	
+ENEMIES_LEFT	Pozostali wrogowie: {0}	0 number
+TRAVEL_HELP	Szybka podróż: wybierz płomień Fiuu strzałkami w górę i w dół, Enter, aby wyruszyć.	

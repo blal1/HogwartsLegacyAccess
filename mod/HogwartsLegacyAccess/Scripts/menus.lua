@@ -1,6 +1,7 @@
 -- Menus. Speech: the game's own menu reader text (ReadMenu / GatherMenuReaderStrings), sent to the screen reader.
 -- Keys: walks the visible widget tree in reading order and fires the game's own hover and click events.
 local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
+local Config, Travel = require("config"), require("travel")
 local M = { current = nil }
 local COLLAPSED, HIDDEN = 1, 2
 local TYPE_MODAL_TUTORIAL = 2
@@ -12,7 +13,7 @@ local function classes()
   if not cls then
     local function c(n) return StaticFindObject("/Script/UMG." .. n) end
     cls = { button = c("Button"), panel = c("PanelWidget"), user = c("UserWidget"),
-            switcher = c("WidgetSwitcher"), scroll = c("ScrollBox"), text = c("TextBlock") }
+            switcher = c("WidgetSwitcher"), scroll = c("ScrollBox"), text = c("TextBlock"), rich = c("RichTextBlock") }
   end
   return cls
 end
@@ -47,9 +48,24 @@ local function walk(root, visit)
   go(root, root, nil)
 end
 
+-- Windows the game puts over everything without declaring them as screens, such as the rewards at the first start.
+-- Looking through all widgets takes about 20 ms, so only when a key is pressed (`all`).
+local NOT_WINDOWS = { "HUD", "Subtitle", "Fade", "AspectRatio", "Cursor", "Audio" }
+local function windows(list)
+  for _, w in ipairs(Game.all("PhoenixUserWidget")) do
+    local name = Game.className(w)
+    local skip = Game.try(function() return w:IsInViewport() end) ~= true
+    for _, s in ipairs(NOT_WINDOWS) do skip = skip or name:find(s, 1, true) ~= nil end
+    if not skip and w:GetVisibility() ~= COLLAPSED and w:GetVisibility() ~= HIDDEN then
+      list[#list + 1] = { widget = w, type = TYPE_MODAL_TUTORIAL, name = name, order = 100000 + #list }
+    end
+  end
+end
+
 -- Open screens, the one on top first.
-local function screens()
+local function screens(all)
   local list = {}
+  if all then windows(list) end
   for _, s in ipairs(FindAllOf("Screen") or {}) do
     if Game.valid(s) and s:IsInViewport() then
       local vis = s:GetVisibility()
@@ -71,27 +87,75 @@ local function buttonsOf(screen)
       items[#items + 1] = { button = w, owner = owner, scroll = scroll, id = Game.address(w) }
     end
   end)
+  if screen.name:find("MapScreen") or screen.name:find("FG_Map") then
+    for _, e in ipairs(Travel.entries()) do items[#items + 1] = e end
+  end
   return items
 end
 
 local function find()
-  for _, s in ipairs(screens()) do
+  for _, s in ipairs(screens(true)) do
     local items = buttonsOf(s)
-    if #items > 0 or s.type >= TYPE_MODAL_TUTORIAL then return s, items end
+    if #items > 0 or (s.type >= TYPE_MODAL_TUTORIAL and s.order < 100000) then return s, items end
   end
 end
 
-local function textOf(widget)
+local function textsOf(widget)
   local parts = {}
   walk(widget, function(w)
-    if w:IsA(classes().text) then parts[#parts + 1] = Speech.clean(Game.widgetText(w)) end
+    if w:IsA(classes().text) or w:IsA(classes().rich) then
+      local s = Speech.clean(Game.widgetText(w))
+      if s ~= "" then parts[#parts + 1] = s end
+    end
   end)
+  return parts
+end
+
+local function textOf(widget) return Text.join(textsOf(widget)) end
+
+-- Buttons that only show a picture (clothes, wands, beasts, recipes, letters): the game id they carry is a key of its texts.
+local ID_FIELDS = { "ItemName", "ItemId", "ItemID", "AppearanceName", "TypeID", "MailKey", "categoryId", "FertilizerName", "TraitID", "SpellType" }
+local function nameFromId(owner)
+  for _, f in ipairs(ID_FIELDS) do
+    local id = Game.str(Game.field(owner, f))
+    local s = id ~= "" and id ~= "None" and Game.gameText(id)
+    if s then return Speech.clean(s) end
+  end
+  return ""
+end
+
+-- What the picture shows by colour or a small mark.
+local function stateOf(item)
+  local o, parts = item.owner, {}
+  if not o then return "" end
+  if Game.field(o, "IsSelected") == true or Game.field(o, "IsButtonSelected") == true then parts[#parts + 1] = Loc.get("SELECTED") end
+  if Game.field(o, "IsLocked") == true then parts[#parts + 1] = Game.gameText("Action_Locked") or "" end
+  if Game.field(o, "IsEmpty") == true then parts[#parts + 1] = Game.gameText("Empty") or "" end
+  local new = Game.field(o, "newIndicator")
+  if Game.valid(new) and Game.try(function() return new:IsVisible() end) == true then parts[#parts + 1] = Loc.get("NEW") end
+  if not item.button:GetIsEnabled() then parts[#parts + 1] = Loc.get("DISABLED") end
   return Text.join(parts)
+end
+
+-- After an action, says the texts of the screen that changed: tooltips, prices, statistics, amounts.
+-- Only when the game's own reader stayed silent.
+local function sayChanges(screen, before, still)
+  local old, count = {}, Speech.count
+  for _, t in ipairs(before) do old[t] = true end
+  ExecuteWithDelay(300, function() ExecuteInGameThread(function() Game.guard("changes", function()
+    if Speech.count ~= count or not Game.valid(screen.widget) or not still() then return end
+    local new = {}
+    for _, t in ipairs(textsOf(screen.widget)) do
+      if not old[t] then old[t] = true new[#new + 1] = t end
+    end
+    Speech.output(Text.join(new), false)
+  end) end) end)
 end
 
 local function describe(item)
   local s = gather(item.owner, 0)
-  return s ~= "" and s or textOf(item.owner)
+  if s == "" then s = textOf(item.owner) end
+  return s ~= "" and s or nameFromId(item.owner)
 end
 
 -- Runs an action; if the game did not read anything by itself, the mod does.
@@ -101,11 +165,16 @@ local function withFallback(action, item)
   if Speech.count == before then
     local s = describe(item)
     Speech.output(s ~= "" and s or Loc.get("NO_LABEL"), true)
+    return true
   end
 end
 
+-- The item chosen with the keys, or the one under the mouse.
 local function indexOf(items)
   for i, it in ipairs(items) do if M.current and it.id == M.current.id then return i end end
+  for i, it in ipairs(items) do
+    if it.button and Game.try(function() return it.button:IsHovered() end) then M.current = { id = it.id } return i end
+  end
 end
 
 function M.move(step)
@@ -123,11 +192,29 @@ function M.move(step)
     Game.try(function() items[i].button.OnUnhovered:Broadcast() end)
   end
   M.current = { id = item.id }
+  if item.label then
+    Speech.output(item.label, true)
+    Speech.output(Loc.get("POSITION", target, #items), false, false)
+    return true
+  end
   if item.scroll then Game.try(function() item.scroll:ScrollWidgetIntoView(item.owner, false, 0, 0) end) end
-  withFallback(function() item.button.OnHovered:Broadcast() end, item)
-  if not item.button:GetIsEnabled() then Speech.output(Loc.get("DISABLED"), false, false) end
+  local before = textsOf(screen.widget)
+  local silent = withFallback(function() item.button.OnHovered:Broadcast() end, item)
+  Speech.output(stateOf(item), false, false)
   Speech.output(Loc.get("POSITION", target, #items), false, false)
+  if silent then sayChanges(screen, before, function() return M.current and M.current.id == item.id end) end
   return true
+end
+
+local function readLegend(screen)
+  local legend = {}
+  walk(screen.widget, function(w)
+    if Game.className(w) == "UI_BP_LegendItem_C" then
+      local l = gather(w, 0)
+      if l ~= "" then legend[#legend + 1] = l end
+    end
+  end)
+  if #legend > 0 then Speech.output(Loc.get("LEGEND", table.concat(legend, "; ")), false, false) end
 end
 
 local function focused()
@@ -142,7 +229,14 @@ function M.click()
   if not screen then return false end
   -- Dialogue choices: the game itself confirms on Enter. Clicking too would choose twice.
   if screen.name:find("OptionPanel") then return true end
-  if not item then Speech.output(Loc.get("NOTHING_SELECTED"), true, false) return true end
+  if not item then
+    -- A window with a single button needs no choice.
+    local items = buttonsOf(screen)
+    if #items == 1 then item = items[1]
+    elseif #items == 0 then readLegend(screen) return true
+    else Speech.output(Loc.get("NOTHING_SELECTED"), true, false) return true end
+  end
+  if item.run then item.run() return true end
   if not item.button:GetIsEnabled() then Speech.output(Loc.get("DISABLED"), true, false) return true end
   local before = Speech.count
   item.button.OnClicked:Broadcast()
@@ -150,7 +244,7 @@ function M.click()
   ExecuteWithDelay(350, function() ExecuteInGameThread(function() Game.guard("click", function()
     if Speech.count ~= before then return end
     local _, again = focused()
-    if again and again.id == item.id then Speech.output(describe(again), true) end
+    if again and again.id == item.id then Speech.output(Text.join({ describe(again), stateOf(again) }), true) end
   end) end) end)
   return true
 end
@@ -158,29 +252,58 @@ end
 function M.adjust(direction)
   local screen, item = focused()
   if not screen then return false end
-  if item and Game.className(item.owner):find("Slider") then
+  if item and item.owner and Game.className(item.owner):find("Slider") then
     local owner = item.owner
     if direction > 0 then owner:StepUp() else owner:StepDown() end
     Speech.output(describe(item), true, false)
+  else
+    -- Amounts and pages: the game itself reacts to the arrow, the mod says what changed.
+    sayChanges(screen, textsOf(screen.widget), function() return true end)
   end
   return true
 end
 
+-- A new screen on top: its keys are read after the game's own title. Also warns when two voices would speak.
+local lastScreen, warned, quiet
+local function readable(all)
+  for _, s in ipairs(screens(all)) do
+    if not s.name:find("Background") and not s.name:find("ScreenFade") then return s end
+  end
+end
+
+function M.poll()
+  local screen = readable()
+  local count = quiet or 0
+  quiet = Speech.count
+  local id = screen and Game.address(screen.widget)
+  if screen and not warned then
+    local settings = Game.first("PhoenixGameSettings")
+    if settings and Game.try(function() return settings:GetMenuReaderEnabled() end) == true then
+      warned = true
+      Speech.output(Loc.get("READER_ON"), false)
+    end
+  end
+  if id == lastScreen then return end
+  lastScreen, M.current = id, nil
+  if screen then
+    ExecuteWithDelay(700, function() ExecuteInGameThread(function() Game.guard("legend", function()
+      if lastScreen ~= id or not Game.valid(screen.widget) then return end
+      -- Screens without a text for the game's reader: letters, results, choices.
+      if Speech.count == count then Speech.output(textOf(screen.widget), false) end
+      if screen.name:find("MapScreen") then Speech.output(Loc.get("TRAVEL_HELP"), false) end
+      if Config.read_legend then readLegend(screen) end
+    end) end) end)
+  end
+end
+
 -- The whole screen: its own description, then the key legend.
 function M.readScreen()
-  local screen = screens()[1]
+  local screen = readable(true)
   if not screen then return false end
   local s = gather(screen.widget, 2)
   if s == "" then s = textOf(screen.widget) end
   Speech.output(s, true)
-  local legend = {}
-  walk(screen.widget, function(w)
-    if Game.className(w) == "UI_BP_LegendItem_C" then
-      local l = gather(w, 0)
-      if l ~= "" then legend[#legend + 1] = l end
-    end
-  end)
-  if #legend > 0 then Speech.output(Loc.get("LEGEND", table.concat(legend, "; ")), false) end
+  readLegend(screen)
   return true
 end
 

@@ -2,6 +2,9 @@
 local Text = require("text")
 local M = { lang = "en", tables = {} }
 
+-- Set by main.lua: returns the game's own text for a key, or nil. The game names every key in every language.
+M.gameText = function() end
+
 local function read(path)
   local t, f = {}, io.open(path, "r")
   if not f then return t end
@@ -11,6 +14,13 @@ local function read(path)
   end
   f:close()
   return t
+end
+
+-- Language file for a culture name of the game, such as fr-FR, es-MX or zh-TW.
+function M.file(culture)
+  local c = culture:lower()
+  if c:match("^zh") then return (c:match("tw") or c:match("hant") or c:match("hk")) and "zh-tw" or "zh-cn" end
+  return c:match("^%a%a") or "en"
 end
 
 function M.load(root, lang)
@@ -26,8 +36,9 @@ function M.get(key, ...)
 end
 
 function M.keyName(id)
-  if M.has("KEY_" .. id) then return M.get("KEY_" .. id) end
-  return (id:gsub("^Keyboard_", ""):gsub("_", " "))
+  local s = M.gameText("cbi_" .. id .. "_Pronunciation")
+  if s then return s end
+  return (id:gsub("^Keyboard_", ""):gsub("^Mouse_", ""):gsub("_", " "))
 end
 
 return M

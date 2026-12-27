@@ -58,9 +58,51 @@ function M.translate(key)
   return s
 end
 
+function M.gameText(key)
+  local s = M.translate(key)
+  return s ~= key and s ~= "" and s or nil
+end
+
+function M.field(o, name)
+  return M.valid(o) and M.try(function() return o[name] end) or nil
+end
+
+-- Objects of a TArray property, invalid ones skipped.
+function M.objects(array)
+  local out = {}
+  M.try(function() array:ForEach(function(_, v) local o = v:get(); if M.valid(o) then out[#out + 1] = o end end) end)
+  return out
+end
+
+function M.all(class)
+  local out = {}
+  for _, o in ipairs(M.try(FindAllOf, class) or {}) do if M.valid(o) then out[#out + 1] = o end end
+  return out
+end
+
+function M.isA(o, path)
+  local c = StaticFindObject(path)
+  return M.valid(c) and M.try(function() return o:IsA(c) end) == true
+end
+
+function M.vec(v)
+  if v == nil then return nil end
+  local x, y, z = M.try(function() return v.X end), M.try(function() return v.Y end), M.try(function() return v.Z end)
+  if type(x) == "number" and type(y) == "number" and type(z) == "number" then return { X = x, Y = y, Z = z } end
+end
+
+function M.position(actor) return M.valid(actor) and M.vec(M.try(function() return actor:K2_GetActorLocation() end)) or nil end
+
+-- Player position, camera yaw and controller; nil in the front end.
+function M.where()
+  local pos, pc = M.position(M.player()), M.controller()
+  local yaw = pc and M.try(function() return pc.PlayerCameraManager:GetCameraRotation().Yaw end)
+  if pos and type(yaw) == "number" then return pos, yaw, pc end
+end
+
 function M.language()
   local k = StaticFindObject("/Script/Engine.Default__KismetInternationalizationLibrary")
-  return (M.str(M.try(function() return k:GetCurrentLanguage() end)):match("^%a%a") or "en"):lower()
+  return M.str(M.try(function() return k:GetCurrentLanguage() end))
 end
 
 function M.className(o) return M.str(M.try(function() return o:GetClass():GetFName() end)) end

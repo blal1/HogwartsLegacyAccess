@@ -57,4 +57,7 @@ function M.nextPoint(path, pos, ahead)
   return path[#path]
 end
 
+-- 1 when on target, 0 when `worst` or more away. Pitch for a "warmer, colder" sound.
+function M.closeness(distance, worst) return math.max(0, 1 - math.abs(distance) / worst) end
+
 return M

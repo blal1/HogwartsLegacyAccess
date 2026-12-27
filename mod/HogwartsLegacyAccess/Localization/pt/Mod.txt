@@ -1,0 +1,75 @@
+LOADED	Hogwarts Legacy Access {0} carregado. F9 para ajuda.	
+BROKEN	Atenção: {0} funções do mod não correspondem a esta versão do jogo.	
+POSITION	{0} de {1}	position in a list
+DISABLED	indisponível	
+NO_LABEL	botão sem nome	
+NOTHING_SELECTED	Nada selecionado. Use as setas para cima e para baixo.	
+NO_HISTORY	Ainda não há mensagens.	
+LEGEND	Teclas: {0}	
+NOT_IN_GAME	Indisponível fora do jogo.	
+HEALTH	Vida {0} de {1}	
+HEALTH_LOW	Vida em {0} por cento	
+TARGET	Alvo: {0}	
+FAST_TRAVEL	Viagem rápida desbloqueada: {0}	
+MAIL	Novo correio-coruja.	
+DIRECTION	às {0} horas, {1} metros	0 clock direction, 1 distance
+ABOVE	{0} metros acima	
+BELOW	{0} metros abaixo	
+NO_DESTINATION	Sem destino. Escolha uma missão no diário.	
+FACING	Virado para a rota, próximo ponto a {0} metros.	
+GUIDE_ON	Guia ativado, seguindo a rota.	
+GUIDE_ON_STRAIGHT	Guia ativado em linha reta: nenhuma rota disponível.	
+GUIDE_OFF	Guia desativado.	
+ARRIVED	Você chegou.	
+HELP_MENU	Setas para cima e para baixo: mover. Enter: selecionar. Esquerda e direita: ajustar um controle. Delete: repetir. Page up e page down: mensagens anteriores. F9: ler a tela.	
+HELP_GAME	Page up e page down: coisas próximas. F7: guia sonoro até o item escolhido ou o objetivo. F8: virar para ele. F6: objetivo, direção e distância. F5: vida. Delete: repetir. Alt com page up e page down: mensagens anteriores. F9: ajuda.	
+READER_ON	O leitor de menu do jogo está ligado, por isso duas vozes falam. Você pode desligá-lo nas opções de acessibilidade.	
+NOTHING_NEAR	Nada a menos de {0} metros.	
+GUIDE_TO	Guia ativado até: {0}.	
+FACING_TO	Virado para: {0}, {1} metros.	
+DONE	concluído	after the name of a puzzle part
+PROGRESS	{0} de {1} concluídos	puzzle parts done, total
+N_GAZEBO	espiral de pedra de Merlin	
+N_CRYSTAL	pedestal de luz	
+N_GLOWBUGS	borboletas luminosas	
+N_BRAZIER	braseiro	
+N_PLATFORM	plataforma	
+N_BALL	bola grande	
+N_BOWL	bacia para a bola	
+N_ROCK	pedra solta	
+N_ROCKBASE	base para as pedras	
+N_TARGET	pedra para quebrar	
+N_CUBE	cubo com símbolos	
+N_BROKEN	estátua quebrada	
+N_MOTH	mariposa mecânica	
+N_MOTHSOCKET	lugar para uma mariposa	
+N_PAINTING	quadro encantado	
+N_SPINNER	roda de mariposas	
+N_PILLAR	pilar giratório	
+N_FLYKEY	chave voadora	
+N_KEYCABINET	armário da chave	
+N_EYECHEST	baú com olho	
+N_SYMBOLDOOR	porta com símbolos	
+N_SNAKEDOOR	porta das serpentes	
+P_START	O desafio começa quando se coloca malva-doce na espiral de pedra.	
+P_A	Atraia as borboletas com {0} e leve-as até os pedestais de luz.	0 spell name from the game
+P_B	Acenda todos os braseiros com {0} antes que afundem no chão.	
+P_C	Pule de plataforma em plataforma sem tocar o chão.	
+P_D	Leve a bola grande até a bacia, por exemplo com {0}.	
+P_E	Leve as pedras até suas bases, por exemplo com {0}.	
+P_H	Quebre todas as pedras com {0}.	
+P_K	Gire os cubos com {0} até que os símbolos correspondam à base.	
+P_L	Conserte as estátuas quebradas com {0}.	
+P_LOCK	Fechadura. Gire os dois anéis com as teclas anunciadas. O anel externo soa à esquerda e o interno à direita. Quanto mais agudo o som, mais perto você está.	
+P_LOCK_OUTER	Anel externo no lugar.	
+P_LOCK_INNER	Anel interno no lugar.	
+P_CABINET	Chave voadora. Ouça por onde ela voa e aperte a barra de espaço quando ouvir a nota dupla.	
+P_TELESCOPE	Telescópio. Centro: direção, com o mouse. Esquerda: zoom. Direita: rotação. Quanto mais agudo o som, mais perto você está.	
+SELECTED	selecionado	
+NEW	novo	
+SPELLS	Feitiços {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0}: disponível.	0 ancient magic
+COMBAT_START	Combate, inimigos: {0}	0 number of enemies
+COMBAT_END	Combate encerrado.	
+ENEMIES_LEFT	Inimigos restantes: {0}	0 number
+TRAVEL_HELP	Viagem rápida: escolha uma chama de Flu com as setas para cima e para baixo, Enter para viajar.	

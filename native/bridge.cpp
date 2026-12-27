@@ -1,4 +1,4 @@
-// Lua 5.4 C module "hla_bridge": screen reader speech through Prism, plus short stereo cues.
+// Lua 5.4 C module "hla_bridge": screen reader speech through Prism, plus positional WAV cues.
 // Everything runs on worker threads so the game thread never waits for the screen reader.
 // It never raises Lua errors: the host Lua is a different build, so unwinding across is unsafe.
 #include <windows.h>
@@ -6,8 +6,14 @@
 #include <atomic>
 #include <cmath>
 #include <condition_variable>
+#include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <deque>
+#include <fstream>
+#include <iterator>
+#include <map>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -20,15 +26,19 @@ extern "C" {
 
 namespace {
 struct Speech { std::string text; bool interrupt; bool stop; };
-struct Tone { float freq; int ms; float pan; float volume; };
+using Clip = std::shared_ptr<std::vector<float>>;  // mono, 44100 Hz
+struct Voice { Clip clip; double pos, step; float left, right; int delayL, delayR; float smooth, lowL = 0, lowR = 0; };
 
 std::mutex g_mutex;
 std::condition_variable g_cv;
 std::deque<Speech> g_speech;
 std::string g_status = "starting";
-std::mutex g_toneMutex;
-std::condition_variable g_toneCv;
-std::deque<Tone> g_tones;
+const int kRate = 44100;
+std::mutex g_soundMutex;
+std::condition_variable g_soundCv;
+std::vector<Voice> g_voices;
+std::map<std::string, Clip> g_clips;
+std::wstring g_soundDir;
 std::once_flag g_once;
 
 template <class T> bool Load(HMODULE m, const char* name, T& out) {
@@ -101,45 +111,103 @@ void SpeechWorker(std::wstring dir) {
     }
 }
 
-void ToneWorker() {
-    const int rate = 44100;
+uint32_t U32(const std::vector<char>& b, size_t o) { uint32_t v = 0; if (o + 4 <= b.size()) memcpy(&v, &b[o], 4); return v; }
+
+// Reads a 16-bit mono 44100 Hz WAV file; an unusable file gives an empty clip (silence).
+Clip LoadClip(const std::string& name) {
+    auto clip = std::make_shared<std::vector<float>>();
+    for (char c : name) if (!((c >= 'a' && c <= 'z') || c == '_')) return clip;
+    std::ifstream f((g_soundDir + std::wstring(name.begin(), name.end()) + L".wav").c_str(), std::ios::binary);
+    std::vector<char> b((std::istreambuf_iterator<char>(f)), {});
+    if (b.size() < 44 || memcmp(&b[0], "RIFF", 4) || memcmp(&b[8], "WAVE", 4)) return clip;
+    bool ok = false;
+    for (size_t o = 12; o + 8 <= b.size();) {
+        size_t n = U32(b, o + 4), body = o + 8;
+        if (!memcmp(&b[o], "fmt ", 4) && body + 16 <= b.size())
+            ok = U32(b, body) == 0x00010001u && U32(b, body + 4) == static_cast<uint32_t>(kRate) && b[body + 14] == 16;
+        if (!memcmp(&b[o], "data", 4) && ok) {
+            if (n > b.size() - body) n = b.size() - body;
+            clip->resize(n / 2);
+            for (size_t i = 0; i < n / 2; ++i) { int16_t v; memcpy(&v, &b[body + i * 2], 2); (*clip)[i] = v / 32768.0f; }
+        }
+        o = body + n + (n & 1);
+    }
+    return clip;
+}
+
+// Angle in degrees from straight ahead, positive to the right. The far ear is quieter and later; behind is duller.
+Voice MakeVoice(Clip clip, double angle, double volume, double pitch) {
+    const double rad = angle * 3.14159265358979 / 180, side = std::sin(rad), back = std::fmax(0.0, -std::cos(rad));
+    Voice v{};
+    v.clip = std::move(clip); v.pos = 0; v.step = pitch;
+    v.left = static_cast<float>(volume * std::cos((side * 0.9 + 1) * 3.14159265358979 / 4));
+    v.right = static_cast<float>(volume * std::sin((side * 0.9 + 1) * 3.14159265358979 / 4));
+    v.delayL = side > 0 ? static_cast<int>(side * 0.00065 * kRate) : 0;
+    v.delayR = side < 0 ? static_cast<int>(-side * 0.00065 * kRate) : 0;
+    v.smooth = static_cast<float>(1.0 - 0.85 * back);
+    return v;
+}
+float At(const Voice& v, double pos) {
+    if (pos < 0) return 0;
+    size_t i = static_cast<size_t>(pos);
+    if (i + 1 >= v.clip->size()) return 0;
+    float f = static_cast<float>(pos - i);
+    return (*v.clip)[i] * (1 - f) + (*v.clip)[i + 1] * f;
+}
+bool Mix(Voice& v, float* out, int frames) {
+    for (int i = 0; i < frames; ++i, v.pos += v.step) {
+        v.lowL += v.smooth * (At(v, v.pos - v.delayL * v.step) - v.lowL);
+        v.lowR += v.smooth * (At(v, v.pos - v.delayR * v.step) - v.lowR);
+        out[i * 2] += v.lowL * v.left; out[i * 2 + 1] += v.lowR * v.right;
+    }
+    return v.pos < static_cast<double>(v.clip->size()) + 64 * v.step;
+}
+
+void SoundWorker() {
+    const int frames = kRate / 50, count = 3;  // 3 buffers of 20 ms
     WAVEFORMATEX f{};
-    f.wFormatTag = WAVE_FORMAT_PCM; f.nChannels = 2; f.nSamplesPerSec = rate; f.wBitsPerSample = 16;
-    f.nBlockAlign = 4; f.nAvgBytesPerSec = rate * 4;
+    f.wFormatTag = WAVE_FORMAT_PCM; f.nChannels = 2; f.nSamplesPerSec = kRate; f.wBitsPerSample = 16;
+    f.nBlockAlign = 4; f.nAvgBytesPerSec = kRate * 4;
+    HANDLE done = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     for (;;) {
-        Tone t;
-        {
-            std::unique_lock<std::mutex> l(g_toneMutex);
-            g_toneCv.wait(l, [] { return !g_tones.empty(); });
-            t = g_tones.front(); g_tones.pop_front();
+        { std::unique_lock<std::mutex> l(g_soundMutex); g_soundCv.wait(l, [] { return !g_voices.empty(); }); }
+        HWAVEOUT h;  // opened when needed, so a change of the default device is followed
+        if (waveOutOpen(&h, WAVE_MAPPER, &f, reinterpret_cast<DWORD_PTR>(done), 0, CALLBACK_EVENT) != MMSYSERR_NOERROR) {
+            { std::lock_guard<std::mutex> l(g_soundMutex); g_voices.clear(); }
+            Sleep(500); continue;
         }
-        int n = rate * t.ms / 1000;
-        std::vector<int16_t> buf(n * 2);
-        const double pi = 3.14159265358979;
-        double left = std::cos((t.pan + 1) * pi / 4), right = std::sin((t.pan + 1) * pi / 4);
-        for (int i = 0; i < n; ++i) {
-            double env = std::fmin(1.0, std::fmin(i, n - i) / (rate * 0.008));
-            double v = std::sin(2 * pi * t.freq * i / rate) * env * t.volume * 32000;
-            buf[i * 2] = static_cast<int16_t>(v * left); buf[i * 2 + 1] = static_cast<int16_t>(v * right);
+        std::vector<int16_t> pcm[count]; WAVEHDR hdr[count] = {};
+        for (int i = 0; i < count; ++i) {
+            pcm[i].assign(frames * 2, 0);
+            hdr[i].lpData = reinterpret_cast<LPSTR>(pcm[i].data()); hdr[i].dwBufferLength = frames * 4;
+            waveOutPrepareHeader(h, &hdr[i], sizeof hdr[i]); hdr[i].dwFlags |= WHDR_DONE;
         }
-        HANDLE done = CreateEventW(nullptr, FALSE, FALSE, nullptr);
-        HWAVEOUT h;
-        if (waveOutOpen(&h, WAVE_MAPPER, &f, reinterpret_cast<DWORD_PTR>(done), 0, CALLBACK_EVENT) == MMSYSERR_NOERROR) {
-            WAVEHDR hdr{}; hdr.lpData = reinterpret_cast<LPSTR>(buf.data());
-            hdr.dwBufferLength = static_cast<DWORD>(buf.size() * 2);
-            waveOutPrepareHeader(h, &hdr, sizeof hdr);
-            if (waveOutWrite(h, &hdr, sizeof hdr) == MMSYSERR_NOERROR)
-                for (int i = 0; i < 40 && !(hdr.dwFlags & WHDR_DONE); ++i) WaitForSingleObject(done, 50);
-            waveOutReset(h); waveOutUnprepareHeader(h, &hdr, sizeof hdr); waveOutClose(h);
+        int silent = 0, stuck = 0; bool ok = true;
+        for (int i = 0; ok && silent < 100 && stuck < 50; i = (i + 1) % count) {  // closes after 2 s of silence
+            stuck = 0;
+            while (!(hdr[i].dwFlags & WHDR_DONE) && stuck < 50) { WaitForSingleObject(done, 20); ++stuck; }
+            std::vector<float> mix(frames * 2, 0.0f);
+            {
+                std::lock_guard<std::mutex> l(g_soundMutex);
+                silent = g_voices.empty() ? silent + 1 : 0;
+                for (size_t k = 0; k < g_voices.size();)
+                    if (Mix(g_voices[k], mix.data(), frames)) ++k; else g_voices.erase(g_voices.begin() + k);
+            }
+            for (int k = 0; k < frames * 2; ++k) pcm[i][k] = static_cast<int16_t>(std::tanh(mix[k]) * 32000);
+            hdr[i].dwFlags &= ~WHDR_DONE;
+            ok = waveOutWrite(h, &hdr[i], sizeof hdr[i]) == MMSYSERR_NOERROR;
         }
-        CloseHandle(done);
+        waveOutReset(h);
+        for (auto& x : hdr) waveOutUnprepareHeader(h, &x, sizeof x);
+        waveOutClose(h);
     }
 }
 
 void Start() {
     std::wstring dir = ModuleDir();
     std::thread(SpeechWorker, dir).detach();
-    std::thread(ToneWorker).detach();
+    g_soundDir = dir + L"..\\Sounds\\";
+    std::thread(SoundWorker).detach();
 }
 void Enqueue(Speech s) {
     {
@@ -168,11 +236,38 @@ float Num(lua_State* L, int i, float def, float lo, float hi) {
     if (!ok || !(v == v)) return def;
     return static_cast<float>(v < lo ? lo : v > hi ? hi : v);
 }
-int l_tone(lua_State* L) {
-    Tone t{Num(L, 1, 660, 50, 8000), static_cast<int>(Num(L, 2, 80, 10, 1000)), Num(L, 3, 0, -1, 1), Num(L, 4, 0.3f, 0, 1)};
-    { std::lock_guard<std::mutex> l(g_toneMutex); if (g_tones.size() < 4) g_tones.push_back(t); }
-    g_toneCv.notify_one();
-    return 0;
+bool ReadVoice(lua_State* L, Voice& v) {
+    size_t len = 0;
+    const char* t = lua_type(L, 1) == LUA_TSTRING ? lua_tolstring(L, 1, &len) : nullptr;
+    if (!t || len > 40) return false;
+    std::lock_guard<std::mutex> l(g_soundMutex);
+    auto it = g_clips.find(std::string(t, len));
+    if (it == g_clips.end()) it = g_clips.emplace(std::string(t, len), LoadClip(std::string(t, len))).first;
+    v = MakeVoice(it->second, Num(L, 2, 0, -360, 360), Num(L, 3, 0.5f, 0, 1), Num(L, 4, 1, 0.25f, 4));
+    return !it->second->empty();
+}
+// play(name, angle, volume, pitch) -> true when the sound exists
+int l_play(lua_State* L) {
+    Voice v; bool ok = ReadVoice(L, v);
+    if (ok) {
+        { std::lock_guard<std::mutex> l(g_soundMutex); if (g_voices.size() < 24) g_voices.push_back(std::move(v)); }
+        g_soundCv.notify_one();
+    }
+    lua_pushboolean(L, ok);
+    return 1;
+}
+// measure(...) -> left and right energy of the same call, without playing it (tests)
+int l_measure(lua_State* L) {
+    Voice v; double e[2] = {0, 0};
+    if (ReadVoice(L, v)) {
+        std::vector<float> out(882 * 2); bool more = true;
+        while (more) {
+            std::fill(out.begin(), out.end(), 0.0f); more = Mix(v, out.data(), 882);
+            for (size_t i = 0; i < out.size(); ++i) e[i & 1] += out[i] * out[i];
+        }
+    }
+    lua_pushnumber(L, e[0]); lua_pushnumber(L, e[1]);
+    return 2;
 }
 int l_focused(lua_State* L) {
     DWORD pid = 0;
@@ -184,11 +279,12 @@ int l_focused(lua_State* L) {
 
 extern "C" __declspec(dllexport) int luaopen_hla_bridge(lua_State* L) {
     std::call_once(g_once, Start);
-    lua_createtable(L, 0, 5);
+    lua_createtable(L, 0, 6);
     lua_pushcclosure(L, l_focused, 0); lua_setfield(L, -2, "focused");
     lua_pushcclosure(L, l_speak, 0); lua_setfield(L, -2, "speak");
     lua_pushcclosure(L, l_stop, 0); lua_setfield(L, -2, "stop");
     lua_pushcclosure(L, l_status, 0); lua_setfield(L, -2, "status");
-    lua_pushcclosure(L, l_tone, 0); lua_setfield(L, -2, "tone");
+    lua_pushcclosure(L, l_play, 0); lua_setfield(L, -2, "play");
+    lua_pushcclosure(L, l_measure, 0); lua_setfield(L, -2, "measure");
     return 1;
 }

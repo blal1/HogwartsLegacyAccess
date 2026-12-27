@@ -1,19 +1,18 @@
-LOADED	Hogwarts Legacy Access {0} chargé. F9 pour l'aide.	0 version
-BROKEN	Attention : {0} fonctions du mod ne correspondent pas à cette version du jeu.	0 count
-POSITION	{0} sur {1}	position in list
-DISABLED	indisponible	greyed out item
+LOADED	Hogwarts Legacy Access {0} chargé. F9 pour l'aide.	
+BROKEN	Attention : {0} fonctions du mod ne correspondent pas à cette version du jeu.	
+POSITION	{0} sur {1}	position in a list
+DISABLED	indisponible	
 NO_LABEL	bouton sans nom	
 NOTHING_SELECTED	Rien n'est sélectionné. Utilisez les flèches haut et bas.	
 NO_HISTORY	Aucun message pour l'instant.	
-LEGEND	Touches : {0}	0 key legend of the screen
+LEGEND	Touches : {0}	
 NOT_IN_GAME	Indisponible hors de la partie.	
 HEALTH	Santé {0} sur {1}	
-HEALTH_LOW	Santé {0} pour cent	warning
+HEALTH_LOW	Santé {0} pour cent	
 TARGET	Cible : {0}	
-ITEM_COUNT	{0}, {1}	0 item, 1 amount
 FAST_TRAVEL	Voyage rapide débloqué : {0}	
 MAIL	Nouveau courrier par hibou.	
-DIRECTION	à {0} heures, {1} mètres	0 clock direction
+DIRECTION	à {0} heures, {1} mètres	0 clock direction, 1 distance
 ABOVE	{0} mètres plus haut	
 BELOW	{0} mètres plus bas	
 NO_DESTINATION	Aucune destination. Choisissez une quête dans le journal.	
@@ -23,17 +22,54 @@ GUIDE_ON_STRAIGHT	Guidage activé en ligne droite : aucun itinéraire disponible
 GUIDE_OFF	Guidage désactivé.	
 ARRIVED	Vous êtes arrivé.	
 HELP_MENU	Flèches haut et bas : se déplacer. Entrée : sélectionner. Gauche et droite : régler un curseur. Suppr : répéter. Page précédente et page suivante : messages précédents. F9 : lire l'écran.	
-HELP_GAME	F5 : santé. F6 : objectif, direction et distance. F7 : activer ou couper le guidage sonore. F8 : se tourner vers l'itinéraire. Suppr : répéter. Page précédente et page suivante : messages précédents.	
-KEY_Keyboard_Space	Espace	key name
-KEY_Keyboard_Esc	Échap	key name
-KEY_Keyboard_Enter	Entrée	key name
-KEY_Keyboard_LeftShift	Maj gauche	key name
-KEY_Keyboard_LeftControl	Ctrl gauche	key name
-KEY_Keyboard_LeftAlt	Alt gauche	key name
-KEY_Keyboard_Tab	Tab	key name
-KEY_Keyboard_CapsLock	Verr Maj	key name
-KEY_Keyboard_BackSpace	Retour arrière	key name
-KEY_Keyboard_Unbound	aucune touche	key name
-KEY_Mouse_LeftClick	clic gauche	key name
-KEY_Mouse_RightClick	clic droit	key name
-KEY_Mouse_MiddleClick	clic molette	key name
+HELP_GAME	Page précédente et page suivante : ce qui est proche. F7 : guidage sonore vers l'élément choisi ou l'objectif. F8 : se tourner vers lui. F6 : objectif, direction et distance. F5 : santé. Suppr : répéter. Alt avec page précédente et page suivante : messages précédents. F9 : aide.	
+READER_ON	Le lecteur de menu du jeu est activé, donc deux voix parlent. Vous pouvez le désactiver dans les options d'accessibilité.	
+NOTHING_NEAR	Rien à moins de {0} mètres.	
+GUIDE_TO	Guidage activé vers : {0}.	
+FACING_TO	Tourné vers : {0}, {1} mètres.	
+DONE	terminé	after the name of a puzzle part
+PROGRESS	{0} sur {1} terminés	puzzle parts done, total
+N_GAZEBO	spirale de pierre de Merlin	
+N_CRYSTAL	socle lumineux	
+N_GLOWBUGS	papillons lumineux	
+N_BRAZIER	brasero	
+N_PLATFORM	plateforme	
+N_BALL	grosse boule	
+N_BOWL	cuvette pour la boule	
+N_ROCK	rocher à déplacer	
+N_ROCKBASE	socle pour les rochers	
+N_TARGET	pierre à briser	
+N_CUBE	cube à symboles	
+N_BROKEN	statue brisée	
+N_MOTH	papillon de nuit mécanique	
+N_MOTHSOCKET	emplacement pour papillon	
+N_PAINTING	tableau enchanté	
+N_SPINNER	roue à papillons	
+N_PILLAR	pilier à tourner	
+N_FLYKEY	clé volante	
+N_KEYCABINET	armoire à clé	
+N_EYECHEST	coffre à œil	
+N_SYMBOLDOOR	porte à symboles	
+N_SNAKEDOOR	porte aux serpents	
+P_START	L'épreuve commence quand on dépose de la mauve douce sur la spirale de pierre.	
+P_A	Attirez les papillons avec {0} et menez-les jusqu'aux socles lumineux.	0 spell name from the game
+P_B	Allumez tous les braseros avec {0} avant qu'ils ne redescendent dans le sol.	
+P_C	Sautez de plateforme en plateforme sans toucher le sol.	
+P_D	Amenez la grosse boule dans la cuvette, par exemple avec {0}.	
+P_E	Amenez les rochers sur leurs socles, par exemple avec {0}.	
+P_H	Brisez toutes les pierres avec {0}.	
+P_K	Tournez les cubes avec {0} jusqu'à ce que leurs symboles correspondent au socle.	
+P_L	Réparez les statues brisées avec {0}.	
+P_LOCK	Serrure. Tournez les deux anneaux avec les touches annoncées. L'anneau extérieur s'entend à gauche, l'anneau intérieur à droite. Plus le son est aigu, plus vous êtes proche.	
+P_LOCK_OUTER	Anneau extérieur en place.	
+P_LOCK_INNER	Anneau intérieur en place.	
+P_CABINET	Clé volante. Écoutez où elle vole et appuyez sur la barre d'espace quand vous entendez la double note.	
+P_TELESCOPE	Télescope. Au centre : la direction, avec la souris. À gauche : le zoom. À droite : la rotation. Plus le son est aigu, plus vous êtes proche.	
+SELECTED	sélectionné	
+NEW	nouveau	
+SPELLS	Sorts {0} : {1}	0 number of the spell set, 1 spell names
+READY	{0} : disponible.	0 ancient magic
+COMBAT_START	Combat, ennemis : {0}	0 number of enemies
+COMBAT_END	Combat terminé.	
+ENEMIES_LEFT	Ennemis restants : {0}	0 number
+TRAVEL_HELP	Voyage rapide : choisissez une flamme de Cheminette avec les flèches haut et bas, Entrée pour partir.	

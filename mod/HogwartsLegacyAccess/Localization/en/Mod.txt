@@ -1,19 +1,18 @@
-LOADED	Hogwarts Legacy Access {0} loaded. F9 for help.	0 version
-BROKEN	Warning: {0} mod functions do not match this game version.	0 count
-POSITION	{0} of {1}	position in list
-DISABLED	disabled	greyed out item
+LOADED	Hogwarts Legacy Access {0} loaded. F9 for help.	
+BROKEN	Warning: {0} mod functions do not match this game version.	
+POSITION	{0} of {1}	position in a list
+DISABLED	disabled	
 NO_LABEL	unlabelled button	
 NOTHING_SELECTED	Nothing selected. Use the up and down arrows.	
 NO_HISTORY	No messages yet.	
-LEGEND	Keys: {0}	0 key legend of the screen
+LEGEND	Keys: {0}	
 NOT_IN_GAME	Not available outside the game.	
 HEALTH	Health {0} of {1}	
-HEALTH_LOW	Health {0} percent	warning
+HEALTH_LOW	Health {0} percent	
 TARGET	Target: {0}	
-ITEM_COUNT	{0}, {1}	0 item, 1 amount
 FAST_TRAVEL	Fast travel unlocked: {0}	
 MAIL	New owl post.	
-DIRECTION	{0} o'clock, {1} metres	0 clock direction
+DIRECTION	{0} o'clock, {1} metres	0 clock direction, 1 distance
 ABOVE	{0} metres above	
 BELOW	{0} metres below	
 NO_DESTINATION	No destination. Choose a quest in the quest log.	
@@ -23,17 +22,54 @@ GUIDE_ON_STRAIGHT	Guide on, straight line: no route available.
 GUIDE_OFF	Guide off.	
 ARRIVED	You have arrived.	
 HELP_MENU	Up and down arrows: move. Enter: select. Left and right: change a slider. Delete: repeat. Page up and page down: earlier messages. F9: read the screen.	
-HELP_GAME	F5: health. F6: objective, direction and distance. F7: sound guide on or off. F8: face the route. Delete: repeat. Page up and page down: earlier messages.	
-KEY_Keyboard_Space	Space	key name
-KEY_Keyboard_Esc	Escape	key name
-KEY_Keyboard_Enter	Enter	key name
-KEY_Keyboard_LeftShift	Left Shift	key name
-KEY_Keyboard_LeftControl	Left Control	key name
-KEY_Keyboard_LeftAlt	Left Alt	key name
-KEY_Keyboard_Tab	Tab	key name
-KEY_Keyboard_CapsLock	Caps Lock	key name
-KEY_Keyboard_BackSpace	Backspace	key name
-KEY_Keyboard_Unbound	no key	key name
-KEY_Mouse_LeftClick	left click	key name
-KEY_Mouse_RightClick	right click	key name
-KEY_Mouse_MiddleClick	middle click	key name
+HELP_GAME	Page up and page down: things nearby. F7: sound guide to the chosen thing or the objective. F8: face it. F6: objective, direction and distance. F5: health. Delete: repeat. Alt with page up and page down: earlier messages. F9: help.	
+READER_ON	The game's own menu reader is on, so two voices speak. You can turn it off in the accessibility settings.	
+NOTHING_NEAR	Nothing within {0} metres.	
+GUIDE_TO	Guide on, to {0}.	
+FACING_TO	Facing {0}, {1} metres.	
+DONE	done	after the name of a puzzle part
+PROGRESS	{0} of {1} done	puzzle parts done, total
+N_GAZEBO	Merlin's stone swirl	
+N_CRYSTAL	light pedestal	
+N_GLOWBUGS	glowing butterflies	
+N_BRAZIER	brazier	
+N_PLATFORM	platform	
+N_BALL	big ball	
+N_BOWL	bowl for the ball	
+N_ROCK	loose rock	
+N_ROCKBASE	base for the rocks	
+N_TARGET	stone to break	
+N_CUBE	cube with symbols	
+N_BROKEN	broken statue	
+N_MOTH	mechanical moth	
+N_MOTHSOCKET	place for a moth	
+N_PAINTING	enchanted painting	
+N_SPINNER	moth wheel	
+N_PILLAR	pillar to turn	
+N_FLYKEY	flying key	
+N_KEYCABINET	key cabinet	
+N_EYECHEST	eye chest	
+N_SYMBOLDOOR	door with symbols	
+N_SNAKEDOOR	snake door	
+P_START	The trial starts when mallowsweet is placed on the stone swirl.	
+P_A	Attract the butterflies with {0} and lead them to the light pedestals.	0 spell name from the game
+P_B	Light all the braziers with {0} before they sink back into the ground.	
+P_C	Jump from platform to platform without touching the ground.	
+P_D	Move the big ball into the bowl, for example with {0}.	
+P_E	Bring the loose rocks to their bases, for example with {0}.	
+P_H	Break all the stones with {0}.	
+P_K	Turn the cubes with {0} until their symbols match the base.	
+P_L	Repair the broken statues with {0}.	
+P_LOCK	Lock. Turn both rings with the keys announced. The outer ring sounds on the left, the inner ring on the right. The higher the sound, the closer you are.	
+P_LOCK_OUTER	Outer ring in place.	
+P_LOCK_INNER	Inner ring in place.	
+P_CABINET	Flying key. Listen to where it flies and press the space bar when you hear the double note.	
+P_TELESCOPE	Telescope. Centre: direction, with the mouse. Left: zoom. Right: rotation. The higher the sound, the closer you are.	
+SELECTED	selected	
+NEW	new	
+SPELLS	Spells {0}: {1}	0 number of the spell set, 1 spell names
+READY	{0} ready.	0 ancient magic
+COMBAT_START	Fight, enemies: {0}	0 number of enemies
+COMBAT_END	Fight over.	
+ENEMIES_LEFT	Enemies left: {0}	0 number
+TRAVEL_HELP	Fast travel: choose a Floo Flame with the up and down arrows, Enter to travel.	
