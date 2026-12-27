@@ -439,6 +439,42 @@ do
   local seen8 = {}; for _, t in ipairs(Parts.all()) do if t.place then seen8[t.place] = t.actor end end
   eq("top brazier", seen8[2], fires[1]); eq("top left brazier", seen8[1], fires[8]); eq("bottom right brazier", seen8[8], fires[4])
   actors.BP_COM_28_BrazierPuzzle_C, actors.BP_TV_FlipendoPuzzle_C = nil, nil
+  -- broken things: listed while broken, then once more as done; whole ones never. Breakable ones leave the list
+  do
+    local whole = {}
+    local lib = W("OSM"); function lib:GetObjectStateInfo(a) local i = W("Info"); function i:IsBroken() return whole[a] == false end return i end
+    local default = Game.default; Game.default = function(n) return n == "ObjectStateManager" and lib or default(n) end
+    local function has(actor) for _, t in ipairs(Parts.all()) do if t.actor == actor then return true end end return false end
+    local bin = put("BP_HM_Honeydukes_Candy_Bin_C", 400, 0)
+    eq("whole bin is no part", has(bin), false)
+    whole[bin] = false; eq("broken bin", has(bin), true); eq("says broken", says("BP_HM_Honeydukes_Candy_Bin_C", bin, Loc.get("S_BROKEN")), true)
+    whole[bin] = true; eq("mended bin stays", has(bin), true); eq("says done", says("BP_HM_Honeydukes_Candy_Bin_C", bin, Loc.get("DONE")), true)
+    local rocks = put("BP_BreakableRockPileA_C", 600, 0); eq("rocks in the way", has(rocks), true); whole[rocks] = false; eq("rocks gone", has(rocks), false)
+    -- door with a beam: only the side on which the beam lies (behind its right vector)
+    local beam = W("BP_OneWayDoorBeam_C"); function beam:K2_GetActorLocation() return { X = 0, Y = 0, Z = 0 } end; function beam:GetActorRightVector() return { X = 0, Y = 1, Z = 0 } end
+    local gate = W("BP_OneWayDoor_C", { NoBeam = false, OpenAmount = 90, BP_CampB_2m_PostA = W("Child", { ChildActor = beam }) })
+    pos = { X = 0, Y = -200, Z = 0 }; eq("beam side", says("BP_OneWayDoor_C", gate, Loc.get("S_BEAMHERE")), true)
+    pos = { X = 0, Y = 200, Z = 0 }; eq("other side", says("BP_OneWayDoor_C", gate, Loc.get("S_BEAMOTHER")), true)
+    whole[beam] = false; eq("beam broken", says("BP_OneWayDoor_C", gate, Loc.get("S_CANOPEN")), true); pos = { X = 0, Y = 0, Z = 0 }
+    actors.BP_HM_Honeydukes_Candy_Bin_C, actors.BP_BreakableRockPileA_C = nil, nil
+    -- cube with six drawings: the side that faces the player, the base below it, the top
+    local function decal(x, y, z) local d = W("Decal"); function d:K2_GetComponentLocation() return { X = x, Y = y, Z = z } end return d end
+    local function symbols(t) local l = {}; for i, n in ipairs(t) do l[i] = { Symbol_7_E82F39E44DF1C262AF76C8A067566256 = n } end return list(l) end
+    local foot = W("BP_Sphinx_Puzzle_K_Base_C", { NewSymbols = symbols({ 1, 2, 3, 4 }), ["1_FrontDecal"] = decal(450, 0, 0), ["2_RightDecal"] = decal(500, 50, 0), ["3_BackDecal"] = decal(550, 0, 0), ["4_LeftDecal"] = decal(500, -50, 0) })
+    local cube = W("BP_Sphinx_Puzzle_K_Block_C", { Base = foot, NewSymbols = symbols({ 6, 7, 8, 9, 11, 10 }), ["1_FrontDecal"] = decal(550, 0, 50), ["2_RightDecal"] = decal(500, 50, 50),
+      ["3_BackDecal"] = decal(450, 0, 50), ["4_LeftDecal"] = decal(500, -50, 50), ["5_TopDecal"] = decal(500, 0, 100), ["6_BottomDecal"] = decal(500, 0, 0) })
+    eq("cube", Parts.look(part("BP_Sphinx_Puzzle_K_Block_C"), cube), Loc.get("CUBE_SIDES", Loc.get("MERLIN_8"), Loc.get("MERLIN_1"), Loc.get("MERLIN_11")))
+    Game.default = default
+  end
+  -- small films of the menus: every one has a text, two of the same name differ by their folder
+  do
+    local Scenes = require("scenes"); local n = 0
+    for name in pairs(Scenes.DEMOS) do n = n + 1
+      local file = name:find("/") and name:gsub("/", "/FMV_") or "Talents/FMV_" .. name
+      eq("film " .. name, #Scenes.demo("FileMediaSource /Game/Movies/" .. file .. "." .. file:match("FMV_.*")) > 30, true) end
+    eq("films", n, 99); eq("unknown film", Scenes.demo("X /Game/Movies/Talents/FMV_Nothing.FMV_Nothing"), "")
+    eq("same name", Scenes.demo("X /Game/Movies/Tutorials/FMV_Stupefy.FMV_Stupefy") ~= Scenes.demo("X /Game/Movies/SpellPreviews/FMV_Stupefy.FMV_Stupefy"), true)
+  end
   -- chess room: warned once, cracks under the player, a neighbour that breaks
   local under = put("BP_ChessTileWhite_C", 0, 0, { Risk = 0, Broken = false }); under.z = -108
   local beside = put("BP_ChessTileWhite_C", 220, 0, { Risk = 0.0, Broken = false }); beside.z = -108

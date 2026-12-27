@@ -459,3 +459,231 @@ FILM_P5_8	퍼시벌이 공격한다. 그의 흰 광선과 이사도라의 분홍
 FILM_P5_9	찰스가 일어나 퍼시벌을 돕는다. 그러나 이사도라가 우세해 두 사람이 무릎을 꿇는다. 산은 땅에서 겁에 질려 바라본다.	what a film shows, spoken in the silences
 FILM_P5_10	산의 초록 섬광이 이사도라의 가슴에 꽂힌다. 이사도라가 쓰러진다. 산은 자신이 한 일에 넋을 잃고 천천히 지팡이를 내린 뒤, 쓰러진 니암에게 간다.	what a film shows, spoken in the silences
 FILM_P5_11	퍼시벌이 숨을 거둔 이사도라 곁에 무릎 꿇는다. 고개를 숙인다.	what a film shows, spoken in the silences
+N_STATUE	조각상	
+N_SWEETS	사탕 통	
+N_PARCELS	소포 더미	
+N_FLOWERCART	꽃 수레	
+N_TOYCART	장난감 수레	
+N_NEWSSTAND	신문 가판대	
+N_RELIEF	벽 부조	
+N_BRIDGE	나무 다리	
+N_MESS	바닥의 부서진 물건들	
+N_ROCKPILE	바위 더미, 부술 수 있음	
+N_WEAKWALL	벽, 부술 수 있음	
+N_FENCE	높은 울타리, 부술 수 있음	
+N_ROOTS	뿌리, 부술 수 있음	
+N_WEB	거미줄	
+N_FIREWAY	길을 막는 불	
+N_WATERFALL	길을 막는 폭포	
+N_ONEWAY	한쪽에서만 열리는 문	opens from one side only
+N_ARMOUR	갑옷이 길을 막음	
+N_TOMB	묘지 입구	
+N_JUNK	잡동사니 더미	
+N_MOVEBOX	손잡이 달린 움직이는 상자	
+N_BARRELS	폭발하는 통	
+N_FROZEN	얼음에 갇힌 형체	
+N_COCOON	거미줄에 감긴 사람	
+N_CART	광산 수레	
+S_ATNIGHT	밤에만 가져갈 수 있음	
+S_ATEND	선로 끝	
+S_BEAMHERE	들보로 막힘, 여기서 부술 수 있음	
+S_BEAMOTHER	반대쪽에서 막힘	
+S_NOTNOW	이 시간에는 닫힘	
+S_BROKEN	부서짐	
+CUBE_SIDES	앞면: {0}. 받침대: {1}. 윗면: {2}	0 cube, 1 base, 2 top
+MERLIN_0	지팡이	
+MERLIN_1	소리굽쇠	
+MERLIN_2	고리	
+MERLIN_3	눈	
+MERLIN_4	물방울	
+MERLIN_5	미늘창	
+MERLIN_6	뱀	
+MERLIN_7	언덕과 달	
+MERLIN_8	천막	
+MERLIN_9	삼각대	
+MERLIN_10	선반	
+MERLIN_11	새	
+T_PIANO	피아노	
+T_SINK	세면대	
+T_TOILET	변기	
+T_GRAMOPHONE	축음기	
+T_PASTRIES	페이스트리	
+T_SWEETBOWL	사탕	
+T_COTTON	솜사탕 기계	
+T_SHRUB	관목	
+T_STONES	물수제비 돌	
+T_CAN	수수께끼 깡통	
+T_JACK	깜짝 상자	
+T_PUPPET	사탕 꼭두각시	
+T_FIREWORKS	폭죽 진열장	
+T_CAGES	단서: 우리	
+T_SKINS	단서: 짐승 가죽	
+T_TENTS	단서: 천막	
+T_CURSED	저주받은 고블린 무기	
+T_HOUSEDOOR	집 문	
+T_SATCHEL	가방	
+T_DEADPOACHER	밀렵꾼의 시체	
+PULSE	충격파가 다가옴	
+DRAGONFIRE	용의 불	
+DRAGONFIRE_END	불이 멈춤	
+GASJET	독가스	
+STEAM	뜨거운 증기	
+BELT	컨베이어 벨트, 몸이 밀려남	
+BOX_BACK	상자가 제자리로 돌아감	
+NO_SPRINT	여기서는 달릴 수 없음	
+GEAR_BETTER	착용 중인 것보다 좋음	
+GEAR_WORSE	착용 중인 것보다 나쁨	
+PERCENT	{0} 퍼센트	
+ANSWER_INFO	정보	
+ANSWER_ON	대화가 진행됨	
+ANSWER_SPECIAL	특별 답변	
+ANSWER_QUEST	퀘스트	
+ANSWER_SHOP	상점 열기	
+ANSWER_END	대화 종료	
+ANSWER_GIFT	선물	
+ANSWER_COMPANION	동료	
+FAV_ON	즐겨찾기	
+FAV_OFF	즐겨찾기 아님	
+QUEST_MAIN	메인 퀘스트	
+QUEST_HOMEWORK	과제	
+QUEST_COMPANION	동료 퀘스트	
+QUESTS_HERE	여기에 퀘스트 있음	
+KEY_MAIN	기본 키	
+KEY_SECOND	보조 키	
+KEY_NONE	키 없음	
+GATE_0	십자 위 초승달	the seven signs of the star gate
+GATE_1	자루 달린 빈 고리	
+GATE_2	배 위의 천막	
+GATE_3	열쇠: 점이 있는 고리	
+GATE_4	십자 위 낫	
+GATE_5	여덟 갈래 빛의 해	
+GATE_6	초승달	
+GATE_SHOWS	문에 두 문양이 빛남: {0}, {1}	
+PILLAR_AT	가리키는 문양: {0}	
+BOOST_NO	지금은 가속 불가	
+BOOST_YES	다시 가속 가능	
+DISMOUNT_NO	지금은 내릴 수 없음	
+DISMOUNT_YES	다시 내릴 수 있음	
+W_SNOWMAN	주문에 반응하는 눈 형상	
+W_RAIN	작은 구름이 한 사람에게만 비를 뿌림	
+W_PREACHER	거리의 설교자가 글이 계속 바뀌는 팻말을 들고 있음: 어두운 시대가 온다. 고블린을 두려워하라! 룩우드 타도! 블랙을 해임하라! 전쟁에 대비하라	the words are drawn on the sign in English
+W_CHALK	분필이 저절로 칠판에 수업을 그림	
+W_MAPTABLE	커다란 입체 지도에서 빛기둥이 한 곳을 가리킴	
+STARS_0	서 있는 개, 오른쪽 위에 세모난 머리, 왼쪽에 꼬리	constellation drawings: stars joined by lines
+STARS_1	변이 휘어진 큰 삼각형	
+STARS_2	돛을 단 배	
+STARS_3	팔을 벌린 네 발의 형체	
+STARS_4	왼쪽 위에 오각형 머리, 긴 목, 큰 몸	
+STARS_5	별 네 개로 된 작은 연과 옆에 별 하나	
+STARS_7	활처럼 휜 뱀, 오른쪽에 작은 네모 머리	
+STARS_8	아주 밝은 별로 내려오는 긴 선, 위쪽에 굽은 팔	
+STARS_9	왼쪽 아래에서 오른쪽 위 작은 머리까지 구불구불한 긴 뱀	
+STARS_10	작은 마름모들의 좁은 지그재그	
+STARS_11	서 있는 사자, 오른쪽에 둥근 머리	
+STARS_12	다리가 달린 비스듬한 긴 삼각형	
+STARS_13	좁은 평행사변형, 그 위에 삼각형과 아주 밝은 별	
+STARS_14	큰 사각형과 왼쪽으로 뻗은 세 가지	
+STARS_15	작은 새, V자 몸통, 늘어진 두 날개	
+STARS_16	궁수: 찻주전자 같은 몸, 왼쪽에 당긴 활	
+STARS_17	별 여섯 개의 단순한 지그재그	
+STARS_18	긴 곡선, 왼쪽에 갈고리 꼬리, 오른쪽에 집게	
+STARS_19	짧은 갈래로 끝나는 긴 선, 납작한 V자	
+DEMO_FINISH	눈부신 번개가 하늘에서 떨어져 적이 산산조각 남	what the little films of the menus show
+DEMO_ACCIO	멀리 있는 적이 시전자 발밑까지 날아옴	
+DEMO_ALOHOMORA	문 앞에서 자물쇠의 두 고리를 돌려 맞추자 문이 열림	
+DEMO_ALTER	초록 안락의자가 붉은 왕좌로 변하고 커짐	
+DEMO_ARRESTO	튕겨 나간 적이 공중에 거의 멈춰 떠 있음	
+DEMO_AVADA	녹색 섬광이 적을 맞히고 적이 쓰러져 죽음	
+DEMO_BASIC	작은 탄이 적, 오솔길의 물건, 문 옆 붉은 구체를 맞히고 구체가 꺼짐	
+DEMO_BAG	목이 긴 흰 동물이 빛나는 가방에 빨려 들어감	
+DEMO_BRUSH	떠 있는 솔이 목이 긴 흰 동물을 빗질함	
+DEMO_FOOD	먹이가 목이 긴 흰 동물에게 날아가고 동물이 먹음	
+DEMO_BOMBARDA	적이 폭발하고, 이어 바위벽이 부서져 길이 열림	
+DEMO_CONFRINGO	불덩이가 마당을 가로질러 먼 적을 불태움	
+DEMO_CONJURE	빈 방에 마법약 탁자가 난데없이 나타남	
+DEMO_CRUCIO	붉은 번개가 적을 괴롭히고 녹색 저주 표식이 남음	
+DEMO_DEPULSO	적이 멀리 뒤로 날아감	
+DEMO_DESCENDO	적이 땅에 내리꽂혀 튀어 오름	
+DEMO_DIFFINDO	하얀 빛의 칼날이 멀리 날아가 적을 베어 넘김	
+DEMO_DISILL	거의 투명해져 들키지 않고 사람 옆을 지나감	
+DEMO_EVANESCO	켜진 등이 방에서 사라짐	
+DEMO_EXPELL	무기가 적의 손에서 튕겨 나감	
+DEMO_FLIPENDO	적이 공중에서 한 바퀴 돌고 떨어짐	
+DEMO_GLACIUS	적이 얼음에 갇혔다가 쓰러짐	
+DEMO_IMPERIO	여러 고블린 중 하나가 녹색으로 빛나며 나머지와 싸움	
+DEMO_INCENDIO	가까이 온 적이 불길에 휩싸임	
+DEMO_LEVIOSO	적이 무력하게 땅 위에 떠 있음	
+DEMO_LUMOS	지팡이가 어두운 길과 뿌리로 가득한 통로를 밝히고, 나방이 빛 주위를 맴돎	
+DEMO_OPPUGNO	상자가 땅에서 떠올라 적에게 던져짐	
+DEMO_PETRI	들키지 않고 뒤에서 다가가자 적이 굳어 쓰러짐	
+DEMO_PROTEGO	고블린이 붉은 마법 사슬을 휘두르고 둥근 빛의 방패가 막아냄	
+DEMO_REPARO	조각들이 떠올라 맞춰지고 부서진 나무다리가 온전해짐	
+DEMO_REVELIO	벽 너머로 상자는 금색, 사람은 붉게 빛남	
+DEMO_STUPEFY	금색 고리가 공격을 알리고 방패가 막은 뒤 번개가 상대를 기절시킴	
+DEMO_TRANSFORM	노란 섬광과 함께 적이 무해한 물건으로 변함	
+DEMO_WINGARDIUM	밤에 무거운 상자가 앞에 떠서 옮겨져 턱 옆에 놓임	
+DEMO_DODGEAM	붉은 고리가 경고하고, 제때 굴러 피하자 푸른 고대 마법이 다가옴	
+DEMO_DODGEFAST	연기 구름이 되어 적들을 뚫고 회피함	
+DEMO_JINXAM	떠 있는 적을 연달아 맞히고 마지막에 고대 마법이 떨어짐	
+DEMO_JINXCOOL	맞힐 때마다 주문 아이콘이 더 빨리 충전됨	
+DEMO_OPPUGNOQUICK	적의 무기를 공중에서 붙잡아 되던짐	
+DEMO_PROTEGOAM	방패가 마지막 순간 공격을 막고 고대 마법이 모임	
+DEMO_PROTEGOBLAST	방패가 하얀 파동으로 터져 주위 고블린을 모두 날려 버림	
+DEMO_PROTEGOREFLECT	방패가 공격을 두 공격자에게 되돌려 보냄	
+DEMO_REVELIOUP	빛의 파동이 훨씬 멀리 닿고 오래가 먼 물건이 계속 빛남	
+DEMO_SPELLSET	주문 메뉴에서 다른 네 주문을 새 세트에 넣고 세트를 전환함	
+DEMO_STUPEFYAOE	방패 후 번개가 구체로 터져 대상 근처 모두를 기절시킴	
+DEMO_STUPEFYSTUN	방패 후 기절한 적이 오래 비틀거림	
+DEMO_WIGGEN1	고블린에게 다친 뒤 마시자 붉은 막대가 녹색이 되며 훨씬 많이 참	
+DEMO_WIGGEN2	강하게 맞고도 아주 짧은 붉은 막대로 버틴 뒤 약을 마심	
+DEMO_TAVADA	한 적이 녹색 섬광에 죽고 저주받은 다른 적들도 함께 쓰러짐	
+DEMO_TCRUCIO	고통받는 적에게서 붉은 번개가 튀어 다른 적을 저주함	
+DEMO_CURSEHEALTH	다친 상태로 저주받은 적을 쓰러뜨려 체력을 조금 회복함	
+DEMO_CURSELONG	녹색 표식이 두 적에게 오래 남음	
+DEMO_CURSEREFLECT	방패가 되돌린 공격이 공격자에게 녹색 저주를 남김	
+DEMO_CURSESTUPEFY	방패 뒤의 번개가 적에게 녹색 저주를 남김	
+DEMO_TIMPERIO	조종당한 적이 다른 적을 치고, 맞은 적마다 녹색 표식이 붙음	
+DEMO_EVASION	거의 투명한 채 경비 바로 앞까지 가고 경비는 한참 뒤에야 알아챔	
+DEMO_TPETRI	나란히 선 두 적이 함께 굳어 쓰러짐	
+DEMO_STEALTHRUN	거의 투명한 채 야영지 경비 옆을 달려 지나감	
+DEMO_AMPOTION	마시자 몸이 푸르게 빛나고 주문을 기다림 없이 이어서 씀	
+DEMO_THUNDER	먹구름이 따라다니며 주위 고블린에게 번개를 내리침	
+DEMO_CABBAGE	던진 이빨 달린 양배추가 고블린에게 달려들어 뭄	
+DEMO_EDURUS	마시자 피부가 돌이 되어 공격이 적에게 튕겨 돌아감	
+DEMO_INVIS	마시자 거의 보이지 않게 되어 고블린들에게서 벗어나 뒤에서 하나를 쓰러뜨림	
+DEMO_MANDRAKE	비명 지르는 뿌리를 들어 올리자 주위 적들이 귀를 막고 오래 멍해짐	
+DEMO_MAXIMA	마시자 공격이 붉게 타오르고 주문이 큰 폭발로 적의 방패를 부숨	
+DEMO_VENOM	가시 식물이 땅에서 솟아 적을 쏘고 색 방패를 깨뜨림	
+DEMO_TACCIO	적 무리 전체가 한 번에 끌려옴	
+DEMO_TCURSE	주문 효과에 더해 적에게 녹색 저주가 남음	
+DEMO_TBOMBARDA	거대한 흰 폭발이 고블린 셋을 모두 쓸어버림	
+DEMO_TCONFRINGO	불타는 적에게서 작은 불꽃이 다른 적들에게 날아감	
+DEMO_TDEPULSO	주위로 퍼지는 파동이 가까운 고블린을 모두 날려 버림	
+DEMO_TDESCENDO	내리꽂힌 적에게서 고리가 퍼져 옆의 적들도 넘어뜨림	
+DEMO_TDIFFINDO	하얀 칼날이 첫 적을 뚫고 뒤의 적들까지 벰	
+DEMO_TGLACIUS	얼어붙은 고블린을 치자 얼음이 터져 파편이 다른 적들을 맞힘	
+DEMO_TINCENDIO	불의 고리가 퍼져 사방의 고블린을 태움	
+DEMO_TLEVIOSO	대상 옆의 적들도 함께 떠오름	
+DEMO_TTRANSFORM	적이 폭발물로 변하고, 던지자 다른 적을 폭파함	
+DEMO_PICKUP	공격이 쌓이고 푸른 고대 마법 불꽃이 땅에 떨어져 거두어짐	
+DEMO_AIM	화면 중앙의 작은 원이 초상화와 계단 위를 움직이며 조준함	
+DEMO_ARRESTOBALL	거대한 공이 길을 굴러오고 주문으로 느려져 비켜설 수 있음	
+DEMO_AUTOTARGET	방향을 돌리면 대상 표시 윤곽이 적에서 적으로 옮겨 감	
+DEMO_AUTOMOVE	걸어가는 방향에 있는 물건, 그다음 적이 대상이 됨	
+DEMO_SHIELDYELLOW	작은 공격은 노란 방패에 소용없고, 제어 주문이 깨뜨려 상대를 띄움	
+DEMO_SHIELDRED	작은 공격은 붉은 방패에 소용없고, 불 주문이 깨뜨려 상대를 태움	
+DEMO_SHIELDPURPLE	작은 공격은 보라 방패에 소용없고, 힘 주문이 깨뜨려 상대를 날림	
+DEMO_CROSSEDWANDS	성의 돌 홀에서 학생 하나가 바닥의 금색 원 안에서 기다림	
+DEMO_GRAPHORN	거대한 뿔 달린 짐승을 타고 바위 사이를 달려 돌진함	
+DEMO_PERCEPTION	계단에서 감시자 위의 표시가 노래지고, 들켜서 두 손을 듦	
+DEMO_REVELIOSTEALTH	거의 투명한 채 빛의 파동을 쓰자 벽 너머 사람들이 붉게 빛남	
+DEMO_STUPEFYKNIGHTS	거울 바닥의 어두운 홀에서 돌기사들이 공격하고, 방패가 하나를 막은 뒤 번개로 기절시킴	
+W_SKELETONDRAGON	주문에 반응하는 용	found in the desert mirage event
+WING_HELD	{0} 들고 있음. 가까이: {1}, 멀리: {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	앞 {0}미터, 높이 {1}	0 metres in front, 1 metres above or below the player
+BUDGET	방 {0} 퍼센트 사용됨	0 percent of the space of the room that is used
+TONGUE	혀로 매달림, 지금 약점	
+ONBACK	뒤집혀 꼼짝 못 함	
+PICTURE_SHOWS	화면: {0}	0 what a little film shows
+FILM_PROPHET	예언자 일보 1면: 랜록의 고블린 반란, 진실인가 헛소리인가? 움직이는 사진 속에서 어깨에 해골이 달린 갑옷을 입은 늙은 대머리 고블린이 돌아보며 독자를 노려봄.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	이름 뒤로 고요한 풍경이 이어짐: 해 질 녘 호그와트, 호그스미드 광장, 푸른 골짜기, 가을 숲의 비뚤어진 탑, 해안, 밤의 마을.	behind the names of the credits

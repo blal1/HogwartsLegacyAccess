@@ -459,3 +459,231 @@ FILM_P5_8	Attacca. Il suo raggio bianco e quello rosa di Isidora si scontrano tr
 FILM_P5_9	Charles si rialza e aiuta Percival. Ma Isidora ha la meglio: i due cadono in ginocchio. San, a terra, guarda sgomento.	what a film shows, spoken in the silences
 FILM_P5_10	Il lampo verde di San colpisce Isidora al petto. Lei crolla. Lui abbassa lentamente la bacchetta, stordito dal suo gesto, poi va da Niamh, stesa a terra.	what a film shows, spoken in the silences
 FILM_P5_11	Percival si inginocchia accanto al corpo senza vita di Isidora. China il capo.	what a film shows, spoken in the silences
+N_STATUE	statua	
+N_SWEETS	contenitore di dolci	
+N_PARCELS	pila di pacchi	
+N_FLOWERCART	carretto di fiori	
+N_TOYCART	carretto di giocattoli	
+N_NEWSSTAND	espositore di giornali	
+N_RELIEF	bassorilievo	
+N_BRIDGE	ponte di legno	
+N_MESS	oggetti rotti a terra	
+N_ROCKPILE	cumulo di rocce, distruttibile	
+N_WEAKWALL	muro, distruttibile	
+N_FENCE	staccionata alta, distruttibile	
+N_ROOTS	radici, distruttibili	
+N_WEB	ragnatela	
+N_FIREWAY	fuoco che blocca il passaggio	
+N_WATERFALL	cascata che blocca il passaggio	
+N_ONEWAY	porta a senso unico	opens from one side only
+N_ARMOUR	un'armatura blocca il passaggio	
+N_TOMB	ingresso del cimitero	
+N_JUNK	mucchio di cianfrusaglie	
+N_MOVEBOX	cassa mobile con maniglia	
+N_BARRELS	barili esplosivi	
+N_FROZEN	figura congelata nel ghiaccio	
+N_COCOON	persona avvolta nella ragnatela	
+N_CART	carrello da miniera	
+S_ATNIGHT	si prende solo di notte	
+S_ATEND	alla fine dei binari	
+S_BEAMHERE	sbarrata da una trave, si può rompere da qui	
+S_BEAMOTHER	sbarrata dall'altro lato	
+S_NOTNOW	chiusa a quest'ora	
+S_BROKEN	rotto	
+CUBE_SIDES	verso di te: {0}. Base: {1}. Sopra: {2}	0 cube, 1 base, 2 top
+MERLIN_0	pastorali	
+MERLIN_1	diapason	
+MERLIN_2	cappio	
+MERLIN_3	occhi	
+MERLIN_4	goccia d'acqua	
+MERLIN_5	alabarde	
+MERLIN_6	serpente	
+MERLIN_7	colline e luna	
+MERLIN_8	tenda	
+MERLIN_9	treppiede	
+MERLIN_10	scaffale	
+MERLIN_11	uccello	
+T_PIANO	pianoforte	
+T_SINK	lavandino	
+T_TOILET	gabinetto	
+T_GRAMOPHONE	grammofono	
+T_PASTRIES	pasticcini	
+T_SWEETBOWL	dolci	
+T_COTTON	macchina per lo zucchero filato	
+T_SHRUB	arbusto	
+T_STONES	sassi da far rimbalzare sull'acqua	
+T_CAN	barattolo misterioso	
+T_JACK	scatola a sorpresa	
+T_PUPPET	marionetta con dolci	
+T_FIREWORKS	armadio di fuochi d'artificio	
+T_CAGES	indizio: gabbie	
+T_SKINS	indizio: pelli di animali	
+T_TENTS	indizio: tende	
+T_CURSED	armi goblin maledette	
+T_HOUSEDOOR	porta di casa	
+T_SATCHEL	borsa a tracolla	
+T_DEADPOACHER	corpo di un bracconiere	
+PULSE	onda d'urto in arrivo	
+DRAGONFIRE	fuoco di drago	
+DRAGONFIRE_END	il fuoco si ferma	
+GASJET	gas velenoso	
+STEAM	vapore bollente	
+BELT	nastro trasportatore, ti trascina	
+BOX_BACK	la cassa è tornata al suo posto	
+NO_SPRINT	qui non si può correre	
+GEAR_BETTER	meglio di ciò che indossi	
+GEAR_WORSE	peggio di ciò che indossi	
+PERCENT	{0} per cento	
+ANSWER_INFO	informazione	
+ANSWER_ON	fa proseguire la conversazione	
+ANSWER_SPECIAL	risposta speciale	
+ANSWER_QUEST	missione	
+ANSWER_SHOP	apre il negozio	
+ANSWER_END	termina la conversazione	
+ANSWER_GIFT	regalo	
+ANSWER_COMPANION	compagno	
+FAV_ON	preferito	
+FAV_OFF	non preferito	
+QUEST_MAIN	missione principale	
+QUEST_HOMEWORK	compiti	
+QUEST_COMPANION	missione del compagno	
+QUESTS_HERE	missioni disponibili qui	
+KEY_MAIN	tasto principale	
+KEY_SECOND	tasto secondario	
+KEY_NONE	nessun tasto	
+GATE_0	mezzaluna su una croce	the seven signs of the star gate
+GATE_1	anello vuoto con un gambo	
+GATE_2	tenda su una barca	
+GATE_3	chiave: anello con un punto	
+GATE_4	falce su una croce	
+GATE_5	sole con otto raggi	
+GATE_6	falce di luna	
+GATE_SHOWS	Due segni brillano sul portale: {0} e {1}	
+PILLAR_AT	punta verso: {0}	
+BOOST_NO	ora non si può accelerare	
+BOOST_YES	si può di nuovo accelerare	
+DISMOUNT_NO	ora non puoi scendere	
+DISMOUNT_YES	puoi di nuovo scendere	
+W_SNOWMAN	una figura di neve che reagisce agli incantesimi	
+W_RAIN	una nuvoletta piove su una persona	
+W_PREACHER	Un predicatore di strada regge un cartello con parole che cambiano: Ci attendono tempi bui. Temete i goblin! Abbasso Rookwood! Cacciate Black! Preparatevi alla guerra	the words are drawn on the sign in English
+W_CHALK	un gessetto disegna da solo una lezione alla lavagna	
+W_MAPTABLE	Sulla grande mappa in rilievo della regione, una colonna di luce indica un luogo	
+STARS_0	un cane in piedi, testa triangolare in alto a destra, coda a sinistra	constellation drawings: stars joined by lines
+STARS_1	un grande triangolo dai lati curvi	
+STARS_2	una nave con le vele	
+STARS_3	una figura a braccia aperte su quattro zampe	
+STARS_4	una testa a cinque lati in alto a sinistra, un lungo collo e un grande corpo	
+STARS_5	un piccolo aquilone di quattro stelle, con un'altra stella accanto	
+STARS_7	un serpente curvato ad arco, piccola testa quadrata a destra	
+STARS_8	una linea alta che scende a una stella molto luminosa, braccio piegato in cima	
+STARS_9	un lungo serpente sinuoso, dal basso a sinistra a una piccola testa in alto a destra	
+STARS_10	uno stretto zigzag di piccoli rombi	
+STARS_11	un leone in piedi, testa curva a destra	
+STARS_12	un lungo triangolo inclinato, con zampe	
+STARS_13	un parallelogramma stretto, con sopra un triangolo e una stella molto luminosa	
+STARS_14	un grande quadrato, con tre rami verso sinistra	
+STARS_15	un uccellino, corpo a V, due ali cadenti	
+STARS_16	un arciere: corpo a forma di teiera, un arco teso a sinistra	
+STARS_17	un semplice zigzag di sei stelle	
+STARS_18	una lunga curva, coda a uncino a sinistra, chele a destra	
+STARS_19	una lunga linea che termina in una breve forcella, una V schiacciata	
+DEMO_FINISH	un fulmine accecante cade dal cielo e il nemico va in pezzi	what the little films of the menus show
+DEMO_ACCIO	un nemico lontano vola fino ai piedi di chi lancia	
+DEMO_ALOHOMORA	davanti a una porta, i due anelli della serratura girano fino a combaciare, poi si apre	
+DEMO_ALTER	una poltrona verde diventa un trono rosso, poi cresce	
+DEMO_ARRESTO	il nemico respinto resta sospeso in aria, quasi immobile	
+DEMO_AVADA	un lampo verde colpisce il nemico, che cade morto	
+DEMO_BASIC	piccoli colpi raggiungono un nemico, qualcosa su un sentiero e un globo rosso accanto a un cancello, che si spegne	
+DEMO_BAG	una bestia bianca dal collo lungo è risucchiata in una borsa luminosa	
+DEMO_BRUSH	una spazzola volante striglia una bestia bianca dal collo lungo	
+DEMO_FOOD	il cibo vola verso una bestia bianca dal collo lungo, che mangia	
+DEMO_BOMBARDA	un nemico salta in aria, poi una parete di roccia esplode e apre il passaggio	
+DEMO_CONFRINGO	una palla di fuoco attraversa il cortile e incendia un nemico lontano	
+DEMO_CONJURE	in una stanza vuota appare dal nulla un tavolo per pozioni	
+DEMO_CRUCIO	fulmini rossi torturano il nemico, che resta segnato da una maledizione verde	
+DEMO_DEPULSO	il nemico è scagliato lontano	
+DEMO_DESCENDO	il nemico è schiantato a terra e rimbalza	
+DEMO_DIFFINDO	una lama di luce bianca vola lontano e abbatte il nemico	
+DEMO_DISILL	chi lancia diventa quasi trasparente e passa accanto a qualcuno senza essere visto	
+DEMO_EVANESCO	una lampada accesa scompare da una stanza	
+DEMO_EXPELL	l'arma è strappata dalle mani del nemico	
+DEMO_FLIPENDO	il nemico fa una capriola in aria e cade	
+DEMO_GLACIUS	il nemico è congelato, poi cade	
+DEMO_IMPERIO	uno di vari goblin brilla di verde e combatte contro gli altri	
+DEMO_INCENDIO	un nemico si avvicina e una fiammata lo incendia	
+DEMO_LEVIOSO	il nemico fluttua inerme sopra il suolo	
+DEMO_LUMOS	la bacchetta illumina un sentiero buio e un passaggio pieno di radici, poi delle falene volano intorno alla luce	
+DEMO_OPPUGNO	una cassa si alza da terra e viene scagliata sul nemico	
+DEMO_PETRI	non visto, arriva alle spalle di un nemico, che si irrigidisce e cade	
+DEMO_PROTEGO	un goblin rotea una catena di magia rossa; uno scudo di luce ferma il colpo	
+DEMO_REPARO	i pezzi si alzano e si ricompongono: un ponte di legno in rovina torna intero	
+DEMO_REVELIO	attraverso i muri, un baule brilla d'oro e le persone di rosso	
+DEMO_STUPEFY	un anello dorato annuncia l'attacco; uno scudo lo ferma e un lampo stordisce chi attacca	
+DEMO_TRANSFORM	in un lampo giallo il nemico diventa un oggetto innocuo	
+DEMO_WINGARDIUM	di notte, una cassa pesante fluttua davanti a chi lancia e viene posata vicino a un cornicione	
+DEMO_DODGEAM	un anello rosso avverte; il personaggio rotola via in tempo e gli arriva una scia blu di magia antica	
+DEMO_DODGEFAST	il personaggio schiva come una nube di fumo, attraverso i nemici	
+DEMO_JINXAM	colpi rapidi raggiungono un nemico in aria e alla fine cade magia antica	
+DEMO_JINXCOOL	ogni colpo a segno ricarica più in fretta le icone degli incantesimi	
+DEMO_OPPUGNOQUICK	l'arma del nemico è presa al volo e scagliata contro di lui	
+DEMO_PROTEGOAM	uno scudo ferma l'attacco all'ultimo momento e si accumula magia antica	
+DEMO_PROTEGOBLAST	lo scudo esplode in un'onda bianca che respinge tutti i goblin intorno	
+DEMO_PROTEGOREFLECT	lo scudo rimanda i colpi ai due assalitori	
+DEMO_REVELIOUP	l'onda di luce arriva molto più lontano e dura di più; le cose lontane restano illuminate	
+DEMO_SPELLSET	nel menu degli incantesimi se ne mettono altri quattro in un nuovo gruppo, poi si passa da un gruppo all'altro	
+DEMO_STUPEFYAOE	dopo lo scudo, il colpo esplode in una sfera che stordisce chi è vicino al bersaglio	
+DEMO_STUPEFYSTUN	dopo lo scudo, il nemico stordito barcolla a lungo	
+DEMO_WIGGEN1	ferito da un goblin, il personaggio beve; la barra rossa torna verde e sale molto di più	
+DEMO_WIGGEN2	colpito duramente, il personaggio resta in piedi con una minuscola barra rossa, poi beve	
+DEMO_TAVADA	un nemico muore in un lampo verde e gli altri maledetti cadono con lui	
+DEMO_TCRUCIO	dal nemico torturato parte un fulmine rosso che ne maledice un altro	
+DEMO_CURSEHEALTH	un personaggio ferito finisce un nemico maledetto e recupera un po' di vita	
+DEMO_CURSELONG	il segno verde resta a lungo su due nemici	
+DEMO_CURSEREFLECT	i colpi respinti dallo scudo lasciano la maledizione verde sugli assalitori	
+DEMO_CURSESTUPEFY	il colpo dopo lo scudo lascia la maledizione verde sul nemico	
+DEMO_TIMPERIO	il nemico controllato colpisce gli altri e ognuno riceve il segno verde	
+DEMO_EVASION	quasi trasparente, il personaggio arriva vicinissimo a una guardia, che ci mette molto a notarlo	
+DEMO_TPETRI	due nemici sono vicini; entrambi si irrigidiscono e cadono insieme	
+DEMO_STEALTHRUN	quasi trasparente, il personaggio corre accanto alle guardie di un campo	
+DEMO_AMPOTION	dopo un sorso il corpo brilla di blu e gli incantesimi si susseguono senza attesa	
+DEMO_THUNDER	una nube temporalesca segue il personaggio e i fulmini colpiscono i goblin intorno	
+DEMO_CABBAGE	cavoli con i denti saltano sui goblin e li mordono	
+DEMO_EDURUS	dopo un sorso la pelle diventa pietra e i colpi rimbalzano sui nemici	
+DEMO_INVIS	dopo un sorso il personaggio è quasi invisibile, si allontana dai goblin e ne abbatte uno alle spalle	
+DEMO_MANDRAKE	una radice urlante viene sollevata e tutti i nemici si tappano le orecchie, storditi a lungo	
+DEMO_MAXIMA	dopo un sorso i colpi ardono di rosso e un incantesimo infrange lo scudo nemico in una grande esplosione	
+DEMO_VENOM	una pianta spinosa spunta da terra e colpisce i nemici, rompendo i loro scudi colorati	
+DEMO_TACCIO	un intero gruppo di nemici è attirato in un colpo	
+DEMO_TCURSE	l'incantesimo agisce come prima e lascia anche la maledizione verde sul nemico	
+DEMO_TBOMBARDA	un'enorme esplosione bianca spazza via tutti e tre i goblin	
+DEMO_TCONFRINGO	dal nemico in fiamme partono piccoli dardi di fuoco verso gli altri	
+DEMO_TDEPULSO	un'onda intorno al personaggio respinge tutti i goblin vicini	
+DEMO_TDESCENDO	il nemico schiantato genera un anello che travolge i vicini	
+DEMO_TDIFFINDO	la lama bianca attraversa il primo nemico e abbatte quelli dietro	
+DEMO_TGLACIUS	un colpo al goblin congelato frantuma il ghiaccio e i pezzi colpiscono gli altri	
+DEMO_TINCENDIO	un anello di fuoco parte dal personaggio e brucia i goblin da ogni lato	
+DEMO_TLEVIOSO	anche i nemici accanto al bersaglio vengono sollevati	
+DEMO_TTRANSFORM	il nemico diventa un oggetto esplosivo che, lanciato, fa saltare un altro	
+DEMO_PICKUP	i colpi si accumulano; scintille blu di magia antica cadono e vengono raccolte	
+DEMO_AIM	un piccolo cerchio al centro passa su dei ritratti e una scala, per mirare	
+DEMO_ARRESTOBALL	un'enorme palla rotola su un sentiero; rallentata dall'incantesimo, lascia il tempo di scansarsi	
+DEMO_AUTOTARGET	il contorno del bersaglio salta da un nemico all'altro quando il personaggio si gira	
+DEMO_AUTOMOVE	camminando, ciò che è in quella direzione diventa il bersaglio: un oggetto, poi nemici	
+DEMO_SHIELDYELLOW	i piccoli colpi non scalfiscono lo scudo giallo; un incantesimo di controllo lo infrange e solleva l'avversario	
+DEMO_SHIELDRED	i piccoli colpi non scalfiscono lo scudo rosso; un incantesimo di fuoco lo infrange e brucia l'avversario	
+DEMO_SHIELDPURPLE	i piccoli colpi non scalfiscono lo scudo viola; un incantesimo di forza lo infrange e scaglia l'avversario	
+DEMO_CROSSEDWANDS	in una sala di pietra del castello, uno studente attende in un cerchio dorato a terra	
+DEMO_GRAPHORN	in groppa a un'enorme bestia cornuta, il personaggio corre tra le rocce e carica	
+DEMO_PERCEPTION	su una scala, il segno sopra un sorvegliante diventa giallo; poi il personaggio è scoperto e alza le mani	
+DEMO_REVELIOSTEALTH	quasi trasparente, il personaggio lancia l'onda di luce: le persone oltre i muri brillano di rosso	
+DEMO_STUPEFYKNIGHTS	in una sala buia dal pavimento a specchio attaccano cavalieri di pietra; lo scudo ne ferma uno e un colpo lo stordisce	
+W_SKELETONDRAGON	un drago che reagisce agli incantesimi	found in the desert mirage event
+WING_HELD	Tieni {0}. Avvicina: {1}, allontana: {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	a {0} metri, altezza {1}	0 metres in front, 1 metres above or below the player
+BUDGET	stanza piena al {0} per cento	0 percent of the space of the room that is used
+TONGUE	pende dalla lingua, vulnerabile ora	
+ONBACK	bloccato sulla schiena	
+PICTURE_SHOWS	Immagine: {0}	0 what a little film shows
+FILM_PROPHET	Prima pagina della Gazzetta del Profeta: la ribellione goblin di Ranrok, verità o fandonie? Nella foto animata un vecchio goblin calvo, in armatura con un teschio sulla spalla, si volta e fissa torvo il lettore.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	Dietro i nomi scorrono vedute tranquille: Hogwarts al tramonto, una piazza di Hogsmeade, valli verdi, una torre storta in un bosco autunnale, la costa, il villaggio di notte.	behind the names of the credits

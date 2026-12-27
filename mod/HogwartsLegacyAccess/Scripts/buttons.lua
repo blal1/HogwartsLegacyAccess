@@ -24,6 +24,7 @@ function M.kind(item)
   if class == "UI_BP_InventoryIconButton_C" and path:find("UI_BP_Vendor_C", 1, true) then return "hold" end
   if class == "UI_BP_Loom_TraitButton_C" then return "hold" end
   if class == "UI_BP_Loom_C" then return "hold" end   -- its only own button: the upgrade
+  if class == "UI_BP_GearButton_C" and path:find("UI_BP_Loom_C", 1, true) and Game.field(o, "LoomCanInteract") == false then return "off" end
   if class == "UI_BP_FG_TalentButton_C" then
     local s = number(o, "TalentState")
     if s == 1 then return "hold" end
@@ -124,6 +125,96 @@ local function modStage(o, parts)
   if number(o, "IssueStatus") == 2 then parts[#parts + 1] = text("MOD_Browser_ModalTextError") end
 end
 
+-- The small picture beside an answer: what it leads to. Kept by the address of the button.
+local icons = {}
+local ANSWERS = { Icon_ConversationType_Info = "ANSWER_INFO", Icon_ConversationType_InfoHub = "ANSWER_INFO", Icon_ConversationType_StraighPath = "ANSWER_ON",
+  Icon_ConversationType_Special = "ANSWER_SPECIAL", Icon_InteractType_Mission = "ANSWER_QUEST", Icon_InteractType_Vendor = "ANSWER_SHOP",
+  Icon_InteractType_Exit = "ANSWER_END", Icon_InteractType_Gift = "ANSWER_GIFT", Icon_InteractType_Companion = "ANSWER_COMPANION",
+  Icon_InteractType_Relationship = "ANSWER_COMPANION" }
+function M.init()
+  for _, h in ipairs({ "/Game/UI/Interact/UI_BP_InteractButton.UI_BP_InteractButton_C:SetTypeIcon",
+    "/Game/UI/Common/Buttons/UI_BP_StationInteractButton.UI_BP_StationInteractButton_C:SetTypeIcon" }) do
+    Game.hook(h, function(ctx, kind) icons[Game.address(ctx:get()) or 0] = Game.str(kind and kind:get()) end)
+  end
+  Game.hook("/ModSupport/UI/Widgets/UI_BP_FavBtn.UI_BP_FavBtn_C:ToggleButton", function(ctx)
+    Speech.output(Loc.get(flag(ctx:get(), "IsFavorited") and "FAV_ON" or "FAV_OFF"), false, false)
+  end)
+end
+
+-- Colours and amounts chosen with a slider that shows only the colour: "3 of 24".
+local COLOURS = { skinSliderButton = { "UI_BP_CharCreator_Face_C", "ColorArray" }, hairColorSlider = { "UI_BP_CharCreator_Hair_C", "ColorArray" },
+  browColorSlider = { "UI_BP_CharCreator_Eyebrows_C", "BrowColorArray" }, eyeColorSlider = { "UI_BP_CharCreator_Eyebrows_C", "EyeColorArray" },
+  ComplexionSlider = { "UI_BP_CharCreator_Complexion_C", "ComplexionArray" }, FrecklesSlider = { "UI_BP_CharCreator_Complexion_C", "FrecklesArray" } }
+function M.slider(o)
+  if Game.className(o) ~= "UI_BP_SettingsSliderButton_Snapping_C" then return "" end
+  local id, v = Game.address(o), number(o, "LastValue")
+  for name, c in pairs(COLOURS) do
+    for _, page in ipairs(v and Game.all(c[1]) or {}) do
+      if Game.address(Game.field(page, name)) == id then
+        local n = Game.try(function() return Game.field(page, c[2]):GetArrayNum() end)
+        return type(n) == "number" and n > 0 and Loc.get("POSITION", v // 1 + 1, n) or ""
+      end
+    end
+  end
+  return ""
+end
+
+local function up(widget, class)
+  local w = widget
+  for _ = 1, 12 do
+    w = Game.try(function() return w:GetOuter() end)
+    if not Game.valid(w) then return nil end
+    if Game.className(w) == class then return w end
+  end
+end
+
+local QUESTS = { IsHomework = "QUEST_HOMEWORK", IsRelationship = "QUEST_COMPANION", IsSpine = "QUEST_MAIN" }
+-- What some buttons show only by a picture or a colour.
+local EXTRA = {
+  UI_BP_GearButton_C = function(o, parts, path)
+    if not path:find("UI_BP_Loom_C", 1, true) then return end
+    if flag(o, "isUnidentified") then parts[#parts + 1] = text("Menu_Loom_UnidentifiedGear") end
+    if Game.field(o, "LoomCanInteract") == false then parts[#parts + 1] = text("Menu_Loom_NoUpgradeAvailable") return end
+    if flag(o, "canUpgrade") then parts[#parts + 1] = text("Menu_Loom_UpgradeAvailable") end
+    if flag(o, "canApplyTrait") then parts[#parts + 1] = text("Menu_Loom_TraitsAvailable") end
+  end,
+  UI_BP_Loom_TraitButton_C = function(o, parts)
+    local tier = up(o, "UI_BP_Loom_TraitListTier_C")
+    if tier then parts[#parts + 1] = Speech.clean(Game.widgetText(Game.field(tier, "tierTitle"))) end
+  end,
+  UI_BP_InteractButton_C = function(o, parts)
+    local k = ANSWERS[icons[Game.address(o) or 0]]
+    if k then parts[#parts + 1] = Loc.get(k) end
+  end,
+  UI_BP_MapsButton_C = function(o, parts) if shown(o, "MissionsAvailable") then parts[#parts + 1] = Loc.get("QUESTS_HERE") end end,
+  UI_BP_FG_QuestTask_C = function(o, parts) if shown(o, "taskCompleteIcon") then parts[#parts + 1] = Loc.get("DONE") end end,
+  UI_BP_QuestObjective_C = function(o, parts) if flag(o, "TaskIsComplete") then parts[#parts + 1] = Loc.get("DONE") end end,
+  UI_BP_FG_QuestButton_C = function(o, parts)
+    for _, f in ipairs({ "IsHomework", "IsRelationship", "IsSpine" }) do
+      if Game.try(function() return o.MissionData[f] end) == true then parts[#parts + 1] = Loc.get(QUESTS[f]) break end
+    end
+    if Game.str(Game.field(o, "MissionIconName")) == "NewQuestLock" then parts[#parts + 1] = text("Action_Locked") end
+  end,
+  UI_BP_FavBtn_C = function(o, parts) parts[#parts + 1] = Loc.get(flag(o, "IsFavorited") and "FAV_ON" or "FAV_OFF") end,
+  UI_BP_ModCharacterSelectButton_C = function(o, parts)
+    if (number(o, "Warning Count") or 0) + (number(o, "Error Count") or 0) > 0 then parts[#parts + 1] = text("MOD_Browser_ModalTextError") end
+  end,
+  UI_BP_HerbologyFertilizerButton_C = function(o, parts)
+    local page = Game.first("UI_BP_HerbologyApplyItems_C")
+    local name, why = Game.str(Game.field(o, "FertilizerName")), nil
+    Game.try(function() page.ErrorStringMap:ForEach(function(k, v) if Game.str(k:get()) == name then why = Game.str(v:get()) end end) end)
+    if why and why ~= "" and why ~= "None" then parts[#parts + 1] = Speech.clean(Game.translate(why)) end
+  end,
+}
+for _, c in ipairs({ "UI_BP_InputAction_C", "UI_BP_InputAxis_C" }) do
+  EXTRA[c] = function(o, parts)
+    local main = Game.field(o, "IsPrimary")
+    if type(main) == "boolean" then parts[#parts + 1] = Loc.get(main and "KEY_MAIN" or "KEY_SECOND") end
+    if Speech.clean(Game.widgetText(Game.field(o, "KBTextBlock"))) == "" then parts[#parts + 1] = Loc.get("KEY_NONE") end
+  end
+end
+EXTRA.UI_BP_StationInteractButton_C = EXTRA.UI_BP_InteractButton_C
+
 -- What the picture shows by colour or a small mark.
 function M.state(item)
   local o, parts = item.owner, {}
@@ -141,6 +232,9 @@ function M.state(item)
   elseif class == "UI_BP_InteractButton_C" and Game.field(o, "isOptionAvailable") == false then parts[#parts + 1] = Loc.get("DISABLED")
   elseif class == "UI_BP_InteractButton_C" and (Game.try(function() return o.OptionColor.R end) or 1) < 0.5 then parts[#parts + 1] = Loc.get("ASKED")
   elseif class == "UI_BP_CollectionItemButton_C" and Game.str(Game.field(o, "ItemState")) == "Obtained" then parts[#parts + 1] = Loc.get("COLLECTED") end
+  if EXTRA[class] then EXTRA[class](o, parts, item.path or "") end
+  local at = M.slider(o)
+  if at ~= "" then parts[#parts + 1] = at end
   local stage = item.stage
   if stage then modStage(stage, parts) end
   if Game.try(function() return item.button:GetIsEnabled() end) == false then parts[#parts + 1] = Loc.get("DISABLED") end

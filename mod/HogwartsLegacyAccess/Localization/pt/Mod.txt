@@ -459,3 +459,231 @@ FILM_P5_8	Ele ataca. Seu raio branco e o rosa de Isidora se chocam entre faísca
 FILM_P5_9	Charles se levanta e ajuda Percival. Mas Isidora leva a melhor: os dois caem de joelhos. San, no chão, olha apavorado.	what a film shows, spoken in the silences
 FILM_P5_10	O raio verde de San atinge Isidora no peito. Ela desaba. Ele baixa a varinha devagar, atordoado com o que fez, e vai até Niamh, caída no chão.	what a film shows, spoken in the silences
 FILM_P5_11	Percival se ajoelha ao lado do corpo sem vida de Isidora. Ele baixa a cabeça.	what a film shows, spoken in the silences
+N_STATUE	estátua	
+N_SWEETS	recipiente de doces	
+N_PARCELS	pilha de encomendas	
+N_FLOWERCART	carrinho de flores	
+N_TOYCART	carrinho de brinquedos	
+N_NEWSSTAND	banca de jornais	
+N_RELIEF	relevo na parede	
+N_BRIDGE	ponte de madeira	
+N_MESS	coisas quebradas no chão	
+N_ROCKPILE	pilha de pedras, quebrável	
+N_WEAKWALL	parede, quebrável	
+N_FENCE	cerca alta, quebrável	
+N_ROOTS	raízes, quebráveis	
+N_WEB	teia de aranha	
+N_FIREWAY	fogo que bloqueia a passagem	
+N_WATERFALL	cachoeira que bloqueia a passagem	
+N_ONEWAY	porta de sentido único	opens from one side only
+N_ARMOUR	uma armadura bloqueia a passagem	
+N_TOMB	entrada do cemitério	
+N_JUNK	pilha de tralhas	
+N_MOVEBOX	caixa móvel com alça	
+N_BARRELS	barris explosivos	
+N_FROZEN	figura congelada no gelo	
+N_COCOON	pessoa enrolada em teia	
+N_CART	vagonete	
+S_ATNIGHT	só pode ser pega à noite	
+S_ATEND	no fim dos trilhos	
+S_BEAMHERE	barrada por uma viga, pode ser quebrada daqui	
+S_BEAMOTHER	barrada pelo outro lado	
+S_NOTNOW	fechada a esta hora	
+S_BROKEN	quebrado	
+CUBE_SIDES	virado para você: {0}. Base: {1}. Topo: {2}	0 cube, 1 base, 2 top
+MERLIN_0	cajados	
+MERLIN_1	diapasão	
+MERLIN_2	laço	
+MERLIN_3	olhos	
+MERLIN_4	gota d'água	
+MERLIN_5	alabardas	
+MERLIN_6	cobra	
+MERLIN_7	colinas e lua	
+MERLIN_8	tenda	
+MERLIN_9	tripé	
+MERLIN_10	prateleira	
+MERLIN_11	pássaro	
+T_PIANO	piano	
+T_SINK	pia	
+T_TOILET	vaso sanitário	
+T_GRAMOPHONE	gramofone	
+T_PASTRIES	doces de confeitaria	
+T_SWEETBOWL	doces	
+T_COTTON	máquina de algodão-doce	
+T_SHRUB	arbusto	
+T_STONES	pedras para quicar na água	
+T_CAN	lata misteriosa	
+T_JACK	caixa-surpresa	
+T_PUPPET	marionete com doces	
+T_FIREWORKS	armário de fogos de artifício	
+T_CAGES	pista: jaulas	
+T_SKINS	pista: peles de animais	
+T_TENTS	pista: tendas	
+T_CURSED	armas de duende amaldiçoadas	
+T_HOUSEDOOR	porta da casa	
+T_SATCHEL	bolsa	
+T_DEADPOACHER	corpo de um caçador furtivo	
+PULSE	onda de choque chegando	
+DRAGONFIRE	fogo de dragão	
+DRAGONFIRE_END	o fogo parou	
+GASJET	gás venenoso	
+STEAM	vapor quente	
+BELT	esteira rolante, ela arrasta você	
+BOX_BACK	a caixa voltou ao lugar	
+NO_SPRINT	não dá para correr aqui	
+GEAR_BETTER	melhor do que o que você usa	
+GEAR_WORSE	pior do que o que você usa	
+PERCENT	{0} por cento	
+ANSWER_INFO	informação	
+ANSWER_ON	avança a conversa	
+ANSWER_SPECIAL	resposta especial	
+ANSWER_QUEST	missão	
+ANSWER_SHOP	abre a loja	
+ANSWER_END	encerra a conversa	
+ANSWER_GIFT	presente	
+ANSWER_COMPANION	companheiro	
+FAV_ON	favorito	
+FAV_OFF	não favorito	
+QUEST_MAIN	missão principal	
+QUEST_HOMEWORK	lição de casa	
+QUEST_COMPANION	missão de companheiro	
+QUESTS_HERE	há missões aqui	
+KEY_MAIN	tecla principal	
+KEY_SECOND	tecla secundária	
+KEY_NONE	sem tecla	
+GATE_0	crescente sobre uma cruz	the seven signs of the star gate
+GATE_1	anel vazio com uma haste	
+GATE_2	tenda sobre um barco	
+GATE_3	chave: anel com um ponto	
+GATE_4	foice sobre uma cruz	
+GATE_5	sol de oito raios	
+GATE_6	lua crescente	
+GATE_SHOWS	Dois sinais brilham no portal: {0} e {1}	
+PILLAR_AT	aponta para: {0}	
+BOOST_NO	não dá para acelerar agora	
+BOOST_YES	já dá para acelerar	
+DISMOUNT_NO	não dá para descer agora	
+DISMOUNT_YES	já dá para descer	
+W_SNOWMAN	uma figura de neve que reage a feitiços	
+W_RAIN	uma nuvenzinha chove sobre uma pessoa	
+W_PREACHER	Um pregador de rua segura uma placa cujas palavras mudam: Tempos sombrios à frente. Temam os duendes! Abaixo Rookwood! Demitam Black! Preparem-se para a guerra	the words are drawn on the sign in English
+W_CHALK	um giz desenha sozinho uma lição na lousa	
+W_MAPTABLE	No grande mapa em relevo da região, uma coluna de luz marca um lugar	
+STARS_0	um cão de pé, cabeça triangular no alto à direita, cauda à esquerda	constellation drawings: stars joined by lines
+STARS_1	um grande triângulo de lados curvos	
+STARS_2	um navio com velas	
+STARS_3	uma figura de braços abertos sobre quatro patas	
+STARS_4	uma cabeça de cinco lados no alto à esquerda, pescoço longo e corpo grande	
+STARS_5	uma pequena pipa de quatro estrelas, com outra estrela ao lado	
+STARS_7	uma serpente curvada em arco, pequena cabeça quadrada à direita	
+STARS_8	uma linha alta que desce até uma estrela muito brilhante, braço dobrado no topo	
+STARS_9	uma longa serpente sinuosa, de baixo à esquerda até uma cabecinha no alto à direita	
+STARS_10	um zigue-zague estreito de pequenos losangos	
+STARS_11	um leão de pé, cabeça curva à direita	
+STARS_12	um longo triângulo inclinado, com patas	
+STARS_13	um paralelogramo estreito, com um triângulo em cima e uma estrela muito brilhante	
+STARS_14	um grande quadrado, com três ramos para a esquerda	
+STARS_15	um passarinho, corpo em V, duas asas caídas	
+STARS_16	um arqueiro: corpo como um bule, um arco tensionado à esquerda	
+STARS_17	um simples zigue-zague de seis estrelas	
+STARS_18	uma longa curva, cauda em gancho à esquerda, garras à direita	
+STARS_19	uma linha longa que termina numa forquilha curta, um V achatado	
+DEMO_FINISH	um raio ofuscante cai do céu e o inimigo se desfaz	what the little films of the menus show
+DEMO_ACCIO	um inimigo distante voa até os pés de quem lança	
+DEMO_ALOHOMORA	diante de uma porta, os dois anéis da fechadura giram até encaixar e ela se abre	
+DEMO_ALTER	uma poltrona verde vira um trono vermelho e depois cresce	
+DEMO_ARRESTO	o inimigo é arremessado e fica suspenso, quase imóvel	
+DEMO_AVADA	um clarão verde atinge o inimigo, que cai morto	
+DEMO_BASIC	pequenos tiros acertam um inimigo, algo numa trilha e um orbe vermelho junto a um portão, que se apaga	
+DEMO_BAG	um animal branco de pescoço longo é sugado para uma bolsa brilhante	
+DEMO_BRUSH	uma escova flutuante escova um animal branco de pescoço longo	
+DEMO_FOOD	a comida voa até um animal branco de pescoço longo, que come	
+DEMO_BOMBARDA	um inimigo explode, depois uma parede de rocha se quebra e abre passagem	
+DEMO_CONFRINGO	uma bola de fogo cruza o pátio e incendeia um inimigo distante	
+DEMO_CONJURE	numa sala vazia, surge do nada uma mesa de poções	
+DEMO_CRUCIO	raios vermelhos torturam o inimigo, que fica marcado por uma maldição verde	
+DEMO_DEPULSO	o inimigo é lançado para longe	
+DEMO_DESCENDO	o inimigo é jogado contra o chão e quica	
+DEMO_DIFFINDO	uma lâmina de luz branca voa longe e derruba o inimigo	
+DEMO_DISILL	quem lança fica quase transparente e passa por alguém sem ser visto	
+DEMO_EVANESCO	uma luminária acesa some de uma sala	
+DEMO_EXPELL	a arma é arrancada das mãos do inimigo	
+DEMO_FLIPENDO	o inimigo dá uma cambalhota no ar e cai	
+DEMO_GLACIUS	o inimigo é congelado e depois cai	
+DEMO_IMPERIO	um dentre vários duendes brilha em verde e luta contra os outros	
+DEMO_INCENDIO	um inimigo se aproxima e uma labareda o incendeia	
+DEMO_LEVIOSO	o inimigo flutua acima do chão, indefeso	
+DEMO_LUMOS	a varinha ilumina uma trilha escura e uma passagem cheia de raízes, depois mariposas voam em torno da luz	
+DEMO_OPPUGNO	uma caixa se ergue do chão e é lançada no inimigo	
+DEMO_PETRI	sem ser visto, chega por trás de um inimigo, que enrijece e cai	
+DEMO_PROTEGO	um duende gira uma corrente de magia vermelha; um escudo de luz detém o golpe	
+DEMO_REPARO	os pedaços sobem e se encaixam: uma ponte de madeira em ruínas fica inteira	
+DEMO_REVELIO	através das paredes, um baú brilha dourado e as pessoas em vermelho	
+DEMO_STUPEFY	um anel dourado avisa do ataque; um escudo o detém e um raio atordoa o atacante	
+DEMO_TRANSFORM	num clarão amarelo, o inimigo vira um objeto inofensivo	
+DEMO_WINGARDIUM	à noite, uma caixa pesada flutua à frente de quem lança e é pousada junto a uma borda	
+DEMO_DODGEAM	um anel vermelho avisa; o personagem rola a tempo e recebe um rastro azul de magia ancestral	
+DEMO_DODGEFAST	o personagem se esquiva como uma nuvem de fumaça, através dos inimigos	
+DEMO_JINXAM	tiros rápidos acertam um inimigo no ar e no fim cai magia ancestral	
+DEMO_JINXCOOL	cada tiro certeiro recarrega mais rápido os ícones de feitiço	
+DEMO_OPPUGNOQUICK	a arma do inimigo é pega no ar e lançada de volta	
+DEMO_PROTEGOAM	um escudo detém o ataque no último instante e acumula magia ancestral	
+DEMO_PROTEGOBLAST	o escudo explode numa onda branca que repele todos os duendes ao redor	
+DEMO_PROTEGOREFLECT	o escudo devolve os raios aos dois atacantes	
+DEMO_REVELIOUP	a onda de luz vai bem mais longe e dura mais; coisas distantes seguem brilhando	
+DEMO_SPELLSET	no menu de feitiços, outros quatro entram num novo conjunto e depois se alterna entre eles	
+DEMO_STUPEFYAOE	após o escudo, o raio explode numa esfera que atordoa todos perto do alvo	
+DEMO_STUPEFYSTUN	após o escudo, o inimigo atordoado cambaleia por muito tempo	
+DEMO_WIGGEN1	ferido por um duende, o personagem bebe; a barra vermelha fica verde e sobe bem mais	
+DEMO_WIGGEN2	atingido com força, o personagem fica de pé com uma barra vermelha mínima e então bebe	
+DEMO_TAVADA	um inimigo morre num clarão verde e os outros amaldiçoados caem mortos com ele	
+DEMO_TCRUCIO	do inimigo torturado sai um raio vermelho que amaldiçoa outro	
+DEMO_CURSEHEALTH	um personagem ferido derrota um inimigo amaldiçoado e recupera um pouco de vida	
+DEMO_CURSELONG	a marca verde fica muito tempo em dois inimigos	
+DEMO_CURSEREFLECT	os tiros devolvidos pelo escudo deixam a maldição verde nos atacantes	
+DEMO_CURSESTUPEFY	o raio após o escudo deixa a maldição verde no inimigo	
+DEMO_TIMPERIO	o inimigo controlado golpeia os outros e cada um recebe a marca verde	
+DEMO_EVASION	quase transparente, o personagem chega bem perto de um guarda, que demora a notar	
+DEMO_TPETRI	dois inimigos estão juntos; ambos enrijecem e caem ao mesmo tempo	
+DEMO_STEALTHRUN	quase transparente, o personagem passa correndo pelos guardas de um acampamento	
+DEMO_AMPOTION	após um gole o corpo brilha azul e os feitiços se seguem sem espera	
+DEMO_THUNDER	uma nuvem de tempestade segue o personagem e raios atingem os duendes ao redor	
+DEMO_CABBAGE	repolhos com dentes saltam sobre os duendes e os mordem	
+DEMO_EDURUS	após um gole a pele vira pedra e os tiros ricocheteiam nos inimigos	
+DEMO_INVIS	após um gole o personagem fica quase invisível, afasta-se dos duendes e derruba um por trás	
+DEMO_MANDRAKE	uma raiz que grita é erguida e todos os inimigos tapam os ouvidos, atordoados por muito tempo	
+DEMO_MAXIMA	após um gole os tiros ardem em vermelho e um feitiço quebra o escudo inimigo numa grande explosão	
+DEMO_VENOM	uma planta espinhosa brota do chão e atira nos inimigos, quebrando seus escudos coloridos	
+DEMO_TACCIO	um grupo inteiro de inimigos é puxado de uma vez	
+DEMO_TCURSE	o feitiço age como antes e ainda deixa a maldição verde no inimigo	
+DEMO_TBOMBARDA	uma enorme explosão branca varre os três duendes	
+DEMO_TCONFRINGO	do inimigo em chamas saem pequenos raios de fogo para os outros	
+DEMO_TDEPULSO	uma onda em torno do personagem repele todos os duendes próximos	
+DEMO_TDESCENDO	o inimigo jogado ao chão gera um anel que derruba os vizinhos	
+DEMO_TDIFFINDO	a lâmina branca atravessa o primeiro inimigo e derruba os de trás	
+DEMO_TGLACIUS	um golpe no duende congelado estoura o gelo e os pedaços atingem os outros	
+DEMO_TINCENDIO	um anel de fogo sai do personagem e queima os duendes por todos os lados	
+DEMO_TLEVIOSO	os inimigos ao lado do alvo também são erguidos	
+DEMO_TTRANSFORM	o inimigo vira um objeto explosivo que, lançado, explode outro	
+DEMO_PICKUP	os golpes se acumulam; faíscas azuis de magia ancestral caem no chão e são recolhidas	
+DEMO_AIM	um pequeno círculo no centro passa por retratos e uma escada, para mirar	
+DEMO_ARRESTOBALL	uma bola enorme rola por um caminho; freada pelo feitiço, deixa o personagem sair da frente	
+DEMO_AUTOTARGET	o contorno do alvo salta de um inimigo a outro quando o personagem se vira	
+DEMO_AUTOMOVE	ao andar, o que está na direção vira o alvo: um objeto, depois inimigos	
+DEMO_SHIELDYELLOW	os tiros não afetam o escudo amarelo; um feitiço de controle o quebra e ergue o oponente	
+DEMO_SHIELDRED	os tiros não afetam o escudo vermelho; um feitiço de fogo o quebra e queima o oponente	
+DEMO_SHIELDPURPLE	os tiros não afetam o escudo roxo; um feitiço de força o quebra e arremessa o oponente	
+DEMO_CROSSEDWANDS	numa sala de pedra do castelo, um estudante espera num círculo dourado no chão	
+DEMO_GRAPHORN	montado numa enorme fera de chifres, o personagem corre entre rochas e investe	
+DEMO_PERCEPTION	numa escada, o sinal sobre um vigia fica amarelo; então o personagem é pego e ergue as mãos	
+DEMO_REVELIOSTEALTH	quase transparente, o personagem lança a onda de luz: pessoas atrás das paredes brilham em vermelho	
+DEMO_STUPEFYKNIGHTS	numa sala escura de chão espelhado, cavaleiros de pedra atacam; o escudo detém um e um raio o atordoa	
+W_SKELETONDRAGON	um dragão que reage a feitiços	found in the desert mirage event
+WING_HELD	Você segura {0}. Aproximar: {1}, afastar: {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	a {0} metros, altura {1}	0 metres in front, 1 metres above or below the player
+BUDGET	sala {0} por cento cheia	0 percent of the space of the room that is used
+TONGUE	pendurado pela língua, vulnerável agora	
+ONBACK	preso de costas	
+PICTURE_SHOWS	Imagem: {0}	0 what a little film shows
+FILM_PROPHET	Capa do Profeta Diário: a rebelião dos duendes de Ranrok, verdade ou baboseira? Na foto animada, um velho duende careca, de armadura com uma caveira no ombro, vira-se e encara o leitor.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	Atrás dos nomes passam vistas tranquilas: Hogwarts ao pôr do sol, uma praça de Hogsmeade, vales verdes, uma torre torta num bosque de outono, a costa, a vila à noite.	behind the names of the credits

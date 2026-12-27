@@ -459,3 +459,231 @@ FILM_P5_8	Er greift an. Sein weißer und Isidoras rosa Strahl prallen funkenspr�
 FILM_P5_9	Charles steht auf und hilft Percival. Doch Isidora gewinnt: Beide Männer sinken auf die Knie. San sieht vom Boden aus entsetzt zu.	what a film shows, spoken in the silences
 FILM_P5_10	Sans grüner Blitz trifft Isidora in die Brust. Sie bricht zusammen. Er senkt langsam den Zauberstab, betäubt von seiner Tat, und geht dann zu Niamh, die am Boden liegt.	what a film shows, spoken in the silences
 FILM_P5_11	Percival kniet neben Isidoras leblosem Körper. Er senkt den Kopf.	what a film shows, spoken in the silences
+N_STATUE	Statue	
+N_SWEETS	Behälter mit Süßigkeiten	
+N_PARCELS	Stapel Pakete	
+N_FLOWERCART	Blumenkarren	
+N_TOYCART	Spielzeugkarren	
+N_NEWSSTAND	Zeitungsstand	
+N_RELIEF	Wandrelief	
+N_BRIDGE	Holzbrücke	
+N_MESS	zerbrochene Sachen am Boden	
+N_ROCKPILE	Steinhaufen, zerstörbar	
+N_WEAKWALL	Wand, zerstörbar	
+N_FENCE	hoher Zaun, zerstörbar	
+N_ROOTS	Wurzeln, zerstörbar	
+N_WEB	Spinnennetz	
+N_FIREWAY	Feuer versperrt den Weg	
+N_WATERFALL	Wasserfall versperrt den Weg	
+N_ONEWAY	Tür, nur von einer Seite zu öffnen	opens from one side only
+N_ARMOUR	Rüstung versperrt den Weg	
+N_TOMB	Eingang am Friedhof	
+N_JUNK	Haufen Gerümpel	
+N_MOVEBOX	bewegliche Kiste mit Griff	
+N_BARRELS	explosive Fässer	
+N_FROZEN	im Eis eingefrorene Gestalt	
+N_COCOON	in Spinnenseide eingewickelte Person	
+N_CART	Lore	
+S_ATNIGHT	nur nachts zu nehmen	
+S_ATEND	am Ende der Schienen	
+S_BEAMHERE	von einem Balken versperrt, von hier zu zerbrechen	
+S_BEAMOTHER	von der anderen Seite versperrt	
+S_NOTNOW	zu dieser Tageszeit geschlossen	
+S_BROKEN	zerbrochen	
+CUBE_SIDES	zu dir: {0}. Sockel: {1}. Oben: {2}	0 cube, 1 base, 2 top
+MERLIN_0	Hirtenstäbe	
+MERLIN_1	Stimmgabel	
+MERLIN_2	Schleife	
+MERLIN_3	Augen	
+MERLIN_4	Wassertropfen	
+MERLIN_5	Hellebarden	
+MERLIN_6	Schlange	
+MERLIN_7	Hügel und Mond	
+MERLIN_8	Zelt	
+MERLIN_9	Dreibein	
+MERLIN_10	Regal	
+MERLIN_11	Vogel	
+T_PIANO	Klavier	
+T_SINK	Waschbecken	
+T_TOILET	Toilette	
+T_GRAMOPHONE	Grammophon	
+T_PASTRIES	Gebäck	
+T_SWEETBOWL	Süßigkeiten	
+T_COTTON	Zuckerwattemaschine	
+T_SHRUB	Strauch	
+T_STONES	Steine zum Hüpfenlassen	
+T_CAN	geheimnisvolle Dose	
+T_JACK	Springteufel	
+T_PUPPET	Marionette mit Süßigkeiten	
+T_FIREWORKS	Schrank mit Feuerwerk	
+T_CAGES	Hinweis: Käfige	
+T_SKINS	Hinweis: Tierhäute	
+T_TENTS	Hinweis: Zelte	
+T_CURSED	verfluchte Koboldwaffen	
+T_HOUSEDOOR	Haustür	
+T_SATCHEL	Umhängetasche	
+T_DEADPOACHER	Leiche eines Wilderers	
+PULSE	Schockwelle kommt auf dich zu	
+DRAGONFIRE	Drachenfeuer	
+DRAGONFIRE_END	das Feuer hört auf	
+GASJET	giftiges Gas	
+STEAM	heißer Dampf	
+BELT	Förderband, es trägt dich fort	
+BOX_BACK	die Kiste ist wieder an ihrem Platz	
+NO_SPRINT	hier kannst du nicht rennen	
+GEAR_BETTER	besser als das Getragene	
+GEAR_WORSE	schlechter als das Getragene	
+PERCENT	{0} Prozent	
+ANSWER_INFO	Information	
+ANSWER_ON	führt das Gespräch weiter	
+ANSWER_SPECIAL	besondere Antwort	
+ANSWER_QUEST	Quest	
+ANSWER_SHOP	öffnet den Laden	
+ANSWER_END	beendet das Gespräch	
+ANSWER_GIFT	Geschenk	
+ANSWER_COMPANION	Gefährte	
+FAV_ON	Favorit	
+FAV_OFF	kein Favorit	
+QUEST_MAIN	Hauptquest	
+QUEST_HOMEWORK	Hausaufgabe	
+QUEST_COMPANION	Gefährtenquest	
+QUESTS_HERE	hier gibt es Quests	
+KEY_MAIN	Haupttaste	
+KEY_SECOND	Zweittaste	
+KEY_NONE	keine Taste	
+GATE_0	Mondsichel auf einem Kreuz	the seven signs of the star gate
+GATE_1	leerer Ring mit Stiel	
+GATE_2	Zelt auf einem Boot	
+GATE_3	Schlüssel: Ring mit Punkt	
+GATE_4	Sichel auf einem Kreuz	
+GATE_5	Sonne mit acht Strahlen	
+GATE_6	Mondsichel	
+GATE_SHOWS	Zwei Zeichen leuchten am Tor: {0} und {1}	
+PILLAR_AT	zeigt auf: {0}	
+BOOST_NO	Schub jetzt nicht möglich	
+BOOST_YES	Schub wieder möglich	
+DISMOUNT_NO	Absteigen jetzt nicht möglich	
+DISMOUNT_YES	Absteigen wieder möglich	
+W_SNOWMAN	eine Schneefigur, die auf Zauber reagiert	
+W_RAIN	eine kleine Wolke regnet auf eine Person	
+W_PREACHER	Ein Straßenprediger hält ein Schild mit wechselnden Worten: Dunkle Zeiten stehen bevor. Fürchtet die Kobolde! Nieder mit Rookwood! Feuert Black! Rüstet euch zum Krieg	the words are drawn on the sign in English
+W_CHALK	ein Stück Kreide zeichnet von selbst eine Lektion an die Tafel	
+W_MAPTABLE	Auf der großen Reliefkarte des Landes markiert eine Lichtsäule einen Ort	
+STARS_0	ein stehender Hund, dreieckiger Kopf oben rechts, Schwanz links	constellation drawings: stars joined by lines
+STARS_1	ein großes Dreieck mit gebogenen Seiten	
+STARS_2	ein Schiff mit Segeln	
+STARS_3	eine Gestalt mit ausgebreiteten Armen auf vier Beinen	
+STARS_4	ein fünfeckiger Kopf oben links, ein langer Hals und ein großer Körper	
+STARS_5	ein kleiner Drachen aus vier Sternen, daneben ein weiterer Stern	
+STARS_7	eine zum Bogen gekrümmte Schlange, kleiner viereckiger Kopf rechts	
+STARS_8	eine hohe Linie hinab zu einem sehr hellen Stern, oben ein geknickter Arm	
+STARS_9	eine lange gewundene Schlange, von unten links zu einem kleinen Kopf oben rechts	
+STARS_10	ein schmaler Zickzack aus kleinen Rauten	
+STARS_11	ein stehender Löwe, gebogener Kopf rechts	
+STARS_12	ein langes schräges Dreieck mit Beinen	
+STARS_13	ein schmales schräges Viereck, darüber ein Dreieck und ein sehr heller Stern	
+STARS_14	ein großes Quadrat mit drei Zweigen nach links	
+STARS_15	ein kleiner Vogel, V-förmiger Körper, zwei hängende Flügel	
+STARS_16	ein Bogenschütze: Körper wie eine Teekanne, links ein gespannter Bogen	
+STARS_17	ein einfacher Zickzack aus sechs Sternen	
+STARS_18	eine lange Kurve, Hakenschwanz links, Scheren rechts	
+STARS_19	eine lange Linie mit kurzer Gabel am Ende, ein flaches V	
+DEMO_FINISH	ein greller Blitz fällt vom Himmel, der Gegner zerspringt	what the little films of the menus show
+DEMO_ACCIO	ein ferner Gegner fliegt dem Zauberer vor die Füße	
+DEMO_ALOHOMORA	vor einer Tür werden die zwei Ringe des Schlosses gedreht, bis sie passen, dann geht sie auf	
+DEMO_ALTER	ein grüner Sessel wird zu einem roten Thron und dann größer	
+DEMO_ARRESTO	der Gegner wird zurückgeworfen und hängt fast reglos in der Luft	
+DEMO_AVADA	ein grüner Blitz trifft den Gegner, er fällt tot um	
+DEMO_BASIC	kleine Schüsse treffen einen Gegner, etwas auf einem Pfad und eine rote Kugel neben einem Tor, die erlischt	
+DEMO_BAG	ein weißes langhalsiges Tierwesen wird in eine leuchtende Tasche gezogen	
+DEMO_BRUSH	eine schwebende Bürste striegelt ein weißes langhalsiges Tierwesen	
+DEMO_FOOD	Futter fliegt zu einem weißen langhalsigen Tierwesen, das frisst	
+DEMO_BOMBARDA	ein Gegner wird gesprengt, dann zerbirst eine Felswand und gibt den Weg frei	
+DEMO_CONFRINGO	ein Feuerball fliegt über den Hof und setzt einen fernen Gegner in Brand	
+DEMO_CONJURE	in einem leeren Raum erscheint ein Zaubertranktisch aus dem Nichts	
+DEMO_CRUCIO	rote Blitze quälen den Gegner, ein grüner Fluch haftet an ihm	
+DEMO_DEPULSO	der Gegner wird weit zurückgeschleudert	
+DEMO_DESCENDO	der Gegner wird zu Boden geschmettert und prallt ab	
+DEMO_DIFFINDO	eine weiße Lichtklinge fliegt weit und streckt den Gegner nieder	
+DEMO_DISILL	die Gestalt wird fast durchsichtig und geht ungesehen an jemandem vorbei	
+DEMO_EVANESCO	eine brennende Lampe verschwindet aus einem Raum	
+DEMO_EXPELL	dem Gegner wird die Waffe aus den Händen gerissen	
+DEMO_FLIPENDO	der Gegner überschlägt sich in der Luft und fällt	
+DEMO_GLACIUS	der Gegner gefriert zu Eis und fällt dann um	
+DEMO_IMPERIO	einer von mehreren Kobolden leuchtet grün und kämpft gegen die anderen	
+DEMO_INCENDIO	ein Gegner kommt nah heran und wird von einer Flamme erfasst	
+DEMO_LEVIOSO	der Gegner schwebt hilflos über dem Boden	
+DEMO_LUMOS	der Zauberstab erhellt einen dunklen Pfad und einen Gang voller Wurzeln, dann umfliegen Motten das Licht	
+DEMO_OPPUGNO	eine Kiste hebt sich vom Boden und wird auf den Gegner geschleudert	
+DEMO_PETRI	ungesehen von hinten: der Gegner erstarrt und fällt um	
+DEMO_PROTEGO	ein Kobold schwingt eine rote magische Kette; ein runder Lichtschild fängt den Schlag ab	
+DEMO_REPARO	Trümmer erheben sich und fügen sich zusammen: eine zerstörte Holzbrücke ist wieder ganz	
+DEMO_REVELIO	durch die Wände leuchten eine Truhe golden und Menschen rot	
+DEMO_STUPEFY	ein goldener Ring warnt vor dem Angriff; ein Schild stoppt ihn, ein Blitz betäubt den Angreifer	
+DEMO_TRANSFORM	in einem gelben Blitz wird der Gegner zu einem harmlosen Gegenstand	
+DEMO_WINGARDIUM	nachts schwebt eine schwere Kiste vor der Gestalt her und wird an einer Kante abgesetzt	
+DEMO_DODGEAM	ein roter Ring warnt; die Figur rollt rechtzeitig zur Seite, eine blaue Spur alter Magie kommt zu ihr	
+DEMO_DODGEFAST	die Figur weicht als Rauchwolke aus, mitten durch die Gegner	
+DEMO_JINXAM	schnelle Schüsse treffen einen schwebenden Gegner, am Ende fällt alte Magie heraus	
+DEMO_JINXCOOL	jeder Treffer lässt die Zaubersymbole schneller wieder aufladen	
+DEMO_OPPUGNOQUICK	die Waffe des Gegners wird in der Luft gefangen und zurückgeschleudert	
+DEMO_PROTEGOAM	ein Schild stoppt den Angriff im letzten Moment, alte Magie sammelt sich	
+DEMO_PROTEGOBLAST	der Schild platzt in einer weißen Welle, die alle Kobolde ringsum wegwirft	
+DEMO_PROTEGOREFLECT	der Schild wirft die Blitze auf beide Angreifer zurück	
+DEMO_REVELIOUP	die Lichtwelle reicht viel weiter und hält länger; ferne Dinge leuchten nach	
+DEMO_SPELLSET	im Zaubermenü kommen vier andere Zauber in einen neuen Satz, dann wird zwischen den Sätzen gewechselt	
+DEMO_STUPEFYAOE	nach dem Schild platzt der Blitz zu einer Kugel, die alle nahe dem Ziel betäubt	
+DEMO_STUPEFYSTUN	nach dem Schild taumelt der betäubte Gegner lange	
+DEMO_WIGGEN1	von einem Kobold verletzt, trinkt die Figur; der rote Balken wird grün und füllt sich weit mehr	
+DEMO_WIGGEN2	hart getroffen bleibt die Figur mit winzigem roten Balken stehen und trinkt dann	
+DEMO_TAVADA	ein Gegner stirbt im grünen Blitz, die anderen verfluchten fallen mit ihm tot um	
+DEMO_TCRUCIO	vom gequälten Gegner springt ein roter Blitz über und verflucht einen zweiten	
+DEMO_CURSEHEALTH	eine verletzte Figur besiegt einen verfluchten Gegner und gewinnt etwas Leben	
+DEMO_CURSELONG	das grüne Zeichen bleibt lange auf zwei Gegnern	
+DEMO_CURSEREFLECT	vom Schild zurückgeworfene Schüsse hinterlassen den grünen Fluch auf den Angreifern	
+DEMO_CURSESTUPEFY	der Blitz nach dem Schild hinterlässt den grünen Fluch	
+DEMO_TIMPERIO	der beherrschte Gegner schlägt die anderen, jeder Getroffene erhält das grüne Zeichen	
+DEMO_EVASION	fast durchsichtig geht die Figur dicht an eine Wache heran, die lange nichts bemerkt	
+DEMO_TPETRI	zwei Gegner stehen beisammen; beide erstarren und fallen zugleich	
+DEMO_STEALTHRUN	fast durchsichtig rennt die Figur an den Wachen eines Lagers vorbei	
+DEMO_AMPOTION	nach einem Schluck leuchtet der Körper blau, Zauber folgt auf Zauber	
+DEMO_THUNDER	eine Gewitterwolke folgt der Figur, Blitze treffen die Kobolde ringsum	
+DEMO_CABBAGE	geworfene Kohlköpfe mit Zähnen springen die Kobolde an und beißen	
+DEMO_EDURUS	nach einem Schluck wird die Haut zu Stein, Schüsse prallen auf die Gegner zurück	
+DEMO_INVIS	nach einem Schluck ist die Figur fast unsichtbar, entkommt den Kobolden und fällt einen von hinten	
+DEMO_MANDRAKE	eine schreiende Wurzel wird hochgehalten, alle Gegner halten sich lange betäubt die Ohren zu	
+DEMO_MAXIMA	nach einem Schluck glühen die Schüsse rot, ein Zauber sprengt den Schild des Gegners	
+DEMO_VENOM	eine dornige Pflanze schießt aus dem Boden auf Gegner und bricht ihre farbigen Schilde	
+DEMO_TACCIO	eine ganze Gruppe Gegner wird auf einmal herangezogen	
+DEMO_TCURSE	der Zauber wirkt wie bisher und hinterlässt zusätzlich den grünen Fluch	
+DEMO_TBOMBARDA	eine gewaltige weiße Explosion fegt alle drei Kobolde weg	
+DEMO_TCONFRINGO	vom brennenden Gegner fliegen kleinere Feuerblitze zu den anderen	
+DEMO_TDEPULSO	eine Welle um die Figur schleudert alle nahen Kobolde weg	
+DEMO_TDESCENDO	der zu Boden geschmetterte Gegner löst einen Ring aus, der die Nachbarn umwirft	
+DEMO_TDIFFINDO	die weiße Klinge durchschlägt den ersten Gegner und trifft die dahinter	
+DEMO_TGLACIUS	ein Treffer lässt den gefrorenen Kobold zersplittern, die Stücke treffen die anderen	
+DEMO_TINCENDIO	ein Feuerring breitet sich von der Figur aus und verbrennt Kobolde ringsum	
+DEMO_TLEVIOSO	auch die Gegner neben dem Ziel werden in die Luft gehoben	
+DEMO_TTRANSFORM	der Gegner wird zu einem explosiven Gegenstand, der geworfen einen anderen sprengt	
+DEMO_PICKUP	Treffer häufen sich; blaue Funken alter Magie fallen zu Boden und werden eingesammelt	
+DEMO_AIM	ein kleiner Kreis in der Bildmitte wandert zum Zielen über Porträts und eine Treppe	
+DEMO_ARRESTOBALL	eine riesige Kugel rollt einen Weg hinab; vom Zauber gebremst lässt sie der Figur Zeit auszuweichen	
+DEMO_AUTOTARGET	die Zielmarkierung springt von Gegner zu Gegner, wenn die Figur sich dreht	
+DEMO_AUTOMOVE	beim Gehen wird das Ziel, was in Laufrichtung liegt: ein Gegenstand, dann Gegner	
+DEMO_SHIELDYELLOW	kleine Schüsse prallen am gelben Schild ab; ein Kontrollzauber bricht ihn und hebt den Gegner	
+DEMO_SHIELDRED	kleine Schüsse prallen am roten Schild ab; ein Feuerzauber bricht ihn und verbrennt den Gegner	
+DEMO_SHIELDPURPLE	kleine Schüsse prallen am violetten Schild ab; ein Kraftzauber bricht ihn und schleudert den Gegner	
+DEMO_CROSSEDWANDS	in einer steinernen Halle des Schlosses wartet jemand aus der Schülerschaft in einem goldenen Kreis	
+DEMO_GRAPHORN	auf einem riesigen gehörnten Tierwesen rast die Figur an Felsen vorbei und stürmt mit den Hörnern voran	
+DEMO_PERCEPTION	auf einer Treppe wird das Zeichen über einer Aufsicht gelb; dann wird die Figur erwischt und hebt die Hände	
+DEMO_REVELIOSTEALTH	fast durchsichtig wirkt die Figur die Lichtwelle: Menschen hinter Wänden leuchten rot	
+DEMO_STUPEFYKNIGHTS	in einer dunklen Halle mit spiegelndem Boden greifen Steinritter an; der Schild stoppt einen, ein Blitz betäubt ihn	
+W_SKELETONDRAGON	ein Drache, der auf Zauber reagiert	found in the desert mirage event
+WING_HELD	Du hältst {0}. Näher: {1}, weiter weg: {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	{0} Meter voraus, Höhe {1}	0 metres in front, 1 metres above or below the player
+BUDGET	Raum zu {0} Prozent voll	0 percent of the space of the room that is used
+TONGUE	hängt an der Zunge, jetzt verwundbar	
+ONBACK	liegt hilflos auf dem Rücken	
+PICTURE_SHOWS	Bild: {0}	0 what a little film shows
+FILM_PROPHET	Titelseite des Tagespropheten: Ranroks Koboldaufstand, Wahrheit oder Kauderwelsch? Im bewegten Bild dreht sich ein kahler alter Kobold in Rüstung mit einem Totenkopf auf der Schulter um und starrt den Leser finster an.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	Hinter den Namen ziehen ruhige Ansichten vorbei: Hogwarts im Abendrot, ein Platz in Hogsmeade, grüne Täler, ein schiefer Turm im Herbstwald, die Küste, das Dorf bei Nacht.	behind the names of the credits

@@ -28,11 +28,32 @@ local ACTIONS = { "Action_Interact", "Action_Loot", "Menu_Pickup", "Action_Steal
   "Action_Talk", "Action_View", "Action_Read", "Action_Dive", "Action_ViewPensieve" }
 M.ACTIONS = ACTIONS
 
+-- Things whose class the game never names, or names with a developer's note.
+local NAMES = {
+  BP_HW_Piano_Interact_C = "T_PIANO", BP_HW_Sink_Interact_C = "T_SINK", BP_HW_Phonograph_Interact_C = "T_GRAMOPHONE",
+  BP_OL_StoneSkipping_Interaction_C = "T_STONES", BP_Shrub_Interact_Master_C = "T_SHRUB", BP_Honeydukes_CottonCandyMachine_Interact_C = "T_COTTON",
+  BP_Zonkos_Can_Mystery_Interact_C = "T_CAN", BP_Zonkos_Can_interact_Parent_C = "T_CAN", BP_Zonkos_JackInTheBox_Interact_C = "T_JACK",
+  BP_Zonkos_Marionette_Candy_Interact_C = "T_PUPPET", BP_Zonkos_TNT_Cabinet_C = "T_FIREWORKS",
+  BP_AVM_02_Poacher_Clue_Cages_C = "T_CAGES", BP_AVM_02_Poacher_Clue_Skins_C = "T_SKINS", BP_AVM_02_Poacher_Clue_Tents_C = "T_TENTS",
+  BP_EVC_CurseObject2_C = "T_CURSED", BP_EVC_CurseObject3_C = "T_CURSED", BP_EVC_HouseInvestigatable_C = "T_HOUSEDOOR",
+  BP_HER_ArchieSatchel_C = "T_SATCHEL", BP_NTR_DeadPoacher_C = "T_DEADPOACHER",
+}
+local KINDNAMES = { { "^BP_HW_Toilet_", "T_TOILET" }, { "^BP_HW_Pastries_", "T_PASTRIES" }, { "^BP_HW_Candy_Bowl_", "T_SWEETBOWL" },
+  { "^BP_Magical_%w*_?Interact", "T_SWEETBOWL" } }
+local function nameOfClass(actor)
+  local class = Game.className(actor)
+  if NAMES[class] then return Loc.get(NAMES[class]) end
+  for _, k in ipairs(KINDNAMES) do if class:find(k[1]) then return Loc.get(k[2]) end end
+  return ""
+end
+
 function M.component(actor) return Game.component(actor, COGNITION) end
 
 local JUNK = { ["NOT_SET"] = true, ["INTERAC STATION"] = true, ["[Description]"] = true }
 -- The name the game gives this thing, or "". Some fields hold notes of the developers.
 function M.ownName(component, actor)
+  local own = nameOfClass(actor)
+  if own ~= "" then return own end
   local raw = Game.str(Game.field(component, "TargetText"))
   if not JUNK[raw] and not raw:lower():match("^action_") then
     local s = Speech.clean(Game.translate(raw))
@@ -114,6 +135,11 @@ function M.station(actor)
     if n == 2 then return Text.join({ plant, word("Complete") }) end
     if plant == "" then return n == 0 and word("Menu_Empty") or "" end
     return Text.join({ plant, Loc.get("GROWING"), minutes(Game.call(s, "GetGrowthTimeRemaining")) })
+  elseif Game.isA(actor, "/Script/Phoenix.SanctuaryItemGenerator") then
+    -- Chopping station, hopping pot, composter: what floats above them.
+    local w = Game.field(actor, "ProgressWidget")
+    local what = Speech.clean(Game.widgetText(Game.field(w, "ItemName")))
+    return Text.join({ what, Game.call(Game.field(w, "CompleteSwitcher"), "GetActiveWidgetIndex") == 1 and word("Complete") or "" })
   end
   return ""
 end

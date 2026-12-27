@@ -1,6 +1,6 @@
 -- Sneaking: who is near, which way they look, and how much they have noticed. Source: the eye the game draws above a head.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
-local Guide = require("guide")
+local Guide, Combat = require("guide"), require("combat")
 local M = { hidden = false }
 local RANGE = 35                    -- metres
 local AWARE, ALERT, ATTACK = 2, 3, 4  -- ENPC_TargetAwareState; 0 none, 1 unaware
@@ -38,7 +38,7 @@ function M.watchers(pos)
       local enemy = Game.isA(a, "/Script/Phoenix.Enemy_Character")
       -- Pupils in the corridors notice the player too; the game shows no eye above them.
       if (enemy or (Game.isA(a, "/Script/Phoenix.NPC_Character") and call(a, "GetShowPerceptionIndicator") == true))
-         and call(a, "IsDead") ~= true and call(a, "IsCompanion") ~= true then
+         and call(a, "IsDead") ~= true and call(a, "IsCompanion") ~= true and not (enemy and Combat.friend(a)) then
         local info = Game.field(c, "CurrentAwareStateInfo")
         local s = Game.try(function() return info.AwareState end)
         local p = Game.try(function() return info.AlertPercent end)

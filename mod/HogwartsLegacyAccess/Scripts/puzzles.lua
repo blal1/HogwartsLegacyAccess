@@ -306,6 +306,33 @@ end
 
 -- Called twice a second: notices minigames and Merlin trials, and reports progress.
 local trialId, trialDone, explained = nil, nil, {}
+-- Star gate: the two symbols that are lit on the gate, and the one a pillar points to. The pictures by the number of the symbol.
+local GATE = { [0] = 5, 2, 1, 0, 4, 3, 6 }
+local gateSaid, points = nil, {}
+local function starGate(pos)
+  for _, g in ipairs(World.of("BP_ZZS_TundraGate_C")) do
+    local at, a, b = Game.position(g), GATE[Game.field(g, "Solution1")], GATE[Game.field(g, "Solution2")]
+    if at and a and b and Text.distance(pos, at) < 25 then
+      local s = Loc.get("GATE_SHOWS", Loc.get("GATE_" .. a), Loc.get("GATE_" .. b))
+      if s ~= gateSaid then gateSaid = s Speech.notify(s) end
+      return true
+    end
+  end
+  return false
+end
+-- Which of the seven places the pillar points to: the places stand in the same order as the symbols.
+local function pillarSymbol(a)
+  local to = Game.vec(Game.field(a, "ClosestValidPoint"))
+  if not to or (to.X == 0 and to.Y == 0 and to.Z == 0) then return nil end
+  local best, bestD
+  for i, p in ipairs(Game.values(Game.field(a, "Solution Locations"))) do
+    local v = Game.vec(p)
+    local d = v and Text.distance(v, to)
+    if d and d < (bestD or 0.5) then best, bestD = i - 1, d end
+  end
+  return best and GATE[best]
+end
+
 -- Moths and pillars need more than a list entry.
 local mothSaid, pillars = {}, {}
 local function hints(pos, yaw)
@@ -319,12 +346,16 @@ local function hints(pos, yaw)
       end
     end
   end
+  local near = starGate(pos)
   -- Star pillars: 150 means no valid place near, 0 means exactly right.
   for _, a in ipairs(World.of("BP_AstroDoorPillar_C")) do
     local at, off, id = Game.position(a), Game.field(a, "RotationScale"), Game.address(a)
     if at and type(off) == "number" and Text.distance(pos, at) < 20 then
       if pillars[id] and math.abs(pillars[id] - off) > 0.5 then warmer("tick", Text.relativeAngle(pos, at, yaw), off, 150) end
       pillars[id] = off
+      local symbol = off < 1 and near and pillarSymbol(a) or nil
+      if symbol and points[id] ~= symbol then Speech.output(Loc.get("PILLAR_AT", Loc.get("GATE_" .. symbol)), true, false) end
+      points[id] = symbol
     end
   end
 end
@@ -386,8 +417,15 @@ function M.help()
 end
 
 function M.init()
-  for _, n in ipairs({ "BP_MusicPuzzle_C", "BP_Moth_C", "BP_MothTarget_C", "BP_AstroDoorPillar_C" }) do World.want(n) end
+  for _, n in ipairs({ "BP_MusicPuzzle_C", "BP_Moth_C", "BP_MothTarget_C", "BP_AstroDoorPillar_C", "BP_ZZS_TundraGate_C" }) do World.want(n) end
   for _, g in ipairs(MINIGAMES) do if not (g.fresh or g.hooked) then World.want(g.class) end end
+  -- Constellation: its name appears with the picture; the picture is described when it is found. 6, the swan, has no picture.
+  Game.hook("/Game/UI/Actor/UI_BP_Astronomy_minigame.UI_BP_Astronomy_minigame_C:Solved", function(ctx)
+    local w = ctx:get()
+    local n = Game.field(w, "Constellation")
+    local name = Speech.clean(Game.widgetText(Game.field(w, "ConstellationNameText")))
+    Speech.notify(Text.join({ name, type(n) == "number" and n >= 0 and n <= 19 and n ~= 6 and Loc.get("STARS_" .. n // 1) or "" }))
+  end)
   local GAME = "/Game/UI/SpellUnlockMiniGame/UI_BP_SpellMiniGame.UI_BP_SpellMiniGame_C:"
   local function val(p) return p and p:get() end
   Game.hook(GAME .. "AddInputButton", function(ctx, key)

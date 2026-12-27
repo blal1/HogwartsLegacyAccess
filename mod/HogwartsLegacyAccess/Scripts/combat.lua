@@ -12,6 +12,9 @@ local DUEL = "/Game/UI/HUD/DuelTechniques/"
 local ORB = "/Game/Pawn/NPC/Enemy/Character/TombProtector/BP_TombProtectorBoss_Orb.BP_TombProtectorBoss_Orb_C:"
 local DRAGON = "/Game/Pawn/NPC/Enemy/Character/RanrakDragon/BP_ConjuredDragon.BP_ConjuredDragon_C:"
 local SOURCE = "/Game/Gameplay/Blueprints/Sanctum_Dungeon/BP_BossFightControlPoint.BP_BossFightControlPoint_C:"
+local PULSE = "/Game/Gameplay/Munitions/BP_SubSonic_ConjuredDragon_Pulse.BP_SubSonic_ConjuredDragon_Pulse_C:"
+local SWEEP = "/Game/Gameplay/Munitions/BP_SubSonic_ConjuredDragon_FireBreathSweep.BP_SubSonic_ConjuredDragon_FireBreathSweep_C:"
+local WAND = "/Game/Gameplay/ToolSet/Items/Wand/BP_WandTool.BP_WandTool_C:"
 local RANGE = 50          -- metres
 local ATTACK_GAP = 0.8    -- seconds between two warnings for the same enemy
 local CUE_GAP = 0.4       -- seconds: the same attack is reported by up to three parts of the game
@@ -24,13 +27,18 @@ local call = Game.call
 local function val(p) return p and p:get() end
 local function word(key) return Game.gameText(key) or "" end
 
+-- Fights for the player, or is not in reach: thrown plants, enemies under a spell, the dragon chained to its wagon.
+function M.friend(e)
+  return call(Game.default("CharacterStateInfo"), "AreAllies", Game.player(), e) == true or Game.valid(Game.field(e, "OurPlatform"))
+end
+
 -- Living enemies near the player, nearest first.
 function M.enemies(pos)
   local list = {}
   for _, e in ipairs(Game.all("Enemy_Character")) do
     local at = Game.position(e)
     local d = at and Text.distance(pos, at)
-    if d and d <= RANGE and Game.field(e, "bHidden") ~= true and call(e, "IsDead") ~= true and call(e, "IsCompanion") ~= true then
+    if d and d <= RANGE and Game.field(e, "bHidden") ~= true and call(e, "IsDead") ~= true and call(e, "IsCompanion") ~= true and not M.friend(e) then
       list[#list + 1] = { actor = e, id = Game.address(e), at = at, distance = d }
     end
   end
@@ -199,7 +207,7 @@ local function blasts(pos)
   for _, a in ipairs(Game.all("MunitionType_AOE_MultiFX")) do
     local id, at = Game.address(a), Game.position(a)
     now[id] = true
-    if not marks[id] and at and Text.distance(pos, at) < 15 then
+    if not marks[id] and at and Game.className(a) ~= "BP_AOE_MandrakeScream_C" and Text.distance(pos, at) < 15 then
       soundAt("alert", a)
       Speech.output(Text.join({ Loc.get("BLAST"), whereIs(a) }), true, false)
     end
@@ -222,8 +230,15 @@ local function watchTarget()
   local weak, safe, phase = call(info, "IsVulnerable") == true, call(info, "IsInvincible") == true, call(info, "GetBossState")
   if weak and state.weak == false then Speech.sound("boost") Speech.output(Loc.get("VULNERABLE"), false) end
   if safe and state.safe == false then Speech.output(Loc.get("INVINCIBLE"), false) end
+  -- A Dugbog on its back, or held by its tongue: the picture shows the moment to strike.
+  local held
+  if Game.className(t):find("Dugbog") then
+    local function tagged(tag) return call(t, "HasTaskTag", { TagName = FName(tag) }) == true end
+    held = tagged("NPC.Reaction.HangingByTongue") and "TONGUE" or tagged("NPC.Reaction.StuckOnBack") and "ONBACK" or nil
+    if held and held ~= state.held then Speech.sound("boost") Speech.output(Loc.get(held), true, false) end
+  end
   if type(phase) == "number" and phase > 1 and phase < 4 and state.phase and phase ~= state.phase then Speech.notify(Loc.get("PHASE", phase)) end
-  state = { shield = shield, weak = weak, safe = safe, phase = phase }
+  state = { shield = shield, weak = weak, safe = safe, phase = phase, held = held }
 end
 
 -- Twice a second.
@@ -267,6 +282,25 @@ local function atPlayer(actor)
   return not Game.valid(t) or Game.address(t) == Game.address(Game.player())
 end
 
+-- The ring of the last dragon runs along the ground: the sound for "dodge" comes just before it arrives.
+local rings = {}
+local RING_LEAD = 0.45  -- seconds
+local function pulse(pos, now)
+  for id, r in pairs(rings) do
+    local radius, centre = Game.field(r.actor, "PulseCurrentRadius"), Game.vec(Game.field(r.actor, "CenterPosition"))
+    if type(radius) ~= "number" or not centre or Game.field(r.actor, "HasHitPlayer") == true or now - r.start > 10 then rings[id] = nil
+    else
+      local d = math.sqrt((pos.X - centre.X) ^ 2 + (pos.Y - centre.Y) ^ 2)
+      local speed = r.radius and now > r.at and (radius - r.radius) / (now - r.at) or 0
+      if not r.said and speed > 0 and radius < d and (d - radius) / speed < RING_LEAD then
+        r.said = true
+        if Config.parry_tones then Speech.sound("dodge", 0) end
+      end
+      r.radius, r.at = radius, now
+    end
+  end
+end
+
 -- Every 150 ms in a fight: a growl from the enemy that starts an attack, then the sound for "block" or "dodge".
 local ready = {}
 function M.tick()
@@ -274,6 +308,7 @@ function M.tick()
   local pos, yaw = Game.where()
   if not pos then return end
   local now = os.clock()
+  pulse(pos, now)
   for _, e in ipairs(near) do
     if Game.valid(e.actor) then
       local s = attacks[e.id]
@@ -382,6 +417,37 @@ function M.init()
   Game.hook(ORB .. "OrbThrown", function(ctx) cue("dodge", ctx:get()) end)
   Game.hook(DRAGON .. "MakeDragonVulnerable", function() Speech.sound("boost") Speech.output(Loc.get("VULNERABLE"), true) end)
   Game.hook(DRAGON .. "MakeDragonInvulnerable", function() Speech.output(Loc.get("INVINCIBLE"), true) end)
+  Game.hook(PULSE .. "StartPulseWaveScale", function(ctx)
+    local a = ctx:get()
+    rings[Game.address(a) or 0] = { actor = a, start = os.clock() }
+    Speech.output(Loc.get("PULSE"), true, false)
+  end)
+  -- Dragon fire. What is said is where the flame points now.
+  local function flame(at)
+    local pos, yaw = Game.where()
+    if not pos or not at then return end
+    local angle = Text.relativeAngle(pos, at, yaw)
+    if Config.parry_tones then Speech.sound("dodge", angle) end
+    Speech.output(Text.join({ Loc.get("DRAGONFIRE"), Loc.get("DIRECTION", Text.clock(angle), math.floor(Text.distance(pos, at) + 0.5)) }), true, false)
+  end
+  Game.hook(SWEEP .. "CalculateInitialTargetPosition", function(ctx)
+    Game.later(50, "sweep", function(a) if Game.valid(a) then flame(Game.vec(Game.field(a, "TargetPosition"))) end end, ctx:get())
+  end)
+  for _, f in ipairs({ "/Game/Pawn/NPC/Enemy/Character/Dragon/BP_Dragons_Base.BP_Dragons_Base_C:DragonFireStart",
+    "/Game/Pawn/NPC/Enemy/Character/Dragon/BP_Dragons_Tortured.BP_Dragons_Tortured_C:DragonFireStart" }) do
+    Game.hook(f, function(ctx) flame(Game.position(ctx:get())) end)
+  end
+  for _, f in ipairs({ "/Game/Pawn/NPC/Enemy/Character/Dragon/BP_Dragons_Base.BP_Dragons_Base_C:DragonFireStop",
+    "/Game/Pawn/NPC/Enemy/Character/Dragon/BP_Dragons_Tortured.BP_Dragons_Tortured_C:DragonFireStop" }) do
+    Game.hook(f, function() Speech.output(Loc.get("DRAGONFIRE_END"), false, false) end)
+  end
+  local MAMA = "/Game/Pawn/NPC/Enemy/Character/Dragon/BP_Dragons_Mama.BP_Dragons_Mama_C:"
+  Game.hook(MAMA .. "MamaSpitFire01", function(ctx) flame(Game.position(ctx:get())) end)
+  Game.hook(MAMA .. "DragonFireBall", function(ctx) flame(Game.position(ctx:get())) end)
+  -- The tip of the wand glows: a talent changes the next spell of the row now.
+  for _, f in ipairs({ "FinisherTimerElapsed", "HeavyFinisherTimerExpired" }) do
+    Game.hook(WAND .. f, function() if Config.combat_info then Speech.sound("tick", 0, 0.8, 1.5) end end)
+  end
   Game.hook(SOURCE .. "Warning Flicker", function(ctx) soundAt("alert", ctx:get(), 1, 1.4) end)
   Game.hook(SOURCE .. "Explode", function(ctx, mine) soundAt(val(mine) == true and "right" or "dodge", ctx:get()) end)
 
@@ -423,10 +489,23 @@ function M.init()
   Game.hook(DUEL .. "UI_BP_DuelTechniques.UI_BP_DuelTechniques_C:OnDuelTechniquesDone", function() tasks = {} end)
 
   local throwAt = -10
-  Game.hook("/Game/UI/HUD/Reticles/UI_BP_Oppugno_Indicator.UI_BP_Oppugno_Indicator_C:Construct", function()
+  local function throwable()
     if not inCombat or os.clock() - throwAt < 6 then return end
     throwAt = os.clock()
-    Speech.sound("item", 0, 0.7)
+    local pos, yaw = Game.where()
+    local at = Game.position(Game.first("BP_OppugnoIndicator_C"))  -- the mark sits on the object
+    local near = pos and at and Text.distance(pos, at) < 60
+    Speech.sound("item", near and Text.relativeAngle(pos, at, yaw) or 0, 0.7)
+  end
+  Game.hook("/Game/UI/HUD/Reticles/UI_BP_Oppugno_Indicator.UI_BP_Oppugno_Indicator_C:Construct", throwable)
+  Game.hook("/Game/UI/HUD/Reticles/UI_BP_Oppugno_Indicator_OffScreen.UI_BP_Oppugno_Indicator_OffScreen_C:Construct", throwable)
+  -- Hits in a row: a number on the screen, said at every tenth.
+  local tens = 0
+  Game.hook("/Game/UI/HUD/ComboHUD/UI_BP_ComboHUD.UI_BP_ComboHUD_C:UpdateComboCount", function(_, _, n)
+    n = val(n)
+    if type(n) ~= "number" then return end
+    if n // 10 > tens and Config.combat_info then Speech.output(tostring(n // 10 * 10), false, false) end
+    tens = n // 10
   end)
 
   -- A potion wears off. The game also sends "active" again when another item is chosen, so each item keeps its own memory.

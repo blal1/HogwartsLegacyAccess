@@ -25,6 +25,12 @@ local LIST = {
   { class = "BP_PlantParty_C", name = "W_PLANTS" },
   { class = "BP_WE_EnchantedScarecrow_C", text = "Lore_Overland_Scarecrow" },
   { class = "BP_Super_Smash_Peeves_C", name = "W_PEEVES" },
+  { class = "BP_WE_Mirage_Actor_C", name = "W_SNOWMAN" },
+  { class = "BP_WE_Mirage_Dragon_C", name = "W_SKELETONDRAGON" },
+  { class = "BP_WE_RainOnMe_C", name = "W_RAIN" },
+  { class = "BP_WE_ManicStreetPreacher_C", name = "W_PREACHER" },
+  { class = "BP_SelfWritingChalk_C", name = "W_CHALK", when = { "PlayerInside", true }, far = 12 },
+  { class = "BP_AnteChamber_MapBeacon_C", name = "W_MAPTABLE", when = { "StartBeaconFX", true } },
 }
 M.list = LIST
 for _, e in ipairs(LIST) do World.want(e.class) end

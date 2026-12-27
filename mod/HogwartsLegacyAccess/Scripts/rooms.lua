@@ -3,7 +3,8 @@ local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require
 local World = require("world")
 local M = {}
 for _, n in ipairs({ "BP_PathPuzzle_C", "BP_GhostSteps_C", "BP_AncientGate_C", "BP_OL_Vault_C", "BP_DungeonInteract_C", "BP_CrokinoleMangager_C",
-  "BP_FastidioFight_C", "BP_FastidioRockSmash_C", "BP_GM_Elevator_C", "BP_SequenceTreasure_C", "BP_FireBreathSection_C", "BP_ChessTileWhite_C" }) do World.want(n) end
+  "BP_FastidioFight_C", "BP_FastidioRockSmash_C", "BP_GM_Elevator_C", "BP_SequenceTreasure_C", "BP_FireBreathSection_C", "BP_ChessTileWhite_C",
+  "BP_ConjuredDragon_FireBreathStraightSection_C", "BP_GM_BoilerPipe_C", "BP_GM_ConveyorBelt_C" }) do World.want(n) end
 
 local function val(p) return p and p:get() end
 local function near(class, pos, range)
@@ -135,7 +136,41 @@ local function fire(pos, yaw)
     local d = at and Text.distance(pos, at)
     if d and d < 6 and d < (bestD or 6) then best, bestD = at, d end
   end
+  for _, a in ipairs(World.of("BP_ConjuredDragon_FireBreathStraightSection_C")) do  -- spikes that grow out of the floor
+    local at = Game.position(a)
+    local d = at and Text.distance(pos, at)
+    if d and d < 6 and d < (bestD or 6) then best, bestD = at, d end
+  end
   if best then Speech.sound("alert", Text.relativeAngle(pos, best, yaw), 0.7, 0.8) end
+end
+
+-- Steam and gas of the boilers, only while the jet hurts.
+local steamSaid
+local function steam(pos, yaw)
+  local best, bestD, toxic
+  for _, a in ipairs(World.of("BP_GM_BoilerPipe_C")) do
+    local at = Game.field(a, "bShouldGiveDamage") == true and Game.vec(Game.call(Game.field(a, "Box"), "K2_GetComponentLocation"))
+    local d = at and Text.distance(pos, at)
+    if d and d < 6 and d < (bestD or 6) then best, bestD, toxic = at, d, Game.field(a, "bIsToxicPipe") == true end
+  end
+  if best then
+    Speech.sound("alert", Text.relativeAngle(pos, best, yaw), 0.6, 1.3)
+    if not steamSaid then Speech.output(Loc.get(toxic and "GASJET" or "STEAM"), true, false) end
+  elseif steamSaid then
+    Speech.sound("right", 0, 0.5)
+  end
+  steamSaid = best ~= nil
+end
+
+-- A belt under the feet carries the player back.
+local onBelt = false
+local function belt()
+  local me, now = Game.address(Game.player()), false
+  for _, a in ipairs(World.of("BP_GM_ConveyorBelt_C")) do
+    if Game.field(a, "bIsConveyorActive") == true and Game.call(Game.field(a, "Box"), "IsOverlappingActor", Game.player()) == true and me then now = true end
+  end
+  if now and not onBelt then Speech.sound("alert") Speech.output(Loc.get("BELT"), true) end
+  onBelt = now
 end
 
 -- The chess room of the shop: a tile cracks while somebody stands on it. The cracking rises with the risk, as the tile shakes under the player.
@@ -176,7 +211,7 @@ function M.poll()
   path(pos, yaw)
   chess(pos, yaw)
   count = count + 1
-  if count % 2 == 0 then archway(pos) under(pos) fire(pos, yaw) end
+  if count % 2 == 0 then archway(pos) under(pos) fire(pos, yaw) steam(pos, yaw) belt() end
   if count % 4 == 0 and Config.puzzle_help then discs(pos) shop(pos, yaw) end
 end
 
@@ -190,6 +225,28 @@ function M.init()
   local SIGN = "/Game/VFX/Blueprints/VFX_BP_PuzzleDoor_Symbol.VFX_BP_PuzzleDoor_Symbol_C:"
   Game.hook(SIGN .. "Pass", function() Speech.sound("right") end)
   Game.hook(SIGN .. "Fail", function() Speech.sound("wrong") end)
+
+  local boxAt = -10
+  local function boxBack()
+    if os.clock() - boxAt < 4 then return end
+    boxAt = os.clock()
+    Speech.sound("wrong", 0, 0.7)
+    Speech.notify(Loc.get("BOX_BACK"))
+  end
+  local BOXES = "/Game/Environment/HST_01/Blueprints/BP_HST01_AccioPlatformPuzzleManager.BP_HST01_AccioPlatformPuzzleManager_C:"
+  Game.hook(BOXES .. "ResetPuzzleBox", boxBack)
+  Game.hook(BOXES .. "ReenableBox", boxBack)  -- the box left its place: the usual case
+  -- Places where the game takes away running: said once, so that it does not seem a fault.
+  local slowAt = -60
+  Game.hook("/Game/Gameplay/Blueprints/Triggers/BP_NoSprintVolume.BP_NoSprintVolume_C:SetContextOnActor", function(_, actor, on)
+    if val(on) ~= true or Game.address(val(actor)) ~= Game.address(Game.player()) or os.clock() - slowAt < 60 then return end
+    slowAt = os.clock()
+    Speech.notify(Loc.get("NO_SPRINT"))
+  end)
+  -- Summoner's Court: whose turn it is.
+  Game.hook("/Game/UI/HUD/Challenges/UI_BP_AccioActivity.UI_BP_AccioActivity_C:OnDisplayGameMessage", function(_, key)
+    Speech.notify(Speech.clean(Game.translate(val(key))))
+  end)
 
   local GUIDEPAGE = "/Game/Gameplay/FieldGuide/Blueprints/BP_FieldGuideHotSpot.BP_FieldGuideHotSpot_C:"
   local hinted = {}

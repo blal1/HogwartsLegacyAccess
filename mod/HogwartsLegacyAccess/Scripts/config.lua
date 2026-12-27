@@ -3,6 +3,7 @@ return {
   read_subtitles = false,      -- speak subtitles (dialogue is already voiced)
   read_pickups = true,         -- items, money, collections
   read_targets = true,         -- name of the targeted enemy
+  read_demos = true,           -- describe the silent demonstration films of spells, talents and lessons
   read_prompts = true,         -- "Open, F" when something can be used
   read_legend = true,          -- keys available when a new screen opens
   move_cursor = true,          -- Room of Requirement: put the mouse cursor on the chosen button, some game keys need it

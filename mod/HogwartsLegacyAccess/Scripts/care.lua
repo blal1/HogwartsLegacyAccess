@@ -1,5 +1,6 @@
 -- Beasts and the Room of Requirement: rescuing with the nab-sack, putting objects down, potions and plants that are ready.
 local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
+local Parts = require("parts")
 local M = {}
 local RESCUE = "/Game/UI/Nurturing/Creatures/UI_BP_CapturingWidget.UI_BP_CapturingWidget_C:"
 local SACK = "/Game/Gameplay/Nurturing/Creatures/Blueprints/CreatureCapture/CaptureDevice/BP_Capture_Device_New.BP_Capture_Device_New_C:"
@@ -44,6 +45,12 @@ local function placement()
   elseif not can and WHY[why] and why ~= place.why then Speech.output(Loc.get(WHY[why]), false, false) end
   place.can, place.why = can, why
   local yaw = Game.try(function() return preview:K2_GetActorRotation().Yaw end)
+  local used = Game.field(Game.field(Game.field(hud, "conjurationBudget"), "ProgressBar_CurrentlyUsed"), "Percent")
+  if type(used) == "number" then
+    local step = math.floor(used * 10 + 0.05) * 10
+    if step ~= place.used then Speech.output(Loc.get("BUDGET", step), false, false) end
+    place.used = step
+  end
   if type(yaw) == "number" then
     yaw = math.floor(yaw / 15 + 0.5) * 15 % 360
     if place.yaw and yaw ~= place.yaw then Speech.output(Loc.get("DEGREES", yaw), true, false) end
@@ -51,11 +58,35 @@ local function placement()
   end
 end
 
+-- Wingardium Leviosa: the object floats in front of the player. Its sound, and how far and how high it is when that changes.
+local held, floating = nil, {}
+local function float()
+  if not held then return end
+  local thing = Game.valid(held) and Game.field(held, "Target")
+  local pos, yaw = Game.where()
+  local at = pos and Game.position(thing)
+  if not at then return end
+  local now = os.clock()
+  if not floating.told then
+    floating.told = true
+    local part = Parts.partOf(thing)
+    Speech.output(Loc.get("WING_HELD", part and Parts.name(part) or Loc.get("N_THING"), Game.keyOf("WingardiumNearer", "V"), Game.keyOf("WingardiumFurther", "F")), false)
+  end
+  if now - (floating.at or 0) < 0.5 then return end
+  floating.at = now
+  Speech.sound("place", Text.relativeAngle(pos, at, yaw), 0.35)
+  local d = math.floor(math.sqrt((at.X - pos.X) ^ 2 + (at.Y - pos.Y) ^ 2) / 100 + 0.5)
+  local h = math.floor((at.Z - pos.Z) / 100 + 0.5)
+  if d ~= floating.d or h ~= floating.h then Speech.output(Loc.get("WING_AT", d, h), false, false) end
+  floating.d, floating.h = d, h
+end
+
 function M.poll()
   if not Game.player() then enteredAt, rescue, place = nil, nil, {} return end
   enteredAt = enteredAt or os.clock()
   beast()
   placement()
+  float()
 end
 
 local function settled() return enteredAt ~= nil and os.clock() - enteredAt > LOADING end
@@ -91,6 +122,9 @@ function M.init()
     end
   end)
 
+  local WING = "/Game/Gameplay/ToolSet/Spells/Wingardium/BP_WingardiumSpell.BP_WingardiumSpell_C:"
+  Game.hook(WING .. "OnStart", function(ctx) held, floating = ctx:get(), {} end)
+  Game.hook(WING .. "OnStop", function() held = nil end)
   Game.hook("/Game/UI/HUD/ConjurationHUD/UI_BP_ConjurationHUD.UI_BP_ConjurationHUD_C:DisplayErrorMessage", function(_, key)
     local s = Game.str(val(key))
     -- The three reasons about the place are said by placement(), as soon as they change.

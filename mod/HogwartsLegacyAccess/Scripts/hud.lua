@@ -8,6 +8,11 @@ local SUBTITLE = "/Game/UI/HUD/Subtitles/UI_BP_Subtitle.UI_BP_Subtitle_C:"
 local ZONE = "/Game/UI/HUD/HudZoneNotification/UI_BP_HUD_ZoneNotification.UI_BP_HUD_ZoneNotification_C:"
 local ERRORS = "/Game/UI/HUD/Notifications/UI_BP_ErrorMessage.UI_BP_ErrorMessage_C:"
 local MINIMAP = "/Game/UI/HUD/MiniMap/UI_BP_MiniMap.UI_BP_MiniMap_C:"
+local OWL = "/Game/UI/HUD/Notifications/UI_BP_OwlMailNotification.UI_BP_OwlMailNotification_C:"
+local PICKUP = "/Game/UI/HUD/Notifications/UI_BP_NotificationItem.UI_BP_NotificationItem_C:"
+local CLUB = "/Game/UI/HUD/FightClub/UI_BP_FightClub.UI_BP_FightClub_C:"
+local MOUNT = "/Game/UI/HUD/Nurture/UI_BP_MountHUD.UI_BP_MountHUD_C:"
+local PSO = "/Game/UI/Menus/FrontendFlow/UI_BP_PSO_FS.UI_BP_PSO_FS_C:"
 local VASES = "/Game/UI/HUD/Challenges/UI_BP_VaseCounter.UI_BP_VaseCounter_C:"
 local WAVES = "/Game/UI/HUD/Challenges/UI_BP_ChallengeHud.UI_BP_ChallengeHud_C:"
 
@@ -78,6 +83,16 @@ function M.pollHealth()
   lastBand = band
 end
 
+-- Seconds left in the air of a place where flying is not allowed: only a clock on the screen shows them.
+local LEFT = { [10] = true, [5] = true, [4] = true, [3] = true, [2] = true, [1] = true }
+local clock
+function M.pollNoFly()
+  if not M.noFly then return end
+  local n = tonumber((Game.widgetText(Game.field(Game.first("UI_BP_NoFlyHud_C"), "TimeText")):match("%d+")))
+  if n and clock and n < clock and LEFT[n] then Speech.output(tostring(n), true, false) end
+  clock = n or clock
+end
+
 -- Options of the game that hide what the mod reads: said once per start.
 local checked = false
 function M.checkSettings()
@@ -131,9 +146,85 @@ function M.init()
   Game.hook(HUD .. "OnAddFastTravelUnlockedNotification", function(_, name)
     Speech.notify(Loc.get("FAST_TRAVEL", translated(name)))
   end)
-  Game.hook(HUD .. "OnMailRecieved", function() Speech.notify(Loc.get("MAIL")) end)
+  -- The letter can be opened with one key for a few seconds.
+  Game.hook(HUD .. "OnMailRecieved", function(_, entry)
+    local sender = Game.str(Game.try(function() return val(entry).m_sender end))
+    sender = sender ~= "None" and sender ~= "" and Game.gameText(sender) or ""
+    Speech.notify(Text.join({ Loc.get("MAIL"), Speech.clean(sender) }))
+  end)
+  Game.hook(OWL .. "ShowMailNotification", function(ctx)
+    Game.later(1500, "mail", function(w)
+      if Game.valid(w) and Game.field(w, "AwaitingInput") == true then
+        Speech.notify(Text.join({ Game.gameText("Action_ReadMail") or "", Speech.clean(Game.widgetText(Game.field(Game.field(w, "ReadLegend"), "ButtonText"))) }))
+      end
+    end, ctx:get())
+  end)
+  Game.hook(HUD .. "ShowNoFlyHUD", function() M.noFly, clock = true, nil end)
+  Game.hook(HUD .. "HideNoFlyHUD", function() M.noFly = false end)
+
+  -- What the notice of a found thing shows by colour: no room, better or worse than what is worn.
+  local fullAt = -10
+  Game.hook(PICKUP .. "SetIsInventoryFullNotification", function(_, full)
+    if val(full) ~= true or os.clock() - fullAt < 3 then return end
+    fullAt = os.clock()
+    Speech.sound("wrong", 0, 0.7)
+    Speech.notify(Game.gameText("InventoryFull_ActorBackPack") or "")
+  end)
+  Game.hook(PICKUP .. "Compare Gear Stats", function(ctx)
+    if not Config.read_pickups then return end
+    local arrow = Game.field(ctx:get(), "compareArrow")
+    if Game.call(arrow, "IsVisible") ~= true then return end
+    local up = Game.try(function() return arrow.RenderTransform.Scale.Y end)
+    if type(up) == "number" then Speech.notify(Loc.get(up > 0 and "GEAR_BETTER" or "GEAR_WORSE")) end
+  end)
+
+  local ROUNDS = { [0] = "FightClub_InitiateMatch", "FightClub_AdeptMatch", "FightClub_ChampionsMatch" }
+  Game.hook(CLUB .. "Show Intro", function(_, kind) Speech.notify(Game.gameText(ROUNDS[val(kind)] or "") or "") end)
+  Game.hook(CLUB .. "ShowResults", function(_, kind) Speech.notify(Game.gameText(val(kind) == 0 and "FightClub_Win" or "FightClub_Lose") or "") end)
+
+  -- The beast one rides: its health, and when it can charge again.
+  local band
+  Game.hook(HUD .. "ShowMountHUD", function() band = nil end)
+  Game.hook(MOUNT .. "HealthAmountUpdate", function(_, target)
+    local hp = Game.valid(val(target)) and Combat.healthOf(val(target))
+    local now = hp and math.ceil(hp / 25)
+    if now and band and now < band then
+      Speech.sound("health", 0, 0.7)
+      Speech.output(Text.join({ Combat.nameOf(val(target)), Loc.get("HEALTH_LOW", hp) }), true)
+    end
+    band = now or band
+  end)
+  local canCharge
+  Game.hook(MOUNT .. "ChargeAmountUpdate", function(_, _, on)
+    on = val(on) == true
+    if on and canCharge == false then Speech.sound("tick", 0, 0.7, 1.4) end
+    canCharge = on
+  end)
+
+  -- Preparing shaders at the first start: minutes with nothing but a bar.
+  local step = 0
+  Game.hook(PSO .. "PSOUpdate", function(_, progress)
+    local n = val(progress)
+    n = type(n) == "number" and math.floor((n <= 1 and n * 100 or n) / 10) * 10 or 0
+    if n < step then step = 0 end
+    if n > step then step = n Speech.output(Loc.get("PERCENT", n), false, false) end
+  end)
+
+  Game.hook("/Game/UI/HUD/Autosave/UI_BP_SavingIcon.UI_BP_SavingIcon_C:ShowSave", function() Speech.sound("tick", 0, 0.5, 0.7) end)
+
+  Game.hook("/Game/UI/Credits/UI_BP_Credits.UI_BP_Credits_C:Construct", function() Speech.notify(Loc.get("FILM_CREDITS")) end)
+  -- Credits: only the headings, the names run on for a quarter of an hour.
+  Game.hook("/Game/UI/Credits/UI_BP_CreditEntry_Header1.UI_BP_CreditEntry_Header1_C:SetCreditEntryInfo", function(ctx)
+    Speech.output(Speech.clean(Game.widgetText(Game.field(ctx:get(), "LineText"))), false, false)
+  end)
   Game.hook(HUD .. "SetAndShowHintMessage", function(_, key) Speech.notify(translated(key)) end)
   local function challenge(id, n, all) return Text.format(translated(id), val(all) or "") .. (n and ", " .. Loc.get("POSITION", n, val(all)) or "") end
+  Game.hook(HUD .. "OnAddChallengeUnlockedNotification", function(_, id, _, all)
+    Speech.notify(Text.join({ Game.gameText("MENU_CHALLENGEUNLOCKED") or "", challenge(id, nil, all) }))
+  end)
+  Game.hook(HUD .. "OnAddCollectionKnownNotification", function(_, id)
+    Speech.notify(Text.join({ Game.gameText("Menu_CollectionKnown") or "", translated(id) }))
+  end)
   Game.hook(HUD .. "OnAddChallengeUpdatedNotification", function(_, id, _, n, all) Speech.notify(challenge(id, val(n), all)) end)
   Game.hook(HUD .. "OnAddChallengeCompleteNotification", function(_, id, _, _, _, all)
     Speech.notify(Text.join({ challenge(id, nil, all), Game.gameText("Complete") or "" }))
@@ -143,6 +234,10 @@ function M.init()
     Speech.notify(Text.join({ translated(name), Game.gameText("Menu_LevelUp") or "" }))
   end)
   Game.hook(HUD .. "ExperienceChangedBP", function(_, data)
+    local gain = Game.try(function() local d = data:get() return d.ExperiencePoints - d.PreviousExperiencePoints end)
+    if type(gain) == "number" and gain > 0 and Config.read_pickups then
+      Speech.notify(Text.format(Game.gameText("Menu_ExperienceGain") or "+{0} XP", math.floor(gain)))
+    end
     if Game.try(function() return data:get().ExperienceLevelChanged end) == true then
       Speech.sound("arrived")
       Speech.notify(Game.gameText("Menu_LevelUp") or "")

@@ -83,3 +83,16 @@
 - Region box of the maps: UI_BP_RegionInfo_C:SetDataBP fills it, GatherMenuReaderStrings gives its text. The overland map does not read it by itself.
 - Films: media player /Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia: IsPlaying, IsPaused, GetUrl. Lines and times of the spoken films: /Game/Movies/FMV/*/DT_CIN_P*-subtitles (Key, StartTime, EndTime); texts in SUB-<lang>.
 - Eight braziers: BP_COM_28_BrazierPuzzle_C.BrazierArray. Treasure tiles: BP_TV_FlipendoPuzzle_C.Tile1..Tile8 (child actors).
+
+## Added in 0.6.0 (from the decompiled game, not confirmed while it runs)
+
+- Demonstration films: UI_BP_MediaWidget_C:SetMediaSource(NewSource). GetFullName gives folder and name; ArrestoMomentum and Stupefy exist in two folders with different films.
+- Opening newspaper: own BinkMediaPlayer T_NewspaperMediaPlayer_D, film ATL_DailyProphet.
+- Broken state: ObjectStateManager (class default) GetObjectStateInfo(actor):IsBroken().
+- One-way door: beam = BP_CampB_2m_PostA.ChildActor; it breaks when dot(beam right vector, beam - instigator) > 0. OpenAmount is a target angle, not a state.
+- Manhole: RelatedLadder.bPlayerClimbingEnabled; bIsCoverOff is never set.
+- Saving icon: UI_BP_SavingIcon_C:ShowSave. Favourite button lives in /ModSupport/, not /Game/.
+- Allies: CharacterStateInfo (class default) AreAllies(a, b).
+- Dugbog: HasTaskTag NPC.Reaction.HangingByTongue / NPC.Reaction.StuckOnBack.
+- Wingardium: BP_WingardiumSpell_C OnStart / OnStop, field Target.
+- Conjuration budget: hud.conjurationBudget.ProgressBar_CurrentlyUsed.Percent (0 to 1).

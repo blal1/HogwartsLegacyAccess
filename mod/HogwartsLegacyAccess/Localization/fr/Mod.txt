@@ -459,3 +459,231 @@ FILM_P5_8	Il attaque. Son rayon blanc et celui, rose, d'Isidora se heurtent dans
 FILM_P5_9	Charles se relève et rejoint Percival. Mais Isidora prend le dessus : les deux hommes tombent à genoux. San, à terre, regarde, épouvanté.	what a film shows, spoken in the silences
 FILM_P5_10	L'éclair vert de San frappe Isidora en pleine poitrine. Elle s'effondre. Il baisse lentement sa baguette, hébété par son geste, puis va vers Niamh, étendue au sol.	what a film shows, spoken in the silences
 FILM_P5_11	Percival s'agenouille près du corps sans vie d'Isidora. Il baisse la tête.	what a film shows, spoken in the silences
+N_STATUE	statue	
+N_SWEETS	bac de bonbons	
+N_PARCELS	pile de colis	
+N_FLOWERCART	charrette de fleurs	
+N_TOYCART	charrette de jouets	
+N_NEWSSTAND	présentoir de journaux	
+N_RELIEF	bas-relief	
+N_BRIDGE	pont en bois	
+N_MESS	objets cassés par terre	
+N_ROCKPILE	tas de rochers, destructible	
+N_WEAKWALL	mur, destructible	
+N_FENCE	haute palissade, destructible	
+N_ROOTS	racines, destructibles	
+N_WEB	toile d'araignée	
+N_FIREWAY	feu qui barre le passage	
+N_WATERFALL	cascade qui barre le passage	
+N_ONEWAY	porte à sens unique	opens from one side only
+N_ARMOUR	une armure barre le passage	
+N_TOMB	entrée du cimetière	
+N_JUNK	tas de bric-à-brac	
+N_MOVEBOX	caisse mobile à poignée	
+N_BARRELS	barils explosifs	
+N_FROZEN	silhouette prise dans la glace	
+N_COCOON	personne enveloppée de soie d'araignée	
+N_CART	wagonnet	
+S_ATNIGHT	se prend seulement la nuit	
+S_ATEND	au bout des rails	
+S_BEAMHERE	barrée par une poutre, cassable d'ici	
+S_BEAMOTHER	barrée de l'autre côté	
+S_NOTNOW	fermée à cette heure	
+S_BROKEN	cassé	
+CUBE_SIDES	face à vous : {0}. Socle : {1}. Dessus : {2}	0 cube, 1 base, 2 top
+MERLIN_0	crosses	
+MERLIN_1	diapason	
+MERLIN_2	boucle	
+MERLIN_3	yeux	
+MERLIN_4	goutte d'eau	
+MERLIN_5	hallebardes	
+MERLIN_6	serpent	
+MERLIN_7	collines et lune	
+MERLIN_8	tente	
+MERLIN_9	trépied	
+MERLIN_10	étagère	
+MERLIN_11	oiseau	
+T_PIANO	piano	
+T_SINK	lavabo	
+T_TOILET	toilettes	
+T_GRAMOPHONE	gramophone	
+T_PASTRIES	pâtisseries	
+T_SWEETBOWL	bonbons	
+T_COTTON	machine à barbe à papa	
+T_SHRUB	buisson	
+T_STONES	galets à faire ricocher	
+T_CAN	boîte mystère	
+T_JACK	diable en boîte	
+T_PUPPET	marionnette aux bonbons	
+T_FIREWORKS	armoire de feux d'artifice	
+T_CAGES	indice : des cages	
+T_SKINS	indice : des peaux de bêtes	
+T_TENTS	indice : des tentes	
+T_CURSED	armes de gobelin maudites	
+T_HOUSEDOOR	porte de la maison	
+T_SATCHEL	sacoche	
+T_DEADPOACHER	corps d'un braconnier	
+PULSE	onde de choc, elle arrive	
+DRAGONFIRE	feu du dragon	
+DRAGONFIRE_END	le feu s'arrête	
+GASJET	gaz toxique	
+STEAM	vapeur brûlante	
+BELT	tapis roulant, il vous entraîne	
+BOX_BACK	la caisse est revenue à sa place	
+NO_SPRINT	on ne peut pas courir ici	
+GEAR_BETTER	mieux que ce que vous portez	
+GEAR_WORSE	moins bien que ce que vous portez	
+PERCENT	{0} pour cent	
+ANSWER_INFO	information	
+ANSWER_ON	fait avancer la conversation	
+ANSWER_SPECIAL	réponse spéciale	
+ANSWER_QUEST	quête	
+ANSWER_SHOP	ouvre la boutique	
+ANSWER_END	met fin à la conversation	
+ANSWER_GIFT	cadeau	
+ANSWER_COMPANION	compagnon	
+FAV_ON	favori	
+FAV_OFF	pas en favori	
+QUEST_MAIN	quête principale	
+QUEST_HOMEWORK	devoirs	
+QUEST_COMPANION	quête de compagnon	
+QUESTS_HERE	quêtes disponibles ici	
+KEY_MAIN	touche principale	
+KEY_SECOND	touche secondaire	
+KEY_NONE	aucune touche	
+GATE_0	croissant posé sur une croix	the seven signs of the star gate
+GATE_1	anneau vide avec une tige	
+GATE_2	tente sur une barque	
+GATE_3	clé : un anneau avec un point	
+GATE_4	faucille sur une croix	
+GATE_5	soleil à huit rayons	
+GATE_6	croissant de lune	
+GATE_SHOWS	Deux signes brillent sur la porte : {0}, et {1}	
+PILLAR_AT	pointe vers : {0}	
+BOOST_NO	accélération impossible pour l'instant	
+BOOST_YES	accélération de nouveau possible	
+DISMOUNT_NO	impossible de descendre pour l'instant	
+DISMOUNT_YES	vous pouvez de nouveau descendre	
+W_SNOWMAN	une silhouette de neige qui réagit aux sorts	
+W_RAIN	un petit nuage pleut sur une seule personne	
+W_PREACHER	Un prêcheur de rue tient une pancarte dont les mots changent : Des temps sombres approchent. Craignez les gobelins ! À bas Rookwood ! Renvoyez Black ! Préparez-vous à la guerre	the words are drawn on the sign in English
+W_CHALK	une craie dessine toute seule une leçon au tableau	
+W_MAPTABLE	Sur la grande carte du pays en relief, une colonne de lumière marque un lieu	
+STARS_0	un chien debout, tête en triangle en haut à droite, queue à gauche	constellation drawings: stars joined by lines
+STARS_1	un grand triangle aux côtés courbes	
+STARS_2	un navire avec ses voiles	
+STARS_3	une silhouette aux bras écartés, sur quatre pattes	
+STARS_4	une tête à cinq côtés en haut à gauche, un long cou et un grand corps	
+STARS_5	un petit cerf-volant de quatre étoiles, avec une étoile de plus à côté	
+STARS_7	un serpent courbé en arche, petite tête carrée à droite	
+STARS_8	une haute ligne qui descend vers une étoile très brillante, bras plié en haut	
+STARS_9	un long serpent sinueux, d'en bas à gauche jusqu'à une petite tête en haut à droite	
+STARS_10	un étroit zigzag de petits losanges	
+STARS_11	un lion debout, tête courbe à droite	
+STARS_12	un long triangle penché, avec des pattes	
+STARS_13	un étroit losange penché, surmonté d'un triangle et d'une étoile très brillante	
+STARS_14	un grand carré, avec trois branches vers la gauche	
+STARS_15	un petit oiseau, corps en V, deux ailes tombantes	
+STARS_16	un archer : un corps en forme de théière, un arc tendu à gauche	
+STARS_17	un simple zigzag de six étoiles	
+STARS_18	une longue courbe, queue en crochet à gauche, pinces à droite	
+STARS_19	une longue ligne terminée par une courte fourche, un V aplati	
+DEMO_FINISH	un éclair aveuglant tombe du ciel et l'ennemi vole en éclats	what the little films of the menus show
+DEMO_ACCIO	un ennemi éloigné vole jusqu'aux pieds du lanceur	
+DEMO_ALOHOMORA	devant une porte, les deux anneaux de la serrure tournent jusqu'à s'ajuster, puis la porte s'ouvre	
+DEMO_ALTER	un fauteuil vert devient un trône rouge, puis grandit	
+DEMO_ARRESTO	l'ennemi projeté reste suspendu en l'air, presque immobile	
+DEMO_AVADA	un éclair vert frappe l'ennemi, qui tombe mort	
+DEMO_BASIC	de petits tirs touchent un ennemi, puis un objet sur un sentier, puis un globe rouge près d'une grille, qui s'éteint	
+DEMO_BAG	une créature blanche au long cou est aspirée dans un sac lumineux	
+DEMO_BRUSH	une brosse volante peigne une créature blanche au long cou, ravie	
+DEMO_FOOD	de la nourriture vole vers une créature blanche au long cou, qui la mange	
+DEMO_BOMBARDA	un ennemi explose, puis un mur de roche éclate et libère le passage	
+DEMO_CONFRINGO	une boule de feu traverse la cour et enflamme un ennemi éloigné	
+DEMO_CONJURE	dans une pièce vide, une table à potions apparaît de rien	
+DEMO_CRUCIO	des éclairs rouges torturent l'ennemi, qui reste marqué d'une malédiction verte	
+DEMO_DEPULSO	l'ennemi est projeté loin en arrière	
+DEMO_DESCENDO	l'ennemi est plaqué au sol et rebondit	
+DEMO_DIFFINDO	une lame de lumière blanche file au loin et fauche l'ennemi	
+DEMO_DISILL	le lanceur devient presque transparent et passe près de quelqu'un sans être vu	
+DEMO_EVANESCO	une lampe allumée disparaît d'une pièce	
+DEMO_EXPELL	l'arme est arrachée des mains de l'ennemi	
+DEMO_FLIPENDO	l'ennemi fait la culbute en l'air et retombe	
+DEMO_GLACIUS	l'ennemi est pris dans la glace, puis tombe	
+DEMO_IMPERIO	un gobelin parmi plusieurs brille en vert et combat les autres pour le lanceur	
+DEMO_INCENDIO	un ennemi s'approche et une gerbe de flammes l'embrase	
+DEMO_LEVIOSO	l'ennemi flotte au-dessus du sol, impuissant	
+DEMO_LUMOS	la baguette éclaire un sentier sombre et un passage plein de racines, puis des papillons volent autour de sa lumière	
+DEMO_OPPUGNO	une caisse s'élève du sol et est lancée sur l'ennemi	
+DEMO_PETRI	le lanceur, invisible, arrive derrière un ennemi, qui se raidit et tombe	
+DEMO_PROTEGO	un gobelin fait tournoyer une chaîne de magie rouge ; un bouclier de lumière arrête le coup	
+DEMO_REPARO	des morceaux s'élèvent et se rassemblent : un pont de bois en ruine est réparé	
+DEMO_REVELIO	à travers les murs, un coffre brille en doré et des personnes en rouge	
+DEMO_STUPEFY	un anneau doré annonce une attaque ; un bouclier l'arrête et un éclair étourdit l'attaquant	
+DEMO_TRANSFORM	dans un éclair jaune, l'ennemi devient un objet inoffensif posé au sol	
+DEMO_WINGARDIUM	la nuit, une lourde caisse flotte devant le lanceur, qui avance avec elle et la pose près d'un rebord	
+DEMO_DODGEAM	un anneau rouge avertit ; le personnage roule de côté juste à temps, et une traînée bleue de magie ancienne vient à lui	
+DEMO_DODGEFAST	le personnage esquive en nuage de fumée, à travers les ennemis	
+DEMO_JINXAM	des tirs rapides touchent un ennemi en l'air, et de la magie ancienne tombe à la fin	
+DEMO_JINXCOOL	chaque tir réussi fait se recharger plus vite les icônes de sorts	
+DEMO_OPPUGNOQUICK	l'arme de l'ennemi est attrapée en l'air et relancée sur lui	
+DEMO_PROTEGOAM	un bouclier arrête l'attaque au dernier moment, et la magie ancienne s'accumule	
+DEMO_PROTEGOBLAST	le bouclier éclate en une onde blanche qui repousse tous les gobelins autour	
+DEMO_PROTEGOREFLECT	le bouclier renvoie les éclairs sur les deux attaquants	
+DEMO_REVELIOUP	l'onde de lumière va bien plus loin et dure plus longtemps ; des objets lointains restent lumineux	
+DEMO_SPELLSET	dans le menu des sorts, quatre autres sorts sont placés dans un nouvel ensemble, puis on passe d'un ensemble à l'autre	
+DEMO_STUPEFYAOE	après le bouclier, l'éclair explose en une boule qui étourdit tous ceux près de la cible	
+DEMO_STUPEFYSTUN	après le bouclier, l'ennemi étourdi chancelle longtemps	
+DEMO_WIGGEN1	blessé par un gobelin, le personnage boit ; la barre rouge redevient verte et remonte beaucoup plus	
+DEMO_WIGGEN2	frappé durement, le personnage reste debout avec une minuscule barre rouge, puis boit	
+DEMO_TAVADA	un ennemi meurt dans un éclair vert, et les autres ennemis maudits tombent morts avec lui	
+DEMO_TCRUCIO	l'ennemi torturé projette un éclair rouge qui maudit un deuxième ennemi	
+DEMO_CURSEHEALTH	un personnage blessé achève un ennemi maudit et regagne un peu de vie	
+DEMO_CURSELONG	la marque verte reste longtemps sur deux ennemis	
+DEMO_CURSEREFLECT	les tirs renvoyés par le bouclier laissent la malédiction verte sur les attaquants	
+DEMO_CURSESTUPEFY	l'éclair qui suit le bouclier laisse la malédiction verte sur l'ennemi	
+DEMO_TIMPERIO	l'ennemi contrôlé frappe les autres, et chacun reçoit la marque verte	
+DEMO_EVASION	presque transparent, le personnage s'approche tout près d'un garde, qui met longtemps à le remarquer	
+DEMO_TPETRI	deux ennemis sont côte à côte ; tous deux se raidissent et tombent ensemble	
+DEMO_STEALTHRUN	presque transparent, le personnage passe en courant près des gardes d'un camp	
+DEMO_AMPOTION	après une gorgée, le corps brille en bleu et les sorts s'enchaînent sans attente	
+DEMO_THUNDER	un nuage d'orage suit le personnage et la foudre frappe les gobelins tout autour	
+DEMO_CABBAGE	des choux à dents, lancés au sol, sautent sur les gobelins et les mordent	
+DEMO_EDURUS	après une gorgée, la peau devient pierre et les tirs rebondissent vers les ennemis	
+DEMO_INVIS	après une gorgée, le personnage devient presque invisible, s'éloigne des gobelins et en abat un par derrière	
+DEMO_MANDRAKE	une racine hurlante est brandie, et tous les ennemis se bouchent les oreilles, longtemps étourdis	
+DEMO_MAXIMA	après une gorgée, les tirs brûlent en rouge et un sort brise le bouclier ennemi dans une grande explosion	
+DEMO_VENOM	une plante épineuse surgit du sol et tire sur les ennemis, brisant leurs boucliers colorés	
+DEMO_TACCIO	tout un groupe d'ennemis est attiré d'un coup	
+DEMO_TCURSE	le sort agit comme avant, et laisse en plus la malédiction verte sur l'ennemi	
+DEMO_TBOMBARDA	une énorme explosion blanche balaie les trois gobelins	
+DEMO_TCONFRINGO	de l'ennemi en feu partent de petits éclairs de feu vers les autres	
+DEMO_TDEPULSO	une onde autour du personnage repousse tous les gobelins proches	
+DEMO_TDESCENDO	l'ennemi plaqué au sol provoque un anneau qui renverse ses voisins	
+DEMO_TDIFFINDO	la lame blanche traverse le premier ennemi et fauche ceux de derrière	
+DEMO_TGLACIUS	un coup sur le gobelin gelé fait éclater la glace, et les morceaux frappent les autres	
+DEMO_TINCENDIO	un anneau de feu part du personnage et brûle les gobelins de tous côtés	
+DEMO_TLEVIOSO	les ennemis voisins de la cible sont soulevés eux aussi	
+DEMO_TTRANSFORM	l'ennemi devient un objet explosif, qu'on lance et qui fait sauter un autre ennemi	
+DEMO_PICKUP	les coups s'enchaînent sur un ennemi ; des étincelles bleues de magie ancienne tombent et sont ramassées	
+DEMO_AIM	un petit cercle au centre de l'image passe sur des portraits puis un escalier, pour viser	
+DEMO_ARRESTOBALL	une énorme boule dévale un chemin ; ralentie par le sort, elle laisse le personnage s'écarter	
+DEMO_AUTOTARGET	le contour qui marque la cible saute d'un ennemi à l'autre quand le personnage se tourne	
+DEMO_AUTOMOVE	en marchant, ce qui se trouve dans la direction suivie devient la cible : un objet, puis des ennemis	
+DEMO_SHIELDYELLOW	les petits tirs ne font rien au bouclier jaune ; un sort de contrôle le brise et soulève l'adversaire	
+DEMO_SHIELDRED	les petits tirs ne font rien au bouclier rouge ; un sort de feu le brise et brûle l'adversaire	
+DEMO_SHIELDPURPLE	les petits tirs ne font rien au bouclier violet ; un sort de force le brise et projette l'adversaire	
+DEMO_CROSSEDWANDS	dans une salle de pierre du château, un élève attend dans un cercle doré au sol	
+DEMO_GRAPHORN	sur une énorme bête à cornes, le personnage galope entre les rochers et charge, cornes en avant	
+DEMO_PERCEPTION	sur un escalier, le signe au-dessus d'un surveillant devient jaune ; puis le personnage est pris et lève les mains	
+DEMO_REVELIOSTEALTH	presque transparent, le personnage lance l'onde de lumière : les personnes derrière les murs brillent en rouge	
+DEMO_STUPEFYKNIGHTS	dans une salle sombre au sol miroir, des chevaliers de pierre attaquent ; le bouclier en arrête un et un éclair l'étourdit	
+W_SKELETONDRAGON	un dragon qui réagit aux sorts	found in the desert mirage event
+WING_HELD	Vous tenez {0}. Rapprocher : {1}, éloigner : {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	à {0} mètres, hauteur {1}	0 metres in front, 1 metres above or below the player
+BUDGET	salle remplie à {0} pour cent	0 percent of the space of the room that is used
+TONGUE	pend par la langue, vulnérable maintenant	
+ONBACK	coincé sur le dos	
+PICTURE_SHOWS	Image : {0}	0 what a little film shows
+FILM_PROPHET	Une de la Gazette du sorcier : la rébellion gobeline de Ranrok, vérité ou charabia ? Sur la photo animée, un vieux gobelin chauve, en armure ornée d'un crâne à l'épaule, se retourne et fixe le lecteur d'un air mauvais.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	Derrière les noms défilent des vues paisibles : Poudlard au couchant, une place de Pré-au-Lard, des vallées vertes, une tour tordue dans un bois d'automne, la côte, le village la nuit.	behind the names of the credits

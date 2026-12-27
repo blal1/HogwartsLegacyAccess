@@ -459,3 +459,231 @@ FILM_P5_8	He attacks. His white beam and Isidora's pink one collide in a shower 
 FILM_P5_9	Charles gets up and joins Percival. But Isidora is winning: both men fall to their knees. San watches from the ground, aghast.	what a film shows, spoken in the silences
 FILM_P5_10	San's green flash hits Isidora in the chest. She collapses. He slowly lowers his wand, dazed by what he has done, then goes to Niamh, who lies still.	what a film shows, spoken in the silences
 FILM_P5_11	Percival kneels beside Isidora's lifeless body. He bows his head.	what a film shows, spoken in the silences
+N_STATUE	statue	
+N_SWEETS	tub of sweets	
+N_PARCELS	pile of parcels	
+N_FLOWERCART	flower cart	
+N_TOYCART	toy cart	
+N_NEWSSTAND	newspaper stand	
+N_RELIEF	wall relief	
+N_BRIDGE	wooden bridge	
+N_MESS	broken things on the floor	
+N_ROCKPILE	rock pile, breakable	
+N_WEAKWALL	wall, breakable	
+N_FENCE	tall fence, breakable	
+N_ROOTS	roots, breakable	
+N_WEB	spider web	
+N_FIREWAY	fire that blocks the way	
+N_WATERFALL	waterfall that blocks the way	
+N_ONEWAY	one-way door	opens from one side only
+N_ARMOUR	suit of armour bars the way	
+N_TOMB	graveyard entrance	
+N_JUNK	pile of junk	
+N_MOVEBOX	movable box with a handle	
+N_BARRELS	explosive barrels	
+N_FROZEN	figure frozen in ice	
+N_COCOON	person wrapped in spider silk	
+N_CART	mine cart	
+S_ATNIGHT	can only be taken at night	
+S_ATEND	at the end of the rails	
+S_BEAMHERE	barred by a beam, it can be broken from here	
+S_BEAMOTHER	barred from the other side	
+S_NOTNOW	closed at this time of day	
+S_BROKEN	broken	
+CUBE_SIDES	facing you: {0}. Base: {1}. Top: {2}	0 cube, 1 base, 2 top
+MERLIN_0	crooks	
+MERLIN_1	tuning fork	
+MERLIN_2	loop	
+MERLIN_3	eyes	
+MERLIN_4	water drop	
+MERLIN_5	halberds	
+MERLIN_6	snake	
+MERLIN_7	hills and moon	
+MERLIN_8	tent	
+MERLIN_9	tripod	
+MERLIN_10	shelf	
+MERLIN_11	bird	
+T_PIANO	piano	
+T_SINK	sink	
+T_TOILET	toilet	
+T_GRAMOPHONE	gramophone	
+T_PASTRIES	pastries	
+T_SWEETBOWL	sweets	
+T_COTTON	candyfloss machine	
+T_SHRUB	shrub	
+T_STONES	stones to skip on the water	
+T_CAN	mystery can	
+T_JACK	jack-in-the-box	
+T_PUPPET	puppet with sweets	
+T_FIREWORKS	cabinet of fireworks	
+T_CAGES	clue: cages	
+T_SKINS	clue: animal skins	
+T_TENTS	clue: tents	
+T_CURSED	cursed goblin weapons	
+T_HOUSEDOOR	house door	
+T_SATCHEL	satchel	
+T_DEADPOACHER	body of a poacher	
+PULSE	shock wave, coming at you	
+DRAGONFIRE	dragon fire	
+DRAGONFIRE_END	the fire stops	
+GASJET	poison gas	
+STEAM	hot steam	
+BELT	moving belt, it carries you	
+BOX_BACK	the box went back to its place	
+NO_SPRINT	you cannot run here	
+GEAR_BETTER	better than what you wear	
+GEAR_WORSE	worse than what you wear	
+PERCENT	{0} percent	
+ANSWER_INFO	information	
+ANSWER_ON	moves the talk on	
+ANSWER_SPECIAL	special answer	
+ANSWER_QUEST	quest	
+ANSWER_SHOP	opens the shop	
+ANSWER_END	ends the talk	
+ANSWER_GIFT	gift	
+ANSWER_COMPANION	companion	
+FAV_ON	favourite	
+FAV_OFF	not a favourite	
+QUEST_MAIN	main quest	
+QUEST_HOMEWORK	homework	
+QUEST_COMPANION	companion quest	
+QUESTS_HERE	quests available here	
+KEY_MAIN	main key	
+KEY_SECOND	second key	
+KEY_NONE	no key	
+GATE_0	crescent on a cross	the seven signs of the star gate
+GATE_1	empty ring with a stem	
+GATE_2	tent on a boat	
+GATE_3	key: a ring with a dot	
+GATE_4	sickle on a cross	
+GATE_5	sun with eight rays	
+GATE_6	crescent moon	
+GATE_SHOWS	Two signs are lit on the gate: {0}, and {1}	
+PILLAR_AT	points to: {0}	
+BOOST_NO	boost not possible now	
+BOOST_YES	boost possible again	
+DISMOUNT_NO	you cannot get off now	
+DISMOUNT_YES	you can get off again	
+W_SNOWMAN	a figure of snow that reacts to spells	
+W_RAIN	a small cloud rains on one person	
+W_PREACHER	A street preacher holds a sign whose words keep changing: Dark times ahead. Fear the goblins! Down with Rookwood! Sack Black! Prepare for war	the words are drawn on the sign in English
+W_CHALK	a piece of chalk draws a lesson on the board by itself	
+W_MAPTABLE	On the great raised map of the country, a column of light marks a place	
+STARS_0	a dog standing, triangular head at the top right, tail to the left	constellation drawings: stars joined by lines
+STARS_1	a large triangle with curved sides	
+STARS_2	a ship with its sails	
+STARS_3	a figure with arms outstretched on four legs	
+STARS_4	a five-sided head at the top left, a long neck and a large body	
+STARS_5	a small kite of four stars, with one more star beside it	
+STARS_7	a snake bent in an arch, small square head on the right	
+STARS_8	a tall line down to one very bright star, bent arm at the top	
+STARS_9	a long winding snake, from the bottom left to a small head at the top right	
+STARS_10	a narrow zigzag of small diamonds	
+STARS_11	a standing lion, curved head on the right	
+STARS_12	a long slanted triangle with legs	
+STARS_13	a narrow leaning box, with a triangle on top and one very bright star	
+STARS_14	a large square, with three branches to the left	
+STARS_15	a small bird, V-shaped body, two hanging wings	
+STARS_16	an archer: a body like a teapot, a bent bow on the left	
+STARS_17	a simple zigzag of six stars	
+STARS_18	a long curve, hooked tail on the left, claws on the right	
+STARS_19	a long line that ends in a short fork, a flattened V	
+DEMO_FINISH	a blinding bolt falls from the sky and the enemy bursts apart	what the little films of the menus show
+DEMO_ACCIO	a distant enemy flies through the air to the caster's feet	
+DEMO_ALOHOMORA	in front of a door, the two rings of its lock are turned until they fit, then the door opens	
+DEMO_ALTER	a green armchair becomes a red throne, then grows larger	
+DEMO_ARRESTO	the enemy is thrown back and hangs in the air, almost still	
+DEMO_AVADA	a green flash strikes the enemy, who falls dead	
+DEMO_BASIC	small shots hit an enemy, then something on a cliff path, then a red orb beside a gate, which goes out	
+DEMO_BAG	a white long-necked beast is drawn into a glowing bag	
+DEMO_BRUSH	a floating brush combs a white long-necked beast, which enjoys it	
+DEMO_FOOD	food flies to a white long-necked beast, which eats it	
+DEMO_BOMBARDA	an enemy is blown up, then a wall of rock shatters and opens a way	
+DEMO_CONFRINGO	a ball of fire crosses the yard and sets a distant enemy alight	
+DEMO_CONJURE	in an empty room, a potion table appears out of nothing	
+DEMO_CRUCIO	red lightning tortures the enemy, who stays marked by a green curse	
+DEMO_DEPULSO	the enemy is thrown far back	
+DEMO_DESCENDO	the enemy is slammed to the ground and bounces	
+DEMO_DIFFINDO	a white blade of light flies far and cuts the enemy down	
+DEMO_DISILL	the caster turns almost transparent and walks past someone without being seen	
+DEMO_EVANESCO	a lit lamp disappears from a room	
+DEMO_EXPELL	the weapon is torn from the enemy's hands	
+DEMO_FLIPENDO	the enemy turns head over heels in the air and falls	
+DEMO_GLACIUS	the enemy is frozen in ice, then falls	
+DEMO_IMPERIO	one of several goblins glows green and fights the others for the caster	
+DEMO_INCENDIO	an enemy comes close and is set alight by a burst of flame	
+DEMO_LEVIOSO	the enemy floats above the ground, helpless	
+DEMO_LUMOS	the wand lights a dark path and a passage full of roots, then moths fly around its light	
+DEMO_OPPUGNO	a crate rises from the ground and is hurled at the enemy	
+DEMO_PETRI	unseen, the caster comes up behind an enemy, who stiffens and falls	
+DEMO_PROTEGO	a goblin swings a red chain of magic; a round shield of light stops the blow	
+DEMO_REPARO	broken pieces rise and fit together again: a ruined wooden bridge is whole	
+DEMO_REVELIO	through the walls, a chest glows gold and people glow red	
+DEMO_STUPEFY	a golden ring warns of an attack; a shield stops it and a bolt stuns the attacker	
+DEMO_TRANSFORM	in a yellow flash, the enemy becomes a harmless object on the ground	
+DEMO_WINGARDIUM	at night, a heavy crate floats before the caster, who walks with it and sets it down by a ledge	
+DEMO_DODGEAM	a red ring warns; the character rolls aside just in time, and a blue trail of ancient magic comes to them	
+DEMO_DODGEFAST	the character dodges as a cloud of smoke, straight through the enemies	
+DEMO_JINXAM	small shots strike a floating enemy one after another, and ancient magic drops at the end	
+DEMO_JINXCOOL	each small shot that hits makes the spell icons fill again faster	
+DEMO_OPPUGNOQUICK	the enemy's weapon is caught in the air and hurled back at them	
+DEMO_PROTEGOAM	a shield stops the attack at the last moment, and ancient magic gathers	
+DEMO_PROTEGOBLAST	the shield bursts in a white wave that throws back every goblin around	
+DEMO_PROTEGOREFLECT	the shield sends the bolts back at the two attackers	
+DEMO_REVELIOUP	the wave of light reaches much farther and stays longer; distant things keep glowing	
+DEMO_SPELLSET	in the spell menu, four other spells are put into a new set, then one switches from set to set	
+DEMO_STUPEFYAOE	after the shield, the bolt bursts into a ball that stuns everyone near the target	
+DEMO_STUPEFYSTUN	after the shield, the stunned enemy sways for a long time	
+DEMO_WIGGEN1	hurt by a goblin, the character drinks; the red bar turns green and fills far more	
+DEMO_WIGGEN2	struck hard, the character stays on their feet with a tiny red bar, then drinks	
+DEMO_TAVADA	one enemy dies in a green flash, and the other cursed enemies fall dead with them	
+DEMO_TCRUCIO	the tortured enemy throws off a red bolt that curses a second enemy	
+DEMO_CURSEHEALTH	a wounded character finishes a cursed enemy and gets a little health back	
+DEMO_CURSELONG	the green mark stays on two enemies for a long time	
+DEMO_CURSEREFLECT	shots sent back by the shield leave the green curse on the attackers	
+DEMO_CURSESTUPEFY	the bolt that follows the shield leaves the green curse on the enemy	
+DEMO_TIMPERIO	the controlled enemy strikes the others, and each one struck gets the green mark	
+DEMO_EVASION	nearly transparent, the character walks right up to a guard, who takes a long time to notice	
+DEMO_TPETRI	two enemies stand together; both stiffen and fall at once	
+DEMO_STEALTHRUN	nearly transparent, the character runs past the guards of a camp	
+DEMO_AMPOTION	after a drink the body glows blue, and spell follows spell without waiting	
+DEMO_THUNDER	a storm cloud follows the character and lightning strikes the goblins all around	
+DEMO_CABBAGE	thrown cabbages with teeth jump at the goblins and bite them	
+DEMO_EDURUS	after a drink the skin becomes stone, and shots bounce back at the enemies	
+DEMO_INVIS	after a drink the character is almost gone from sight, walks away from the goblins and fells one from behind	
+DEMO_MANDRAKE	a screaming root is held up, and all the enemies around hold their ears, dazed for long	
+DEMO_MAXIMA	after a drink the shots burn red, and a spell breaks the enemy's shield in a great blast	
+DEMO_VENOM	a thorny plant springs from the ground and shoots at enemies, breaking their coloured shields	
+DEMO_TACCIO	a whole group of enemies is pulled in at once	
+DEMO_TCURSE	the spell works as before, and also leaves the green curse on the enemy	
+DEMO_TBOMBARDA	a huge white explosion sweeps away all three goblins	
+DEMO_TCONFRINGO	from the burning enemy, smaller bolts of fire fly to the others	
+DEMO_TDEPULSO	a wave around the character throws back all the goblins near	
+DEMO_TDESCENDO	the enemy slammed down sends out a ring that knocks over the others beside it	
+DEMO_TDIFFINDO	the white blade goes through the first enemy and cuts down those behind	
+DEMO_TGLACIUS	a hit on the frozen goblin bursts the ice, and the pieces strike the others	
+DEMO_TINCENDIO	a ring of fire spreads from the character and burns the goblins on all sides	
+DEMO_TLEVIOSO	the enemies beside the target are lifted into the air too	
+DEMO_TTRANSFORM	the enemy becomes an explosive object, which is thrown and blows up another enemy	
+DEMO_PICKUP	hits pile up on an enemy; blue sparks of ancient magic fall to the ground and are gathered	
+DEMO_AIM	a small circle in the centre of the picture moves over portraits and then a stairway, to aim	
+DEMO_ARRESTOBALL	a huge ball rolls down a path; slowed by the spell, it lets the character step aside	
+DEMO_AUTOTARGET	the outline that marks the target jumps from one enemy to another as the character turns	
+DEMO_AUTOMOVE	while walking, whatever lies in the direction of travel is chosen as target: a thing, then enemies	
+DEMO_SHIELDYELLOW	small shots do nothing to a yellow shield; a control spell breaks it and lifts the opponent	
+DEMO_SHIELDRED	small shots do nothing to a red shield; a fire spell breaks it and burns the opponent	
+DEMO_SHIELDPURPLE	small shots do nothing to a purple shield; a force spell breaks it and throws the opponent about	
+DEMO_CROSSEDWANDS	in a stone hall of the castle, a student waits in a golden circle on the floor	
+DEMO_GRAPHORN	riding a huge horned beast, the character races past rocks and charges, horns first	
+DEMO_PERCEPTION	on a stairway, the sign above a watcher turns yellow; then the character is caught and raises their hands	
+DEMO_REVELIOSTEALTH	nearly transparent, the character casts the wave of light: people behind the walls glow red	
+DEMO_STUPEFYKNIGHTS	in a dark hall with a mirror floor, stone knights attack; the shield stops one, and a bolt stuns it	
+W_SKELETONDRAGON	a dragon that reacts to spells	found in the desert mirage event
+WING_HELD	You hold {0}. Nearer: {1}, further: {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	{0} metres ahead, height {1}	0 metres in front, 1 metres above or below the player
+BUDGET	room {0} percent full	0 percent of the space of the room that is used
+TONGUE	hangs by its tongue, weak now	
+ONBACK	stuck on its back	
+PICTURE_SHOWS	Picture: {0}	0 what a little film shows
+FILM_PROPHET	Front page of the Daily Prophet: Ranrok's goblin rebellion, truth or gobbledegook? In the moving picture, a bald old goblin in armour with a skull on the shoulder turns and glares at the reader.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	Behind the names, quiet views follow one another: Hogwarts at sunset, a square in Hogsmeade, green valleys, a crooked tower in an autumn wood, the coast, the village at night.	behind the names of the credits

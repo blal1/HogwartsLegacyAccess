@@ -1,6 +1,7 @@
 -- Keys the game asks for all of a sudden: scenes with a movement, breaking free, wand duels, skipping a scene.
 -- The mod says the key and the movement; pressing stays with the player.
 local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
+local Config = require("config")
 local M = {}
 local INPUT = "/Game/UI/Vignette/SceneRigUI/UI_BP_SceneRigGeneralInput.UI_BP_SceneRigGeneralInput_C:"
 local BREAKOUT = "/Game/UI/HUD/CombatParry/UI_BP_CombatBreakout.UI_BP_CombatBreakout_C:"
@@ -65,6 +66,16 @@ function M.init()
   Game.hook(BREAKOUT .. "Breakout_Success", function() Speech.sound("right") end)
   Game.hook(BREAKOUT .. "Breakout_Failure", function() Speech.sound("wrong", 0, 1) end)
 
+  local demo = 0
+  Game.hook("/Game/UI/MediaPlayer/UI_BP_MediaWidget.UI_BP_MediaWidget_C:SetMediaSource", function(_, source)
+    demo = demo + 1
+    if not Config.read_demos then return end
+    -- After the text of the page, and only when the player stays on it.
+    Game.later(1500, "demo", function(s, n)
+      if n == demo and Game.valid(s) then Speech.output(M.demo(Game.try(function() return s:GetFullName() end) or ""), false, false) end
+    end, val(source), demo)
+  end)
+
   local linked, step = false, -1
   Game.hook(LINK .. "WandLinkStarted", function()
     linked, step = true, -1
@@ -94,6 +105,7 @@ end
 M.FILMS = {
   CIN_SF = { { 0, "FILM_SF" } }, CIN_FW = { { 0, "FILM_FW" } }, CIN_WS = { { 0, "FILM_WS" } }, CIN_TL = { { 0, "FILM_TL" } },
   CIN_HM = { { 0, "FILM_HM" } }, CIN_SUN = { { 0, "FILM_SUN" } }, CIN_HL = { { 0, "FILM_HL" } }, CIN_EU = { { 0, "FILM_EU" } },
+  ATL_DailyProphet = { { 0, "FILM_PROPHET" } },  -- newspaper in the hands of a traveller, opening scene
   CIN_HW = { { 3, "FILM_HW_1" }, { 17, "FILM_HW_2" } },
   CIN_OWL = { { 1, "FILM_OWL_1" }, { 21, "FILM_OWL_2" }, { 44, "FILM_OWL_3" }, { 60, "FILM_OWL_4" } },
   CIN_P0 = { { 1.5, "FILM_P0_1" }, { 14, "FILM_P0_2" }, { 63.4, "FILM_P0_3" } },
@@ -107,18 +119,59 @@ M.FILMS = {
   CIN_P5 = { { 0.5, "FILM_P5_1" }, { 11, "FILM_P5_2" }, { 32, "FILM_P5_3" }, { 40, "FILM_P5_4" }, { 83, "FILM_P5_5" }, { 104.5, "FILM_P5_6" },
     { 177, "FILM_P5_7" }, { 188, "FILM_P5_8" }, { 199.5, "FILM_P5_9" }, { 214.5, "FILM_P5_10" }, { 233.5, "FILM_P5_11" } },
 }
-local PLAYER = "/Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia.MP_PlayBinkMedia"
+-- Little films without sound beside a spell, a talent or a lesson. Two folders have a film of the same name: those carry the folder.
+M.DEMOS = {
+  ["AMFinisher"] = "FINISH", ["AM_Finisher"] = "FINISH", ["Accio"] = "ACCIO", ["Alohomora"] = "ALOHOMORA", ["Alteration"] = "ALTER",
+  ["SpellPreviews/ArrestoMomentum"] = "ARRESTO", ["Tutorials/ArrestoMomentum"] = "ARRESTOBALL", ["AvadaKedavra"] = "AVADA", ["BasicShot"] = "BASIC",
+  ["BeastTool_Bag"] = "BAG", ["BeastTool_Brush"] = "BRUSH", ["BeastTool_Food"] = "FOOD", ["Bombarda"] = "BOMBARDA", ["Confringo"] = "CONFRINGO",
+  ["Conjuration"] = "CONJURE", ["Crucio"] = "CRUCIO", ["Depulso"] = "DEPULSO", ["Descendo"] = "DESCENDO", ["Diffindo"] = "DIFFINDO",
+  ["Disillusionment"] = "DISILL", ["Evanesco"] = "EVANESCO", ["Expelliarmus"] = "EXPELL", ["Flipendo"] = "FLIPENDO", ["Glacius"] = "GLACIUS",
+  ["Imperio"] = "IMPERIO", ["Incendio"] = "INCENDIO", ["Levioso"] = "LEVIOSO", ["Lumos"] = "LUMOS", ["Oppugno"] = "OPPUGNO",
+  ["PetrificusTotalus"] = "PETRI", ["PatrificusTotalus_1"] = "PETRI", ["Protego"] = "PROTEGO", ["Reparo"] = "REPARO", ["Reparo_1"] = "REPARO",
+  ["Revelio"] = "REVELIO", ["SpellPreviews/Stupefy"] = "STUPEFY", ["Tutorials/Stupefy"] = "STUPEFYKNIGHTS", ["Transformation"] = "TRANSFORM",
+  ["WingardiumLeviosa"] = "WINGARDIUM", ["Wingarium"] = "WINGARDIUM", ["Talent_Core_DodgeAM"] = "DODGEAM", ["Talent_Core_DodgeFast"] = "DODGEFAST",
+  ["Talent_Core_JinxAM"] = "JINXAM", ["Talent_Core_JinxCooldown"] = "JINXCOOL", ["Talent_Core_OppugnoQuick"] = "OPPUGNOQUICK",
+  ["Talent_Core_ProtegoAM"] = "PROTEGOAM", ["Talent_Core_ProtegoBlast"] = "PROTEGOBLAST", ["Talent_Core_ProtegoReflect"] = "PROTEGOREFLECT",
+  ["Talent_Core_RevelioUpgrade"] = "REVELIOUP", ["Talent_Core_SpellSet1"] = "SPELLSET", ["Talent_Core_SpellSet2"] = "SPELLSET",
+  ["Talent_Core_SpellSet3"] = "SPELLSET", ["Talent_Core_StupefyAOE"] = "STUPEFYAOE", ["Talent_Core_StupefyStun"] = "STUPEFYSTUN",
+  ["Talent_Core_Wiggenweld1"] = "WIGGEN1", ["Talent_Core_Wiggenweld2"] = "WIGGEN2", ["Talent_Curse_AvadaKedavra"] = "TAVADA",
+  ["Talent_Curse_Crucio"] = "TCRUCIO", ["Talent_Curse_CurseHealth"] = "CURSEHEALTH", ["Talent_Curse_CurseLong2"] = "CURSELONG",
+  ["Talent_Curse_CurseReflect"] = "CURSEREFLECT", ["Talent_Curse_CurseStupefy"] = "CURSESTUPEFY", ["Talent_Curse_Imperio"] = "TIMPERIO",
+  ["Talent_Infil_Evasion1"] = "EVASION", ["Talent_Infil_Evasion2"] = "EVASION", ["Talent_Infil_PetrificusTotalus"] = "TPETRI",
+  ["Talent_Infil_StealthRun"] = "STEALTHRUN", ["Talent_Sanc_AMPotion"] = "AMPOTION", ["Talent_Sanc_AutoDamagePotion"] = "THUNDER",
+  ["Talent_Sanc_Cabbage"] = "CABBAGE", ["Talent_Sanc_EdurusPotion"] = "EDURUS", ["Talent_Sanc_InvisibilityPotion"] = "INVIS",
+  ["Talent_Sanc_Mandrake"] = "MANDRAKE", ["Talent_Sanc_MaximaPotion"] = "MAXIMA", ["Talent_Sanc_Venomous"] = "VENOM",
+  ["Talent_Spell_Accio"] = "TACCIO", ["Talent_Spell_Arresto"] = "TCURSE", ["Talent_Spell_Expelliarmus"] = "TCURSE",
+  ["Talent_Spell_Flippendo"] = "TCURSE", ["Talent_Spell_Bombarda"] = "TBOMBARDA", ["Talent_Spell_Confringo"] = "TCONFRINGO",
+  ["Talent_Spell_Depulso"] = "TDEPULSO", ["Talent_Spell_Descendo"] = "TDESCENDO", ["Talent_Spell_Diffindo"] = "TDIFFINDO",
+  ["Talent_Spell_Glacius"] = "TGLACIUS", ["Talent_Spell_Incendio"] = "TINCENDIO", ["Talent_Spell_Levioso"] = "TLEVIOSO",
+  ["Talent_Spell_Transformation"] = "TTRANSFORM", ["AMPickUps_ComboMeter"] = "PICKUP", ["Aim_Mode_1"] = "AIM", ["AutoTargeting"] = "AUTOTARGET",
+  ["AutoTargeting_Movement"] = "AUTOMOVE", ["ControlSpells_YellowShieldBreak"] = "SHIELDYELLOW", ["CrossedWands"] = "CROSSEDWANDS",
+  ["DamageSpells-RedShields"] = "SHIELDRED", ["ForceSpells-BlueShield"] = "SHIELDPURPLE", ["Graphorn_1"] = "GRAPHORN",
+  ["PerceptionStates"] = "PERCEPTION", ["RevelioInStealth"] = "REVELIOSTEALTH",
+}
+function M.demo(path)
+  local folder, name = tostring(path):match("(%w+)/FMV_([%w_%-]+)")
+  local key = name and (M.DEMOS[folder .. "/" .. name] or M.DEMOS[name])
+  return key and Loc.get("PICTURE_SHOWS", Loc.get("DEMO_" .. key)) or ""
+end
+local PLAYERS = { "/Game/Cinematics/SceneActions/PlayBinkMedia/MP_PlayBinkMedia.MP_PlayBinkMedia",
+  "/Game/RiggedObjects/Props/Newspapers/IntroDailyProphet/Textures/T_NewspaperMediaPlayer_D.T_NewspaperMediaPlayer_D" }
 local film, played, said, last = nil, 0, 0, nil
 -- Twice a second. The clock runs only while the film does, so a pause keeps its place.
 function M.film(now)
   now = now or os.clock()
-  local p = StaticFindObject(PLAYER)
+  local p = StaticFindObject(PLAYERS[1])
+  if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true and Game.call(p, "IsPaused") ~= true then
+    local other = StaticFindObject(PLAYERS[2])
+    if Game.valid(other) and Game.call(other, "IsPlaying") == true then p = other end
+  end
   if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true then
     last = nil
     if film and not (Game.valid(p) and Game.call(p, "IsPaused") == true) then film = nil end
     return
   end
-  local id = Game.str(Game.call(p, "GetUrl")):match("(CIN_%w+)%.%w+$") or ""
+  local id = Game.str(Game.call(p, "GetUrl")):match("(%u%u%u_%w+)[%w_]*%.%w+$") or ""
   if id ~= film then film, played, said, last = id, 0, 0, now end
   played = played + now - (last or now)
   last = now

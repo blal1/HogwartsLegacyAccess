@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.5.0
+# Project Status: Hogwarts Legacy Access 0.6.0
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -32,10 +32,21 @@
   - Chess room: cracking under the player, a break beside them (rooms.lua). World events and the hedge maze (events.lua). Collections per region: read on the overland map, repeated by Alt+F5.
   - Sounds: the user liked neither set made with soundgen (Sounds/, sounds/batch.json) and chose those of Manamon. scripts/manamon_sounds.py makes sounds-local/ from the user's own extracted copy; deploy.py puts it over Sounds/. These sounds belong to VGStorm: not in git, never in a release.
 
+- 0.6.0 (2026-12-27): second reading of the game files, then its corrections were checked by a separate agent.
+  - Films: 94 silent demonstration films of spells, talents and lessons (scenes.lua, DEMOS; config read_demos), the Daily Prophet of the opening scene, one sentence for the credits.
+  - World: about 55 more parts (things to mend or break, one-way doors with a beam), Merlin cubes with drawings, star gate, constellations, more names of stations.
+  - Fights: dragon rings, allies left out of the enemy list, Dugbog on its back, combo count, objects to throw.
+  - HUD and menus: owl letters, no-fly countdown, full bag, better or worse gear, fight club, mount, saving, sliders, favourites.
+  - Room of Requirement: conjuration budget. Wingardium: sound, distance and height of the held object.
+  - NOT confirmed in the running game.
+
 ## Known gaps
 - Three papers (Quest_NSL_BiomeDecoration, second and third Mysterious Map) have no picture in the game files; no data table gives them to the player either, so they look like cut content.
 - Films were converted with RAD Video Tools and watched at 1 or 2 frames a second. Not yet heard in the running game: timing against the voices is computed from the subtitle tables.
-- Spell, talent and tutorial preview films and the moving portraits are not described.
+- In-engine cutscenes (level sequences under Cinematics) have NO audio description: they are not video files, so they cannot be watched outside the game. This is the main gap for the story. Subtitles are the game's own.
+- Moving portraits on the walls (Movies/Atlas) are not announced: no class tells where they hang.
+- Second reading of the game files: 1052 of 1300 files opened, 248 judged by their name pattern.
+- Only the running game can confirm: which of the new classes are really placed, the side of the beam door, the arrow of better/worse gear, AreAllies on thrown plants, the 0.45 s lead of the dragon ring, the order of the star gate.
 - The choice of sounds rests on names and measurements, nobody has heard them in the game yet.
 - Points only the running game can answer: docs/research/coverage.md, "To ask the running game".
 - Translations other than French and English were not reviewed by native speakers.
@@ -48,7 +59,7 @@
 - 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
-1. Start 0.5.0: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
+1. Start 0.6.0: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
 2. Start flow (Sorting Hat with Enter), prologue: prompts, nearby things, guide, first fight, first drop warning (are there false ones?).
 3. First lock, first spell lesson, first use of the spell menu (key T): these three can stop the story.
 4. Tests: `build/lua.exe Tests/run.lua`, `build/lua.exe Tests/chaos.lua [seed] [rounds] [coverage file]`, `python scripts/check_names.py CODE`, `python scripts/field_types.py CODE` after new game fields are used.

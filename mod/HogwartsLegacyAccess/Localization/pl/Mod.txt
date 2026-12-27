@@ -459,3 +459,231 @@ FILM_P5_8	Atakuje. Jego biały promień i różowy promień Izydory zderzają si
 FILM_P5_9	Charles wstaje i pomaga Parsifalowi. Ale Izydora wygrywa: obaj padają na kolana. San patrzy z ziemi, przerażony.	what a film shows, spoken in the silences
 FILM_P5_10	Zielony promień Sana trafia Izydorę w pierś. Ona pada. San powoli opuszcza różdżkę, oszołomiony swoim czynem, potem idzie do leżącej Niam.	what a film shows, spoken in the silences
 FILM_P5_11	Parsifal klęka przy martwym ciele Izydory. Pochyla głowę.	what a film shows, spoken in the silences
+N_STATUE	posąg	
+N_SWEETS	pojemnik ze słodyczami	
+N_PARCELS	stos paczek	
+N_FLOWERCART	wózek z kwiatami	
+N_TOYCART	wózek z zabawkami	
+N_NEWSSTAND	stojak z gazetami	
+N_RELIEF	płaskorzeźba	
+N_BRIDGE	drewniany most	
+N_MESS	potłuczone rzeczy na podłodze	
+N_ROCKPILE	sterta skał, do zniszczenia	
+N_WEAKWALL	ściana, do zniszczenia	
+N_FENCE	wysoki płot, do zniszczenia	
+N_ROOTS	korzenie, do zniszczenia	
+N_WEB	pajęczyna	
+N_FIREWAY	ogień zagradza drogę	
+N_WATERFALL	wodospad zagradza drogę	
+N_ONEWAY	drzwi otwierane z jednej strony	opens from one side only
+N_ARMOUR	zbroja zagradza drogę	
+N_TOMB	wejście na cmentarzu	
+N_JUNK	sterta rupieci	
+N_MOVEBOX	ruchoma skrzynia z uchwytem	
+N_BARRELS	wybuchowe beczki	
+N_FROZEN	postać zamarznięta w lodzie	
+N_COCOON	osoba owinięta pajęczyną	
+N_CART	wagonik	
+S_ATNIGHT	do zabrania tylko w nocy	
+S_ATEND	na końcu torów	
+S_BEAMHERE	zablokowane belką, można ją stąd rozbić	
+S_BEAMOTHER	zablokowane z drugiej strony	
+S_NOTNOW	zamknięte o tej porze	
+S_BROKEN	zepsute	
+CUBE_SIDES	przed tobą: {0}. Podstawa: {1}. Góra: {2}	0 cube, 1 base, 2 top
+MERLIN_0	laski pasterskie	
+MERLIN_1	kamerton	
+MERLIN_2	pętla	
+MERLIN_3	oczy	
+MERLIN_4	kropla wody	
+MERLIN_5	halabardy	
+MERLIN_6	wąż	
+MERLIN_7	wzgórza i księżyc	
+MERLIN_8	namiot	
+MERLIN_9	trójnóg	
+MERLIN_10	półka	
+MERLIN_11	ptak	
+T_PIANO	fortepian	
+T_SINK	umywalka	
+T_TOILET	toaleta	
+T_GRAMOPHONE	gramofon	
+T_PASTRIES	ciastka	
+T_SWEETBOWL	słodycze	
+T_COTTON	maszyna do waty cukrowej	
+T_SHRUB	krzew	
+T_STONES	kamienie do puszczania kaczek	
+T_CAN	tajemnicza puszka	
+T_JACK	pajac w pudełku	
+T_PUPPET	marionetka ze słodyczami	
+T_FIREWORKS	szafka z fajerwerkami	
+T_CAGES	wskazówka: klatki	
+T_SKINS	wskazówka: skóry zwierząt	
+T_TENTS	wskazówka: namioty	
+T_CURSED	przeklęta broń goblinów	
+T_HOUSEDOOR	drzwi domu	
+T_SATCHEL	torba	
+T_DEADPOACHER	ciało kłusownika	
+PULSE	nadciąga fala uderzeniowa	
+DRAGONFIRE	smoczy ogień	
+DRAGONFIRE_END	ogień ustaje	
+GASJET	trujący gaz	
+STEAM	gorąca para	
+BELT	taśmociąg, niesie cię	
+BOX_BACK	skrzynia wróciła na miejsce	
+NO_SPRINT	tu nie można biegać	
+GEAR_BETTER	lepsze niż noszone	
+GEAR_WORSE	gorsze niż noszone	
+PERCENT	{0} procent	
+ANSWER_INFO	informacja	
+ANSWER_ON	posuwa rozmowę dalej	
+ANSWER_SPECIAL	specjalna odpowiedź	
+ANSWER_QUEST	misja	
+ANSWER_SHOP	otwiera sklep	
+ANSWER_END	kończy rozmowę	
+ANSWER_GIFT	prezent	
+ANSWER_COMPANION	towarzysz	
+FAV_ON	ulubiony	
+FAV_OFF	nie w ulubionych	
+QUEST_MAIN	misja główna	
+QUEST_HOMEWORK	praca domowa	
+QUEST_COMPANION	misja towarzysza	
+QUESTS_HERE	są tu misje	
+KEY_MAIN	klawisz główny	
+KEY_SECOND	klawisz dodatkowy	
+KEY_NONE	brak klawisza	
+GATE_0	półksiężyc na krzyżu	the seven signs of the star gate
+GATE_1	pusty pierścień z trzonkiem	
+GATE_2	namiot na łodzi	
+GATE_3	klucz: pierścień z kropką	
+GATE_4	sierp na krzyżu	
+GATE_5	słońce o ośmiu promieniach	
+GATE_6	półksiężyc	
+GATE_SHOWS	Na bramie świecą dwa znaki: {0} i {1}	
+PILLAR_AT	wskazuje: {0}	
+BOOST_NO	przyspieszenie teraz niemożliwe	
+BOOST_YES	przyspieszenie znów możliwe	
+DISMOUNT_NO	teraz nie można zsiąść	
+DISMOUNT_YES	znów można zsiąść	
+W_SNOWMAN	śniegowa postać reagująca na zaklęcia	
+W_RAIN	mała chmurka pada na jedną osobę	
+W_PREACHER	Uliczny kaznodzieja trzyma tablicę ze zmieniającymi się słowami: Nadchodzą mroczne czasy. Bójcie się goblinów! Precz z Rookwoodem! Zwolnić Blacka! Szykujcie się na wojnę	the words are drawn on the sign in English
+W_CHALK	kreda sama rysuje lekcję na tablicy	
+W_MAPTABLE	Na wielkiej wypukłej mapie okolicy słup światła wskazuje miejsce	
+STARS_0	stojący pies, trójkątna głowa u góry po prawej, ogon po lewej	constellation drawings: stars joined by lines
+STARS_1	duży trójkąt o wygiętych bokach	
+STARS_2	statek z żaglami	
+STARS_3	postać z rozłożonymi ramionami na czterech nogach	
+STARS_4	pięciokątna głowa u góry po lewej, długa szyja i duży tułów	
+STARS_5	mały latawiec z czterech gwiazd, obok jeszcze jedna gwiazda	
+STARS_7	wąż wygięty w łuk, mała kwadratowa głowa po prawej	
+STARS_8	wysoka linia w dół do bardzo jasnej gwiazdy, u góry zgięte ramię	
+STARS_9	długi kręty wąż, od lewego dołu do małej głowy u góry po prawej	
+STARS_10	wąski zygzak z małych rombów	
+STARS_11	stojący lew, zaokrąglona głowa po prawej	
+STARS_12	długi pochylony trójkąt z nogami	
+STARS_13	wąski równoległobok, nad nim trójkąt i bardzo jasna gwiazda	
+STARS_14	duży kwadrat z trzema odnogami w lewo	
+STARS_15	mały ptak, tułów w kształcie V, dwa opuszczone skrzydła	
+STARS_16	łucznik: tułów jak imbryk, po lewej napięty łuk	
+STARS_17	prosty zygzak z sześciu gwiazd	
+STARS_18	długa krzywa, zahaczony ogon po lewej, szczypce po prawej	
+STARS_19	długa linia zakończona krótkimi widełkami, spłaszczone V	
+DEMO_FINISH	oślepiająca błyskawica spada z nieba, wróg rozpada się	what the little films of the menus show
+DEMO_ACCIO	odległy wróg przylatuje do stóp rzucającego	
+DEMO_ALOHOMORA	przed drzwiami dwa pierścienie zamka obracają się, aż pasują, i drzwi się otwierają	
+DEMO_ALTER	zielony fotel zmienia się w czerwony tron i rośnie	
+DEMO_ARRESTO	odrzucony wróg zawisa w powietrzu, prawie nieruchomo	
+DEMO_AVADA	zielony błysk trafia wroga, który pada martwy	
+DEMO_BASIC	drobne pociski trafiają wroga, coś na ścieżce i czerwoną kulę przy bramie, która gaśnie	
+DEMO_BAG	białe stworzenie o długiej szyi zostaje wciągnięte do świecącej torby	
+DEMO_BRUSH	latająca szczotka czesze białe stworzenie o długiej szyi	
+DEMO_FOOD	karma leci do białego stworzenia o długiej szyi, które je	
+DEMO_BOMBARDA	wróg wylatuje w powietrze, potem pęka skalna ściana i otwiera drogę	
+DEMO_CONFRINGO	kula ognia przelatuje dziedziniec i podpala odległego wroga	
+DEMO_CONJURE	w pustym pokoju znikąd pojawia się stół do eliksirów	
+DEMO_CRUCIO	czerwone błyskawice torturują wroga, zostaje na nim zielona klątwa	
+DEMO_DEPULSO	wróg zostaje odrzucony daleko w tył	
+DEMO_DESCENDO	wróg zostaje ciśnięty o ziemię i odbija się	
+DEMO_DIFFINDO	białe ostrze światła leci daleko i ścina wroga	
+DEMO_DISILL	postać staje się prawie przezroczysta i mija kogoś niezauważona	
+DEMO_EVANESCO	zapalona lampa znika z pokoju	
+DEMO_EXPELL	broń zostaje wyrwana z rąk wroga	
+DEMO_FLIPENDO	wróg koziołkuje w powietrzu i spada	
+DEMO_GLACIUS	wróg zamarza w lodzie, po czym pada	
+DEMO_IMPERIO	jeden z goblinów świeci na zielono i walczy z pozostałymi	
+DEMO_INCENDIO	wróg podchodzi blisko i podpala go buchający płomień	
+DEMO_LEVIOSO	wróg unosi się bezradnie nad ziemią	
+DEMO_LUMOS	różdżka oświetla ciemną ścieżkę i przejście pełne korzeni, potem wokół światła latają ćmy	
+DEMO_OPPUGNO	skrzynia unosi się z ziemi i leci we wroga	
+DEMO_PETRI	niezauważona postać podchodzi od tyłu, wróg sztywnieje i pada	
+DEMO_PROTEGO	goblin wymachuje łańcuchem czerwonej magii; okrągła tarcza światła zatrzymuje cios	
+DEMO_REPARO	kawałki unoszą się i łączą: zrujnowany drewniany most jest znów cały	
+DEMO_REVELIO	przez ściany skrzynia świeci na złoto, a ludzie na czerwono	
+DEMO_STUPEFY	złoty pierścień ostrzega przed atakiem; tarcza go zatrzymuje, a błysk ogłusza napastnika	
+DEMO_TRANSFORM	w żółtym błysku wróg zmienia się w nieszkodliwy przedmiot	
+DEMO_WINGARDIUM	nocą ciężka skrzynia płynie przed postacią i zostaje postawiona przy krawędzi	
+DEMO_DODGEAM	czerwony pierścień ostrzega; postać odskakuje w porę i płynie do niej błękitna smuga pradawnej magii	
+DEMO_DODGEFAST	postać unika ciosów jako chmura dymu, przelatując przez wrogów	
+DEMO_JINXAM	szybkie pociski trafiają unoszącego się wroga, na końcu wypada pradawna magia	
+DEMO_JINXCOOL	każde trafienie szybciej ładuje ikony zaklęć	
+DEMO_OPPUGNOQUICK	broń wroga zostaje złapana w powietrzu i ciśnięta w niego	
+DEMO_PROTEGOAM	tarcza w ostatniej chwili zatrzymuje atak, gromadzi się pradawna magia	
+DEMO_PROTEGOBLAST	tarcza wybucha białą falą, która odrzuca wszystkie gobliny wokół	
+DEMO_PROTEGOREFLECT	tarcza odbija pociski w dwóch napastników	
+DEMO_REVELIOUP	fala światła sięga dużo dalej i trwa dłużej; odległe rzeczy nadal świecą	
+DEMO_SPELLSET	w menu zaklęć cztery inne trafiają do nowego zestawu, potem przełącza się zestawy	
+DEMO_STUPEFYAOE	po tarczy błysk wybucha kulą, która ogłusza wszystkich przy celu	
+DEMO_STUPEFYSTUN	po tarczy ogłuszony wróg długo się chwieje	
+DEMO_WIGGEN1	zraniona przez goblina postać pije; czerwony pasek zielenieje i rośnie dużo bardziej	
+DEMO_WIGGEN2	mocno trafiona postać stoi z maleńkim czerwonym paskiem, potem pije	
+DEMO_TAVADA	jeden wróg ginie w zielonym błysku, a pozostali przeklęci padają z nim	
+DEMO_TCRUCIO	z torturowanego wroga strzela czerwony błysk i przeklina drugiego	
+DEMO_CURSEHEALTH	ranna postać dobija przeklętego wroga i odzyskuje trochę zdrowia	
+DEMO_CURSELONG	zielony znak długo pozostaje na dwóch wrogach	
+DEMO_CURSEREFLECT	pociski odbite tarczą zostawiają na napastnikach zieloną klątwę	
+DEMO_CURSESTUPEFY	błysk po tarczy zostawia na wrogu zieloną klątwę	
+DEMO_TIMPERIO	kontrolowany wróg bije pozostałych, każdy trafiony dostaje zielony znak	
+DEMO_EVASION	prawie przezroczysta postać podchodzi tuż do strażnika, który długo jej nie dostrzega	
+DEMO_TPETRI	dwóch wrogów stoi obok siebie; obaj sztywnieją i padają naraz	
+DEMO_STEALTHRUN	prawie przezroczysta postać biegnie obok strażników obozu	
+DEMO_AMPOTION	po łyku ciało świeci na niebiesko, a zaklęcia lecą jedno po drugim	
+DEMO_THUNDER	chmura burzowa podąża za postacią, pioruny biją w gobliny wokół	
+DEMO_CABBAGE	rzucone zębate kapusty skaczą na gobliny i gryzą	
+DEMO_EDURUS	po łyku skóra zmienia się w kamień, a pociski odbijają się we wrogów	
+DEMO_INVIS	po łyku postać prawie znika, odchodzi od goblinów i powala jednego od tyłu	
+DEMO_MANDRAKE	uniesiony wrzeszczący korzeń: wszyscy wrogowie zatykają uszy, długo ogłuszeni	
+DEMO_MAXIMA	po łyku pociski płoną czerwienią, a zaklęcie rozbija tarczę wroga w wielkim wybuchu	
+DEMO_VENOM	kolczasta roślina wyrasta z ziemi i strzela do wrogów, łamiąc ich kolorowe tarcze	
+DEMO_TACCIO	cała grupa wrogów zostaje przyciągnięta naraz	
+DEMO_TCURSE	zaklęcie działa jak dotąd i dodatkowo zostawia zieloną klątwę	
+DEMO_TBOMBARDA	ogromny biały wybuch zmiata wszystkie trzy gobliny	
+DEMO_TCONFRINGO	z płonącego wroga lecą mniejsze ogniste pociski ku innym	
+DEMO_TDEPULSO	fala wokół postaci odrzuca wszystkie pobliskie gobliny	
+DEMO_TDESCENDO	ciśnięty o ziemię wróg wywołuje pierścień, który przewraca sąsiadów	
+DEMO_TDIFFINDO	białe ostrze przebija pierwszego wroga i ścina tych za nim	
+DEMO_TGLACIUS	cios w zamarzniętego goblina rozsadza lód, odłamki trafiają pozostałych	
+DEMO_TINCENDIO	od postaci rozchodzi się pierścień ognia i pali gobliny ze wszystkich stron	
+DEMO_TLEVIOSO	wrogowie obok celu też unoszą się w powietrze	
+DEMO_TTRANSFORM	wróg zmienia się w wybuchowy przedmiot, który rzucony wysadza innego	
+DEMO_PICKUP	ciosy się kumulują; niebieskie iskry pradawnej magii spadają i są zbierane	
+DEMO_AIM	małe kółko pośrodku obrazu przesuwa się po portretach i schodach, by celować	
+DEMO_ARRESTOBALL	ogromna kula toczy się ścieżką; spowolniona zaklęciem pozwala postaci odejść	
+DEMO_AUTOTARGET	obrys celu przeskakuje z wroga na wroga, gdy postać się obraca	
+DEMO_AUTOMOVE	podczas ruchu celem staje się to, co leży w tym kierunku: przedmiot, potem wrogowie	
+DEMO_SHIELDYELLOW	drobne pociski nie ruszają żółtej tarczy; zaklęcie kontroli ją łamie i unosi przeciwnika	
+DEMO_SHIELDRED	drobne pociski nie ruszają czerwonej tarczy; ogniste zaklęcie ją łamie i pali przeciwnika	
+DEMO_SHIELDPURPLE	drobne pociski nie ruszają fioletowej tarczy; zaklęcie siły ją łamie i ciska przeciwnikiem	
+DEMO_CROSSEDWANDS	w kamiennej sali zamku ktoś z uczniów czeka w złotym kręgu na podłodze	
+DEMO_GRAPHORN	na wielkim rogatym stworze postać pędzi między skałami i szarżuje	
+DEMO_PERCEPTION	na schodach znak nad pilnującym żółknie; potem postać zostaje przyłapana i podnosi ręce	
+DEMO_REVELIOSTEALTH	prawie przezroczysta postać rzuca falę światła: ludzie za ścianami świecą na czerwono	
+DEMO_STUPEFYKNIGHTS	w ciemnej sali o lustrzanej podłodze atakują kamienni rycerze; tarcza zatrzymuje jednego, a błysk go ogłusza	
+W_SKELETONDRAGON	smok reagujący na zaklęcia	found in the desert mirage event
+WING_HELD	Trzymasz {0}. Bliżej: {1}, dalej: {2}	0 thing, 1 nearer key, 2 further key
+WING_AT	{0} m przed tobą, wysokość {1}	0 metres in front, 1 metres above or below the player
+BUDGET	pokój zapełniony w {0} procentach	0 percent of the space of the room that is used
+TONGUE	wisi na języku, teraz podatny	
+ONBACK	leży na grzbiecie	
+PICTURE_SHOWS	Obraz: {0}	0 what a little film shows
+FILM_PROPHET	Pierwsza strona Proroka Codziennego: bunt goblinów Ranroka, prawda czy bełkot? Na ruchomym zdjęciu stary łysy goblin w zbroi z czaszką na ramieniu odwraca się i wbija wzrok w czytelnika.	newspaper in the opening scene; the headline is drawn in English
+FILM_CREDITS	Za nazwiskami przesuwają się spokojne widoki: Hogwart o zachodzie, plac w Hogsmeade, zielone doliny, krzywa wieża w jesiennym lesie, wybrzeże, wioska nocą.	behind the names of the credits

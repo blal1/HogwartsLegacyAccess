@@ -353,11 +353,11 @@ function M.adjust(direction)
     local owner = item.owner
     -- A slider that has the focus also gets the arrow from the game: one press must stay one step.
     if Game.field(owner, "bHasFocus") ~= true then
-      if direction > 0 then owner:StepUp() else owner:StepDown() end
+      Game.call(owner, direction > 0 and "StepUp" or "StepDown")
       Game.try(function() owner.SettingsSliderFinished:Broadcast(owner, owner.LastValue) end)
     end
     ExecuteWithDelay(120, function() ExecuteInGameThread(function() Game.guard("slider", function()
-      if Game.valid(owner) then Speech.output(describe(item), true, false) end
+      if Game.valid(owner) then Speech.output(Text.join({ describe(item), Buttons.slider(owner) }), true, false) end
     end) end) end)
   else
     -- Amounts and pages: the game itself reacts to the arrow, the mod says what changed.
@@ -436,6 +436,7 @@ function M.isOpen() return Wheel.open() or #screens() > 0 end
 
 function M.init()
   Screens.init(textOf)
+  Buttons.init()
   Game.hook("/Script/Phoenix.PhoenixUserWidget:ReadMenu", function(ctx, depth, interrupt)
     local s = gather(ctx:get(), depth:get())
     if s ~= "" then Speech.output(s, interrupt:get() ~= INTERRUPT_NONE) end

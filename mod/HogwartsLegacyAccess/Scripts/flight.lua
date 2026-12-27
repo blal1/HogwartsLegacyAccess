@@ -76,7 +76,14 @@ end
 function M.ring()
   if not M.on then return nil end
   local r = race() or World.of("BP_BroomRingCourse_C")[1]  -- the flying lesson may not count as a race
-  if not r then return nil end
+  if not r then
+    -- Rings of another kind, one lit at a time.
+    local posts = World.of("BP_RingPosts_C")
+    for i, p in ipairs(posts) do
+      if Game.field(p, "RingPostState") == 5 then return Game.position(p), i, #posts end
+    end
+    return nil
+  end
   local gates = Game.objects(Game.field(r, "SpawnedGates"))
   for i, g in ipairs(gates) do
     if call(g, "IsGateActive") == true then
@@ -252,6 +259,19 @@ function M.init()
     warned, at = s, now
     Speech.output(s, true)
   end)
+  local BROOM = "/Game/UI/HUD/BroomFlight/UI_BP_BroomHUD.UI_BP_BroomHUD_C:"
+  Game.hook(BROOM .. "HighBoostGainStart", function() Speech.sound("tick", 0, 0.6, 1.6) end)  -- low over the ground the boost fills faster
+  local blocked = {}
+  local function forbid(key, on)
+    return function()
+      if blocked[key] ~= on and (on or blocked[key]) then Speech.notify(Loc.get(on and key .. "_NO" or key .. "_YES")) end
+      blocked[key] = on
+    end
+  end
+  Game.hook(BROOM .. "OnBroomBoostDisallowed", forbid("BOOST", true))
+  Game.hook(BROOM .. "OnBroomBoostAllowed", forbid("BOOST", false))
+  Game.hook(BROOM .. "OnBroomDismountDisallowed", forbid("DISMOUNT", true))
+  Game.hook(BROOM .. "OnBroomDismountAllowed", forbid("DISMOUNT", false))
   Game.hook(RACE .. "OnRaceCountdownUpdate", function(_, _, n)
     n = n and n:get()
     if type(n) == "number" and n > 0 then Speech.output(tostring(n), true, false) end

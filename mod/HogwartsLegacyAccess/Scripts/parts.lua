@@ -1,6 +1,7 @@
 -- Things of the world that belong to a mechanism: name, spell, and what a look at them tells (moved, open, 2 of 3...).
 -- class: Blueprint class. name: Mod.txt, text: key of the game. done: field that is true when the part is finished.
--- count: fields "so many of so many". on: field, value, word. Solutions are never read out. Checked by scripts/check_names.py.
+-- count: fields "so many of so many". on: field, value, word.
+-- repair: listed while the game says it is broken. breakable: listed until it is broken. Solutions are never read out. Checked by scripts/check_names.py.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
 local World = require("world")
 local M = {}
@@ -20,6 +21,7 @@ local LIST = {
   { class = "BP_Sphinx_Puzzle_H_Part_C", name = "N_TARGET" },
   { class = "BP_Sphinx_Puzzle_I_Part_C", name = "N_TARGET" },
   { class = "BP_Sphinx_Puzzle_K_Block_C", name = "N_CUBE" },
+  { class = "BP_Sphinx_Puzzle_K_Base_C", name = "N_CUBEBASE" },
   { class = "BP_Sphinx_Puzzle_L_Part_C", name = "N_BROKEN", done = "bActive" },
   { class = "BP_MerlinBlocks_C", name = "N_CUBE" },
   -- Moths, castle
@@ -33,6 +35,7 @@ local LIST = {
   { class = "BP_HW_FlyingKey_Cabinet_C", name = "N_KEYCABINET", done = "PuzzleComplete" },
   { class = "BP_Disillusionment_Chest_C", name = "N_EYECHEST" },
   { class = "BP_Disillusionment_Door_C", name = "N_EYEDOOR", done = "Activated" },
+  { class = "BP_Disillusionment_Door_Broken_C", name = "N_EYEDOOR" },
   { class = "BP_Arithmancy_Door_C", name = "N_SYMBOLDOOR", done = "PuzzleSolved" },
   { class = "BP_ArithmancyDice_C", name = "N_DIE" },
   { class = "BP_Parseltongue_Puzzle_C", name = "N_SNAKEDOOR", done = "PuzzleSolved" },
@@ -102,7 +105,66 @@ local LIST = {
   { class = "BP_HER_BarrelEntrance_C", name = "N_SEALED", done = "Open?", count = { "Counter", "#ofSwitches" }, door = true },
   { class = "BP_HauntedShop_LanternDoor_C", name = "N_SEALED", done = "IsOpen", door = true },
   { class = "BP_DropChest_C", name = "N_HANGCHEST", count = { "Counter", "#ofSwitches" }, door = true },
+  { class = "BP_MagicGateB_C", name = "N_SEALED", done = "DoorOpened", count = { "Count", "NoOfSwitches" }, door = true },
+  -- Broken things that Reparo mends
+  { class = "BP_HM_Hengist_StatueCombined_C", name = "N_STATUE", spell = "Reparo", repair = true },
+  { class = "BP_HM_Honeydukes_Candy_Bin_C", name = "N_SWEETS", spell = "Reparo", repair = true },
+  { class = "BP_HM_OwlPost_Packages_A_C", name = "N_PARCELS", spell = "Reparo", repair = true },
+  { class = "BP_HM_OwlPost_Packages_B_C", name = "N_PARCELS", spell = "Reparo", repair = true },
+  { class = "BP_HM_OwlPost_Stack_C", name = "N_PARCELS", spell = "Reparo", repair = true },
+  { class = "BP_HM_TeaShop_Flower_Cart_C", name = "N_FLOWERCART", spell = "Reparo", repair = true },
+  { class = "BP_HM_ToyBoxes_Cart_C", name = "N_TOYCART", spell = "Reparo", repair = true },
+  { class = "BP_HM_ReadAllAboutIt_C", name = "N_NEWSSTAND", spell = "Reparo", repair = true },
+  { class = "BP_HW_SD_SealedDoor_WallRelief_C", name = "N_RELIEF", spell = "Reparo", repair = true },
+  { class = "BP_HW_ForgottenStatue_C", name = "N_STATUE", spell = "Reparo", repair = true },
+  { class = "BP_Overland_WoodBridge_C", name = "N_BRIDGE", spell = "Reparo", repair = true },
+  { class = "BP_Overland_WoodBridgeLong_C", name = "N_BRIDGE", spell = "Reparo", repair = true },
+  { class = "BP_MessGroup1_C", name = "N_MESS", spell = "Reparo", repair = true },
+  { class = "BP_MessGroup2_C", name = "N_MESS", spell = "Reparo", repair = true },
+  { class = "BP_MessGroup3_C", name = "N_MESS", spell = "Reparo", repair = true },
+  { class = "BP_MessGroup4_C", name = "N_MESS", spell = "Reparo", repair = true },
+  -- Things that close a way until a spell removes them
+  { class = "BP_BreakableRockPileA_C", name = "N_ROCKPILE", breakable = true },
+  { class = "BP_BreakableRockPileB_C", name = "N_ROCKPILE", breakable = true },
+  { class = "BP_Cairn_BreakableBrickWallBreak_C", name = "N_WEAKWALL", breakable = true },
+  { class = "BP_BreakableWallSection_01_C", name = "N_WEAKWALL", breakable = true },
+  { class = "BP_Cairn_BreakableBrickWallBreak_DHL_C", name = "N_WEAKWALL", breakable = true },
+  { class = "BP_CampB_BreakableTallFence_C", name = "N_FENCE", breakable = true },
+  { class = "BP_Cav_BreakableTallFence_01_C", name = "N_FENCE", breakable = true },
+  { class = "BP_BreakableRoots_A_C", name = "N_ROOTS", breakable = true },
+  { class = "BP_BreakableBriar_LargeA_C", name = "N_ROOTS", breakable = true },
+  { class = "BP_SpiderWeb_C", name = "N_WEB", spell = "Incendio", breakable = true },
+  { class = "BP_WE_BurnableSpiderWeb_C", name = "N_WEB", spell = "Incendio", breakable = true },
+  { class = "BP_CavernDun_Glacius_Fireplace_C", name = "N_FIREWAY", spell = "Glacius", done = "Glacius Cast on Fireplace" },
+  { class = "BP_Library_Fireplace_C", name = "N_FIREWAY", spell = "Glacius", done = "Glacius Cast on Fireplace" },
+  { class = "BP_GoblinMine7_Waterfall_C", name = "N_WATERFALL", spell = "Glacius" },
+  { class = "BP_OneWayDoor_C", name = "N_ONEWAY", door = true },
+  { class = "BP_OneWayDoor_Alohomora_C", name = "N_ONEWAY", door = true },
+  { class = "BP_HW_RavenclawArmor_C", name = "N_ARMOUR", when = "BlockPath" },
+  { class = "BP_Graveyard_DungeonEntrance_C", name = "N_TOMB" },
+  { class = "BP_Sanc_TrashPileLarge_01C_Vanish_C", name = "N_JUNK", spell = "Vanishment" },
+  { class = "BP_Sanc_TrashPileMedium_01A_Vanish_C", name = "N_JUNK", spell = "Vanishment" },
+  { class = "BP_Uni_M_PlatformD_C", name = "N_MOVEBOX", spell = "Accio" },
+  { class = "BP_Uni_M_PlatformB_C", name = "N_MOVEBOX", spell = "Accio" },
+  { class = "BP_HST01_Platform_C", name = "N_MOVEBOX", spell = "Accio" },
+  -- Things to take, and things of fights and events
+  { class = "BP_CUR_Infiltrator_Coin_C", text = "CURR_Infiltrator_Token", on = { { "IsActive", false, "S_ATNIGHT" } } },
+  { class = "BP_QuestItem_COM_05_Gobstones_C", text = "Quest_COM_05_StudentItem", spell = "Accio" },
+  { class = "BP_Resource_Ore_01_C", text = "Moonstone", breakable = true },
+  { class = "BP_Resource_Ore_02_C", text = "Moonstone", breakable = true },
+  { class = "BP_Resource_Ore_03_C", text = "Moonstone", breakable = true },
+  { class = "BP_Sanctuary_CollectablesA_C", text = "Timber", breakable = true },
+  { class = "BP_Sanctuary_CollectablesB_C", text = "Timber", breakable = true },
+  { class = "BP_Sanctuary_CollectablesC_C", text = "Timber", breakable = true },
+  { class = "BP_Repository_BoH_Area5ExplosiveBarrels_C", name = "N_BARRELS", spell = "Incendio", breakable = true },
+  { class = "BP_Repository_BoH_Area7ExplosiveBarrels_C", name = "N_BARRELS", spell = "Incendio", breakable = true },
+  { class = "BP_WE_IceGarden_NPC_C", name = "N_FROZEN", spell = "Incendio" },
+  { class = "BP_WE_Prop_Webbed_Body_C", name = "N_COCOON", spell = "Incendio" },
   -- Goblin mines
+  { class = "BP_ManHoleCoverBase_C", name = "N_MANHOLE" },
+  { class = "BP_AccioRing_C", name = "N_RING", spell = "Accio" },
+  { class = "BP_GM_AccioRing_C", name = "N_RING", spell = "Accio" },
+  { class = "BP_GM_ServiceCart_C", name = "N_CART", on = { { "bIntransition", true, "S_MOVING" }, { "bIsAtEnd", true, "S_ATEND" } } },
   { class = "BP_GM_Boiler_C", name = "N_BOILER", spell = "Incendio" },
   { class = "BP_GM_PullPlatform_C", name = "N_PLATFORM", spell = "Accio", on = { { "bIsOnPullPlatform", true, "S_ABOARD" }, { "bIsMoving", true, "S_MOVING" } } },
   { class = "BP_GM_Elevator_C", name = "N_LIFT", on = { { "bIsBoilerActivated", false, "S_NOPOWER" }, { "bOnTheMove", true, "S_MOVING" }, { "bIsDoorOpen", true, "S_OPEN" } } },
@@ -133,6 +195,22 @@ local BOARDS = {
 -- The plate on the wall beside each bowl of the viaduct.
 local BOWLS = { BP_ViaductBridge_Torch2 = "SYM_CIRCLES", BP_ViaductBridge_Torch3 = "SYM_RAYS", BP_ViaductBridge_Torch4 = "SYM_TRICIRCLE",
   BP_ViaductBridge_Torch_2 = "SYM_SQUARE" }
+-- Asks the game whether something with a condition is broken; nil when it does not answer.
+local function broken(a)
+  local info = Game.call(Game.default("ObjectStateManager"), "GetObjectStateInfo", a)
+  return Game.call(info, "IsBroken")
+end
+
+-- A door with a beam: the beam breaks only from the side it lies on (its own test: the instigator is behind its right vector).
+local function beamDoor(door)
+  local beam = Game.field(Game.field(door, "BP_CampB_2m_PostA"), "ChildActor")
+  if Game.field(door, "NoBeam") == true or not Game.valid(beam) or broken(beam) == true then return Loc.get("S_CANOPEN") end
+  local place, me = Game.position(beam), Game.where()
+  local right = Game.vec(Game.call(beam, "GetActorRightVector"))
+  if not (place and me and right) then return "" end
+  return Loc.get(right.X * (place.X - me.X) + right.Y * (place.Y - me.Y) > 0 and "S_BEAMHERE" or "S_BEAMOTHER")
+end
+
 -- What single fields do not tell.
 local MORE = {
   BP_MagicTrigger_C = function(a) local s = PLATE[Game.field(a, "Spell")] return s and M.spell(s) or "" end,
@@ -190,6 +268,23 @@ local MORE = {
     local eye = Game.field(a, "AnimBP")
     return (Game.field(eye, "Locked") == true or Game.field(eye, "Awake") == true) and Text.join({ Loc.get("S_EYEAWAKE"), M.spell("Disillusionment") }) or ""
   end,
+  BP_Disillusionment_Door_Broken_C = function(a)
+    local eye = Game.field(a, "AnimBP")
+    if Game.field(eye, "Open") == true then return Loc.get("S_OPEN") end
+    return Game.field(eye, "Locked") == true and Loc.get("S_EYELOCKED") or Game.field(eye, "Awake") == true and Loc.get("S_EYEAWAKE") or Loc.get("S_CANOPEN")
+  end,
+  BP_ManHoleCoverBase_C = function(a)
+    local free = Game.field(Game.field(a, "RelatedLadder"), "bPlayerClimbingEnabled")
+    if type(free) ~= "boolean" then return "" end
+    return Loc.get(free and "S_OPEN" or "S_SHUT")
+  end,
+  BP_OneWayDoor_C = beamDoor,
+  BP_OneWayDoor_Alohomora_C = beamDoor,
+  BP_Graveyard_DungeonEntrance_C = function(a)
+    local open = Game.call(Game.field(a, "DoorOpen"), "IsVisible")
+    if type(open) ~= "boolean" then return "" end
+    return Loc.get(open and "S_OPEN" or "S_NOTNOW")
+  end,
   BP_Moth_C = function(a)
     local s = Game.field(a, "CurrentState")  -- E_MothState
     return s == 1 and Loc.get("S_FOLLOWS") or s == 4 and Loc.get("S_LOST") or ""
@@ -200,10 +295,41 @@ local MORE = {
   BP_Merlin_Gazebo_C = function(a) return Game.field(a, "bCollected") == true and Loc.get("DONE") or "" end,
 }
 
+-- Cubes and their bases: the drawing on the side that faces the player. The numbers are the pictures of the game, 0 to 11.
+local SIDES = { "1_FrontDecal", "2_RightDecal", "3_BackDecal", "4_LeftDecal", "5_TopDecal", "6_BottomDecal" }
+local function drawing(a, me, top)
+  local symbols = {}
+  Game.try(function() Game.field(a, "NewSymbols"):ForEach(function(i, e) symbols[i] = e:get()["Symbol_7_E82F39E44DF1C262AF76C8A067566256"] end) end)
+  local best, bestD
+  for i, name in ipairs(SIDES) do
+    local at = Game.vec(Game.call(Game.field(a, name), "K2_GetComponentLocation"))
+    local d = at and (top and -at.Z or (at.X - me.X) ^ 2 + (at.Y - me.Y) ^ 2)
+    if d and type(symbols[i]) == "number" and (not bestD or d < bestD) then best, bestD = symbols[i], d end
+  end
+  return best and best >= 0 and best <= 11 and Loc.get("MERLIN_" .. best // 1) or nil
+end
+-- "facing you: snake; base: eyes; top: bird". Told in the list, and again when it changes in front of the player.
+function M.look(p, a)
+  if p.class ~= "BP_Sphinx_Puzzle_K_Block_C" or Game.field(a, "bActive") == false then return "" end
+  local me = Game.where()
+  local cube, top = me and drawing(a, me), me and drawing(a, me, true)
+  local base = Game.field(a, "Base")
+  local below = cube and Game.valid(base) and drawing(base, me)
+  return cube and below and Loc.get("CUBE_SIDES", cube, below, top or "-") or ""
+end
+
 local function hidden(a) return Game.field(a, "bHidden") == true end
 
 -- Finished things that are of no use any more.
+local mended = {}  -- was broken when it was seen: said as done afterwards
 local function gone(p, a)
+  if p.repair then
+    if broken(a) == true then mended[Game.address(a) or 0] = true return false end
+    return not mended[Game.address(a) or 0]
+  end
+  if p.class == "BP_AccioRing_C" and byClass[Game.className(Game.call(a, "GetAttachParentActor"))] then return true end  -- its owner is listed
+  if p.breakable and broken(a) == true then return true end
+  if p.when and Game.field(a, p.when) ~= true then return true end
   if p.gone and Game.field(a, p.gone) == true then return true end
   if not p.known then return false end
   local s = Game.call(a, "GetState")  -- 32: over; the spell must be known, as in the game
@@ -212,6 +338,10 @@ end
 
 function M.state(p, a)
   if p.done and Game.field(a, p.done) == true then return Loc.get("DONE"), true end
+  if p.repair then
+    if broken(a) == true then return Loc.get("S_BROKEN"), false end
+    return Loc.get("DONE"), true
+  end
   local out = {}
   for _, s in ipairs(p.on or {}) do
     if Game.field(a, s[1]) == s[2] then out[#out + 1] = Loc.get(s[3]) end
@@ -233,7 +363,7 @@ function M.partOf(actor) return byClass[Game.className(actor)] end
 -- Name, state, spell. The spell is left out when the part is finished.
 function M.describe(p, a, place)
   local state, done = M.state(p, a)
-  return Text.join({ M.name(p), place and Loc.get("AT_" .. place) or "", state, not done and p.spell and Config.puzzle_help and M.spell(p.spell) or "" })
+  return Text.join({ M.name(p), place and Loc.get("AT_" .. place) or "", state, M.look(p, a), not done and p.spell and Config.puzzle_help and M.spell(p.spell) or "" })
 end
 
 -- Trial archways: things of the other version of the room are there for the game, but nobody can see or touch them.
@@ -286,14 +416,16 @@ function M.all()
 end
 
 -- Twice a second: says what changes near the player, for example "sealed door, 2 of 3 done".
-local before = {}
+local before, sides = {}, {}
+local LOOK_RANGE = 6
 function M.poll()
   if not Config.puzzle_help then return end
   local pos, yaw = Game.where()
-  if not pos then before = {} return end
-  local now = {}
+  if not pos then before, sides, mended = {}, {}, {} return end
+  local now, closest, closestD = {}, nil, LOOK_RANGE
   for _, t in ipairs(M.all()) do
     local at = Game.position(t.actor)
+    if at and t.part.class == "BP_Sphinx_Puzzle_K_Block_C" and Text.distance(pos, at) < closestD then closest, closestD = t, Text.distance(pos, at) end
     if at and Text.distance(pos, at) <= (t.part.door and FAR or NEAR) then
       local id = Game.address(t.actor)
       local text, done = M.state(t.part, t.actor)
@@ -305,6 +437,10 @@ function M.poll()
     end
   end
   before = now
+  local id = closest and Game.address(closest.actor)
+  local text = closest and M.look(closest.part, closest.actor) or ""
+  if text ~= "" and (sides.id ~= id or sides.text ~= text) then Speech.output(text, false, false) end
+  sides = { id = id, text = text }
 end
 
 M.list = LIST
