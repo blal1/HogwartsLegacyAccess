@@ -73,3 +73,59 @@ COMBAT_START	Fight, enemies: {0}	0 number of enemies
 COMBAT_END	Fight over.	
 ENEMIES_LEFT	Enemies left: {0}	0 number
 TRAVEL_HELP	Fast travel: choose a Floo Flame with the up and down arrows, Enter to travel.	
+A_FEMALE	feminine model	character creator picture
+A_MALE	masculine model	character creator picture
+A_FACE	face {0}	character creator picture
+A_LIGHT	light skin	character creator picture
+A_TAN	tan skin	character creator picture
+A_BROWNSKIN	brown skin	character creator picture
+A_DARK	dark skin	character creator picture
+A_RED	red hair	character creator picture
+A_FAIR	fair hair	character creator picture
+A_BROWN	brown hair	character creator picture
+A_BLACK	black hair	character creator picture
+A_SHAVED	shaved head	character creator picture
+A_VSHORT	very short	character creator picture
+A_SHORT	short	character creator picture
+A_MID	medium length	character creator picture
+A_LONG	long	character creator picture
+A_STRAIGHT	straight	character creator picture
+A_WAVY	wavy	character creator picture
+A_CURLY	curly	character creator picture
+A_COILY	coily	character creator picture
+A_BUN	low bun	character creator picture
+A_TOPBUN	top bun	character creator picture
+A_TAIL	ponytail	character creator picture
+A_FRINGE	fringe	character creator picture
+A_PART	centre parting	character creator picture
+A_SIDEPART	side parting	character creator picture
+A_BACK	swept back	character creator picture
+A_SIDES	short sides	character creator picture
+A_HEADBAND	headband	character creator picture
+A_BRAIDS	cornrows	character creator picture
+A_LOCS	dreadlocks	character creator picture
+A_STRANDS	loose strands	character creator picture
+A_VOLUME	full	character creator picture
+A_MESSY	tousled	character creator picture
+A_FRECKLES	freckles	character creator picture
+A_THIN	thin	character creator picture
+A_THICK	thick	character creator picture
+A_ARCHED	arched	character creator picture
+A_FLAT	flat	character creator picture
+A_ANGLED	slanted	character creator picture
+A_SLIT	with a slit	character creator picture
+A_MONOBROW	joined eyebrows	character creator picture
+A_NOBROW	no eyebrows	character creator picture
+A_NOMARK	no mark	character creator picture
+A_SCAR	scar	character creator picture
+A_SWIRL	swirls	character creator picture
+A_CLAWS	claw marks	character creator picture
+A_BRANCH	lightning branches	character creator picture
+A_NOSE	nose	character creator picture
+A_CHEEK_L	left cheek	character creator picture
+A_CHEEK_R	right cheek	character creator picture
+A_FOREHEAD	forehead	character creator picture
+A_JAW_R	right jaw	character creator picture
+A_EYE_L	left eye	character creator picture
+A_EYE_R	right eye	character creator picture
+TYPING	Type the text, then press Enter.	

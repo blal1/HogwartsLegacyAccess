@@ -73,3 +73,59 @@ COMBAT_START	قتال، الأعداء: {0}	0 number of enemies
 COMBAT_END	انتهى القتال.	
 ENEMIES_LEFT	الأعداء المتبقون: {0}	0 number
 TRAVEL_HELP	السفر السريع: اختر لهب الفلو بسهمي الأعلى والأسفل ثم Enter للسفر.	
+A_FEMALE	نموذج أنثوي	character creator picture
+A_MALE	نموذج ذكوري	character creator picture
+A_FACE	وجه {0}	character creator picture
+A_LIGHT	بشرة فاتحة	character creator picture
+A_TAN	بشرة حنطية	character creator picture
+A_BROWNSKIN	بشرة سمراء	character creator picture
+A_DARK	بشرة داكنة	character creator picture
+A_RED	شعر أحمر	character creator picture
+A_FAIR	شعر فاتح	character creator picture
+A_BROWN	شعر بني	character creator picture
+A_BLACK	شعر أسود	character creator picture
+A_SHAVED	رأس حليق	character creator picture
+A_VSHORT	قصير جدا	character creator picture
+A_SHORT	قصير	character creator picture
+A_MID	متوسط الطول	character creator picture
+A_LONG	طويل	character creator picture
+A_STRAIGHT	أملس	character creator picture
+A_WAVY	متموج	character creator picture
+A_CURLY	مجعد	character creator picture
+A_COILY	شديد التجعد	character creator picture
+A_BUN	كعكة منخفضة	character creator picture
+A_TOPBUN	كعكة عالية	character creator picture
+A_TAIL	ذيل حصان	character creator picture
+A_FRINGE	غرة	character creator picture
+A_PART	فرق في الوسط	character creator picture
+A_SIDEPART	فرق جانبي	character creator picture
+A_BACK	مسرح إلى الخلف	character creator picture
+A_SIDES	جوانب قصيرة	character creator picture
+A_HEADBAND	عصابة رأس	character creator picture
+A_BRAIDS	ضفائر ملتصقة	character creator picture
+A_LOCS	جدائل	character creator picture
+A_STRANDS	خصلات حرة	character creator picture
+A_VOLUME	كثيف	character creator picture
+A_MESSY	مبعثر	character creator picture
+A_FRECKLES	نمش	character creator picture
+A_THIN	رفيعة	character creator picture
+A_THICK	سميكة	character creator picture
+A_ARCHED	مقوسة	character creator picture
+A_FLAT	مستقيمة	character creator picture
+A_ANGLED	مائلة	character creator picture
+A_SLIT	بها شق	character creator picture
+A_MONOBROW	حاجبان متصلان	character creator picture
+A_NOBROW	بلا حواجب	character creator picture
+A_NOMARK	بلا علامات	character creator picture
+A_SCAR	ندبة	character creator picture
+A_SWIRL	زخارف حلزونية	character creator picture
+A_CLAWS	آثار مخالب	character creator picture
+A_BRANCH	تفرعات برق	character creator picture
+A_NOSE	الأنف	character creator picture
+A_CHEEK_L	الخد الأيسر	character creator picture
+A_CHEEK_R	الخد الأيمن	character creator picture
+A_FOREHEAD	الجبين	character creator picture
+A_JAW_R	الفك الأيمن	character creator picture
+A_EYE_L	العين اليسرى	character creator picture
+A_EYE_R	العين اليمنى	character creator picture
+TYPING	اكتب النص ثم اضغط Enter.	

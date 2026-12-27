@@ -73,3 +73,59 @@ COMBAT_START	战斗开始，敌人：{0}	0 number of enemies
 COMBAT_END	战斗结束。	
 ENEMIES_LEFT	剩余敌人：{0}	0 number
 TRAVEL_HELP	快速旅行：用上下方向键选择飞路火焰，按回车前往。	
+A_FEMALE	女性模型	character creator picture
+A_MALE	男性模型	character creator picture
+A_FACE	脸型 {0}	character creator picture
+A_LIGHT	浅色皮肤	character creator picture
+A_TAN	小麦色皮肤	character creator picture
+A_BROWNSKIN	棕色皮肤	character creator picture
+A_DARK	深色皮肤	character creator picture
+A_RED	红发	character creator picture
+A_FAIR	浅色头发	character creator picture
+A_BROWN	棕发	character creator picture
+A_BLACK	黑发	character creator picture
+A_SHAVED	光头	character creator picture
+A_VSHORT	极短	character creator picture
+A_SHORT	短发	character creator picture
+A_MID	中长发	character creator picture
+A_LONG	长发	character creator picture
+A_STRAIGHT	直发	character creator picture
+A_WAVY	波浪	character creator picture
+A_CURLY	卷发	character creator picture
+A_COILY	细密卷发	character creator picture
+A_BUN	低发髻	character creator picture
+A_TOPBUN	高发髻	character creator picture
+A_TAIL	马尾	character creator picture
+A_FRINGE	刘海	character creator picture
+A_PART	中分	character creator picture
+A_SIDEPART	侧分	character creator picture
+A_BACK	向后梳	character creator picture
+A_SIDES	两侧剪短	character creator picture
+A_HEADBAND	发带	character creator picture
+A_BRAIDS	贴头辫	character creator picture
+A_LOCS	脏辫	character creator picture
+A_STRANDS	散落发丝	character creator picture
+A_VOLUME	蓬松	character creator picture
+A_MESSY	凌乱	character creator picture
+A_FRECKLES	雀斑	character creator picture
+A_THIN	细	character creator picture
+A_THICK	粗	character creator picture
+A_ARCHED	拱形	character creator picture
+A_FLAT	平直	character creator picture
+A_ANGLED	倾斜	character creator picture
+A_SLIT	有缺口	character creator picture
+A_MONOBROW	一字连眉	character creator picture
+A_NOBROW	无眉毛	character creator picture
+A_NOMARK	无印记	character creator picture
+A_SCAR	疤痕	character creator picture
+A_SWIRL	漩涡纹	character creator picture
+A_CLAWS	爪痕	character creator picture
+A_BRANCH	闪电状分叉	character creator picture
+A_NOSE	鼻子	character creator picture
+A_CHEEK_L	左脸颊	character creator picture
+A_CHEEK_R	右脸颊	character creator picture
+A_FOREHEAD	额头	character creator picture
+A_JAW_R	右下颌	character creator picture
+A_EYE_L	左眼	character creator picture
+A_EYE_R	右眼	character creator picture
+TYPING	输入文字，然后按回车。	

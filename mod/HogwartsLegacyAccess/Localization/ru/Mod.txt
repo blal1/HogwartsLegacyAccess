@@ -73,3 +73,59 @@ COMBAT_START	Бой, врагов: {0}	0 number of enemies
 COMBAT_END	Бой окончен.	
 ENEMIES_LEFT	Осталось врагов: {0}	0 number
 TRAVEL_HELP	Быстрое перемещение: выберите летучее пламя стрелками вверх и вниз, Enter, чтобы отправиться.	
+A_FEMALE	женская модель	character creator picture
+A_MALE	мужская модель	character creator picture
+A_FACE	лицо {0}	character creator picture
+A_LIGHT	светлая кожа	character creator picture
+A_TAN	загорелая кожа	character creator picture
+A_BROWNSKIN	смуглая кожа	character creator picture
+A_DARK	тёмная кожа	character creator picture
+A_RED	рыжие волосы	character creator picture
+A_FAIR	светлые волосы	character creator picture
+A_BROWN	каштановые волосы	character creator picture
+A_BLACK	чёрные волосы	character creator picture
+A_SHAVED	бритая голова	character creator picture
+A_VSHORT	очень короткие	character creator picture
+A_SHORT	короткие	character creator picture
+A_MID	средней длины	character creator picture
+A_LONG	длинные	character creator picture
+A_STRAIGHT	прямые	character creator picture
+A_WAVY	волнистые	character creator picture
+A_CURLY	кудрявые	character creator picture
+A_COILY	мелкие кудри	character creator picture
+A_BUN	низкий пучок	character creator picture
+A_TOPBUN	высокий пучок	character creator picture
+A_TAIL	хвост	character creator picture
+A_FRINGE	чёлка	character creator picture
+A_PART	пробор посередине	character creator picture
+A_SIDEPART	боковой пробор	character creator picture
+A_BACK	зачёсаны назад	character creator picture
+A_SIDES	короткие виски	character creator picture
+A_HEADBAND	повязка	character creator picture
+A_BRAIDS	афрокосы	character creator picture
+A_LOCS	дреды	character creator picture
+A_STRANDS	свободные пряди	character creator picture
+A_VOLUME	пышные	character creator picture
+A_MESSY	растрёпанные	character creator picture
+A_FRECKLES	веснушки	character creator picture
+A_THIN	тонкие	character creator picture
+A_THICK	густые	character creator picture
+A_ARCHED	изогнутые	character creator picture
+A_FLAT	прямые брови	character creator picture
+A_ANGLED	наклонные	character creator picture
+A_SLIT	с просветом	character creator picture
+A_MONOBROW	сросшиеся брови	character creator picture
+A_NOBROW	без бровей	character creator picture
+A_NOMARK	без отметин	character creator picture
+A_SCAR	шрам	character creator picture
+A_SWIRL	завитки	character creator picture
+A_CLAWS	следы когтей	character creator picture
+A_BRANCH	ветви молнии	character creator picture
+A_NOSE	нос	character creator picture
+A_CHEEK_L	левая щека	character creator picture
+A_CHEEK_R	правая щека	character creator picture
+A_FOREHEAD	лоб	character creator picture
+A_JAW_R	правая челюсть	character creator picture
+A_EYE_L	левый глаз	character creator picture
+A_EYE_R	правый глаз	character creator picture
+TYPING	Введите текст и нажмите Enter.	

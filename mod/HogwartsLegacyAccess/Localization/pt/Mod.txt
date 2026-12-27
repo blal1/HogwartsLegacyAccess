@@ -73,3 +73,59 @@ COMBAT_START	Combate, inimigos: {0}	0 number of enemies
 COMBAT_END	Combate encerrado.	
 ENEMIES_LEFT	Inimigos restantes: {0}	0 number
 TRAVEL_HELP	Viagem rápida: escolha uma chama de Flu com as setas para cima e para baixo, Enter para viajar.	
+A_FEMALE	modelo feminino	character creator picture
+A_MALE	modelo masculino	character creator picture
+A_FACE	rosto {0}	character creator picture
+A_LIGHT	pele clara	character creator picture
+A_TAN	pele bronzeada	character creator picture
+A_BROWNSKIN	pele morena	character creator picture
+A_DARK	pele escura	character creator picture
+A_RED	cabelo ruivo	character creator picture
+A_FAIR	cabelo claro	character creator picture
+A_BROWN	cabelo castanho	character creator picture
+A_BLACK	cabelo preto	character creator picture
+A_SHAVED	cabeça raspada	character creator picture
+A_VSHORT	muito curto	character creator picture
+A_SHORT	curto	character creator picture
+A_MID	comprimento médio	character creator picture
+A_LONG	longo	character creator picture
+A_STRAIGHT	liso	character creator picture
+A_WAVY	ondulado	character creator picture
+A_CURLY	cacheado	character creator picture
+A_COILY	crespo	character creator picture
+A_BUN	coque baixo	character creator picture
+A_TOPBUN	coque alto	character creator picture
+A_TAIL	rabo de cavalo	character creator picture
+A_FRINGE	franja	character creator picture
+A_PART	risca no meio	character creator picture
+A_SIDEPART	risca de lado	character creator picture
+A_BACK	penteado para trás	character creator picture
+A_SIDES	lados curtos	character creator picture
+A_HEADBAND	faixa	character creator picture
+A_BRAIDS	tranças nagô	character creator picture
+A_LOCS	dreadlocks	character creator picture
+A_STRANDS	mechas soltas	character creator picture
+A_VOLUME	volumoso	character creator picture
+A_MESSY	despenteado	character creator picture
+A_FRECKLES	sardas	character creator picture
+A_THIN	finas	character creator picture
+A_THICK	grossas	character creator picture
+A_ARCHED	arqueadas	character creator picture
+A_FLAT	retas	character creator picture
+A_ANGLED	inclinadas	character creator picture
+A_SLIT	com um corte	character creator picture
+A_MONOBROW	sobrancelhas unidas	character creator picture
+A_NOBROW	sem sobrancelhas	character creator picture
+A_NOMARK	nenhuma marca	character creator picture
+A_SCAR	cicatriz	character creator picture
+A_SWIRL	volutas	character creator picture
+A_CLAWS	arranhões	character creator picture
+A_BRANCH	ramos de raio	character creator picture
+A_NOSE	nariz	character creator picture
+A_CHEEK_L	bochecha esquerda	character creator picture
+A_CHEEK_R	bochecha direita	character creator picture
+A_FOREHEAD	testa	character creator picture
+A_JAW_R	maxilar direito	character creator picture
+A_EYE_L	olho esquerdo	character creator picture
+A_EYE_R	olho direito	character creator picture
+TYPING	Digite o texto e aperte Enter.	

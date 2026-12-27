@@ -73,3 +73,59 @@ COMBAT_START	Walka, wrogowie: {0}	0 number of enemies
 COMBAT_END	Koniec walki.	
 ENEMIES_LEFT	Pozostali wrogowie: {0}	0 number
 TRAVEL_HELP	Szybka podróż: wybierz płomień Fiuu strzałkami w górę i w dół, Enter, aby wyruszyć.	
+A_FEMALE	model kobiecy	character creator picture
+A_MALE	model męski	character creator picture
+A_FACE	twarz {0}	character creator picture
+A_LIGHT	jasna skóra	character creator picture
+A_TAN	śniada skóra	character creator picture
+A_BROWNSKIN	brązowa skóra	character creator picture
+A_DARK	ciemna skóra	character creator picture
+A_RED	rude włosy	character creator picture
+A_FAIR	jasne włosy	character creator picture
+A_BROWN	brązowe włosy	character creator picture
+A_BLACK	czarne włosy	character creator picture
+A_SHAVED	ogolona głowa	character creator picture
+A_VSHORT	bardzo krótkie	character creator picture
+A_SHORT	krótkie	character creator picture
+A_MID	średnia długość	character creator picture
+A_LONG	długie	character creator picture
+A_STRAIGHT	proste	character creator picture
+A_WAVY	falowane	character creator picture
+A_CURLY	kręcone	character creator picture
+A_COILY	mocno skręcone	character creator picture
+A_BUN	niski kok	character creator picture
+A_TOPBUN	wysoki kok	character creator picture
+A_TAIL	kucyk	character creator picture
+A_FRINGE	grzywka	character creator picture
+A_PART	przedziałek na środku	character creator picture
+A_SIDEPART	przedziałek z boku	character creator picture
+A_BACK	zaczesane do tyłu	character creator picture
+A_SIDES	krótkie boki	character creator picture
+A_HEADBAND	opaska	character creator picture
+A_BRAIDS	warkoczyki przy skórze	character creator picture
+A_LOCS	dredy	character creator picture
+A_STRANDS	luźne kosmyki	character creator picture
+A_VOLUME	bujne	character creator picture
+A_MESSY	rozczochrane	character creator picture
+A_FRECKLES	piegi	character creator picture
+A_THIN	cienkie	character creator picture
+A_THICK	grube	character creator picture
+A_ARCHED	łukowate	character creator picture
+A_FLAT	płaskie	character creator picture
+A_ANGLED	skośne	character creator picture
+A_SLIT	z nacięciem	character creator picture
+A_MONOBROW	zrośnięte brwi	character creator picture
+A_NOBROW	bez brwi	character creator picture
+A_NOMARK	brak znamion	character creator picture
+A_SCAR	blizna	character creator picture
+A_SWIRL	zawijasy	character creator picture
+A_CLAWS	ślady pazurów	character creator picture
+A_BRANCH	rozgałęzienia błyskawicy	character creator picture
+A_NOSE	nos	character creator picture
+A_CHEEK_L	lewy policzek	character creator picture
+A_CHEEK_R	prawy policzek	character creator picture
+A_FOREHEAD	czoło	character creator picture
+A_JAW_R	prawa szczęka	character creator picture
+A_EYE_L	lewe oko	character creator picture
+A_EYE_R	prawe oko	character creator picture
+TYPING	Wpisz tekst i naciśnij Enter.	

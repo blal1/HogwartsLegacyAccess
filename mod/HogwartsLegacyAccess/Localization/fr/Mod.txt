@@ -73,3 +73,59 @@ COMBAT_START	Combat, ennemis : {0}	0 number of enemies
 COMBAT_END	Combat terminé.	
 ENEMIES_LEFT	Ennemis restants : {0}	0 number
 TRAVEL_HELP	Voyage rapide : choisissez une flamme de Cheminette avec les flèches haut et bas, Entrée pour partir.	
+A_FEMALE	modèle féminin	character creator picture
+A_MALE	modèle masculin	character creator picture
+A_FACE	visage {0}	character creator picture
+A_LIGHT	peau claire	character creator picture
+A_TAN	peau mate	character creator picture
+A_BROWNSKIN	peau brune	character creator picture
+A_DARK	peau foncée	character creator picture
+A_RED	cheveux roux	character creator picture
+A_FAIR	cheveux clairs	character creator picture
+A_BROWN	cheveux bruns	character creator picture
+A_BLACK	cheveux noirs	character creator picture
+A_SHAVED	crâne rasé	character creator picture
+A_VSHORT	très court	character creator picture
+A_SHORT	court	character creator picture
+A_MID	mi-long	character creator picture
+A_LONG	long	character creator picture
+A_STRAIGHT	lisse	character creator picture
+A_WAVY	ondulé	character creator picture
+A_CURLY	bouclé	character creator picture
+A_COILY	crépu	character creator picture
+A_BUN	chignon bas	character creator picture
+A_TOPBUN	chignon haut	character creator picture
+A_TAIL	queue de cheval	character creator picture
+A_FRINGE	frange	character creator picture
+A_PART	raie au milieu	character creator picture
+A_SIDEPART	raie sur le côté	character creator picture
+A_BACK	coiffé en arrière	character creator picture
+A_SIDES	côtés courts	character creator picture
+A_HEADBAND	bandeau	character creator picture
+A_BRAIDS	tresses plaquées	character creator picture
+A_LOCS	dreadlocks	character creator picture
+A_STRANDS	mèches libres	character creator picture
+A_VOLUME	volumineux	character creator picture
+A_MESSY	décoiffé	character creator picture
+A_FRECKLES	taches de rousseur	character creator picture
+A_THIN	fins	character creator picture
+A_THICK	épais	character creator picture
+A_ARCHED	arqués	character creator picture
+A_FLAT	droits	character creator picture
+A_ANGLED	inclinés	character creator picture
+A_SLIT	avec une entaille	character creator picture
+A_MONOBROW	sourcils joints	character creator picture
+A_NOBROW	sans sourcils	character creator picture
+A_NOMARK	aucune marque	character creator picture
+A_SCAR	cicatrice	character creator picture
+A_SWIRL	volutes	character creator picture
+A_CLAWS	griffures	character creator picture
+A_BRANCH	ramifications en éclair	character creator picture
+A_NOSE	nez	character creator picture
+A_CHEEK_L	joue gauche	character creator picture
+A_CHEEK_R	joue droite	character creator picture
+A_FOREHEAD	front	character creator picture
+A_JAW_R	mâchoire droite	character creator picture
+A_EYE_L	œil gauche	character creator picture
+A_EYE_R	œil droit	character creator picture
+TYPING	Tapez le texte, puis appuyez sur Entrée.	

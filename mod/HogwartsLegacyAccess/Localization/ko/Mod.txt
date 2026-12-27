@@ -73,3 +73,59 @@ COMBAT_START	전투, 적: {0}	0 number of enemies
 COMBAT_END	전투 종료.	
 ENEMIES_LEFT	남은 적: {0}	0 number
 TRAVEL_HELP	빠른 이동: 위아래 화살표로 플루 불꽃을 고르고 엔터로 이동하세요.	
+A_FEMALE	여성형 모델	character creator picture
+A_MALE	남성형 모델	character creator picture
+A_FACE	얼굴 {0}	character creator picture
+A_LIGHT	밝은 피부	character creator picture
+A_TAN	그을린 피부	character creator picture
+A_BROWNSKIN	갈색 피부	character creator picture
+A_DARK	어두운 피부	character creator picture
+A_RED	붉은 머리	character creator picture
+A_FAIR	밝은 머리	character creator picture
+A_BROWN	갈색 머리	character creator picture
+A_BLACK	검은 머리	character creator picture
+A_SHAVED	삭발	character creator picture
+A_VSHORT	아주 짧음	character creator picture
+A_SHORT	짧음	character creator picture
+A_MID	중간 길이	character creator picture
+A_LONG	긴 머리	character creator picture
+A_STRAIGHT	직모	character creator picture
+A_WAVY	웨이브	character creator picture
+A_CURLY	곱슬	character creator picture
+A_COILY	강한 곱슬	character creator picture
+A_BUN	낮은 올림머리	character creator picture
+A_TOPBUN	높은 올림머리	character creator picture
+A_TAIL	포니테일	character creator picture
+A_FRINGE	앞머리	character creator picture
+A_PART	가운데 가르마	character creator picture
+A_SIDEPART	옆 가르마	character creator picture
+A_BACK	뒤로 넘김	character creator picture
+A_SIDES	짧은 옆머리	character creator picture
+A_HEADBAND	머리띠	character creator picture
+A_BRAIDS	콘로우	character creator picture
+A_LOCS	드레드락	character creator picture
+A_STRANDS	흘러내린 가닥	character creator picture
+A_VOLUME	풍성함	character creator picture
+A_MESSY	헝클어짐	character creator picture
+A_FRECKLES	주근깨	character creator picture
+A_THIN	얇음	character creator picture
+A_THICK	두꺼움	character creator picture
+A_ARCHED	아치형	character creator picture
+A_FLAT	일자형	character creator picture
+A_ANGLED	기울어짐	character creator picture
+A_SLIT	흠 있음	character creator picture
+A_MONOBROW	이어진 눈썹	character creator picture
+A_NOBROW	눈썹 없음	character creator picture
+A_NOMARK	흔적 없음	character creator picture
+A_SCAR	흉터	character creator picture
+A_SWIRL	소용돌이 무늬	character creator picture
+A_CLAWS	할퀸 자국	character creator picture
+A_BRANCH	번개 모양 가지	character creator picture
+A_NOSE	코	character creator picture
+A_CHEEK_L	왼쪽 뺨	character creator picture
+A_CHEEK_R	오른쪽 뺨	character creator picture
+A_FOREHEAD	이마	character creator picture
+A_JAW_R	오른쪽 턱	character creator picture
+A_EYE_L	왼쪽 눈	character creator picture
+A_EYE_R	오른쪽 눈	character creator picture
+TYPING	글자를 입력한 뒤 엔터를 누르세요.	

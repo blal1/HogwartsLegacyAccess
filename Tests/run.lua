@@ -41,9 +41,9 @@ for _, lang in ipairs({ "fr", "de", "es", "it", "pt", "pl", "ru", "ja", "ko", "z
   for k in pairs(Loc.tables[lang]) do eq("en has " .. k, Loc.tables.en[k] ~= nil, true) end
 end
 Loc.load("mod/HogwartsLegacyAccess", "fr")
-for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel" }) do
+for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
-  for k in src:gmatch('"([A-Z][A-Z_]+)"') do
+  for k in src:gmatch('"([A-Z][A-Z_]*[A-Z])"') do
     if k:match("^[NP]_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
   end
 end
@@ -125,6 +125,37 @@ do
   open[1].GatherMenuReaderStrings = function() return {} end
   Menus.poll(); eq("silent screen", take(), "Prix 200")
   Menus.poll(); eq("read once", take(), "")
+  -- character creator: portraits, tabs, names
+  local Looks = require("looks")
+  local portrait = button(""); portrait.I_GetIconName = function(_, out) out.IconName = "BodyFemale001" end
+  open = { screen({ portrait }) }
+  Menus.move(1); eq("portrait", take(), "!modèle féminin, peau claire, cheveux roux, chignon bas / 1 sur 1")
+  for name, list in pairs(Looks.lists) do
+    local seen = {}
+    for i, words in pairs(list) do
+      for w in words:gmatch("%S+") do eq(name .. " word " .. w, Loc.tables.en["A_" .. w] ~= nil, true) end
+      if name ~= "BROWS" then eq(name .. i .. " is unique", seen[words], nil) seen[words] = i end
+    end
+  end
+  eq("hair count", #Looks.lists.HAIR, 52); eq("brow count", #Looks.lists.BROWS, 20)
+  eq("unknown icon", Looks.describe("Nothing"), "")
+  local field = button("Prénom")
+  field.InputText = W("EditableTextBox", { value = "" })
+  function field.InputText:GetText() return self.value end
+  function field.InputText:HasKeyboardFocus() return self.focus == true end
+  function field.InputText:SetKeyboardFocus() self.focus = true end
+  open = { screen({ field }) }; Menus.poll(); Menus.move(1); take()
+  Menus.click(); eq("writing", take(), "!" .. Loc.get("TYPING")); eq("box has the keys", field.InputText.focus, true)
+  field.InputText.value = "Zoé"; Menus.poll(); eq("echo", take(), "!Zoé")
+  field.IsPassword = true; field.InputText.value = "secret"; Menus.poll(); eq("password stays silent", (take():find("secret")), nil)
+  field.IsPassword = nil; field.InputText.value = "Zoé"; Menus.poll(); take()
+  Menus.click(); eq("name read back", take(), "!Prénom, Zoé")
+  -- a null text box must never be touched: UE4SS crashes the game on it
+  local touched = false
+  local null = setmetatable({ IsValid = function() return false end }, { __index = function() touched = true end })
+  local broken = button("Nom"); broken.InputText = null
+  open = { screen({ broken }) }; Menus.poll(); Menus.move(1); take(); Menus.click(); take()
+  eq("null box untouched", touched, false)
   -- a reward window over a screen: it is no screen, and Enter must confirm it
   local under, claimed = clicked, false
   open = { screen({ button("Lier"), button("Ne pas lier") }) }

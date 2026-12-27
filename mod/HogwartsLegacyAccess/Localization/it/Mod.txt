@@ -73,3 +73,59 @@ COMBAT_START	Combattimento, nemici: {0}	0 number of enemies
 COMBAT_END	Combattimento finito.	
 ENEMIES_LEFT	Nemici rimasti: {0}	0 number
 TRAVEL_HELP	Viaggio rapido: scegli una fiamma della Metropolvere con le frecce su e giù, Invio per partire.	
+A_FEMALE	modello femminile	character creator picture
+A_MALE	modello maschile	character creator picture
+A_FACE	volto {0}	character creator picture
+A_LIGHT	pelle chiara	character creator picture
+A_TAN	pelle olivastra	character creator picture
+A_BROWNSKIN	pelle bruna	character creator picture
+A_DARK	pelle scura	character creator picture
+A_RED	capelli rossi	character creator picture
+A_FAIR	capelli chiari	character creator picture
+A_BROWN	capelli castani	character creator picture
+A_BLACK	capelli neri	character creator picture
+A_SHAVED	testa rasata	character creator picture
+A_VSHORT	cortissimi	character creator picture
+A_SHORT	corti	character creator picture
+A_MID	media lunghezza	character creator picture
+A_LONG	lunghi	character creator picture
+A_STRAIGHT	lisci	character creator picture
+A_WAVY	mossi	character creator picture
+A_CURLY	ricci	character creator picture
+A_COILY	afro	character creator picture
+A_BUN	chignon basso	character creator picture
+A_TOPBUN	chignon alto	character creator picture
+A_TAIL	coda di cavallo	character creator picture
+A_FRINGE	frangia	character creator picture
+A_PART	riga in mezzo	character creator picture
+A_SIDEPART	riga di lato	character creator picture
+A_BACK	all'indietro	character creator picture
+A_SIDES	lati corti	character creator picture
+A_HEADBAND	fascia	character creator picture
+A_BRAIDS	treccine aderenti	character creator picture
+A_LOCS	dreadlock	character creator picture
+A_STRANDS	ciocche sciolte	character creator picture
+A_VOLUME	voluminosi	character creator picture
+A_MESSY	spettinati	character creator picture
+A_FRECKLES	lentiggini	character creator picture
+A_THIN	sottili	character creator picture
+A_THICK	folte	character creator picture
+A_ARCHED	arcuate	character creator picture
+A_FLAT	dritte	character creator picture
+A_ANGLED	inclinate	character creator picture
+A_SLIT	con un taglio	character creator picture
+A_MONOBROW	sopracciglia unite	character creator picture
+A_NOBROW	senza sopracciglia	character creator picture
+A_NOMARK	nessun segno	character creator picture
+A_SCAR	cicatrice	character creator picture
+A_SWIRL	volute	character creator picture
+A_CLAWS	graffi	character creator picture
+A_BRANCH	ramificazioni a fulmine	character creator picture
+A_NOSE	naso	character creator picture
+A_CHEEK_L	guancia sinistra	character creator picture
+A_CHEEK_R	guancia destra	character creator picture
+A_FOREHEAD	fronte	character creator picture
+A_JAW_R	mascella destra	character creator picture
+A_EYE_L	occhio sinistro	character creator picture
+A_EYE_R	occhio destro	character creator picture
+TYPING	Scrivi il testo, poi premi Invio.	

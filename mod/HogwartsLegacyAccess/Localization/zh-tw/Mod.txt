@@ -73,3 +73,59 @@ COMBAT_START	戰鬥開始，敵人：{0}	0 number of enemies
 COMBAT_END	戰鬥結束。	
 ENEMIES_LEFT	剩餘敵人：{0}	0 number
 TRAVEL_HELP	快速旅行：用上下方向鍵選擇呼嚕火焰，按 Enter 前往。	
+A_FEMALE	女性模型	character creator picture
+A_MALE	男性模型	character creator picture
+A_FACE	臉型 {0}	character creator picture
+A_LIGHT	淺色皮膚	character creator picture
+A_TAN	小麥色皮膚	character creator picture
+A_BROWNSKIN	棕色皮膚	character creator picture
+A_DARK	深色皮膚	character creator picture
+A_RED	紅髮	character creator picture
+A_FAIR	淺色頭髮	character creator picture
+A_BROWN	棕髮	character creator picture
+A_BLACK	黑髮	character creator picture
+A_SHAVED	光頭	character creator picture
+A_VSHORT	極短	character creator picture
+A_SHORT	短髮	character creator picture
+A_MID	中長髮	character creator picture
+A_LONG	長髮	character creator picture
+A_STRAIGHT	直髮	character creator picture
+A_WAVY	波浪	character creator picture
+A_CURLY	捲髮	character creator picture
+A_COILY	細密捲髮	character creator picture
+A_BUN	低髮髻	character creator picture
+A_TOPBUN	高髮髻	character creator picture
+A_TAIL	馬尾	character creator picture
+A_FRINGE	瀏海	character creator picture
+A_PART	中分	character creator picture
+A_SIDEPART	側分	character creator picture
+A_BACK	向後梳	character creator picture
+A_SIDES	兩側剪短	character creator picture
+A_HEADBAND	髮帶	character creator picture
+A_BRAIDS	貼頭辮	character creator picture
+A_LOCS	髒辮	character creator picture
+A_STRANDS	散落髮絲	character creator picture
+A_VOLUME	蓬鬆	character creator picture
+A_MESSY	凌亂	character creator picture
+A_FRECKLES	雀斑	character creator picture
+A_THIN	細	character creator picture
+A_THICK	粗	character creator picture
+A_ARCHED	拱形	character creator picture
+A_FLAT	平直	character creator picture
+A_ANGLED	傾斜	character creator picture
+A_SLIT	有缺口	character creator picture
+A_MONOBROW	一字連眉	character creator picture
+A_NOBROW	無眉毛	character creator picture
+A_NOMARK	無印記	character creator picture
+A_SCAR	疤痕	character creator picture
+A_SWIRL	漩渦紋	character creator picture
+A_CLAWS	爪痕	character creator picture
+A_BRANCH	閃電狀分岔	character creator picture
+A_NOSE	鼻子	character creator picture
+A_CHEEK_L	左臉頰	character creator picture
+A_CHEEK_R	右臉頰	character creator picture
+A_FOREHEAD	額頭	character creator picture
+A_JAW_R	右下顎	character creator picture
+A_EYE_L	左眼	character creator picture
+A_EYE_R	右眼	character creator picture
+TYPING	輸入文字，然後按 Enter。	

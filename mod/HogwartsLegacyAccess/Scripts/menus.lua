@@ -2,6 +2,7 @@
 -- Keys: walks the visible widget tree in reading order and fires the game's own hover and click events.
 local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech"), require("game")
 local Config, Travel = require("config"), require("travel")
+local Looks = require("looks")
 local M = { current = nil }
 local COLLAPSED, HIDDEN = 1, 2
 local TYPE_MODAL_TUTORIAL = 2
@@ -80,11 +81,19 @@ local function screens(all)
   return list
 end
 
+local TAB = "UI_BP_FG_CategoryBarButton_C"
 local function buttonsOf(screen)
-  local items = {}
+  local items, tabs = {}, 0
+  local titles = Game.strings(Game.field(screen.widget, "CustomizationPagesTitleKey"))  -- character creator
   walk(screen.widget, function(w, owner, scroll)
-    if w:IsA(classes().button) then
-      items[#items + 1] = { button = w, owner = owner, scroll = scroll, id = Game.address(w) }
+    -- The arrows beside a row of tabs only do what the tabs do.
+    if w:IsA(classes().button) and not Game.str(Game.try(function() return w:GetFName() end)):find("^NavBar") then
+      local item = { button = w, owner = owner, scroll = scroll, id = Game.address(w) }
+      if Game.className(owner) == TAB then
+        tabs = tabs + 1
+        item.title = titles[tabs]
+      end
+      items[#items + 1] = item
     end
   end)
   if screen.name:find("MapScreen") or screen.name:find("FG_Map") then
@@ -121,14 +130,31 @@ local function nameFromId(owner)
     local s = id ~= "" and id ~= "None" and Game.gameText(id)
     if s then return Speech.clean(s) end
   end
-  return ""
+  return Looks.describe(Looks.iconOf(owner))
+end
+
+-- Text box behind a button (names).
+local function inputOf(item)
+  local box = item and item.owner and Game.field(item.owner, "InputText")
+  return Game.valid(box) and Game.try(function() box:GetText() return true end) and box or nil
+end
+-- Its content; a password is never spoken.
+local function inputText(item)
+  if Game.field(item.owner, "IsPassword") == true then return "" end
+  return Speech.clean(Game.widgetText(Game.field(item.owner, "InputText")))
+end
+local function typing(item)
+  local box = inputOf(item)
+  return box and Game.try(function() return box:HasKeyboardFocus() end) == true and box or nil
 end
 
 -- What the picture shows by colour or a small mark.
 local function stateOf(item)
   local o, parts = item.owner, {}
   if not o then return "" end
-  if Game.field(o, "IsSelected") == true or Game.field(o, "IsButtonSelected") == true then parts[#parts + 1] = Loc.get("SELECTED") end
+  if Game.field(o, "IsSelected") == true or Game.field(o, "IsButtonSelected") == true
+    or Game.field(o, "currentlyActive") == true 
+    or (Game.className(o) == "UI_BP_GenderTextButton_C" and Game.field(o, "IsActive") == true) then parts[#parts + 1] = Loc.get("SELECTED") end
   if Game.field(o, "IsLocked") == true then parts[#parts + 1] = Game.gameText("Action_Locked") or "" end
   if Game.field(o, "IsEmpty") == true then parts[#parts + 1] = Game.gameText("Empty") or "" end
   local new = Game.field(o, "newIndicator")
@@ -153,6 +179,9 @@ local function sayChanges(screen, before, still)
 end
 
 local function describe(item)
+  if item.title then return Speech.clean(Game.translate(item.title)) end
+  local box = inputOf(item)
+  if box then return Text.join({ gather(item.owner, 0), inputText(item) }) end
   local s = gather(item.owner, 0)
   if s == "" then s = textOf(item.owner) end
   return s ~= "" and s or nameFromId(item.owner)
@@ -178,6 +207,7 @@ local function indexOf(items)
 end
 
 function M.move(step)
+  M.typing = nil
   local screen, items = find()
   if not screen then return false end
   if #items == 0 then M.readScreen() return true end
@@ -237,6 +267,16 @@ function M.click()
     else Speech.output(Loc.get("NOTHING_SELECTED"), true, false) return true end
   end
   if item.run then item.run() return true end
+  local box = inputOf(item)
+  if box then
+    -- First Enter: write. Second Enter: the game takes the text, the mod reads it back.
+    if M.typing then M.typing = nil Speech.output(describe(item), true) return true end
+    item.button.OnClicked:Broadcast()
+    if not typing(item) then Game.try(function() box:SetKeyboardFocus() end) end
+    M.typing = { item = item, text = inputText(item) }
+    Speech.output(Loc.get("TYPING"), true, false)
+    return true
+  end
   if not item.button:GetIsEnabled() then Speech.output(Loc.get("DISABLED"), true, false) return true end
   local before = Speech.count
   item.button.OnClicked:Broadcast()
@@ -265,6 +305,15 @@ end
 
 -- A new screen on top: its keys are read after the game's own title. Also warns when two voices would speak.
 local lastScreen, warned, quiet
+-- Reads back what is being written.
+local function pollTyping()
+  local t = M.typing
+  if not t then return end
+  if not Game.valid(t.item.button) or not inputOf(t.item) then M.typing = nil return end
+  local s = inputText(t.item)
+  if s ~= t.text then t.text = s Speech.output(s, true, false) end
+end
+
 local function readable(all)
   for _, s in ipairs(screens(all)) do
     if not s.name:find("Background") and not s.name:find("ScreenFade") then return s end
@@ -272,6 +321,7 @@ local function readable(all)
 end
 
 function M.poll()
+  pollTyping()
   local screen = readable()
   local count = quiet or 0
   quiet = Speech.count
@@ -284,7 +334,7 @@ function M.poll()
     end
   end
   if id == lastScreen then return end
-  lastScreen, M.current = id, nil
+  lastScreen, M.current, M.typing = id, nil, nil
   if screen then
     ExecuteWithDelay(700, function() ExecuteInGameThread(function() Game.guard("legend", function()
       if lastScreen ~= id or not Game.valid(screen.widget) then return end

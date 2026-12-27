@@ -73,3 +73,59 @@ COMBAT_START	Kampf, Gegner: {0}	0 number of enemies
 COMBAT_END	Kampf vorbei.	
 ENEMIES_LEFT	Verbleibende Gegner: {0}	0 number
 TRAVEL_HELP	Schnellreise: Flohflamme mit den Pfeiltasten hoch und runter wählen, Eingabe zum Reisen.	
+A_FEMALE	weibliches Modell	character creator picture
+A_MALE	männliches Modell	character creator picture
+A_FACE	Gesicht {0}	character creator picture
+A_LIGHT	helle Haut	character creator picture
+A_TAN	gebräunte Haut	character creator picture
+A_BROWNSKIN	braune Haut	character creator picture
+A_DARK	dunkle Haut	character creator picture
+A_RED	rote Haare	character creator picture
+A_FAIR	helle Haare	character creator picture
+A_BROWN	braune Haare	character creator picture
+A_BLACK	schwarze Haare	character creator picture
+A_SHAVED	kahl rasiert	character creator picture
+A_VSHORT	sehr kurz	character creator picture
+A_SHORT	kurz	character creator picture
+A_MID	mittellang	character creator picture
+A_LONG	lang	character creator picture
+A_STRAIGHT	glatt	character creator picture
+A_WAVY	wellig	character creator picture
+A_CURLY	lockig	character creator picture
+A_COILY	kraus	character creator picture
+A_BUN	tiefer Dutt	character creator picture
+A_TOPBUN	hoher Dutt	character creator picture
+A_TAIL	Pferdeschwanz	character creator picture
+A_FRINGE	Pony	character creator picture
+A_PART	Mittelscheitel	character creator picture
+A_SIDEPART	Seitenscheitel	character creator picture
+A_BACK	nach hinten gekämmt	character creator picture
+A_SIDES	kurze Seiten	character creator picture
+A_HEADBAND	Haarband	character creator picture
+A_BRAIDS	Cornrows	character creator picture
+A_LOCS	Dreadlocks	character creator picture
+A_STRANDS	lose Strähnen	character creator picture
+A_VOLUME	voll	character creator picture
+A_MESSY	zerzaust	character creator picture
+A_FRECKLES	Sommersprossen	character creator picture
+A_THIN	dünn	character creator picture
+A_THICK	dick	character creator picture
+A_ARCHED	geschwungen	character creator picture
+A_FLAT	gerade	character creator picture
+A_ANGLED	schräg	character creator picture
+A_SLIT	mit Kerbe	character creator picture
+A_MONOBROW	zusammengewachsene Augenbrauen	character creator picture
+A_NOBROW	keine Augenbrauen	character creator picture
+A_NOMARK	kein Merkmal	character creator picture
+A_SCAR	Narbe	character creator picture
+A_SWIRL	Schnörkel	character creator picture
+A_CLAWS	Kratzspuren	character creator picture
+A_BRANCH	Blitzverästelung	character creator picture
+A_NOSE	Nase	character creator picture
+A_CHEEK_L	linke Wange	character creator picture
+A_CHEEK_R	rechte Wange	character creator picture
+A_FOREHEAD	Stirn	character creator picture
+A_JAW_R	rechter Kiefer	character creator picture
+A_EYE_L	linkes Auge	character creator picture
+A_EYE_R	rechtes Auge	character creator picture
+TYPING	Text eingeben, dann Eingabe drücken.	

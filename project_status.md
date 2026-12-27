@@ -14,6 +14,8 @@
 - Puzzles: Alohomora, flying key, telescope, nine Merlin trials, moths. 13 language files (14 game languages).
 - F5 to F8 of 0.1.0.
 
+- Character creator (2026-12-27): 30 presets, faces, 52 hairstyles, eyebrows, marks, glasses, tab names, first/last name entry (looks.lua). Names were checked on the live widgets; navigation, tabs, name entry and sliders are NOT confirmed in game.
+
 ## Known gaps
 - Mods menu (UI_BP_Mod*): classes could not be loaded, not analysed.
 - Map: only fast travel; no missions, regions, or way marks. Spell learning minigame: sounds only, no path.
@@ -23,6 +25,9 @@
 ## Risk outside the mod
 - Drive D: (external USB, JMicron) reports bad blocks (Windows System log, disk, event 7: 1046 events up to 2026-12-27). It holds the game and this project.
 - pakchunk0-WindowsNoEditor.pak is unreadable near offset 1804860285: enemies_inferi_akb.bnk. The game crashed when it was read (PanicSyncRead), so expect a crash when Inferi load.
+
+## Dev console rule
+- 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
 1. Restart with 0.2.0, confirm the first start flow and the main menu, then character creator.

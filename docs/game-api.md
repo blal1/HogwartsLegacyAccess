@@ -42,3 +42,10 @@
 
 ## Puzzles
 - Class and field names are in Scripts/puzzles.lua (PARTS, TRIALS, MINIGAMES).
+
+## Character creator
+- UI_BP_AvatarCreator_C: PageIndex, CustomizationPagesTitleKey (text keys of the six tabs, same order as the UI_BP_FG_CategoryBarButton_C buttons; currentlyActive = open tab).
+- Picture buttons (UI_BP_Creator_Presets_C, UI_BP_CharCreatorButton_C): `local out = {} b:I_GetIconName(out)` gives out.IconName, e.g. BodyFemale001. The game has no text for these pictures: Scripts/looks.lua (mod) describes them.
+- UI_BP_GenderTextButton_C: IsActive = chosen (voice, dormitory, difficulty).
+- UI_BP_InputButton_C: InputText is an EditableTextBox, null on widget templates; IsPassword.
+- Icons can be seen by drawing them: CreateRenderTarget2D, BeginDrawCanvasToRenderTarget, K2_DrawTexture, ExportRenderTarget (linear colours, no blue channel in the export).
