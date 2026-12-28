@@ -46,6 +46,26 @@ local function fire(b, event)
   if Game.valid(b) then Game.try(function() b[event]:Broadcast() end) end
 end
 
+-- A tab does not always react to the click event of its button (character creator, seen in the game on 2026-12-27):
+-- then its bar is told, with the function the game itself uses for a click on a tab.
+local TAB = "UI_BP_FG_CategoryBarButton_C"
+function M.openTab(o)
+  if not Game.valid(o) or flag(o, "currentlyActive") then return end
+  local row = Game.call(o, "GetParent")
+  if not Game.valid(row) then return end
+  local id = Game.address(row)
+  for _, bar in ipairs(Game.all("CategoryNavBarWidget")) do
+    for _, f in ipairs({ "CategoryListH", "CategoryList" }) do
+      local list = Game.field(bar, f)
+      if Game.valid(list) and Game.address(list) == id then
+        local i = Game.call(row, "GetChildIndex", o)
+        if type(i) == "number" and i >= 0 then Game.call(bar, "OnClick", i) end
+        return
+      end
+    end
+  end
+end
+
 local asked, askedAt = nil, -100
 -- Returns the milliseconds until the action has happened, or nil when nothing was pressed.
 function M.press(item)
@@ -68,6 +88,10 @@ function M.press(item)
   end
   fire(b, "OnReleased")
   fire(b, "OnClicked")
+  if Game.className(item.owner) == TAB then
+    later(100, function() M.openTab(item.owner) end)
+    return 800
+  end
   return 350
 end
 
@@ -229,6 +253,7 @@ function M.state(item)
   if class == "UI_BP_FG_TalentButton_C" then talent(o, parts)
   elseif class == "UI_BP_ContentCard_C" then modCard(o, parts)
   elseif class == "UI_BP_Loom_TraitButton_C" and Game.field(o, "isUnlocked") == false then parts[#parts + 1] = text("Action_Locked")
+  elseif class == "UI_BP_MenuFinalized_C" and Game.field(o, "IsActive") == false then parts[#parts + 1] = Loc.get("DISABLED")
   elseif class == "UI_BP_InteractButton_C" and Game.field(o, "isOptionAvailable") == false then parts[#parts + 1] = Loc.get("DISABLED")
   elseif class == "UI_BP_InteractButton_C" and (Game.try(function() return o.OptionColor.R end) or 1) < 0.5 then parts[#parts + 1] = Loc.get("ASKED")
   elseif class == "UI_BP_CollectionItemButton_C" and Game.str(Game.field(o, "ItemState")) == "Obtained" then parts[#parts + 1] = Loc.get("COLLECTED") end

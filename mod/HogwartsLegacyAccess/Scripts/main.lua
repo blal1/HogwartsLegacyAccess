@@ -6,7 +6,7 @@ local Combat, Flight, Stealth = require("combat"), require("flight"), require("s
 local World, Parts, Interact, Scenes = require("world"), require("parts"), require("interact"), require("scenes")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.0"
+local VERSION = "0.6.1"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 

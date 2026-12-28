@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.6.0
+# Project Status: Hogwarts Legacy Access 0.6.1
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -40,6 +40,8 @@
   - Room of Requirement: conjuration budget. Wingardium: sound, distance and height of the held object.
   - NOT confirmed in the running game.
 
+- 0.6.1 (2026-12-28): character creator. Reported by the user: Enter on the tab "Finalise" did nothing (log: tab spoken again, never "selected", still 36 items). Buttons.openTab now tells the bar (OnClick) when the click left the tab closed. Choosing a preset says "selected". To confirm in game.
+
 ## Known gaps
 - Three papers (Quest_NSL_BiomeDecoration, second and third Mysterious Map) have no picture in the game files; no data table gives them to the player either, so they look like cut content.
 - Films were converted with RAD Video Tools and watched at 1 or 2 frames a second. Not yet heard in the running game: timing against the voices is computed from the subtitle tables.
@@ -59,7 +61,7 @@
 - 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
-1. Start 0.6.0: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
+1. Start 0.6.1: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
 2. Start flow (Sorting Hat with Enter), prologue: prompts, nearby things, guide, first fight, first drop warning (are there false ones?).
 3. First lock, first spell lesson, first use of the spell menu (key T): these three can stop the story.
 4. Tests: `build/lua.exe Tests/run.lua`, `build/lua.exe Tests/chaos.lua [seed] [rounds] [coverage file]`, `python scripts/check_names.py CODE`, `python scripts/field_types.py CODE` after new game fields are used.

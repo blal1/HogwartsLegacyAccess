@@ -326,17 +326,32 @@ function M.click()
   if not item.button:GetIsEnabled() then Speech.output(Loc.get("DISABLED"), true, false) return true end
   local before = Speech.count
   local quest = Game.field(item.owner, "IsFocusMission")
+  local state, place, on = Buttons.state(item), 0, Game.address(screen.widget)
+  for i, it in ipairs(buttonsOf(screen)) do if it.id == item.id then place = i end end
   local wait = Buttons.press(item)
   if not wait then return true end
   -- The click may have closed the screen or changed the value: look again a moment later.
   ExecuteWithDelay(wait, function() ExecuteInGameThread(function() Game.guard("click", function()
-    local _, again = focused()
+    local now, again = focused()
+    -- The page may have made its buttons anew: the one in the same place takes over.
+    if now and not again and M.current and M.current.id == item.id and Game.address(now.widget) == on then
+      again = buttonsOf(now)[place]
+      if again and Game.className(again.owner) == Game.className(item.owner) then
+        item = again
+        M.current = { id = again.id }
+      else again = nil end
+    end
     -- Quest page: the key list is read again, but not whether the quest is followed now.
     if again and again.id == item.id and Game.field(again.owner, "IsFocusMission") ~= quest then
       Speech.output(Text.join({ describe(again), Buttons.state(again) }), false)
       return
     end
-    if Speech.count ~= before then return end
+    if Speech.count ~= before then
+      -- The game spoke, but not about what changed on the button ("selected").
+      local new = again and again.id == item.id and Buttons.state(again) or ""
+      if new ~= state then Speech.output(new, false, false) end
+      return
+    end
     if again and again.id == item.id then Speech.output(Text.join({ describe(again), Buttons.state(again) }), true) end
   end) end) end)
   return true

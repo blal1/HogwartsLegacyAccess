@@ -466,6 +466,18 @@ do
     eq("cube", Parts.look(part("BP_Sphinx_Puzzle_K_Block_C"), cube), Loc.get("CUBE_SIDES", Loc.get("MERLIN_8"), Loc.get("MERLIN_1"), Loc.get("MERLIN_11")))
     Game.default = default
   end
+  -- a tab whose button ignores the click: its bar opens it, an open tab is left alone
+  do
+    local B, opened = require("buttons"), nil
+    local tab, row = W("UI_BP_FG_CategoryBarButton_C", { currentlyActive = false }), W("HorizontalBox")
+    function tab:GetParent() return row end; function row:GetChildIndex(o) return o == tab and 5 or -1 end
+    local bar, other = W("UI_BP_FG_CategoryNavBarHorizontal_C", { CategoryListH = row }), W("UI_BP_FG_CategoryNavBarHorizontal_C", { CategoryListH = W("HorizontalBox") })
+    function bar:OnClick(i) opened = i end; function other:OnClick() opened = "wrong bar" end
+    local all = Game.all; Game.all = function(c) return c == "CategoryNavBarWidget" and { other, bar } or all(c) end
+    B.openTab(tab); eq("tab opened", opened, 5)
+    opened = nil; tab.currentlyActive = true; B.openTab(tab); eq("open tab left alone", opened, nil)
+    Game.all = all
+  end
   -- small films of the menus: every one has a text, two of the same name differ by their folder
   do
     local Scenes = require("scenes"); local n = 0
