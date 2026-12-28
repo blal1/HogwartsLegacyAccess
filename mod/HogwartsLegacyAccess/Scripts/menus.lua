@@ -100,7 +100,7 @@ local function buttonsOf(screen)
     if not w:IsA(classes().button) then return end
     local name, class = Game.str(Game.try(function() return w:GetFName() end)), Game.className(owner)
     -- The arrows beside a row of tabs only do what the tabs do; the others are helpers without a meaning of their own.
-    local skip = name:find("^NavBar") or name == "HiddenButtonForHoverEvents" or name == "ClickableBackButton" and class == "UI_BP_FastTravelSave_Interaction_C" or class == "UI_BP_ContentCardEmpty_C"
+    local skip = name:find("^NavBar") or class == "UI_BP_SettingsSliderButton_Snapping_C" and name:find("ArrowButton$") ~= nil or name == "HiddenButtonForHoverEvents" or name == "ClickableBackButton" and class == "UI_BP_FastTravelSave_Interaction_C" or class == "UI_BP_ContentCardEmpty_C"
       or (class == "UI_BP_InventoryIconButton_C" and Game.field(owner, "isEmptyButton") == true)
       or (name == "invisibleButton" and Game.field(owner, "UpgradesShowing") ~= true)
     if not skip then
@@ -170,14 +170,14 @@ end
 local function sayChanges(screen, before, still)
   local old, count = {}, Speech.count
   for _, t in ipairs(before) do old[t] = true end
-  ExecuteWithDelay(300, function() ExecuteInGameThread(function() Game.guard("changes", function()
+  ExecuteInGameThreadWithDelay(300, function() Game.guard("changes", function()
     if Speech.count ~= count or not Game.valid(screen.widget) or not still() then return end
     local new = {}
     for _, t in ipairs(textsOf(screen.widget)) do
       if not old[t] then old[t] = true new[#new + 1] = t end
     end
     Speech.output(Text.join(new), false)
-  end) end) end)
+  end) end)
 end
 
 local function describe(item)
@@ -331,7 +331,7 @@ function M.click()
   local wait = Buttons.press(item)
   if not wait then return true end
   -- The click may have closed the screen or changed the value: look again a moment later.
-  ExecuteWithDelay(wait, function() ExecuteInGameThread(function() Game.guard("click", function()
+  ExecuteInGameThreadWithDelay(wait, function() Game.guard("click", function()
     local now, again = focused()
     -- The page may have made its buttons anew: the one in the same place takes over.
     if now and not again and M.current and M.current.id == item.id and Game.address(now.widget) == on then
@@ -353,7 +353,7 @@ function M.click()
       return
     end
     if again and again.id == item.id then Speech.output(Text.join({ describe(again), Buttons.state(again) }), true) end
-  end) end) end)
+  end) end)
   return true
 end
 
@@ -371,9 +371,9 @@ function M.adjust(direction)
       Game.call(owner, direction > 0 and "StepUp" or "StepDown")
       Game.try(function() owner.SettingsSliderFinished:Broadcast(owner, owner.LastValue) end)
     end
-    ExecuteWithDelay(120, function() ExecuteInGameThread(function() Game.guard("slider", function()
+    ExecuteInGameThreadWithDelay(120, function() Game.guard("slider", function()
       if Game.valid(owner) then Speech.output(Text.join({ describe(item), Buttons.slider(owner) }), true, false) end
-    end) end) end)
+    end) end)
   else
     -- Amounts and pages: the game itself reacts to the arrow, the mod says what changed.
     sayChanges(screen, textsOf(screen.widget), function() return true end)
@@ -427,12 +427,12 @@ function M.poll()
   if id == lastScreen then return end
   lastScreen, M.current, M.typing = id, nil, nil
   if screen then
-    ExecuteWithDelay(700, function() ExecuteInGameThread(function() Game.guard("legend", function()
+    ExecuteInGameThreadWithDelay(700, function() Game.guard("legend", function()
       if lastScreen ~= id or not Game.valid(screen.widget) then return end
       -- Screens without a text for the game's reader: letters, results, choices.
       if Speech.count == count then Speech.output(textOf(screen.widget), false) end
       if Config.read_legend then readLegend(screen) end
-    end) end) end)
+    end) end)
   end
 end
 
@@ -471,11 +471,11 @@ function M.init()
     end)
   end
   window("/ModSupport/UI/Widgets/Notifications/UI_BP_ToastNotification.UI_BP_ToastNotification_C:CreateAndPlayAnimation", function(w)
-    ExecuteWithDelay(100, function() ExecuteInGameThread(function() Game.guard("toast", function()
+    ExecuteInGameThreadWithDelay(100, function() Game.guard("toast", function()
       if Game.valid(w) then
         Speech.notify(Text.join({ Speech.clean(Game.widgetText(Game.field(w, "T_Primary"))), Speech.clean(Game.widgetText(Game.field(w, "T_Secondary"))) }))
       end
-    end) end) end)
+    end) end)
   end)
   window("/Game/UI/Nurturing/Creatures/UI_BP_CreatureManagementScreen.UI_BP_CreatureManagementScreen_C:DisplayErrorMessage", function(_, key)
     Speech.output(Speech.clean(Game.translate(key and key:get())), true)

@@ -300,6 +300,43 @@ int l_measure(lua_State* L) {
     lua_pushnumber(L, e[0]); lua_pushnumber(L, e[1]);
     return 2;
 }
+// Keyboard: a thread of its own notes the presses, Lua fetches them in the game's thread. No Lua call may happen in here.
+std::mutex g_keyMutex;
+std::vector<int> g_watched;
+std::deque<int> g_pressed;
+void KeyWorker() {
+    bool down[256] = {};
+    for (;;) {
+        Sleep(8);
+        DWORD pid = 0;
+        GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+        const bool ours = pid == GetCurrentProcessId();
+        const bool alt = GetAsyncKeyState(VK_MENU) < 0;
+        std::lock_guard<std::mutex> l(g_keyMutex);
+        for (int k : g_watched) {
+            const bool now = GetAsyncKeyState(k) < 0;
+            if (now && !down[k] && ours && g_pressed.size() < 16) g_pressed.push_back(k + (alt ? 1000 : 0));
+            down[k] = now;
+        }
+    }
+}
+// watch(code): also note this key
+int l_watch(lua_State* L) {
+    int ok = 0; const int k = static_cast<int>(lua_tointegerx(L, 1, &ok));
+    if (!ok || k < 1 || k > 255) return 0;
+    std::lock_guard<std::mutex> l(g_keyMutex);
+    if (std::find(g_watched.begin(), g_watched.end(), k) == g_watched.end()) g_watched.push_back(k);
+    static bool started = false;
+    if (!started) { started = true; std::thread(KeyWorker).detach(); }
+    return 0;
+}
+// key() -> code of the next press, 1000 more with Alt; 0 when there is none
+int l_key(lua_State* L) {
+    int k = 0;
+    { std::lock_guard<std::mutex> l(g_keyMutex); if (!g_pressed.empty()) { k = g_pressed.front(); g_pressed.pop_front(); } }
+    lua_pushinteger(L, k);
+    return 1;
+}
 int l_focused(lua_State* L) {
     DWORD pid = 0;
     GetWindowThreadProcessId(GetForegroundWindow(), &pid);
@@ -310,7 +347,9 @@ int l_focused(lua_State* L) {
 
 extern "C" __declspec(dllexport) int luaopen_hla_bridge(lua_State* L) {
     std::call_once(g_once, Start);
-    lua_createtable(L, 0, 7);
+    lua_createtable(L, 0, 9);
+    lua_pushcclosure(L, l_watch, 0); lua_setfield(L, -2, "watch");
+    lua_pushcclosure(L, l_key, 0); lua_setfield(L, -2, "key");
     lua_pushcclosure(L, l_block, 0); lua_setfield(L, -2, "block");
     lua_pushcclosure(L, l_focused, 0); lua_setfield(L, -2, "focused");
     lua_pushcclosure(L, l_speak, 0); lua_setfield(L, -2, "speak");

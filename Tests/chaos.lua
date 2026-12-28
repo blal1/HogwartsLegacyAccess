@@ -3,10 +3,11 @@ package.path = "mod/HogwartsLegacyAccess/Scripts/?.lua;" .. package.path
 local seed = tonumber(arg[1]) or 1
 math.randomseed(seed)
 local logs, out = {}, print
+local watched, pressed = {}, {}
 print = function(s) logs[#logs + 1] = tostring(s) end
 package.preload["hla_bridge"] = function() return { speak = function(t) assert(type(t) == "string") end,
   play = function(n, pan, vol, pitch) assert(type(n) == "string") for _, v in pairs({ pan, vol, pitch }) do assert(type(v) == "number" and v == v) end return true end,
-  status = function() return "ok" end, focused = function() return true end, block = function() return true end } end
+  status = function() return "ok" end, watch = function(k) assert(type(k) == "number") watched[#watched + 1] = k end, key = function() return table.remove(pressed, 1) or 0 end, focused = function() return true end, block = function() return true end } end
 local thing
 local function word() return ({ "", "None", "Accio", "{Protego}", "Door", "x_1" })[math.random(6)] end
 local types = dofile("Tests/types.lua")
@@ -85,14 +86,13 @@ StaticFindObject = function() return math.random(10) > 1 and thing() or nil end
 FindFirstOf = function() return math.random(10) > 1 and thing() or nil end
 FindAllOf = function() local t = {} for i = 1, math.random(0, 3) do t[i] = thing() end return t end
 FName, FText = function(s) return s end, function(s) return s end
-local delayed, loops, keys = {}, {}, {}
-ExecuteWithDelay = function(_, f) delayed[#delayed + 1] = f end
+local delayed, loops = {}, {}
+ExecuteInGameThreadWithDelay = function(_, f) delayed[#delayed + 1] = f end
 ExecuteInGameThread = function(f) f() end
 LoopInGameThreadWithDelay = function(_, f) loops[#loops + 1] = f end
-RegisterKeyBind = function(_, _, f) keys[#keys + 1] = f end
 RegisterHook = function() end
 LoadAsset = function() return thing() end
-Key = setmetatable({}, { __index = function(_, k) return k end }); ModifierKey = Key
+Key = setmetatable({}, { __index = function(t, k) local n = 0 for _ in pairs(t) do n = n + 1 end t[k] = n + 1 return n + 1 end })
 -- A misspelled name must not pass as nil.
 -- Faults inside protected calls are noted too: they hide a feature that never works.
 local hidden = {}
@@ -123,8 +123,8 @@ local function check()
   for k in pairs(Game.errors) do Game.errors[k] = nil end
 end
 for round = 1, tonumber(arg[2]) or 300 do
+  for i = 1, 8 do pressed[i] = watched[math.random(#watched)] + (math.random(4) == 1 and 1000 or 0) end
   for i, f in ipairs(loops) do Game.guard("loop " .. i, f) end
-  for i, f in ipairs(keys) do Game.guard("key " .. i, f) end
   for _, h in ipairs(Game.hooks) do
     if not argKind[h] then
       argKind[h] = {}
@@ -144,5 +144,5 @@ for e in pairs(hidden) do if e:find("^ERROR") then bad[e] = true elseif arg[3] t
 if lines then debug.sethook() local f = io.open(arg[3], "w") for l in pairs(lines) do f:write(l, "\n") end f:close() end
 local n = 0
 for e in pairs(bad) do n = n + 1 out(e) end
-out(string.format("seed %d: %d hooks, %d keys, %d loops, %d different errors", seed, #Game.hooks, #keys, #loops, n))
+out(string.format("seed %d: %d hooks, %d keys, %d loops, %d different errors", seed, #Game.hooks, #watched, #loops, n))
 os.exit(n == 0 and 0 or 1)

@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.6.1
+# Project Status: Hogwarts Legacy Access 0.6.2
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -42,6 +42,12 @@
 
 - 0.6.1 (2026-12-28): character creator. Reported by the user: Enter on the tab "Finalise" did nothing (log: tab spoken again, never "selected", still 36 items). Buttons.openTab now tells the bar (OnClick) when the click left the tab closed. Choosing a preset says "selected". To confirm in game.
 
+- 0.6.2 (2026-12-28): crashes. Six reports read (Saved/Crashes).
+  - Two (2026-12-27 16:33, 2026-12-28 09:22): bad sector of drive D in pakchunk0-WindowsNoEditor.pak at 1804860285, read when a new game starts. Not the mod; the file must be written anew elsewhere on the disk.
+  - One (17:09): our own console script. Three (20:33, 20:40, 23:03): memory of Lua destroyed inside UE4SS.dll while the menu was read. Most likely cause: RegisterKeyBind and ExecuteWithDelay ran Lua in a second thread. Now all Lua runs in the game's thread; hla_bridge.dll watches the keys (watch/key). The dumps fit this but do not prove it.
+  - No more "you fell" while a scene loads; the arrows of sliders are no buttons of their own; sliders say how far along they are.
+  - Confirmed in game: the character creator works to the end (0.6.1).
+
 ## Known gaps
 - Three papers (Quest_NSL_BiomeDecoration, second and third Mysterious Map) have no picture in the game files; no data table gives them to the player either, so they look like cut content.
 - Films were converted with RAD Video Tools and watched at 1 or 2 frames a second. Not yet heard in the running game: timing against the voices is computed from the subtitle tables.
@@ -61,7 +67,7 @@
 - 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
-1. Start 0.6.1: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
+1. Start 0.6.2: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
 2. Start flow (Sorting Hat with Enter), prologue: prompts, nearby things, guide, first fight, first drop warning (are there false ones?).
 3. First lock, first spell lesson, first use of the spell menu (key T): these three can stop the story.
 4. Tests: `build/lua.exe Tests/run.lua`, `build/lua.exe Tests/chaos.lua [seed] [rounds] [coverage file]`, `python scripts/check_names.py CODE`, `python scripts/field_types.py CODE` after new game fields are used.

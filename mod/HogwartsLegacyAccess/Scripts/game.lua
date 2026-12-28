@@ -96,7 +96,7 @@ end
 -- Runs f a little later, in the game's thread.
 function M.later(ms, name, f, ...)
   local args = table.pack(...)
-  ExecuteWithDelay(ms, function() ExecuteInGameThread(function() M.guard(name, f, table.unpack(args, 1, args.n)) end) end)
+  ExecuteInGameThreadWithDelay(ms, function() M.guard(name, f, table.unpack(args, 1, args.n)) end)
 end
 
 -- Calls a method in protected mode; nil when the object is not valid.

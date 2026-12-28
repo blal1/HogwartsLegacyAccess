@@ -4,7 +4,7 @@ local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech
 local M = {}
 
 local function later(ms, f)
-  ExecuteWithDelay(ms, function() ExecuteInGameThread(function() Game.guard("screens", f) end) end)
+  ExecuteInGameThreadWithDelay(ms, function() Game.guard("screens", f) end)
 end
 local function shownText(o, name) return Speech.clean(Game.widgetText(Game.field(o, name))) end
 

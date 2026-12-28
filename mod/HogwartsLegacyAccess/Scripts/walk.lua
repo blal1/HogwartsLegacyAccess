@@ -6,7 +6,7 @@ local SLOW = 40                    -- cm/s
 local FEET = 88                    -- cm from the middle of the body to the ground
 local DROP, INJURY, DEATH = 2, 6, 16  -- metres; the last two are the game's own limits
 local JUMP_UP = 170                -- cm: the game climbs this with the jump key
-local blocked, dropAt, last, climbSaid = 0, -10, nil, -100
+local blocked, dropAt, last, climbSaid, backAt = 0, -10, nil, -100, -100
 for _, n in ipairs({ "BP_SlideStairs_C", "BP_SlideActors_C", "BP_StatueHiddenDoor_C", "BP_TrickWall_C", "BP_ResetTrigger_C" }) do World.want(n) end
 
 local function any(class, field, pos, range)
@@ -64,11 +64,13 @@ local function moved(p, pos)
   local falling = Game.call(Game.field(p, "CharacterMovement"), "IsFalling") == true
   local before = last
   last = { pos = pos, falling = falling }
+  -- Still on the way down: that is the fall itself (also under the world while a scene loads), not the way back.
+  if before and falling and pos.Z < before.pos.Z then return end
   if not before or Text.distance(before.pos, pos) < 6 then return end
   if any("BP_StatueHiddenDoor_C", nil, before.pos, 8) or any("BP_TrickWall_C", nil, before.pos, 8) then
     Speech.notify(Loc.get("THROUGH_WALL"))
   elseif before.falling or any("BP_ResetTrigger_C", nil, before.pos, 10) then
-    Speech.notify(Loc.get("FELL_BACK"))
+    if os.clock() - backAt > 5 then backAt = os.clock() Speech.notify(Loc.get("FELL_BACK")) end
   else
     Speech.notify(Loc.get("MOVED"))
   end

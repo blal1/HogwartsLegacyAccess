@@ -282,21 +282,21 @@ function M.init()
     return function()
       Speech.sound(sound)
       if text then Speech.output(Loc.get(text), true, false) end
-      ExecuteWithDelay(200, function() ExecuteInGameThread(function() Game.guard("ring", M.sayRing, not text) end) end)
+      ExecuteInGameThreadWithDelay(200, function() Game.guard("ring", M.sayRing, not text) end)
     end
   end
   Game.hook(RACE .. "OnHitGate", after("right"))
   Game.hook(RACE .. "OnMissedGatePenalty", after("dodge", "RING_MISSED"))
   Game.hook(RACE .. "OnRaceFinished", function(ctx)
     local w = ctx:get()
-    ExecuteWithDelay(3000, function() ExecuteInGameThread(function() Game.guard("race result", function()
+    ExecuteInGameThreadWithDelay(3000, function() Game.guard("race result", function()
       if not Game.valid(w) then return end
       local parts = { Game.gameText("BroomRace_RaceTimeHeader") or "" }
       for _, f in ipairs({ "RawTimeText", "PenaltyTimeHeader", "PenaltyTimeText", "TotalTimeText" }) do
         parts[#parts + 1] = Speech.clean(Game.widgetText(Game.field(w, f)))
       end
       Speech.notify(Text.join(parts))
-    end) end) end)
+    end) end)
   end)
 end
 

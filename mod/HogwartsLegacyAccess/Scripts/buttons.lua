@@ -38,7 +38,7 @@ function M.kind(item)
 end
 
 local function later(ms, f)
-  ExecuteWithDelay(ms, function() ExecuteInGameThread(function() Game.guard("press", f) end) end)
+  ExecuteInGameThreadWithDelay(ms, function() Game.guard("press", f) end)
 end
 
 -- The same events, in the same order, as a real mouse click. A click may close the page: check before each step.
@@ -180,6 +180,10 @@ function M.slider(o)
       end
     end
   end
+  -- Others, such as the pitch of the voice: how far along.
+  local bar = Game.field(o, "optionSlider")
+  local at, low, high = Game.call(bar, "GetValue"), number(bar, "MinValue"), number(bar, "MaxValue")
+  if type(at) == "number" and low and high and high > low then return string.format("%d %%", (at - low) / (high - low) * 100 // 1) end
   return ""
 end
 

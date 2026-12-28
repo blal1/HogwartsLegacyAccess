@@ -13,6 +13,12 @@ function M.init()
 end
 
 function M.status() return bridge and bridge.status() or "error: no bridge" end
+-- Keys: watch(virtual key code), then key() gives the next press (plus 1000 with Alt) or nil. Only while the game has the focus.
+function M.watch(code) if bridge and bridge.watch then bridge.watch(code) end end
+function M.key()
+  local code = bridge and bridge.key and bridge.key() or 0
+  return code > 0 and code or nil
+end
 function M.focused() return bridge ~= nil and bridge.focused() end
 -- Plays Sounds/<name>.wav. angle: degrees from straight ahead, positive to the right. volume and pitch default to 1.
 function M.sound(name, angle, volume, pitch)

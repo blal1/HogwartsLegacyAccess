@@ -87,7 +87,7 @@ end
 local open = {}
 FindAllOf = function(c) return c == "Screen" and open or nil end
 FindFirstOf = function() return nil end
-ExecuteWithDelay = function(_, f) f() end; ExecuteInGameThread = function(f) f() end
+ExecuteInGameThreadWithDelay = function(_, f) f() end; ExecuteInGameThread = function(f) f() end
 local Speech, Menus = require("speech"), require("menus")
 Speech.init()
 local function take() local s = table.concat(said, " / ") said = {} return s end
@@ -466,6 +466,12 @@ do
     eq("cube", Parts.look(part("BP_Sphinx_Puzzle_K_Block_C"), cube), Loc.get("CUBE_SIDES", Loc.get("MERLIN_8"), Loc.get("MERLIN_1"), Loc.get("MERLIN_11")))
     Game.default = default
   end
+  -- no part of the mod may run Lua outside the game's thread: that crashed the game
+  for _, m in ipairs({ "main", "app", "game", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens",
+    "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes", "events" }) do
+    local f = assert(io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua")); local code = f:read("a"):gsub("%-%-[^\n]*", ""); f:close()
+    for _, bad in ipairs({ "RegisterKeyBind", "ExecuteWithDelay", "ExecuteAsync", "LoopAsync" }) do eq(m .. " without " .. bad, code:find(bad, 1, true), nil) end
+  end
   -- a tab whose button ignores the click: its bar opens it, an open tab is left alone
   do
     local B, opened = require("buttons"), nil
@@ -552,6 +558,10 @@ do
   local push, speed = { X = 1, Y = 0, Z = 0 }, { X = 300, Y = 0, Z = 0 }
   function me:GetLastMovementInputVector() return push end; function me:GetVelocity() return speed end
   pos = { X = 0, Y = 0, Z = 88 }; actors = {}
+  -- a long fall is not "put back"; coming back up is
+  local falls = true; local move = me.CharacterMovement; me.CharacterMovement = W("Movement"); function me.CharacterMovement:IsFalling() return falls end
+  Walk.tick(); take(); for i = 1, 4 do pos = { X = 0, Y = 0, Z = 88 - i * 900 } Walk.tick() end; eq("falling is silent", take():find(Loc.get("FELL_BACK"), 1, true), nil)
+  pos = { X = 0, Y = 0, Z = 88 }; falls = false; Walk.tick(); eq("put back", take():find(Loc.get("FELL_BACK"), 1, true) ~= nil, true); me.CharacterMovement = move
   Walk.tick(); played = {}; Walk.tick(); eq("flat ground", #played, 0); eq("nothing said", take(), "")
   ground = function(x) return x > 50 and -900 or 0 end; Walk.tick(); eq("drop sound", played[1], "edge"); eq("drop", take(), "!" .. Loc.get("DROP", 9))
   ground = function(x) return x > 50 and -9000 or 0 end; Walk.tick(); Walk.tick(); now = now + 10; Walk.tick(); take()
