@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	一位留著棕色長髮的年輕女子，身穿鑲金邊的藍�
 PORTRAIT_FLUTE	一位留著鬍子的男子身穿灰色背心和白色馬褲，單腳站著吹長笛。他深深彎下腰，又直起身來，笛聲一直沒停。	
 PORTRAIT_FLUTESITTING	一位留著白鬍子的老先生，身穿紫色花紋服裝，坐在黃色扶手椅上。他半閉著眼睛吹長笛。	
 PORTRAIT_GUITAR	一位面帶微笑的深髮女子，身穿紅金兩色長洋裝，坐在扶手椅上。她彈著一把圓肚的弦樂器，像一把大型的曼陀林。	
+NO_MARKER	遊戲沒有為這一步顯示標記。Page Down：周圍的事物。	a quest is active, but this step has no marker
+T_POUCH	錢袋	
+T_CUP	杯子	
+T_FIREPLACE	壁爐	
+T_WOODBLOCK	劈柴墩	
+T_FRUIT	一碗蘋果	
+T_NUTS	一碗堅果	
+T_GRINDSTONE	磨刀石	
+T_SPITTOON	痰盂	
+T_ANVIL	鐵砧	
+T_SKELETON	狗的骨架	
+T_SHOWCASE	陳列櫃	
+T_DAFFODIL	會鳴叫的水仙	
+T_WINDOW	窗戶	
+T_CLOCK	落地鐘	
+T_FURNITURE	家具	
+T_BREAKWALL	有裂縫的牆，可以炸開	
+T_ICEWALL	冰牆	
+T_EGGSAC	蜘蛛卵囊	
+T_LEVER	拉桿	
+T_CAGE	籠子	
+T_TRAPPED	被陷阱困住的奇獸	
+T_DRAGONWAGON	龍的平台	
+T_DEADSPIDER	死蜘蛛	
+T_PASSAGE	通道	
+T_BACK	返回入口	
+T_TRAPDOOR	活板門	
+T_OWLDOOR	貓頭鷹雕像	
+T_STATUE	雕像	
+T_JACKDAW	寒鴉雕像	
+T_WITCH	獨眼女巫雕像	
+T_TOADS	蟾蜍合唱團	
+T_BELL	手搖鈴	
+T_PEDESTAL	基座	
+T_HANDLECOVER	帶把手的蓋子	
+T_FLYBOOK	飛書	
+T_CLUE	線索	
+T_EXAMINE	可以調查的東西	
+T_PORTAL	傳送門	
+T_SCREEN	屏風	
+T_CUBE	沒有圖案的方塊	
+T_TROLLARMOR	破碎的巨怪盔甲	
+T_SCAFFOLD	鷹架	
+T_PLAQUE	銘牌	
+T_NEWS	一疊報紙	
+T_WELL	會說話的井	
+T_BALLOONS	氣球發射器	
+T_CART	礦車	
+T_CARTSTOP	礦車月台	
+T_BALL	球	
+T_SPOT	放置物品的位置	
+T_KEY	鑰匙	
+T_PEAR	水果碗的畫	
+T_BROKENBRIDGE	斷橋	
+T_OLDWELL	水井	
+T_MARRED	破損的肖像	
+T_TRIPTYCH	三聯畫	
+T_BIRDBATH	鳥浴盆	
+T_CELLDOOR	牢門	
+T_SCARECROW	稻草人	
+T_SNOWMAN	雪人	
+PAGE_LOCKED	完成教學步驟前，遊戲會讓你停留在此頁面	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	球已停下，{0}分	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	球從邊緣掉落	Summoner's Court
+BALL_THEIRS	對手的球已停下，{0}分	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	對手的球從邊緣掉落	Summoner's Court
+S_MINE	你的	a ball of the player, Summoner's Court
+S_THEIRS	對手的	a ball of the opponent, Summoner's Court
+N_RAMP	獎勵坡道	Summoner's Court: a raised place that gives extra points
+N_BUMPER	彈射柱	Summoner's Court: pushes balls away
+N_WELL	吸引球的漩渦	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	牆上按鈕	a button on a wall that a spell must hit
+N_COLUMN	可擊碎的柱子	a pillar that can be broken
+N_PRINTS	腳印	a trail of footprints on the ground; only the nearest one not yet visited is listed

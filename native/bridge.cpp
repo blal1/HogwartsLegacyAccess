@@ -163,8 +163,36 @@ bool Mix(Voice& v, float* out, int frames) {
     return v.pos < static_cast<double>(v.clip->size()) + 64 * v.step;
 }
 
+// The clip of a name. The file is read outside the lock: a slow disk must not hold up the mixer. Game's thread and start only.
+Clip FindClip(const std::string& name) {
+    {
+        std::lock_guard<std::mutex> l(g_soundMutex);
+        auto it = g_clips.find(name);
+        if (it != g_clips.end()) return it->second;
+    }
+    Clip clip = LoadClip(name);
+    std::lock_guard<std::mutex> l(g_soundMutex);
+    return g_clips.emplace(name, std::move(clip)).first->second;
+}
+// All sounds are read before the first one is needed.
+void LoadAll() {
+    WIN32_FIND_DATAW d;
+    HANDLE h = FindFirstFileW((g_soundDir + L"*.wav").c_str(), &d);
+    if (h == INVALID_HANDLE_VALUE) return;
+    do {
+        std::string name;
+        for (const wchar_t* c = d.cFileName; *c && *c != L'.'; ++c) name += *c < 128 ? static_cast<char>(*c) : '?';
+        FindClip(name);
+    } while (FindNextFileW(h, &d));
+    FindClose(h);
+}
+
 void SoundWorker() {
-    const int frames = kRate / 50, count = 3;  // 3 buffers of 20 ms
+    LoadAll();
+    // A game that keeps every core busy must not starve the mixer: that would be heard as crackling.
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL);
+    const int frames = kRate / 50, count = 4;  // 4 buffers of 20 ms
+    float gain = 1;  // many sounds at once: turned down together instead of being distorted
     WAVEFORMATEX f{};
     f.wFormatTag = WAVE_FORMAT_PCM; f.nChannels = 2; f.nSamplesPerSec = kRate; f.wBitsPerSample = 16;
     f.nBlockAlign = 4; f.nAvgBytesPerSec = kRate * 4;
@@ -193,7 +221,14 @@ void SoundWorker() {
                 for (size_t k = 0; k < g_voices.size();)
                     if (Mix(g_voices[k], mix.data(), frames)) ++k; else g_voices.erase(g_voices.begin() + k);
             }
-            for (int k = 0; k < frames * 2; ++k) pcm[i][k] = static_cast<int16_t>(std::tanh(mix[k]) * 32000);
+            float peak = 0;
+            for (float s : mix) peak = std::fmax(peak, std::fabs(s));
+            const float want = peak > 0.95f ? 0.95f / peak : 1.0f, from = gain;
+            gain = want < gain ? want : std::fmin(want, gain + 0.05f);  // down at once, up again in small steps
+            for (int k = 0; k < frames; ++k) {
+                const float g = from + (gain - from) * std::fmin(1.0f, k / 64.0f);
+                for (int c = k * 2; c < k * 2 + 2; ++c) pcm[i][c] = static_cast<int16_t>(std::fmax(-1.0f, std::fmin(1.0f, mix[c] * g)) * 32000);
+            }
             hdr[i].dwFlags &= ~WHDR_DONE;
             ok = waveOutWrite(h, &hdr[i], sizeof hdr[i]) == MMSYSERR_NOERROR;
         }
@@ -271,11 +306,9 @@ bool ReadVoice(lua_State* L, Voice& v) {
     size_t len = 0;
     const char* t = lua_type(L, 1) == LUA_TSTRING ? lua_tolstring(L, 1, &len) : nullptr;
     if (!t || len > 40) return false;
-    std::lock_guard<std::mutex> l(g_soundMutex);
-    auto it = g_clips.find(std::string(t, len));
-    if (it == g_clips.end()) it = g_clips.emplace(std::string(t, len), LoadClip(std::string(t, len))).first;
-    v = MakeVoice(it->second, Num(L, 2, 0, -360, 360), Num(L, 3, 0.5f, 0, 1), Num(L, 4, 1, 0.25f, 4));
-    return !it->second->empty();
+    const Clip clip = FindClip(std::string(t, len));
+    v = MakeVoice(clip, Num(L, 2, 0, -360, 360), Num(L, 3, 0.5f, 0, 1), Num(L, 4, 1, 0.25f, 4));
+    return !clip->empty();
 }
 // play(name, angle, volume, pitch) -> true when the sound exists
 int l_play(lua_State* L) {

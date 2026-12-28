@@ -4,6 +4,7 @@ local Text, Loc, Speech, Game = require("text"), require("loc"), require("speech
 local Config, Travel = require("config"), require("travel")
 local Looks, Buttons, Wheel = require("looks"), require("buttons"), require("wheel")
 local Screens, Spells, Places = require("screens"), require("spellmenu"), require("places")
+local Tutorial = require("tutorial")
 local M = { current = nil }
 local COLLAPSED, HIDDEN = 1, 2
 local TYPE_MODAL_TUTORIAL = 2
@@ -68,7 +69,8 @@ end
 local function screens(all)
   local list = {}
   if all then windows(list) end
-  for _, s in ipairs(FindAllOf("Screen") or {}) do
+  -- Asked about ten times a second by all the checks together; a key press always gets a fresh answer.
+  for _, s in ipairs(all and Game.all("Screen") or Game.recent("Screen", 0.4)) do
     if Game.valid(s) and s:IsInViewport() then
       local vis = s:GetVisibility()
       if vis ~= COLLAPSED and vis ~= HIDDEN then
@@ -284,7 +286,7 @@ end
 
 -- While the game waits for a new key, every key belongs to it.
 function M.keyWindow()
-  for _, w in ipairs(Game.all("UI_BP_MKBInput_C")) do
+  for _, w in ipairs(Game.recent("UI_BP_MKBInput_C", 0.4)) do
     if Game.try(function() return w:IsInViewport() end) == true then return true end
   end
   return false
@@ -442,7 +444,7 @@ function M.readScreen()
   if not screen then return false end
   local s = gather(screen.widget, 2)
   if s == "" then s = textOf(screen.widget) end
-  Speech.output(Text.join({ s, Screens.more(screen, gather) }), true)
+  Speech.output(Text.join({ s, Screens.more(screen, gather), screen.type < 1 and Tutorial.text() or "" }), true)
   readLegend(screen)
   return true
 end

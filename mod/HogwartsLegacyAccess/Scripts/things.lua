@@ -13,6 +13,7 @@ function M.kindOf(actor)
   if Game.isA(actor, "/Script/Phoenix.Enemy_Character") then return "enemy" end
   if Game.isA(actor, "/Script/Phoenix.Creature_Character") then return "beast" end
   if Game.isA(actor, "/Script/Phoenix.NPC_Character") then return "person" end
+  if Game.isA(actor, "/Script/Phoenix.InventoryObject") then return "item" end
   local class = Game.className(actor):lower()
   for _, k in ipairs(KINDS) do if class:find(k[2], 1, true) then return k[1] end end
   return "place"
@@ -37,9 +38,47 @@ local NAMES = {
   BP_AVM_02_Poacher_Clue_Cages_C = "T_CAGES", BP_AVM_02_Poacher_Clue_Skins_C = "T_SKINS", BP_AVM_02_Poacher_Clue_Tents_C = "T_TENTS",
   BP_EVC_CurseObject2_C = "T_CURSED", BP_EVC_CurseObject3_C = "T_CURSED", BP_EVC_HouseInvestigatable_C = "T_HOUSEDOOR",
   BP_HER_ArchieSatchel_C = "T_SATCHEL", BP_NTR_DeadPoacher_C = "T_DEADPOACHER",
+  -- Found by reading every level (docs/research/levels.md). "=Key": a text of the game.
+  BP_CoinPouch_C = "T_POUCH", BP_Horklump_C = "=HorklumpJuice", BP_LeechForagable_C = "=LeechJuice", BP_LacewingFly_C = "=LacewingFlies",
+  BP_FastTravel_PillarPlaque_C = "=FastTravel", BP_AncientMagicHotSpot_C = "=AncientMagicSingular", BP_Pensieve_C = "=Pensieve",
+  BP_DeadNPC_Loot_C = "=Corpse", BP_HOG_DeadBody_C = "=Corpse", BP_TV_DeadBody_C = "=Corpse", BP_M_DeadSpider_C = "T_DEADSPIDER",
+  BP_Hog_LibraryDrawer_C = "=LibraryDrawer", BP_Mannequin_Actor_C = "=Mannequin_Bust_M", BP_TrainingDummy_Metal_C = "=TrainingDummy",
+  BP_HW_GorgonPainting_C = "=LORE_EntranceHall_MedusaPainting", BP_NTR_MoonstonePickup_C = "=Moonstone",
+  BP_BreakableWall_C = "T_BREAKWALL", BP_LG_BreakableStoneWall_C = "T_BREAKWALL", BP_LargeBreakableWallBase_C = "T_BREAKWALL",
+  BP_Vault_Door_Bombarda_C = "T_BREAKWALL", BP_Destructible_IceWall_Animated_C = "T_ICEWALL", BP_EggSackA_C = "T_EGGSAC",
+  BP_Grindstone_interact_C = "T_GRINDSTONE", BP_Spitton_Interact_C = "T_SPITTOON", BP_Anvil_Interact_C = "T_ANVIL",
+  BP_HM_AxeStump_Interact_C = "T_WOODBLOCK", BP_HW_Skeleton_Interact_C = "T_SKELETON", BP_HW_WindowKnock_Interact_C = "T_WINDOW",
+  BP_DragonPatformLever_C = "T_LEVER", BP_DragonEgg_Cage_C = "T_CAGE", BP_BeastCages_C = "T_CAGE", BP_HER_01_ArchiCage_C = "T_CAGE",
+  BP_BeastInTrap_C = "T_TRAPPED", BP_DragonWagon_Temp_C = "T_DRAGONWAGON", BP_CairnCrawlDoorA_C = "T_BACK", BP_Hamlet_TrapDoor_C = "T_TRAPDOOR",
+  BP_LibrarySecretDoor_C = "T_OWLDOOR", VFX_BP_HW_CT_FountainStatue_C = "T_STATUE", BP_FGM_FirstStatue_C = "T_JACKDAW", BP_OneEyedWitch_C = "T_WITCH",
+  BP_HeadMaster_Staircase_C = "=LORE_Grandstaircase_Gargoyle", BP_HW_ToadChoir_C = "T_TOADS", BP_OLI_HandBell_C = "T_BELL",
+  BP_FGM_01_StatuePerch_C = "T_PEDESTAL", BP_DM_ToastPedestal_C = "T_PEDESTAL", BP_NTR_EggDeliver_C = "T_SPOT", BP_NTR_MoonstoneDeliver_C = "T_SPOT",
+  BP_OwleryCover_C = "T_HANDLECOVER", BP_COM_04_FlyingBook_C = "T_FLYBOOK", BP_BookOpening_C = "=Book", BP_DM_IsidoraPortal_C = "T_PORTAL",
+  BP_HER_Clues_C = "T_CLUE", BP_AVM_02_Poacher_Clue_C = "T_CLUE", BP_SR_Interact_C = "T_EXAMINE", BP_FGB_Interact_C = "T_EXAMINE",
+  BP_FGD_InteractScreen_C = "T_SCREEN", BP_FIG01_InteractableVOTrigger_C = "T_CUBE", BP_FIG01_ShutterGate_C = "=Gate",
+  BP_FIG01_ReparoObstacleTemp_C = "T_TROLLARMOR", BP_PercivalDungeon_BridgeRepair_C = "T_BROKENBRIDGE", BP_COM03_LeviosaScaffold_01_C = "T_SCAFFOLD",
+  BP_HauntedBox_C = "T_JACK", BP_HauntedLadder_C = "N_LADDER", BP_WE_IceGarden_Plaque_C = "T_PLAQUE", BP_WE_ReadAllAboutIt_C = "T_NEWS",
+  BP_EVC_CurseObject1_C = "T_CURSED", BP_EVC_MagicalWell_C = "T_OLDWELL", BP_EVC_MarredPortrait_C = "T_MARRED", BP_EVC_Overlook_Station_C = "T_EXAMINE",
+  BP_EVC_TriptychStation_C = "T_TRIPTYCH", BP_FGM_BirdBath_C = "T_BIRDBATH", BP_OEW_ElevatorLever_C = "T_LEVER", BP_RolandOaksDoor_C = "T_CELLDOOR",
+  BP_WE_EnchantedScarecrow_C = "T_SCARECROW", BP_WE_Mirage_Actor_Snowman_C = "T_SNOWMAN", BP_Interact_SetStat_C = "T_PASSAGE",
+  BP_Telescope_C = "=Quest_ZZS_Telescope", BP_Hamlets_RichPaperGeneral_C = "=QUEST_WE_DEADNPC_NOTE_BIRDS01",
+  BP_TV_01_TalkingWell_C = "T_WELL", BP_Zonkos_BalloonLauncher_C = "T_BALLOONS", BP_GM_PlayerCart_C = "T_CART",
+  BP_GM_PlayerCartPlatform_C = "T_CARTSTOP", BP_CrokinoleBall_C = "T_BALL", BP_OwlStation_C = "=Owl", BP_PearDoor_C = "T_PEAR",
+  BP_GobMine_SteamDoor_C = "=Door", BP_GobMine_DoubleDoor_C = "=Door", BP_MagicGate_C = "=Gate", BP_Swing_Open_Gate_GobTempCamp_C = "=Gate",
+  BP_Goblin_BrokenDoor_C = "=Door", BP_AVM_02_EggroomDoor_C = "=Door", BP_EVL_ComplimentDoor_C = "=Door",
+  -- Models of the furniture of the Room of Requirement that stand in for something else.
+  BP_Dungeon_Pen_Writing_C = "=Sanc_Desk",
 }
+-- Only when the thing itself carries no name.
+local LATER = { { "^BP_WorldTeleport_C$", "T_PASSAGE" }, { "^BP_INT_Interact_C$", "T_PASSAGE" }, { "Key_C$", "T_KEY" },
+  { "Note%d*_C$", "=QUEST_WE_DEADNPC_NOTE_BIRDS01" }, { "Journal%d*_C$", "=Quest_FGM_SLY_Journal" },
+  { "HealingPotion", "=WoundCleaning" }, { "^BP_HW_FreeStandingClock", "T_CLOCK" }, { "^BP_HW_Desk_", "=Sanc_Desk" },
+  { "^BP_HW_Bookcase_", "=Sanc_Bookcase_01_Dwiz" }, { "^BP_HW_Cabinet_", "T_FURNITURE" }, { "^BP_HW_OrnamentStand_", "T_FURNITURE" }, { "^BP_HW_WallPiece_", "T_FURNITURE" } }
 local KINDNAMES = { { "^BP_HW_Toilet_", "T_TOILET" }, { "^BP_HW_Pastries_", "T_PASTRIES" }, { "^BP_HW_Candy_Bowl_", "T_SWEETBOWL" },
-  { "^BP_Magical_%w*_?Interact", "T_SWEETBOWL" } }
+  { "^BP_Magical_%w*_?Interact", "T_SWEETBOWL" }, { "^BP_HW_PrefectBathtub_Taps", "T_SINK" }, { "^BP_HW_Cup_interact_", "T_CUP" }, { "^BP_HW_Fireplace_Interact", "T_FIREPLACE" },
+  { "^BP_HW_Globe_", "=Globe" }, { "^BP_HW_Armi_Sphere_", "=Sanc_ArmilarySphere_02" }, { "^BP_HW_Apple_Bowl", "T_FRUIT" }, { "^BP_HW_Nuts_Bowl", "T_NUTS" },
+  { "^BP_HW_DisplayCase_%u_Interact", "T_SHOWCASE" }, { "^BP_HW_Interact_HonkDaff", "T_DAFFODIL" }, { "^BP_HM_%w*[Cc]akes?A?B?_Interact", "T_PASTRIES" },
+  { "^BP_Corpse_Container_Woodlouse", "T_DEADSPIDER" }, { "^BP_Corpse_Container_", "=Corpse" } }
 -- Things that only stand there and break: BP_Int_BCProps_Pot_001_W_C...
 local DECOR = { { "pot", "T_POT" }, { "jug", "T_JUG" }, { "crate", "T_CRATE" }, { "basket", "T_BASKET" }, { "bucket", "T_BUCKET" }, { "bottle", "T_BOTTLE" }, { "vase", "T_VASE" } }
 function M.decor(actor)
@@ -48,11 +87,24 @@ function M.decor(actor)
   for _, d in ipairs(DECOR) do if rest:lower():find(d[1], 1, true) then return d[2] end end
   return "T_DECOR"
 end
+local function named(key)
+  if key:sub(1, 1) ~= "=" then return Loc.get(key) end
+  return Speech.clean(Game.translate(key:sub(2)))  -- "Globe" is "Globe" in some languages: gameText would say "unknown"
+end
 local function nameOfClass(actor)
   local class = Game.className(actor)
-  if NAMES[class] then return Loc.get(NAMES[class]) end
-  for _, k in ipairs(KINDNAMES) do if class:find(k[1]) then return Loc.get(k[2]) end end
+  if NAMES[class] then return named(NAMES[class]) end
+  for _, k in ipairs(KINDNAMES) do if class:find(k[1]) then return named(k[2]) end end
   return ""
+end
+M.nameOfClass = nameOfClass
+
+-- What can be picked up or conjured knows its entry in the game's data: "Dittany", "Quest_GT02_Map"...
+-- GenericBreakable, IncendioBrazier: how it burns or breaks, not what it is; these have no text.
+local function nameOfItem(actor)
+  local id = Game.str(Game.call(Game.call(Game.default("ObjectStateManager"), "GetObjectStateInfo", actor), "GetDbId"))
+  if id == "" or id == "None" then return "" end
+  return Speech.clean(Game.gameText(id) or Game.gameText(id .. "_Plant") or Game.gameText((id:gsub("_Foragable$", ""))) or "")
 end
 
 function M.component(actor) return Game.component(actor, COGNITION) end
@@ -68,7 +120,12 @@ function M.ownName(component, actor)
     if s ~= "" then return s end
   end
   local s = Speech.clean(Game.translate(Game.field(actor, "ObjectName")))
-  return JUNK[s] and "" or s
+  if s ~= "" and not JUNK[s] then return s end
+  s = nameOfItem(actor)
+  if s ~= "" then return s end
+  local class = Game.className(actor)
+  for _, k in ipairs(LATER) do if class:find(k[1]) then return named(k[2]) end end
+  return ""
 end
 
 function M.action(component)
@@ -123,7 +180,7 @@ function M.beast(actor)
   return Text.join(parts), Speech.clean(Game.str(Game.call(s, "GetTranslatedCreatureDisplayName")))
 end
 
-local function named(id) id = Game.str(id) return id ~= "" and id ~= "None" and Speech.clean(Game.translate(id)) or "" end
+local function idName(id) id = Game.str(id) return id ~= "" and id ~= "None" and Speech.clean(Game.translate(id)) or "" end
 local function minutes(seconds)
   if type(seconds) ~= "number" or seconds <= 0 then return "" end
   return Loc.get("TIME_LEFT", string.format("%d:%02d", seconds // 60, math.floor(seconds % 60)))
@@ -134,12 +191,12 @@ function M.station(actor)
   if Game.isA(actor, "/Script/Phoenix.BrewingSite") then
     local s = Game.call(actor, "GetBrewingSiteState")
     local n = Game.call(s, "GetBrewingState")
-    if n == 1 then return Text.join({ named(Game.call(s, "GetPotionID")), word("Menu_Brewing"), minutes(Game.call(s, "GetBrewingTimeRemaining")) }) end
-    if n == 2 then return Text.join({ named(Game.call(s, "GetPotionID")), word("Complete") }) end
+    if n == 1 then return Text.join({ idName(Game.call(s, "GetPotionID")), word("Menu_Brewing"), minutes(Game.call(s, "GetBrewingTimeRemaining")) }) end
+    if n == 2 then return Text.join({ idName(Game.call(s, "GetPotionID")), word("Complete") }) end
     return n == 0 and word("Menu_Empty") or ""
   elseif Game.isA(actor, "/Script/Phoenix.HerbPlot") then
     local s = Game.call(actor, "GetPlotState")
-    local n, plant = Game.call(s, "GetGrowthState"), named(Game.call(s, "GetPlantID"))
+    local n, plant = Game.call(s, "GetGrowthState"), idName(Game.call(s, "GetPlantID"))
     if n == 2 then return Text.join({ plant, word("Complete") }) end
     if plant == "" then return n == 0 and word("Menu_Empty") or "" end
     return Text.join({ plant, Loc.get("GROWING"), minutes(Game.call(s, "GetGrowthTimeRemaining")) })

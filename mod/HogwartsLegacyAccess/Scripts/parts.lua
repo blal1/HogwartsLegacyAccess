@@ -149,6 +149,24 @@ local LIST = {
   { class = "BP_HST01_Platform_C", name = "N_MOVEBOX", spell = "Accio" },
   -- Things to take, and things of fights and events
   { class = "BP_CUR_Infiltrator_Coin_C", text = "CURR_Infiltrator_Token", on = { { "IsActive", false, "S_ATNIGHT" } } },
+  { class = "BP_Moonstone_L_C", text = "Moonstone", breakable = true },
+  { class = "BP_Moonstone_M_C", text = "Moonstone", breakable = true },
+  { class = "BP_Moonstone_S_C", text = "Moonstone", breakable = true },
+  { class = "BP_DoorDepulsoButton_C", name = "N_WALLBUTTON", spell = "Depulso" },
+  { class = "BP_FIG_07_Tomb_PressurePlate_C", name = "N_PLATE" },
+  { class = "BP_GM_TrainCart_C", name = "N_CART" },
+  { class = "BP_HM_Dungeon_Cart_C", name = "N_CART", breakable = true },
+  { class = "BP_GM_ExplosiveColumn_C", name = "N_COLUMN", breakable = true, when = "CanBreak" },
+  { class = "BP_Jail_Pillar_01_C", name = "N_COLUMN", breakable = true },
+  { class = "BP_Jail_Pillar_02_C", name = "N_COLUMN", breakable = true },
+  -- Trails: only the nearest print the player has not walked over yet
+  { class = "BP_FootprintsSplineExtra_C", name = "N_PRINTS", trail = true },
+  { class = "BP_GhostFootPrint_C", name = "N_PRINTS", trail = true },
+  -- Summoner's Court
+  { class = "BP_CrokinoleBall_C", name = "N_BALL", gone = "Fell", on = { { "isred", true, "S_THEIRS" }, { "isred", false, "S_MINE" } } },
+  { class = "BP_Bonus_C", name = "N_RAMP" },
+  { class = "BP_Bumper_C", name = "N_BUMPER" },
+  { class = "BP_GravityWell2_C", name = "N_WELL" },
   { class = "BP_QuestItem_COM_05_Gobstones_C", text = "Quest_COM_05_StudentItem", spell = "Accio" },
   { class = "BP_Resource_Ore_01_C", text = "Moonstone", breakable = true },
   { class = "BP_Resource_Ore_02_C", text = "Moonstone", breakable = true },
@@ -397,11 +415,27 @@ local function tilePlaces()
   return out
 end
 
+-- The next print of a trail: prints the player has come by are left out from then on.
+local TRAIL_NEAR = 2.5  -- metres
+local walked = {}
+local function nextPrint(class)
+  local pos, best, bestD = Game.where(), nil, nil
+  for _, a in ipairs(World.of(class)) do
+    local id, at = Game.address(a), Game.position(a)
+    local d = pos and at and Text.distance(pos, at)
+    if d and d < TRAIL_NEAR then walked[id] = true end
+    if d and not walked[id] and not hidden(a) and (not bestD or d < bestD) then best, bestD = a, d end
+  end
+  return best
+end
+
 -- { part, actor, place } of everything that is still there.
 function M.all()
   local out, tiles = {}, tilePlaces()
   for _, p in ipairs(LIST) do
-    for _, a in ipairs(World.of(p.class)) do
+    local print_ = p.trail and nextPrint(p.class)
+    if print_ then out[#out + 1] = { part = p, actor = print_ } end
+    for _, a in ipairs(p.trail and {} or World.of(p.class)) do
       if not hidden(a) and not gone(p, a) then out[#out + 1] = { part = p, actor = a, place = tiles[Game.address(a)] } end
     end
   end

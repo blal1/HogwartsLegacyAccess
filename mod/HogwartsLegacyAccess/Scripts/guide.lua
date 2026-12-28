@@ -9,7 +9,7 @@ local REROUTE = 4          -- seconds between two searches for a way to the chos
 local FLOOR, LOOK = 2, 12  -- metres: height that counts as another floor, how far ahead on the route
 
 local STEP_SEEN, STEEP = 6, 0.9  -- metres: how early a ledge is announced, height that must be climbed
-local FAR = 20                   -- metres: the person to follow is getting away
+local FAR = 12                   -- metres: the person to follow is getting away; some quests fail at 14 or 15
 
 local vec = Game.vec
 local function where() return Game.where() end
@@ -20,6 +20,9 @@ local function destination()
   local d = vec(Game.try(function() return nav:GetPathDestinationLocation() end))
   if d and (d.X ~= 0 or d.Y ~= 0) then return d, nav end
 end
+
+-- Many steps have no marker: the quest is there all the same.
+local function noDestination() return Loc.get(Hud.quest() ~= "" and "NO_MARKER" or "NO_DESTINATION") end
 
 local function points(array)
   local out = {}
@@ -154,6 +157,7 @@ end
 
 -- Next point to walk to; follows the route, or points straight at the destination when there is none.
 local function nextTarget(pos)
+  if M.back then return M.back, M.back, false end
   local ring = Flight.ring()
   if ring then return ring, ring, true end
   if M.chosen then
@@ -204,7 +208,7 @@ function M.readObjective()
   if dest then
     parts[#parts + 1] = M.describe(pos, yaw, dest)
   else
-    parts[#parts + 1] = Loc.get("NO_DESTINATION")
+    parts[#parts + 1] = noDestination()
   end
   Speech.output(Text.join(parts), true, false)
 end
@@ -216,14 +220,22 @@ function M.readDescription()
 end
 
 -- Turns the camera towards the next point of the route. Walking stays with the player.
+local faced, facedAt = nil, -10
 function M.face()
   local pos, _, pc = where()
   if not pos then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
   local target = nextTarget(pos)
-  if not target then Speech.output(Loc.get("NO_DESTINATION"), true, false) return end
+  if not target then Speech.output(noDestination(), true, false) return end
+  -- Pressed again: past the bends of the route, straight at the chosen thing, also upwards: spells need it in view.
+  local thing = M.chosen and M.chosen.position()
+  local straight = thing and (thing == target or Text.distance(thing, target) < 1 or (faced == M.chosen and os.clock() - facedAt < 5))
+  if straight then target = thing end
+  faced, facedAt = M.chosen, os.clock()
   local yaw = math.deg(math.atan(target.Y - pos.Y, target.X - pos.X))
   local ring = Flight.ring()
-  local view = { Pitch = ring and Flight.elevation(pos, ring) or 0, Yaw = yaw, Roll = 0 }
+  local dz = straight and not Flight.on and M.chosen.kind ~= "person" and Text.distance(pos, thing) < 30 and (thing.Z - pos.Z) / 100 or 0
+  local up = ring and Flight.elevation(pos, ring) or (dz > 1.5 or dz < -2) and Flight.elevation(pos, thing) or 0
+  local view = { Pitch = up, Yaw = yaw, Roll = 0 }
   pc:SetControlRotation(view)
   -- The camera on foot has an arm of its own; this is how the game's own scenes turn it.
   Game.call(Game.default("CameraStackStatics", "CameraStack"), "ForceSetPlayerCameraArmRotation", Game.player(), 0, view)
@@ -235,7 +247,8 @@ function M.face()
   end)
   local metres = math.floor(Text.distance(pos, M.chosen and M.chosen.position() or target) + 0.5)
   if ring then Flight.sayRing(true) return end
-  Speech.output(M.chosen and Loc.get("FACING_TO", M.chosen.name, metres) or M.leader and Loc.get("FACING_TO", M.leader.name, metres) or Loc.get("FACING", metres), true, false)
+  local high = math.abs(dz) > 2 and Loc.get(dz > 0 and "ABOVE" or "BELOW", math.floor(math.abs(dz) + 0.5)) or ""
+  Speech.output(M.chosen and Text.join({ Loc.get("FACING_TO", M.chosen.name, metres), high }) or M.leader and Loc.get("FACING_TO", M.leader.name, metres) or Loc.get("FACING", metres), true, false)
 end
 
 function M.toggle()
@@ -245,7 +258,7 @@ function M.toggle()
     local pos = where()
     if not pos then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
     local target, _, routed = nextTarget(pos)
-    if not target then Speech.output(Loc.get("NO_DESTINATION"), true, false) return end
+    if not target then Speech.output(noDestination(), true, false) return end
     M.on = true
     floorSaid = nil
     Speech.output(M.chosen and Text.join({ Loc.get("GUIDE_TO", M.chosen.name), not routed and not Flight.on and Text.distance(pos, target) > STEP_AHEAD and Loc.get("NO_ROUTE") or "" })
@@ -269,9 +282,38 @@ local function follows(dest)
   return (moves or 0) >= 4
 end
 
+-- Outside the area of the quest the game counts down and then fails it: the way back is where the player came from.
+local steps = {}
+local function remember(pos)
+  if not pos or M.back then return end
+  local last = steps[#steps]
+  local d = last and Text.distance(last, pos) or 0
+  if d > 30 then steps = {} end
+  if d > 2 or #steps == 0 then steps[#steps + 1] = pos end
+  if #steps > 6 then table.remove(steps, 1) end
+end
+-- The game's warning has come up: direction to the person to follow or back into the area.
+function M.wayBack()
+  local pos, yaw = where()
+  if not pos then return "" end
+  if M.leader then
+    local dest = destination()
+    return dest and Text.join({ M.leader.name, M.describe(pos, yaw, dest) }) or ""
+  end
+  if not steps[1] then return "" end
+  M.back, M.wasOn, M.on = steps[1], M.on, true
+  return M.describe(pos, yaw, M.back)
+end
+function M.returned()
+  if M.back then M.back, M.on, steps = nil, M.wasOn == true, {} end
+end
+Hud.wayBack, Hud.returned = M.wayBack, M.returned
+
 -- Twice a second: some goals are an area to search, not a point.
 function M.poll()
   local pos = where()
+  if not pos and M.back then M.returned() end
+  remember(pos)
   local nav = pos and Game.first("PathNavigationManager")
   local inside = nav and Game.call(nav, "IsLocationInAreaBeaconArea", pos) == true or false
   if inside ~= (M.inArea == true) then
@@ -307,7 +349,7 @@ function M.tick(menuOpen)
   if not pos then return end
   local target, dest = nextTarget(pos)
   local leader = not M.chosen and M.leader
-  if not target then M.on = false Speech.notify(Loc.get("NO_DESTINATION")) return end
+  if not target then M.on = false Speech.notify(noDestination()) return end
   if Flight.on then
     if Flight.ring() then return end  -- the ring has its own sound
     -- From the air only the place under the player matters; the thing itself can be far below.
@@ -321,14 +363,14 @@ function M.tick(menuOpen)
     Flight.beacon("guide", pos, yaw, target, M.chosen == nil)
     return
   end
-  if not M.chosen and M.inArea then
+  if not M.chosen and not M.back and M.inArea then
     M.on = false
     Speech.sound("arrived")
     Speech.notify(Text.join({ Loc.get("SEARCH_HERE"), Game.gameText("Spell_Revelio") or "" }))
     return
   end
   -- A person who walks on: the guide stays, and is quiet while the player is near.
-  if follows(dest) or leader and leader.walked >= 3 then
+  if not M.back and (follows(dest) or leader and leader.walked >= 3) then
     if Text.distance(pos, dest) > ARRIVED + 2 then
       if M.path then floors(M.path, pos) end
       local a = Text.relativeAngle(pos, target, yaw)
@@ -337,6 +379,11 @@ function M.tick(menuOpen)
       told = true
       Speech.output(Loc.get("GUIDE_FOLLOW"), false, false)
     end
+    return
+  end
+  if M.back then
+    local a = Text.relativeAngle(pos, target, yaw)
+    Speech.sound("guide", a, 1, math.abs(a) < 12 and 1.5 or math.abs(a) <= 90 and 1 or 0.75)
     return
   end
   if Text.distance(pos, dest) < ARRIVED then

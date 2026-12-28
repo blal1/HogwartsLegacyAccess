@@ -3,8 +3,16 @@ local Speech = require("speech")
 local M = { hooks = {}, errors = {} }
 
 -- Everything the game or UE4SS calls into goes through guard: a mod bug must never break the game.
+-- A call that takes long is felt as a stutter: noted in the log, at most once a minute for each place.
+local SLOW, slowAt = 0.03, {}
 function M.guard(where, f, ...)
+  local from = os.clock()
   local r = table.pack(pcall(f, ...))
+  local now = os.clock()
+  if now - from > SLOW and now - (slowAt[where] or -60) >= 60 then
+    slowAt[where] = now
+    Speech.log(string.format("slow: %s %d ms", where, math.floor((now - from) * 1000 + 0.5)))
+  end
   if r[1] then return table.unpack(r, 2, r.n) end
   if not M.errors[where] then
     M.errors[where] = true  -- log once, not every frame
@@ -134,6 +142,20 @@ end
 function M.all(class)
   local out = {}
   for _, o in ipairs(M.try(FindAllOf, class) or {}) do if M.valid(o) then out[#out + 1] = o end end
+  return out
+end
+
+-- The same for regular checks: FindAllOf looks through every object of the game (10 to 20 ms), so its answer is kept for some seconds.
+-- Objects that went away since are left out; new ones come with the next search.
+local kept = {}
+function M.recent(class, seconds)
+  local k, now = kept[class], os.clock()
+  if not k or now - k.at >= seconds or now < k.at then
+    k = { at = now, list = M.try(FindAllOf, class) or {} }
+    kept[class] = k
+  end
+  local out = {}
+  for _, o in ipairs(k.list) do if M.valid(o) then out[#out + 1] = o end end
   return out
 end
 

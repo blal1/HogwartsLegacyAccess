@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	Молодая женщина с длинными каштано�
 PORTRAIT_FLUTE	Бородатый мужчина в сером жилете и белых бриджах играет на флейте, стоя на одной ноге. Он низко наклоняется, а потом выпрямляется, не переставая играть.	
 PORTRAIT_FLUTESITTING	Старик с белой бородой, в фиолетовом узорчатом костюме, сидящий в жёлтом кресле. Он играет на флейте, полузакрыв глаза.	
 PORTRAIT_GUITAR	Улыбающаяся темноволосая женщина в красно-золотом платье, сидящая в кресле. Она играет на струнном инструменте с округлым корпусом, похожем на большую мандолину.	
+NO_MARKER	Для этого этапа игра не показывает метку. Page Down: что находится вокруг.	a quest is active, but this step has no marker
+T_POUCH	кошелёк с монетами	
+T_CUP	чашка	
+T_FIREPLACE	камин	
+T_WOODBLOCK	колода для рубки дров	
+T_FRUIT	миска с яблоками	
+T_NUTS	миска с орехами	
+T_GRINDSTONE	точильный камень	
+T_SPITTOON	плевательница	
+T_ANVIL	наковальня	
+T_SKELETON	скелет собаки	
+T_SHOWCASE	витрина	
+T_DAFFODIL	гудящий нарцисс	
+T_WINDOW	окно	
+T_CLOCK	напольные часы	
+T_FURNITURE	мебель	
+T_BREAKWALL	треснувшая стена, можно взорвать	
+T_ICEWALL	ледяная стена	
+T_EGGSAC	паучий кокон с яйцами	
+T_LEVER	рычаг	
+T_CAGE	клетка	
+T_TRAPPED	зверь в капкане	
+T_DRAGONWAGON	платформа с драконом	
+T_DEADSPIDER	мёртвый паук	
+T_PASSAGE	проход	
+T_BACK	назад ко входу	
+T_TRAPDOOR	люк	
+T_OWLDOOR	статуя совы	
+T_STATUE	статуя	
+T_JACKDAW	статуя галки	
+T_WITCH	статуя одноглазой ведьмы	
+T_TOADS	хор жаб	
+T_BELL	колокольчик	
+T_PEDESTAL	пьедестал	
+T_HANDLECOVER	крышка с ручкой	
+T_FLYBOOK	летающая книга	
+T_CLUE	улика	
+T_EXAMINE	что-то для осмотра	
+T_PORTAL	портал	
+T_SCREEN	ширма	
+T_CUBE	куб без узора	
+T_TROLLARMOR	сломанные доспехи тролля	
+T_SCAFFOLD	строительные леса	
+T_PLAQUE	табличка	
+T_NEWS	стопка газет	
+T_WELL	говорящий колодец	
+T_BALLOONS	устройство для запуска шаров	
+T_CART	вагонетка	
+T_CARTSTOP	платформа вагонетки	
+T_BALL	мяч	
+T_SPOT	место, куда можно что-то положить	
+T_KEY	ключ	
+T_PEAR	картина с вазой фруктов	
+T_BROKENBRIDGE	сломанный мост	
+T_OLDWELL	колодец	
+T_MARRED	повреждённый портрет	
+T_TRIPTYCH	триптих	
+T_BIRDBATH	купальня для птиц	
+T_CELLDOOR	дверь тюрьмы	
+T_SCARECROW	пугало	
+T_SNOWMAN	снеговик	
+PAGE_LOCKED	Игра удерживает вас на этой странице, пока шаг обучения не выполнен	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	Шар остановился, очки: {0}	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	Шар упал с края	Summoner's Court
+BALL_THEIRS	Шар соперника остановился, очки: {0}	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	Шар соперника упал с края	Summoner's Court
+S_MINE	ваш	a ball of the player, Summoner's Court
+S_THEIRS	соперника	a ball of the opponent, Summoner's Court
+N_RAMP	бонусная рампа	Summoner's Court: a raised place that gives extra points
+N_BUMPER	отбойник	Summoner's Court: pushes balls away
+N_WELL	вихрь, притягивающий шары	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	настенная кнопка	a button on a wall that a spell must hit
+N_COLUMN	разрушаемая колонна	a pillar that can be broken
+N_PRINTS	следы	a trail of footprints on the ground; only the nearest one not yet visited is listed

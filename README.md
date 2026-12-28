@@ -114,6 +114,10 @@ Les touches normales du jeu fonctionnent toujours. Quand une action est possible
 
 Les visages, coiffures, sourcils, marques, yeux et lunettes ont une description. Les couleurs indiquées sont approximatives. Le prénom et le nom se tapent au clavier.
 
+### Guide du sorcier pendant un tutoriel
+
+Le jeu bloque parfois la page : les onglets et la touche de sortie ne font rien tant qu'une étape n'est pas faite. Le mod le dit et relit l'étape, par exemple « Sélectionnez le menu Défis ». Choisissez alors ce bouton avec les flèches et Entrée.
+
 ### Carte
 
 - **Gauche et droite** : changer de liste, entre feux de Cheminette, quêtes et lieux.
@@ -163,7 +167,7 @@ Comment lire ce son :
 
 Le guide suit les pas de la personne à rejoindre ou l'itinéraire du jeu. S'il n'y en a pas, il cherche un passage au sol, puis indique la ligne droite, et il le dit. Dans ce dernier cas, il peut y avoir un mur ou une falaise sur le trajet.
 
-F8 tourne la caméra vers la prochaine étape du chemin.
+F8 tourne la caméra vers la prochaine étape du chemin. Appuyez une deuxième fois dans les cinq secondes pour regarder droit vers l'élément choisi, même s'il est en hauteur. C'est utile avant de lancer Accio sur un objet posé sur une corniche.
 
 ### Suivre un personnage
 
@@ -249,6 +253,17 @@ Ne bougez pas la souris. Le zoom s'entend au centre, la rotation du côté où i
 ### Apprentissage des sorts
 
 Le mod annonce la forme, puis chaque direction. Poussez franchement la souris dans la direction dite. À la cloche, appuyez sur la touche annoncée.
+
+### Plateau d'Attraction (cours de sortilèges)
+
+Accio attire la balle tant que le sort est maintenu. Une balle relâchée roule encore un peu.
+
+- Un tic suit la balle. Plus il est aigu et rapide, plus elle est près du bord.
+- Le mod dit la zone atteinte : 10, 20, 30 ou 50 points.
+- Le son d'alerte signale les derniers centimètres avant la chute.
+- À l'arrêt, le mod donne les points de la balle, pour vous et pour l'adversaire.
+
+Le mod ne dit pas quand relâcher : c'est le jeu.
 
 ### Autres
 
@@ -390,6 +405,7 @@ Le fichier est `ue4ss\UE4SS.log`, dans le dossier du programme. Il est réécrit
 - `ERROR` : une erreur du mod.
 - `no name:` : un objet sans nom connu.
 - `route:` : le chemin choisi par le guide.
+- `slow:` : une action du mod qui a pris plus de 30 millisecondes. Utile si le jeu ralentit.
 
 Avant de l'envoyer à quelqu'un, sachez qu'il peut contenir votre pseudo et le nom de votre personnage.
 

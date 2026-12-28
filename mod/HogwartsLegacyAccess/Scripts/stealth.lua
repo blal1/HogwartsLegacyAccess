@@ -30,7 +30,7 @@ end
 -- People who can notice the player, nearest first.
 function M.watchers(pos)
   local list, me = {}, Game.address(Game.player())
-  for _, c in ipairs(Game.all("CallOutComponent")) do
+  for _, c in ipairs(Game.recent("CallOutComponent", 1.8)) do
     local a = call(c, "GetOwner")
     local at = Game.position(a)
     local d = at and Game.address(a) ~= me and Text.distance(pos, at)

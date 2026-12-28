@@ -249,7 +249,7 @@ function M.init()
   Game.hook(HUD .. "ShowOutOfAreaAlert", function(_, message, time)
     left = nil
     local s = val(time)
-    Speech.output(Text.join({ translated(message), type(s) == "number" and s > 0 and Loc.get("SECONDS", math.floor(s + 0.5)) or "" }), true)
+    Speech.output(Text.join({ translated(message), type(s) == "number" and s > 0 and Loc.get("SECONDS", math.floor(s + 0.5)) or "", M.wayBack and M.wayBack() or "" }), true)
   end)
   local SAY = { [10] = true, [5] = true, [3] = true, [2] = true, [1] = true }
   Game.hook(HUD .. "UpdateOutOfAreaAlertTimer", function(_, time)
@@ -258,7 +258,10 @@ function M.init()
     if s and s ~= left and SAY[s] then Speech.output(tostring(s), true, false) end
     left = s or left
   end)
-  Game.hook(HUD .. "HideOutOfAreaAlert", function() if left then left = nil Speech.notify(Loc.get("AREA_BACK")) end end)
+  Game.hook(HUD .. "HideOutOfAreaAlert", function() 
+    if M.returned then M.returned() end
+    if left then left = nil Speech.notify(Loc.get("AREA_BACK")) end
+  end)
 
   local said, at = "", -10
   local function failed(key)

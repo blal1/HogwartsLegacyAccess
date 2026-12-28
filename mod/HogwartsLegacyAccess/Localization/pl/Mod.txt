@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	Młoda kobieta z długimi brązowymi włosami, w niebieskiej sukn
 PORTRAIT_FLUTE	Brodaty mężczyzna w szarej kamizelce i białych bryczesach gra na flecie, stojąc na jednej nodze. Pochyla się aż do ziemi, a potem prostuje, nie przerywając gry.	
 PORTRAIT_FLUTESITTING	Stary mężczyzna z białą brodą, w fioletowym wzorzystym kostiumie, siedzący w żółtym fotelu. Gra na flecie z na wpół przymkniętymi oczami.	
 PORTRAIT_GUITAR	Uśmiechnięta ciemnowłosa kobieta w czerwono-złotej sukni, siedząca w fotelu. Gra na instrumencie strunowym o okrągłym pudle, podobnym do dużej mandoliny.	
+NO_MARKER	Gra nie pokazuje znacznika dla tego etapu. Page Down: co jest wokół ciebie.	a quest is active, but this step has no marker
+T_POUCH	sakiewka z monetami	
+T_CUP	kubek	
+T_FIREPLACE	kominek	
+T_WOODBLOCK	pieniek do rąbania drewna	
+T_FRUIT	miska jabłek	
+T_NUTS	miska orzechów	
+T_GRINDSTONE	kamień szlifierski	
+T_SPITTOON	spluwaczka	
+T_ANVIL	kowadło	
+T_SKELETON	szkielet psa	
+T_SHOWCASE	gablota	
+T_DAFFODIL	trąbiący żonkil	
+T_WINDOW	okno	
+T_CLOCK	zegar stojący	
+T_FURNITURE	mebel	
+T_BREAKWALL	popękana ściana, można ją wysadzić	
+T_ICEWALL	ściana lodu	
+T_EGGSAC	kokon z jajami pająka	
+T_LEVER	dźwignia	
+T_CAGE	klatka	
+T_TRAPPED	zwierzę w pułapce	
+T_DRAGONWAGON	platforma smoka	
+T_DEADSPIDER	martwy pająk	
+T_PASSAGE	przejście	
+T_BACK	powrót do wejścia	
+T_TRAPDOOR	klapa w podłodze	
+T_OWLDOOR	posąg sowy	
+T_STATUE	posąg	
+T_JACKDAW	posąg kawki	
+T_WITCH	posąg jednookiej czarownicy	
+T_TOADS	chór ropuch	
+T_BELL	dzwonek	
+T_PEDESTAL	piedestał	
+T_HANDLECOVER	pokrywa z uchwytem	
+T_FLYBOOK	latająca książka	
+T_CLUE	wskazówka	
+T_EXAMINE	coś do zbadania	
+T_PORTAL	portal	
+T_SCREEN	parawan	
+T_CUBE	sześcian bez wzoru	
+T_TROLLARMOR	rozbita zbroja trolla	
+T_SCAFFOLD	rusztowanie	
+T_PLAQUE	tabliczka	
+T_NEWS	stos gazet	
+T_WELL	gadająca studnia	
+T_BALLOONS	wyrzutnia balonów	
+T_CART	wagonik	
+T_CARTSTOP	peron wagonika	
+T_BALL	piłka	
+T_SPOT	miejsce, gdzie można coś położyć	
+T_KEY	klucz	
+T_PEAR	obraz z misą owoców	
+T_BROKENBRIDGE	zniszczony most	
+T_OLDWELL	studnia	
+T_MARRED	zniszczony portret	
+T_TRIPTYCH	tryptyk	
+T_BIRDBATH	poidełko dla ptaków	
+T_CELLDOOR	drzwi więzienia	
+T_SCARECROW	strach na wróble	
+T_SNOWMAN	bałwan	
+PAGE_LOCKED	Gra zatrzymuje cię na tej stronie do ukończenia kroku samouczka	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	Kula stoi, punkty: {0}	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	Kula spadła z krawędzi	Summoner's Court
+BALL_THEIRS	Kula przeciwnika stoi, punkty: {0}	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	Kula przeciwnika spadła z krawędzi	Summoner's Court
+S_MINE	twoja	a ball of the player, Summoner's Court
+S_THEIRS	przeciwnika	a ball of the opponent, Summoner's Court
+N_RAMP	rampa bonusowa	Summoner's Court: a raised place that gives extra points
+N_BUMPER	odbijacz	Summoner's Court: pushes balls away
+N_WELL	wir przyciągający kule	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	przycisk na ścianie	a button on a wall that a spell must hit
+N_COLUMN	kruchy filar	a pillar that can be broken
+N_PRINTS	ślady stóp	a trail of footprints on the ground; only the nearest one not yet visited is listed

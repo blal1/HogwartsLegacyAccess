@@ -6,10 +6,10 @@ local Menus, Hud, Guide, Keys = require("menus"), require("hud"), require("guide
 local Puzzles, Scan, Walk = require("puzzles"), require("scan"), require("walk")
 local Combat, Flight, Stealth = require("combat"), require("flight"), require("stealth")
 local World, Parts, Interact, Scenes = require("world"), require("parts"), require("interact"), require("scenes")
-local Portraits = require("portraits")
+local Portraits, Court, Tutorial = require("portraits"), require("court"), require("tutorial")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.4"
+local VERSION = "0.6.5"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -54,6 +54,7 @@ Interact.init()
 Scenes.init()
 Care.init()
 Rooms.init()
+Tutorial.init()
 Events.init()
 Events.describe = Guide.describe
 Events.rerouted = function() Guide.route, Guide.routeAt = nil, nil end
@@ -108,6 +109,7 @@ end)
 LoopInGameThreadWithDelay(60, function()
   if started then Game.guard("world", World.tick) end
   if Puzzles.active then Game.guard("puzzle", Puzzles.tick) end
+  if started then Game.guard("court", Court.tick) end
 end)
 
 LoopInGameThreadWithDelay(150, function() Game.guard("combat", Combat.tick) end)

@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	Une jeune femme aux longs cheveux bruns, en robe bleue bordée d'
 PORTRAIT_FLUTE	Un barbu en gilet gris et culotte blanche joue de la flûte sur une jambe. Il se plie en deux, puis se redresse sans s'arrêter.	
 PORTRAIT_FLUTESITTING	Un vieil homme à barbe blanche, en costume violet à motifs, assis dans un fauteuil jaune. Il joue de la flûte, les yeux mi-clos.	
 PORTRAIT_GUITAR	Une femme brune souriante, en robe rouge et or, assise dans un fauteuil. Elle joue d'un instrument à cordes au ventre rond, comme une grande mandoline.	
+NO_MARKER	Le jeu ne montre pas de repère pour cette étape. Page suivante : ce qui est autour de vous.	a quest is active, but this step has no marker
+T_POUCH	bourse de pièces	
+T_CUP	tasse	
+T_FIREPLACE	cheminée	
+T_WOODBLOCK	billot à bois	
+T_FRUIT	coupe de pommes	
+T_NUTS	coupe de noix	
+T_GRINDSTONE	meule à aiguiser	
+T_SPITTOON	crachoir	
+T_ANVIL	enclume	
+T_SKELETON	squelette de chien	
+T_SHOWCASE	vitrine	
+T_DAFFODIL	jonquille klaxonnante	
+T_WINDOW	fenêtre	
+T_CLOCK	horloge sur pied	
+T_FURNITURE	meuble	
+T_BREAKWALL	mur fissuré, à faire exploser	
+T_ICEWALL	mur de glace	
+T_EGGSAC	sac d'œufs d'araignée	
+T_LEVER	levier	
+T_CAGE	cage	
+T_TRAPPED	animal pris au piège	
+T_DRAGONWAGON	plateforme du dragon	
+T_DEADSPIDER	araignée morte	
+T_PASSAGE	passage	
+T_BACK	retour à l'entrée	
+T_TRAPDOOR	trappe	
+T_OWLDOOR	statue de hibou	
+T_STATUE	statue	
+T_JACKDAW	statue de choucas	
+T_WITCH	statue de la sorcière borgne	
+T_TOADS	chœur de crapauds	
+T_BELL	clochette	
+T_PEDESTAL	socle	
+T_HANDLECOVER	couvercle à poignée	
+T_FLYBOOK	livre volant	
+T_CLUE	indice	
+T_EXAMINE	chose à examiner	
+T_PORTAL	portail magique	
+T_SCREEN	paravent	
+T_CUBE	cube sans motif	
+T_TROLLARMOR	armure de troll brisée	
+T_SCAFFOLD	échafaudage	
+T_PLAQUE	plaque	
+T_NEWS	pile de journaux	
+T_WELL	puits parlant	
+T_BALLOONS	lanceur de ballons	
+T_CART	wagonnet	
+T_CARTSTOP	quai du wagonnet	
+T_BALL	balle	
+T_SPOT	emplacement où déposer quelque chose	
+T_KEY	clé	
+T_PEAR	tableau d'une coupe de fruits	
+T_BROKENBRIDGE	pont brisé	
+T_OLDWELL	puits	
+T_MARRED	portrait abîmé	
+T_TRIPTYCH	triptyque	
+T_BIRDBATH	bain d'oiseaux	
+T_CELLDOOR	porte de prison	
+T_SCARECROW	épouvantail	
+T_SNOWMAN	bonhomme de neige	
+PAGE_LOCKED	Le jeu vous retient sur cette page tant que l'étape du tutoriel n'est pas faite	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	Balle arrêtée, {0} points	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	Balle tombée du plateau	Summoner's Court
+BALL_THEIRS	Balle adverse arrêtée, {0} points	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	Balle adverse tombée du plateau	Summoner's Court
+S_MINE	à vous	a ball of the player, Summoner's Court
+S_THEIRS	à l'adversaire	a ball of the opponent, Summoner's Court
+N_RAMP	rampe bonus	Summoner's Court: a raised place that gives extra points
+N_BUMPER	amortisseur qui repousse	Summoner's Court: pushes balls away
+N_WELL	tourbillon qui attire les balles	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	bouton mural	a button on a wall that a spell must hit
+N_COLUMN	pilier cassable	a pillar that can be broken
+N_PRINTS	empreintes de pas	a trail of footprints on the ground; only the nearest one not yet visited is listed

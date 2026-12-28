@@ -5,7 +5,7 @@ local PLACES = { "ItemTop", "ItemTR", "ItemRight", "ItemBR", "ItemBottom", "Item
 local at = 0
 
 local function wheel()
-  for _, w in ipairs(Game.all("UI_BP_GadgetWheel_C")) do
+  for _, w in ipairs(Game.recent("UI_BP_GadgetWheel_C", 0.4)) do
     if Game.try(function() return w:IsInViewport() and w:IsVisible() end) == true then return w end
   end
 end

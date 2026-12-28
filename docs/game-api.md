@@ -105,3 +105,12 @@
 - Camera on foot: /Script/CameraStack.Default__CameraStackStatics:ForceSetPlayerCameraArmRotation(player, 0, rotation). SetControlRotation has no effect there.
 - First quest INT_01: fails when more than 65 metres from Fig in part 1, 15 metres in part 3.
 - Threads: no Lua outside the game thread; never RegisterKeyBind, ExecuteWithDelay, ExecuteAsync, LoopAsync.
+
+## Added in 0.6.5 (from the decompiled game, not confirmed while it runs)
+
+- FindAllOf looks through all objects each time. Game.recent(class, seconds) keeps the answer; use it for everything that is polled. Menus.isOpen alone asked about 20 times a second before.
+- Game.guard writes "slow: <place> <ms>" to the log for calls over 30 ms, once a minute for each place.
+- Item ids: ObjectStateManager:GetObjectStateInfo(actor):GetDbId() is the ObjectToSpawn of the Blueprint and a text key.
+- Used up or not for the player: CognitionStimuliSourceComponent:IsRegisteredForSense(AISense_CogGroup_*) false for all four senses.
+- Field guide: UI_BP_FieldGuide_C.LockedToPage (row of tabs hidden, tabs refused). DoesTutorialPreventExitingPauseMenu / BackingOut: tutorials Gear, HogsmeadeMap, FastTravel, FastTravelHW 1 to 3, Overland. Box on the screen: UIManager.TutorialSystem.CurrentTutorialScreen.
+- Summoner's Court: BP_CrokinoleMangager_C, boxes "PointBox 10/20/30/50" (names with a space), edge 1766 cm from the start line. Ball: Active (the player's turn and not played), ActiveOpponentBall, isred, Fell, BonusPoints (100). Accio pulls while held; a released ball rolls on (linear damping 0.9).

@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	شابة بشعر بني طويل وفستان أزرق بحوا�
 PORTRAIT_FLUTE	رجل ملتحٍ بصدرية رمادية وسروال أبيض قصير يعزف على الفلوت واقفًا على ساق واحدة. ينحني إلى الأسفل تمامًا، ثم يعتدل دون أن يتوقف.	
 PORTRAIT_FLUTESITTING	رجل عجوز بلحية بيضاء وزي أرجواني مزخرف، يجلس على كرسي أصفر وثير. يعزف على الفلوت وعيناه نصف مغمضتين.	
 PORTRAIT_GUITAR	امرأة مبتسمة داكنة الشعر بفستان أحمر وذهبي، تجلس على كرسي وثير. تعزف على آلة وترية مستديرة الجسم، تشبه ماندولين كبيرًا.	
+NO_MARKER	لا تعرض اللعبة علامة لهذه الخطوة. Page Down: ما يوجد حولك.	a quest is active, but this step has no marker
+T_POUCH	كيس نقود	
+T_CUP	كوب	
+T_FIREPLACE	مدفأة	
+T_WOODBLOCK	جذع لتقطيع الحطب	
+T_FRUIT	وعاء تفاح	
+T_NUTS	وعاء مكسرات	
+T_GRINDSTONE	حجر شحذ	
+T_SPITTOON	مبصقة	
+T_ANVIL	سندان	
+T_SKELETON	هيكل عظمي لكلب	
+T_SHOWCASE	خزانة عرض	
+T_DAFFODIL	نرجس يطلق صوت بوق	
+T_WINDOW	نافذة	
+T_CLOCK	ساعة قائمة	
+T_FURNITURE	قطعة أثاث	
+T_BREAKWALL	جدار متصدع يمكن تفجيره	
+T_ICEWALL	جدار جليدي	
+T_EGGSAC	كيس بيض عنكبوت	
+T_LEVER	رافعة	
+T_CAGE	قفص	
+T_TRAPPED	حيوان عالق في فخ	
+T_DRAGONWAGON	منصة التنين	
+T_DEADSPIDER	عنكبوت ميت	
+T_PASSAGE	ممر	
+T_BACK	العودة إلى المدخل	
+T_TRAPDOOR	باب أرضي	
+T_OWLDOOR	تمثال بومة	
+T_STATUE	تمثال	
+T_JACKDAW	تمثال غراب الزرع	
+T_WITCH	تمثال الساحرة العوراء	
+T_TOADS	جوقة الضفادع	
+T_BELL	جرس يدوي	
+T_PEDESTAL	قاعدة	
+T_HANDLECOVER	غطاء بمقبض	
+T_FLYBOOK	كتاب طائر	
+T_CLUE	دليل	
+T_EXAMINE	شيء يمكن فحصه	
+T_PORTAL	بوابة سحرية	
+T_SCREEN	ستار قابل للطي	
+T_CUBE	مكعب بلا نقش	
+T_TROLLARMOR	درع ترول محطم	
+T_SCAFFOLD	سقالة	
+T_PLAQUE	لوحة	
+T_NEWS	كومة صحف	
+T_WELL	بئر ناطقة	
+T_BALLOONS	قاذف بالونات	
+T_CART	عربة منجم	
+T_CARTSTOP	رصيف عربة المنجم	
+T_BALL	كرة	
+T_SPOT	مكان لوضع شيء	
+T_KEY	مفتاح	
+T_PEAR	لوحة لوعاء فاكهة	
+T_BROKENBRIDGE	جسر محطم	
+T_OLDWELL	بئر	
+T_MARRED	لوحة شخصية تالفة	
+T_TRIPTYCH	لوحة ثلاثية	
+T_BIRDBATH	حوض للطيور	
+T_CELLDOOR	باب السجن	
+T_SCARECROW	فزاعة	
+T_SNOWMAN	رجل ثلج	
+PAGE_LOCKED	تبقيك اللعبة في هذه الصفحة حتى تكتمل خطوة الشرح	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	توقفت الكرة، النقاط: {0}	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	سقطت الكرة عن الحافة	Summoner's Court
+BALL_THEIRS	توقفت كرة الخصم، النقاط: {0}	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	سقطت كرة الخصم عن الحافة	Summoner's Court
+S_MINE	لك	a ball of the player, Summoner's Court
+S_THEIRS	للخصم	a ball of the opponent, Summoner's Court
+N_RAMP	منحدر المكافأة	Summoner's Court: a raised place that gives extra points
+N_BUMPER	مصد يدفع الكرات	Summoner's Court: pushes balls away
+N_WELL	دوامة تجذب الكرات	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	زر جداري	a button on a wall that a spell must hit
+N_COLUMN	عمود قابل للكسر	a pillar that can be broken
+N_PRINTS	آثار أقدام	a trail of footprints on the ground; only the nearest one not yet visited is listed

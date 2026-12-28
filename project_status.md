@@ -1,11 +1,11 @@
-# Project Status: Hogwarts Legacy Access 0.6.4
+# Project Status: Hogwarts Legacy Access 0.6.5
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
 - The user passed the accessibility options and the licence with the keyboard, physical keys, game focused.
 - Root cause of the block on "Link accounts": UI_BP_RewardNotification_C is added to the viewport but is not a Screen. Confirmed by clicking its ClaimRewardButton from the console: 21 rewards, then the flow went on.
 
-## Written, tested offline only (11237 checks, plus Tests/chaos.lua: the whole mod against a game that answers nonsense), never seen in the game
+## Written, tested offline only (24014 checks, plus Tests/chaos.lua: the whole mod against a game that answers nonsense), never seen in the game
 - Reward windows and other windows that are not screens (Menus.windows). First thing to confirm at the next start.
 - Picture-only buttons, state (selected, locked, new, empty), texts that change on hover, screens the game does not read, key legend.
 - Map: unlocked Floo Flames as a list, Enter travels.
@@ -88,3 +88,12 @@
 
 ## Removing the mod
 - Delete `dwmapi.dll` and the `ue4ss` folder in Phoenix\Binaries\Win64.
+
+- 0.6.5 (2026-12-28): audit of all 6830 levels (docs/research/levels.md) and a list of problems players reported about another mod, checked in this one.
+  - Names for about 250 more kinds of things; no more seats of pupils in the list; message when a step has no marker; way back when the player leaves the area of a quest; warning at 12 metres.
+  - Speed: about 25 searches through all objects of the game per second became about 6 (Game.recent). Slow calls are logged ("slow: ...").
+  - Sound: files read at the start, not at the first use; mixer thread with high priority, 4 buffers; many sounds at once are turned down together instead of distorted.
+  - Field guide: says when a tutorial holds the page, with the text of the step (tutorial.lua).
+  - Summoner's Court: place of the rolling ball by ear, fields, result, also of the opponent (court.lua).
+  - F8 twice: straight at the chosen thing, also upwards (gobstones on ledges).
+  - NOT confirmed in the running game.

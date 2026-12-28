@@ -527,6 +527,45 @@ do
   under.Risk = 0.5; Rooms.poll(); eq("tile cracks", played[1], "crack"); eq("told once", take(), "")
   under.Risk = 0; beside.Broken = true; played = {}; Rooms.poll(); eq("neighbour breaks", table.concat(played, " "), "broken"); played = {}; Rooms.poll(); eq("breaks once", #played, 0)
   actors.BP_ChessTileWhite_C = nil; Rooms.poll()
+  do  -- a trail of footprints: one at a time, the next after the player has come by
+    local one, two = put("BP_GhostFootPrint_C", 100, 0), put("BP_GhostFootPrint_C", 600, 0)
+    one.bHidden, two.bHidden = false, false
+    local all = {}; for _, t in ipairs(Parts.all()) do if t.part.name == "N_PRINTS" then all[#all + 1] = t.actor end end
+    eq("one print", #all, 1); eq("the next print", all[1], two)
+    actors.BP_GhostFootPrint_C = nil
+  end
+  -- Summoner's Court: nothing before the ball rolls, then the fields in order, and where it stopped
+  do
+    local Court = require("court")
+    local m = put("BP_CrokinoleMangager_C", 0, 0); function m:GetActorRightVector() return { X = 0, Y = 1, Z = 0 } end
+    local mine = put("BP_CrokinoleBall_C", 0, 0, { Active = true, isred = false, ActiveOpponentBall = false, Fell = false })
+    local red = put("BP_CrokinoleBall_C", 100, 0, { Active = false, isred = true, ActiveOpponentBall = false, Fell = false })
+    played = {}; take(); Court.tick(); Court.tick(); eq("ball at rest", #played, 0)
+    mine.y = 300; Court.tick(); Court.tick(); eq("ten", take(), "!10"); eq("rolls", played[1], "tick")
+    mine.y = 1200; Court.tick(); eq("thirty", take(), "!30")
+    mine.y = 1550; Court.tick(); eq("fifty", take(), "!50")
+    mine.Active = false; Court.tick(); eq("stopped", take(), Loc.get("BALL_DONE", 50))
+    mine.Active = true; Court.tick(); Court.tick(); eq("played ball stays quiet", take(), "")
+    red.ActiveOpponentBall = true; red.y = 1300; Court.tick(); Court.tick(); eq("theirs", take(), "!30")
+    red.Fell = true; Court.tick(); eq("theirs fell", take(), Loc.get("BALL_THEIRS_FELL"))
+    actors.BP_CrokinoleMangager_C, actors.BP_CrokinoleBall_C = nil, nil; Court.tick()
+  end
+  -- Field guide held by a tutorial: said when a tab does nothing, silent when the page did change
+  do
+    local Tutorial = require("tutorial")
+    local first, later = Game.first, Game.later
+    local tut = W("Box", { TutorialName = "Challenges", TutorialStep = 3 }); function tut:IsInViewport() return true end
+    function tut:GatherMenuReaderStrings() return { "Choisissez Défis" } end
+    local system = W("System", { CurrentTutorialScreen = tut }); function system:IsTutorialActiveOrAboutToBe() return false end
+    Game.first = function() return W("UIManager", { TutorialSystem = system }) end
+    local guide = W("Guide", { LockedToPage = true, CurrentTabIndex = 0 }); function guide:IsInViewport() return true end
+    local run; Game.later = function(_, _, f) run = f end
+    Tutorial.tried(guide, 58); run(); eq("page held", take(), "!" .. Loc.get("PAGE_LOCKED") .. ", Choisissez Défis")
+    Tutorial.tried(guide, 58); guide.CurrentTabIndex = 1; run(); eq("page changed", take(), "")
+    guide.LockedToPage = false; Tutorial.tried(guide, 1); run(); eq("free", take(), "")
+    run = nil; Tutorial.tried(guide, 5); eq("another key", run, nil)
+    Game.first, Game.later = first, later
+  end
   -- events of the world: named once, again after going away; the maze
   local Events, Config = require("events"), require("config"); Events.describe = Guide.describe
   local moths = { W("B", { bHidden = true }), W("B") }
@@ -621,7 +660,7 @@ do
     eq("starts by itself", Guide.on, true); eq("says whom", take(), Loc.get("FOLLOW_START", "Professeur Fig"))
     fig.x, fig.z = 650, -112; Guide.poll()
     for y = 100, 3000, 100 do fig.y = y Guide.poll() end
-    eq("warns when far", take():find(Loc.get("FOLLOW_FAR", "Professeur Fig", 20), 1, true) ~= nil, true)
+    eq("warns when far", take():find(Loc.get("FOLLOW_FAR", "Professeur Fig", 12), 1, true) ~= nil, true)
     pos = { X = 400, Y = 0, Z = 88 }; played = {}; Guide.tick(false)
     eq("ledge", take(), Loc.get("ROUTE_LEDGE", 2, 2)); eq("sound of the way", played[1], "guide")
     local item = Scan.build(pos)[1]; eq("quest first", item.name, Loc.get("GOAL", "Professeur Fig")); Guide.choose(item); eq("the quest itself", Guide.chosen, nil)
@@ -639,6 +678,13 @@ do
     eq("way over the ground", Guide.path and #Guide.path, 4); eq("at body height", Guide.path and Guide.path[2].Z, 88); Guide.on = false; Guide.choose(nil); take()
     Guide.toggle(); Guide.toggle(); take()
     Game.manager, Game.first, Game.gameText, Game.isA, Game.default = fm, fg, ff, fi, ft; actors = {}; Guide.poll(); Guide.on, Guide.declined = false, nil; take()
+    -- outside the area of the quest: back to where the player came from; a step without a marker
+    local Hud, quest = require("hud"), nil; quest = Hud.quest
+    for x = 0, 1500, 300 do pos = { X = x, Y = 0, Z = 88 } Guide.poll() end
+    take(); eq("way back", Hud.wayBack():find("6 heures", 1, true) ~= nil, true); played = {}; Guide.tick(false); eq("sound back", played[1], "guide"); eq("on", Guide.on, true)
+    Hud.returned(); eq("off again", Guide.on, false); eq("no way back left", Guide.back, nil)
+    Hud.quest = function() return "Trouver le nid" end; Guide.toggle(); eq("no marker", take(), "!" .. Loc.get("NO_MARKER")); Guide.readObjective(); eq("objective without marker", take(), "!Trouver le nid, " .. Loc.get("NO_MARKER"))
+    Hud.quest = quest; pos = { X = 0, Y = 0, Z = 88 }
     local Things = require("things")
     eq("pot", Things.decor(W("BP_Int_BCProps_Pot_001_W_C")), "T_POT"); eq("cairn is no decor", Things.decor(W("BP_Int_Cairn_Vessel_C")), nil); eq("chest is no decor", Things.decor(W("BP_Chest_C")), nil)
   end

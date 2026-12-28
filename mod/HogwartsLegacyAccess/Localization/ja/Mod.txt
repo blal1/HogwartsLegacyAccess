@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	金の縁取りの青いドレスを着た、長い茶色の髪�
 PORTRAIT_FLUTE	灰色のベストに白い膝丈ズボンのひげの男性が、片足で立ってフルートを吹いている。深く身をかがめ、それから吹き続けたまま体を起こす。	
 PORTRAIT_FLUTESITTING	紫の柄入りの衣装を着て、黄色い肘掛け椅子に座る、白いひげの老人。目を半ば閉じて、フルートを吹いている。	
 PORTRAIT_GUITAR	赤と金のドレスを着て、肘掛け椅子に座り、ほほえむ黒っぽい髪の女性。大きなマンドリンのような、胴の丸い弦楽器を弾いている。	
+NO_MARKER	この段階にはゲームの目印がありません。Page Downキー：周囲にあるもの。	a quest is active, but this step has no marker
+T_POUCH	硬貨の入った小袋	
+T_CUP	カップ	
+T_FIREPLACE	暖炉	
+T_WOODBLOCK	薪割り台	
+T_FRUIT	リンゴの鉢	
+T_NUTS	ナッツの鉢	
+T_GRINDSTONE	砥石	
+T_SPITTOON	たんつぼ	
+T_ANVIL	金床	
+T_SKELETON	犬の骨格標本	
+T_SHOWCASE	飾り棚	
+T_DAFFODIL	鳴く水仙	
+T_WINDOW	窓	
+T_CLOCK	柱時計	
+T_FURNITURE	家具	
+T_BREAKWALL	ひび割れた壁、爆破できる	
+T_ICEWALL	氷の壁	
+T_EGGSAC	クモの卵嚢	
+T_LEVER	レバー	
+T_CAGE	檻	
+T_TRAPPED	罠にかかった魔法生物	
+T_DRAGONWAGON	ドラゴンの台	
+T_DEADSPIDER	死んだクモ	
+T_PASSAGE	通路	
+T_BACK	入口に戻る	
+T_TRAPDOOR	落とし戸	
+T_OWLDOOR	フクロウの像	
+T_STATUE	像	
+T_JACKDAW	コクマルガラスの像	
+T_WITCH	隻眼の魔女の像	
+T_TOADS	ヒキガエルの合唱団	
+T_BELL	ハンドベル	
+T_PEDESTAL	台座	
+T_HANDLECOVER	取っ手の付いた蓋	
+T_FLYBOOK	空飛ぶ本	
+T_CLUE	手がかり	
+T_EXAMINE	調べられるもの	
+T_PORTAL	ポータル	
+T_SCREEN	ついたて	
+T_CUBE	模様のない立方体	
+T_TROLLARMOR	壊れたトロールの鎧	
+T_SCAFFOLD	足場	
+T_PLAQUE	銘板	
+T_NEWS	新聞の束	
+T_WELL	しゃべる井戸	
+T_BALLOONS	風船発射機	
+T_CART	トロッコ	
+T_CARTSTOP	トロッコ乗り場	
+T_BALL	ボール	
+T_SPOT	物を置く場所	
+T_KEY	鍵	
+T_PEAR	果物の鉢の絵	
+T_BROKENBRIDGE	壊れた橋	
+T_OLDWELL	井戸	
+T_MARRED	傷んだ肖像画	
+T_TRIPTYCH	三連祭壇画	
+T_BIRDBATH	バードバス	
+T_CELLDOOR	牢屋の扉	
+T_SCARECROW	かかし	
+T_SNOWMAN	雪だるま	
+PAGE_LOCKED	チュートリアルの手順が終わるまで、このページから移動できません	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	ボール停止、{0}点	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	ボールが端から落ちました	Summoner's Court
+BALL_THEIRS	相手のボール停止、{0}点	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	相手のボールが端から落ちました	Summoner's Court
+S_MINE	自分	a ball of the player, Summoner's Court
+S_THEIRS	相手	a ball of the opponent, Summoner's Court
+N_RAMP	ボーナススロープ	Summoner's Court: a raised place that gives extra points
+N_BUMPER	バンパー	Summoner's Court: pushes balls away
+N_WELL	ボールを引き寄せる渦	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	壁のボタン	a button on a wall that a spell must hit
+N_COLUMN	壊せる柱	a pillar that can be broken
+N_PRINTS	足跡	a trail of footprints on the ground; only the nearest one not yet visited is listed

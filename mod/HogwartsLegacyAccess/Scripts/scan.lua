@@ -7,6 +7,7 @@ local Portraits = require("portraits")
 local M = { items = {}, index = 0 }
 local KEEP_LIST = 6      -- seconds: pressing again within this time goes on in the same list
 local lastPress = -100
+local understood = false  -- the game has answered "yes" to noticed() at least once
 local unnamed = {}  -- classes without a name, once each in the log
 for _, n in ipairs({ "Door", "Ladder", "FieldGuideHotSpot", "BP_BroomBalloon_C", "BP_FlyingBroom_Platform_C",
                      "BP_AncientMagic_Pickup_C", "BP_CooldownPickup_All_C" }) do World.want(n) end
@@ -16,10 +17,12 @@ function M.range() return Flight.on and Config.flight_scan_range or Config.scan_
 
 -- A thing that is used up stays in the world, but the game no longer lets the player notice it.
 local SENSES = { "Interact", "AutoTarget", "Aim", "TargetOfInterest" }
+local senses = {}  -- found once: this is asked for every thing near the player
 local function noticed(component)
   local answer
   for _, s in ipairs(SENSES) do
-    local class = StaticFindObject("/Script/Phoenix.AISense_CogGroup_" .. s)
+    if not Game.valid(senses[s]) then senses[s] = StaticFindObject("/Script/Phoenix.AISense_CogGroup_" .. s) end
+    local class = senses[s]
     local v = Game.valid(class) and Game.call(component, "IsRegisteredForSense", class)
     if v == true then return true end
     if v == false then answer = false end
@@ -85,7 +88,8 @@ local function build(pos)
       add(a, "door", function()
         local open = Game.field(a, "Open") == true
         local out = Game.field(a, "FrontIsExterior") == true or Game.field(a, "BackIsExterior") == true
-        return Text.join({ Game.gameText("Door") or "", open and Loc.get("S_OPEN") or Things.lock(a), out and Loc.get("LEADS_OUT") or "" })
+        local own = Things.nameOfClass(a)
+        return Text.join({ own ~= "" and own or Game.gameText("Door") or "", open and Loc.get("S_OPEN") or Things.lock(a), out and Loc.get("LEADS_OUT") or "" })
       end)
     end
   end
@@ -111,21 +115,22 @@ local function build(pos)
     if Game.field(a, "bHidden") ~= true and Game.call(a, "CanPickup") ~= false then add(a, "item", Game.gameText("Category_AncientMagic") or "") end
   end
 
-  local found, any = {}, false
+  local found = {}
   for _, c in ipairs(Game.all("CognitionStimuliSourceComponent")) do
     local actor = Game.call(c, "GetOwner")
     if Game.valid(actor) and Game.field(actor, "bHidden") ~= true then
       local at = Game.position(actor)
       if at and Text.distance(pos, at) <= range then
         local n = noticed(c)
-        any = any or n == true
+        understood = understood or n == true
         found[#found + 1] = { c = c, actor = actor, noticed = n }
       end
     end
   end
   for _, f in ipairs(found) do
-    -- When the game answers "no" for everything around, the question was not understood: then keep all.
-    if f.noticed ~= false or not any then
+    -- As long as the game has never said "yes", the question may not be understood: then keep all.
+    -- Afterwards "no" counts, also where nothing else is near: seats and work places of people are never for the player.
+    if f.noticed ~= false or not understood then
       local kind = Things.kindOf(f.actor)
       local dead = kind == "enemy" and Game.call(f.actor, "IsDead") == true
       if not dead and not Things.used(f.actor, kind) then

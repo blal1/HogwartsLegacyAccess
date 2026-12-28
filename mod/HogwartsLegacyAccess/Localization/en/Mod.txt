@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	A young woman with long brown hair, in a blue dress with gold tri
 PORTRAIT_FLUTE	A bearded man in a grey waistcoat and white breeches plays the flute standing on one leg. He bends right down, then straightens up without stopping.	
 PORTRAIT_FLUTESITTING	An old man with a white beard and a purple patterned costume, sitting in a yellow armchair. He plays the flute with his eyes half closed.	
 PORTRAIT_GUITAR	A smiling dark-haired woman in a red and gold dress, sitting in an armchair. She plays a round-bodied string instrument, like a large mandolin.	
+NO_MARKER	The game shows no marker for this step. Page Down: what is around you.	a quest is active, but this step has no marker
+T_POUCH	pouch of coins	
+T_CUP	cup	
+T_FIREPLACE	fireplace	
+T_WOODBLOCK	chopping block	
+T_FRUIT	bowl of apples	
+T_NUTS	bowl of nuts	
+T_GRINDSTONE	grindstone	
+T_SPITTOON	spittoon	
+T_ANVIL	anvil	
+T_SKELETON	dog skeleton	
+T_SHOWCASE	display case	
+T_DAFFODIL	honking daffodil	
+T_WINDOW	window	
+T_CLOCK	grandfather clock	
+T_FURNITURE	furniture	
+T_BREAKWALL	cracked wall, can be blasted	
+T_ICEWALL	wall of ice	
+T_EGGSAC	spider egg sac	
+T_LEVER	lever	
+T_CAGE	cage	
+T_TRAPPED	beast caught in a trap	
+T_DRAGONWAGON	the dragon's platform	
+T_DEADSPIDER	dead spider	
+T_PASSAGE	passage	
+T_BACK	back to the entrance	
+T_TRAPDOOR	trapdoor	
+T_OWLDOOR	owl statue	
+T_STATUE	statue	
+T_JACKDAW	jackdaw statue	
+T_WITCH	statue of the one-eyed witch	
+T_TOADS	toad choir	
+T_BELL	hand bell	
+T_PEDESTAL	pedestal	
+T_HANDLECOVER	cover with a handle	
+T_FLYBOOK	flying book	
+T_CLUE	clue	
+T_EXAMINE	something to examine	
+T_PORTAL	portal	
+T_SCREEN	folding screen	
+T_CUBE	cube without a pattern	
+T_TROLLARMOR	broken troll armour	
+T_SCAFFOLD	scaffold	
+T_PLAQUE	plaque	
+T_NEWS	stack of newspapers	
+T_WELL	talking well	
+T_BALLOONS	balloon launcher	
+T_CART	mine cart	
+T_CARTSTOP	mine cart platform	
+T_BALL	ball	
+T_SPOT	place to put something down	
+T_KEY	key	
+T_PEAR	painting of a fruit bowl	
+T_BROKENBRIDGE	broken bridge	
+T_OLDWELL	well	
+T_MARRED	damaged portrait	
+T_TRIPTYCH	triptych	
+T_BIRDBATH	bird bath	
+T_CELLDOOR	prison door	
+T_SCARECROW	scarecrow	
+T_SNOWMAN	snowman	
+PAGE_LOCKED	The game keeps you on this page until the tutorial step is done	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	Ball stopped, {0} points	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	Ball fell off the edge	Summoner's Court
+BALL_THEIRS	Opponent's ball stopped, {0} points	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	Opponent's ball fell off the edge	Summoner's Court
+S_MINE	yours	a ball of the player, Summoner's Court
+S_THEIRS	opponent's	a ball of the opponent, Summoner's Court
+N_RAMP	bonus ramp	Summoner's Court: a raised place that gives extra points
+N_BUMPER	bumper	Summoner's Court: pushes balls away
+N_WELL	whirl that pulls balls in	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	wall button	a button on a wall that a spell must hit
+N_COLUMN	breakable pillar	a pillar that can be broken
+N_PRINTS	footprints	a trail of footprints on the ground; only the nearest one not yet visited is listed

@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	Eine junge Frau mit langem braunem Haar, in einem blauen Kleid mi
 PORTRAIT_FLUTE	Ein bärtiger Mann in grauer Weste und weißer Kniehose spielt Flöte und steht dabei auf einem Bein. Er beugt sich tief hinunter und richtet sich wieder auf, ohne aufzuhören.	
 PORTRAIT_FLUTESITTING	Ein alter Mann mit weißem Bart und violett gemustertem Kostüm, in einem gelben Sessel sitzend. Er spielt mit halb geschlossenen Augen Flöte.	
 PORTRAIT_GUITAR	Eine lächelnde dunkelhaarige Frau in einem rot-goldenen Kleid, in einem Sessel sitzend. Sie spielt ein Saiteninstrument mit rundem Korpus, das einer großen Mandoline ähnelt.	
+NO_MARKER	Das Spiel zeigt für diesen Schritt keine Markierung. Bild ab: was um dich herum ist.	a quest is active, but this step has no marker
+T_POUCH	Münzbeutel	
+T_CUP	Tasse	
+T_FIREPLACE	Kamin	
+T_WOODBLOCK	Hackklotz	
+T_FRUIT	Schale mit Äpfeln	
+T_NUTS	Schale mit Nüssen	
+T_GRINDSTONE	Schleifstein	
+T_SPITTOON	Spucknapf	
+T_ANVIL	Amboss	
+T_SKELETON	Hundeskelett	
+T_SHOWCASE	Vitrine	
+T_DAFFODIL	hupende Narzisse	
+T_WINDOW	Fenster	
+T_CLOCK	Standuhr	
+T_FURNITURE	Möbelstück	
+T_BREAKWALL	rissige Wand, sprengbar	
+T_ICEWALL	Eiswand	
+T_EGGSAC	Spinneneiersack	
+T_LEVER	Hebel	
+T_CAGE	Käfig	
+T_TRAPPED	Tierwesen in einer Falle	
+T_DRAGONWAGON	Plattform des Drachen	
+T_DEADSPIDER	tote Spinne	
+T_PASSAGE	Durchgang	
+T_BACK	zurück zum Eingang	
+T_TRAPDOOR	Falltür	
+T_OWLDOOR	Eulenstatue	
+T_STATUE	Statue	
+T_JACKDAW	Dohlenstatue	
+T_WITCH	Statue der einäugigen Hexe	
+T_TOADS	Krötenchor	
+T_BELL	Handglocke	
+T_PEDESTAL	Sockel	
+T_HANDLECOVER	Abdeckung mit Griff	
+T_FLYBOOK	fliegendes Buch	
+T_CLUE	Hinweis	
+T_EXAMINE	etwas zum Untersuchen	
+T_PORTAL	Portal	
+T_SCREEN	Paravent	
+T_CUBE	Würfel ohne Muster	
+T_TROLLARMOR	zerbrochene Trollrüstung	
+T_SCAFFOLD	Gerüst	
+T_PLAQUE	Tafel	
+T_NEWS	Zeitungsstapel	
+T_WELL	sprechender Brunnen	
+T_BALLOONS	Ballonwerfer	
+T_CART	Lore	
+T_CARTSTOP	Lorenbahnsteig	
+T_BALL	Ball	
+T_SPOT	Stelle zum Ablegen	
+T_KEY	Schlüssel	
+T_PEAR	Gemälde einer Obstschale	
+T_BROKENBRIDGE	zerbrochene Brücke	
+T_OLDWELL	Brunnen	
+T_MARRED	beschädigtes Porträt	
+T_TRIPTYCH	Triptychon	
+T_BIRDBATH	Vogeltränke	
+T_CELLDOOR	Gefängnistür	
+T_SCARECROW	Vogelscheuche	
+T_SNOWMAN	Schneemann	
+PAGE_LOCKED	Das Spiel hält dich auf dieser Seite, bis der Tutorialschritt erledigt ist	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	Kugel liegt, {0} Punkte	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	Kugel über die Kante gefallen	Summoner's Court
+BALL_THEIRS	Gegnerische Kugel liegt, {0} Punkte	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	Gegnerische Kugel über die Kante gefallen	Summoner's Court
+S_MINE	deine	a ball of the player, Summoner's Court
+S_THEIRS	gegnerisch	a ball of the opponent, Summoner's Court
+N_RAMP	Bonusrampe	Summoner's Court: a raised place that gives extra points
+N_BUMPER	Prellbock	Summoner's Court: pushes balls away
+N_WELL	Sog, der Kugeln anzieht	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	Wandknopf	a button on a wall that a spell must hit
+N_COLUMN	zerbrechliche Säule	a pillar that can be broken
+N_PRINTS	Fußspuren	a trail of footprints on the ground; only the nearest one not yet visited is listed

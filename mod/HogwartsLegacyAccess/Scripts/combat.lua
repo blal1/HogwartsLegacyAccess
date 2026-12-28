@@ -35,7 +35,7 @@ end
 -- Living enemies near the player, nearest first.
 function M.enemies(pos)
   local list = {}
-  for _, e in ipairs(Game.all("Enemy_Character")) do
+  for _, e in ipairs(Game.recent("Enemy_Character", 0.9)) do
     local at = Game.position(e)
     local d = at and Text.distance(pos, at)
     if d and d <= RANGE and Game.field(e, "bHidden") ~= true and call(e, "IsDead") ~= true and call(e, "IsCompanion") ~= true and not M.friend(e) then

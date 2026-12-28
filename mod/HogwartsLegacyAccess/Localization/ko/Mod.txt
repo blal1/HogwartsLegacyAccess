@@ -839,3 +839,77 @@ PORTRAIT_DRUMS	금색 테두리가 있는 파란 드레스를 입은 긴 갈색 
 PORTRAIT_FLUTE	회색 조끼에 흰 반바지를 입은 수염 난 남자가 한 다리로 서서 플루트를 붑니다. 몸을 깊이 숙였다가 연주를 멈추지 않고 다시 폅니다.	
 PORTRAIT_FLUTESITTING	흰 수염에 무늬 있는 보라색 의상을 입고 노란 안락의자에 앉은 노인입니다. 눈을 반쯤 감고 플루트를 붑니다.	
 PORTRAIT_GUITAR	빨간색과 금색 드레스를 입고 안락의자에 앉아 미소 짓는 짙은 머리의 여자입니다. 커다란 만돌린처럼 생긴, 몸통이 둥근 현악기를 연주합니다.	
+NO_MARKER	이 단계에는 게임 표식이 없습니다. Page Down: 주변에 있는 것.	a quest is active, but this step has no marker
+T_POUCH	동전 주머니	
+T_CUP	컵	
+T_FIREPLACE	벽난로	
+T_WOODBLOCK	장작 패는 그루터기	
+T_FRUIT	사과 그릇	
+T_NUTS	견과류 그릇	
+T_GRINDSTONE	숫돌	
+T_SPITTOON	타구	
+T_ANVIL	모루	
+T_SKELETON	개 해골	
+T_SHOWCASE	진열장	
+T_DAFFODIL	빵빵대는 수선화	
+T_WINDOW	창문	
+T_CLOCK	괘종시계	
+T_FURNITURE	가구	
+T_BREAKWALL	금 간 벽, 폭파 가능	
+T_ICEWALL	얼음벽	
+T_EGGSAC	거미 알주머니	
+T_LEVER	레버	
+T_CAGE	우리	
+T_TRAPPED	덫에 걸린 동물	
+T_DRAGONWAGON	용의 받침대	
+T_DEADSPIDER	죽은 거미	
+T_PASSAGE	통로	
+T_BACK	입구로 돌아가기	
+T_TRAPDOOR	바닥문	
+T_OWLDOOR	부엉이 조각상	
+T_STATUE	조각상	
+T_JACKDAW	갈까마귀 조각상	
+T_WITCH	외눈박이 마녀 조각상	
+T_TOADS	두꺼비 합창단	
+T_BELL	종	
+T_PEDESTAL	받침대	
+T_HANDLECOVER	손잡이가 달린 덮개	
+T_FLYBOOK	날아다니는 책	
+T_CLUE	단서	
+T_EXAMINE	조사할 것	
+T_PORTAL	포털	
+T_SCREEN	가림막	
+T_CUBE	무늬 없는 정육면체	
+T_TROLLARMOR	부서진 트롤 갑옷	
+T_SCAFFOLD	비계	
+T_PLAQUE	명판	
+T_NEWS	신문 더미	
+T_WELL	말하는 우물	
+T_BALLOONS	풍선 발사기	
+T_CART	광산 수레	
+T_CARTSTOP	광산 수레 승강장	
+T_BALL	공	
+T_SPOT	물건을 놓는 곳	
+T_KEY	열쇠	
+T_PEAR	과일 그릇 그림	
+T_BROKENBRIDGE	부서진 다리	
+T_OLDWELL	우물	
+T_MARRED	훼손된 초상화	
+T_TRIPTYCH	세 폭 그림	
+T_BIRDBATH	새 물통	
+T_CELLDOOR	감옥 문	
+T_SCARECROW	허수아비	
+T_SNOWMAN	눈사람	
+PAGE_LOCKED	튜토리얼 단계를 마칠 때까지 이 페이지를 벗어날 수 없습니다	field guide during a tutorial, followed by the text of the tutorial
+BALL_DONE	공 정지, {0}점	Summoner's Court: points of the field where the ball stopped
+BALL_FELL	공이 가장자리에서 떨어졌습니다	Summoner's Court
+BALL_THEIRS	상대 공 정지, {0}점	Summoner's Court: the ball of the opponent stopped
+BALL_THEIRS_FELL	상대 공이 가장자리에서 떨어졌습니다	Summoner's Court
+S_MINE	내 것	a ball of the player, Summoner's Court
+S_THEIRS	상대 것	a ball of the opponent, Summoner's Court
+N_RAMP	보너스 경사로	Summoner's Court: a raised place that gives extra points
+N_BUMPER	범퍼	Summoner's Court: pushes balls away
+N_WELL	공을 끌어당기는 소용돌이	Summoner's Court: a place on the table that pulls balls towards it
+N_WALLBUTTON	벽 버튼	a button on a wall that a spell must hit
+N_COLUMN	부술 수 있는 기둥	a pillar that can be broken
+N_PRINTS	발자국	a trail of footprints on the ground; only the nearest one not yet visited is listed
