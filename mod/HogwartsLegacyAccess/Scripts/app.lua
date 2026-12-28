@@ -9,15 +9,15 @@ local World, Parts, Interact, Scenes = require("world"), require("parts"), requi
 local Portraits, Court, Tutorial = require("portraits"), require("court"), require("tutorial")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.8"
+local VERSION = "0.6.9"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
 local actions = {
-  up = function() Menus.move(-1) end,
-  down = function() Menus.move(1) end,
-  left = function() Menus.adjust(-1) end,
-  right = function() Menus.adjust(1) end,
+  up = function() if not Puzzles.drawing() then Menus.move(-1) end end,
+  down = function() if not Puzzles.drawing() then Menus.move(1) end end,
+  left = function() if not Puzzles.drawing() then Menus.adjust(-1) end end,
+  right = function() if not Puzzles.drawing() then Menus.adjust(1) end end,
   click = function() if not Puzzles.drawing() then Menus.click() end end,
   status = function() Hud.readStatus(Flight.status(), Stealth.status(), Walk.state()) end,
   objective = Guide.readObjective,
@@ -114,7 +114,10 @@ local function keys()
     elseif action then Game.guard("key " .. action, actions[action]) end
   end
 end
-LoopInGameThreadWithDelay(15, function() Game.guard("keys", keys) end)
+LoopInGameThreadWithDelay(15, function()
+  Game.guard("keys", keys)
+  if Config.mouse_keys ~= false and Puzzles.drawing() then Game.guard("steer", Puzzles.steer) end
+end)
 
 local started, ticks = false, 0
 local polls = { { "health", Hud.pollHealth }, { "no fly", Hud.pollNoFly }, { "menus", Menus.poll }, { "fight", Combat.poll }, { "mount", Flight.poll }, { "puzzles", Puzzles.poll },

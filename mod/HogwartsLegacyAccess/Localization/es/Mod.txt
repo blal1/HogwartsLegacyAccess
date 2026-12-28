@@ -298,7 +298,7 @@ P_SNAKE	Puerta de serpientes. Dos discos de ocho posiciones y tiempo limitado. Q
 P_SNAKE_TOP	Disco superior en su sitio.	
 P_SNAKE_BOTTOM	Disco inferior en su sitio.	
 P_AGAIN	Empieza de nuevo.	
-P_SPELL	Traza la forma. Empuja bien el ratón en la dirección anunciada y déjalo ahí; un sonido sordo indica dirección errónea. Con la campana, pulsa la tecla anunciada. Forma:	
+P_SPELL	Traza la forma. Pulsa la flecha de la dirección anunciada, dos flechas para una diagonal; se mantiene hasta la siguiente. Un sonido sordo indica dirección errónea. Con la campana, pulsa la tecla anunciada. Forma:	learning a spell, keyboard
 P_PENDULUM	Puertas del péndulo. Un tic desde la puerta más cercana indica que el péndulo está sobre su signo. Detenlo entonces con Arresto Momentum: la puerta queda abierta.	
 P_MOTH_NEAR	La polilla está cerca de su sitio: apaga la luz.	
 P_BELLS	Campanas. La melodía del mapa: {0}. Al tocar una campana se dice la nota.	0 list of notes

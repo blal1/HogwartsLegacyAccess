@@ -298,7 +298,7 @@ P_SNAKE	Snake door. Two dials with eight positions and a time limit. Q and E tur
 P_SNAKE_TOP	Upper dial in place.	
 P_SNAKE_BOTTOM	Lower dial in place.	
 P_AGAIN	It starts again.	
-P_SPELL	Draw the shape. Push the mouse far in the direction announced and leave it there; a dull sound means the wrong way. On the bell, press the key announced. Shape:	
+P_SPELL	Draw the shape. Press the arrow of the direction announced, two arrows for a diagonal; it stays until the next one. A dull sound means the wrong way. On the bell, press the key announced. Shape:	learning a spell, keyboard
 P_PENDULUM	Pendulum doors. A tick from the nearest door means the pendulum is over its sign. Stop it at that moment with Arresto Momentum: the door stays open.	
 P_MOTH_NEAR	The moth is close to its place: put out the light.	
 P_BELLS	Bells. The tune on the map: {0}. The note is said when you ring a bell.	0 list of notes

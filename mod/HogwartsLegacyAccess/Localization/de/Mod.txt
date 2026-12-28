@@ -298,7 +298,7 @@ P_SNAKE	Schlangentür. Zwei Scheiben mit acht Stellungen und Zeitlimit. Q und E 
 P_SNAKE_TOP	Obere Scheibe stimmt.	
 P_SNAKE_BOTTOM	Untere Scheibe stimmt.	
 P_AGAIN	Es beginnt von vorn.	
-P_SPELL	Zeichne die Form. Schieb die Maus weit in die angesagte Richtung und lass sie dort; ein dumpfer Ton heißt falsche Richtung. Bei der Glocke die angesagte Taste drücken. Form:	
+P_SPELL	Zeichne die Form. Drücke die Pfeiltaste der angesagten Richtung, zwei für eine Diagonale; sie gilt bis zur nächsten. Ein dumpfer Ton heißt falsche Richtung. Bei der Glocke die angesagte Taste drücken. Form:	learning a spell, keyboard
 P_PENDULUM	Pendeltüren. Ein Tick von der nächsten Tür heißt: Das Pendel steht über ihrem Zeichen. Halte es dann mit Arresto Momentum an: Die Tür bleibt offen.	
 P_MOTH_NEAR	Die Motte ist nah an ihrem Platz: Lösche das Licht.	
 P_BELLS	Glocken. Die Melodie der Karte: {0}. Beim Läuten wird die Note angesagt.	0 list of notes

@@ -298,7 +298,7 @@ P_SNAKE	Drzwi z wężami. Dwie tarcze po osiem pozycji i limit czasu. Q i E obra
 P_SNAKE_TOP	Górna tarcza na miejscu.	
 P_SNAKE_BOTTOM	Dolna tarcza na miejscu.	
 P_AGAIN	Zaczyna się od nowa.	
-P_SPELL	Narysuj kształt. Przesuń mysz daleko w podanym kierunku i zostaw; głuchy dźwięk oznacza zły kierunek. Przy dzwonku naciśnij podany klawisz. Kształt:	
+P_SPELL	Narysuj kształt. Naciśnij strzałkę podanego kierunku, dwie strzałki dla skosu; obowiązuje do następnej. Głuchy dźwięk oznacza zły kierunek. Przy dzwonku naciśnij podany klawisz. Kształt:	learning a spell, keyboard
 P_PENDULUM	Drzwi wahadła. Tyknięcie z najbliższych drzwi oznacza, że wahadło jest nad ich znakiem. Zatrzymaj je wtedy Arresto Momentum: drzwi pozostaną otwarte.	
 P_MOTH_NEAR	Ćma jest blisko swojego miejsca: zgaś światło.	
 P_BELLS	Dzwony. Melodia z mapy: {0}. Przy uderzeniu w dzwon podawana jest nuta.	0 list of notes

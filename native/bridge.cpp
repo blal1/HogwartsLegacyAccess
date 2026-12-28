@@ -342,6 +342,17 @@ std::vector<int> g_watched;
 std::deque<int> g_pressed;
 std::atomic<uint32_t> g_luaAt{0};  // when Lua last fetched the presses
 std::atomic<int> g_mouse{0};
+void SendMouse(int dx, int dy, DWORD flags) {
+    INPUT in = {};
+    in.type = INPUT_MOUSE;
+    in.mi.dx = dx; in.mi.dy = dy; in.mi.dwFlags = flags;
+    SendInput(1, &in, sizeof in);
+}
+bool Ours() {
+    DWORD pid = 0;
+    GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+    return pid == GetCurrentProcessId();
+}
 // Mouse made with keys. A click goes to whatever is under the pointer: only ever sent when that is the game.
 void MouseStep(bool ours, bool alt) {
     static MouseKeys keys;
@@ -353,25 +364,16 @@ void MouseStep(bool ours, bool alt) {
     DWORD under = 0;
     if (GetCursorPos(&at)) GetWindowThreadProcessId(WindowFromPoint(at), &under);
     const bool on = ours && !alt && GetTickCount() - g_luaAt.load() < 1500;
-    const auto o = keys.step(mode, on, under == GetCurrentProcessId(), {key(VK_RETURN), key(VK_RCONTROL), key(VK_UP), key(VK_DOWN), key(VK_LEFT), key(VK_RIGHT)});
+    const auto o = keys.step(mode, on, under == GetCurrentProcessId(), {key(VK_RETURN), key(VK_RCONTROL), key(VK_UP), key(VK_DOWN)});
     idle = !mode;
-    if (o.what & DO_CENTER) {
-        RECT r;
-        POINT p = {};
-        const HWND w = GetForegroundWindow();
-        if (GetClientRect(w, &r) && ClientToScreen(w, &p)) SetCursorPos(p.x + r.right / 2, p.y + r.bottom / 2);
-    }
     DWORD flags = 0;
     if (o.what & DO_LEFT_DOWN) flags |= MOUSEEVENTF_LEFTDOWN;
     if (o.what & DO_LEFT_UP) flags |= MOUSEEVENTF_LEFTUP;
     if (o.what & DO_RIGHT_DOWN) flags |= MOUSEEVENTF_RIGHTDOWN;
     if (o.what & DO_RIGHT_UP) flags |= MOUSEEVENTF_RIGHTUP;
-    if (o.dx || o.dy) flags |= MOUSEEVENTF_MOVE;
+    if (o.dy) flags |= MOUSEEVENTF_MOVE;
     if (!flags) return;
-    INPUT in = {};
-    in.type = INPUT_MOUSE;
-    in.mi.dx = o.dx; in.mi.dy = o.dy; in.mi.dwFlags = flags;
-    SendInput(1, &in, sizeof in);
+    SendMouse(0, o.dy, flags);
 }
 void KeyWorker() {
     bool down[256] = {};
@@ -490,10 +492,22 @@ int l_key(lua_State* L) {
 }
 // mouse(bits): what the keys may do in place of the mouse now (mouse.h)
 int l_mouse(lua_State* L) { g_mouse = static_cast<int>(lua_tointegerx(L, 1, nullptr)) & 15; return 0; }
+// arrows() -> right minus left, down minus up, as held now
+int l_arrows(lua_State* L) {
+    const bool on = Ours();
+    const auto key = [on](int k) { return on && GetAsyncKeyState(k) < 0 ? 1 : 0; };
+    lua_pushinteger(L, key(VK_RIGHT) - key(VK_LEFT));
+    lua_pushinteger(L, key(VK_DOWN) - key(VK_UP));
+    return 2;
+}
+// nudge(dx, dy): moves the mouse, only while a spell is drawn
+int l_nudge(lua_State* L) {
+    const int x = static_cast<int>(Num(L, 1, 0, -200, 200)), y = static_cast<int>(Num(L, 2, 0, -200, 200));
+    if ((g_mouse.load() & MOUSE_DRAW) && (x || y) && Ours()) SendMouse(x, y, MOUSEEVENTF_MOVE);
+    return 0;
+}
 int l_focused(lua_State* L) {
-    DWORD pid = 0;
-    GetWindowThreadProcessId(GetForegroundWindow(), &pid);
-    lua_pushboolean(L, pid == GetCurrentProcessId());
+    lua_pushboolean(L, Ours());
     return 1;
 }
 }  // namespace
@@ -501,6 +515,8 @@ int l_focused(lua_State* L) {
 extern "C" __declspec(dllexport) int luaopen_hla_bridge(lua_State* L) {
     std::call_once(g_once, Start);
     lua_createtable(L, 0, 12);
+    lua_pushcclosure(L, l_arrows, 0); lua_setfield(L, -2, "arrows");
+    lua_pushcclosure(L, l_nudge, 0); lua_setfield(L, -2, "nudge");
     lua_pushcclosure(L, l_mouse, 0); lua_setfield(L, -2, "mouse");
     lua_pushcclosure(L, l_pad, 0); lua_setfield(L, -2, "pad");
     lua_pushcclosure(L, l_padkeep, 0); lua_setfield(L, -2, "padkeep");

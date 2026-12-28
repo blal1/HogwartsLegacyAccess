@@ -26,7 +26,10 @@ function M.padKeep(bits)
   if bits ~= kept and bridge and bridge.padkeep then kept = bits bridge.padkeep(bits) end
 end
 function M.padTap(bit) if bridge and bridge.padtap then bridge.padtap(bit) end end
--- Keys in place of the mouse: 1 Enter, 2 right Ctrl, 4 arrows draw, 8 arrows raise and lower.
+-- Arrows held now: x to the right, y down. nudge moves the mouse while a spell is drawn.
+function M.arrows() if bridge and bridge.arrows then return bridge.arrows() end return 0, 0 end
+function M.nudge(x, y) if bridge and bridge.nudge then bridge.nudge(x, y) end end
+-- Keys in place of the mouse: 1 Enter, 2 right Ctrl, 4 nudge allowed, 8 arrows raise and lower.
 local mouse = 0
 function M.mouse(bits)
   if bits ~= mouse and bridge and bridge.mouse then mouse = bits bridge.mouse(bits) end

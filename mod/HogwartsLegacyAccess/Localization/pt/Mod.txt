@@ -298,7 +298,7 @@ P_SNAKE	Porta das serpentes. Dois discos com oito posições e tempo limitado. Q
 P_SNAKE_TOP	Disco de cima no lugar.	
 P_SNAKE_BOTTOM	Disco de baixo no lugar.	
 P_AGAIN	Recomeça.	
-P_SPELL	Trace a forma. Empurre bem o mouse na direção anunciada e deixe-o lá; um som abafado indica direção errada. No sino, aperte a tecla anunciada. Forma:	
+P_SPELL	Trace a forma. Aperte a seta da direção anunciada, duas setas para uma diagonal; ela vale até a próxima. Um som abafado indica direção errada. No sino, aperte a tecla anunciada. Forma:	learning a spell, keyboard
 P_PENDULUM	Portas do pêndulo. Um tique da porta mais próxima indica que o pêndulo está sobre o sinal dela. Pare-o nesse momento com Arresto Momentum: a porta fica aberta.	
 P_MOTH_NEAR	A mariposa está perto do lugar dela: apague a luz.	
 P_BELLS	Sinos. A melodia do mapa: {0}. Ao tocar um sino, a nota é dita.	0 list of notes

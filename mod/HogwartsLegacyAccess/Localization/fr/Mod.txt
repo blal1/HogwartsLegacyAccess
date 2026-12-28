@@ -298,7 +298,7 @@ P_SNAKE	Porte aux serpents. Deux cadrans à huit positions et un temps limité. 
 P_SNAKE_TOP	Cadran du haut en place.	
 P_SNAKE_BOTTOM	Cadran du bas en place.	
 P_AGAIN	Ça recommence.	
-P_SPELL	Tracez la forme. Poussez franchement la souris dans la direction annoncée et laissez-la ; un son sourd signale une mauvaise direction. À la cloche, appuyez sur la touche annoncée. Forme :	
+P_SPELL	Tracez la forme. Appuyez sur la flèche de la direction annoncée, deux flèches pour une diagonale ; elle reste jusqu'à la suivante. Un son sourd signale une mauvaise direction. À la cloche, appuyez sur la touche annoncée. Forme :	learning a spell, keyboard
 P_PENDULUM	Portes du pendule. Un tic venant de la porte la plus proche signifie que le pendule est sur son signe. Arrêtez-le à cet instant avec Arresto Momentum : la porte reste ouverte.	
 P_MOTH_NEAR	Le papillon est près de sa place : éteignez la lumière.	
 P_BELLS	Cloches. L'air de la carte : {0}. La note est dite quand vous sonnez une cloche.	0 list of notes

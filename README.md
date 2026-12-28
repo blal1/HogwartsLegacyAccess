@@ -294,7 +294,7 @@ Ne bougez pas la souris. Le zoom s'entend au centre, la rotation du côté où i
 
 ### Apprentissage des sorts
 
-Le mod annonce la forme, puis chaque direction. Maintenez la flèche de la direction dite, ou poussez franchement la souris. À la cloche, appuyez sur la touche annoncée.
+Le mod annonce la forme, puis chaque direction. Appuyez sur la flèche de la direction dite, deux flèches ensemble pour une diagonale. La direction reste jusqu'à la flèche suivante. À la cloche, appuyez sur la touche annoncée.
 
 ### Plateau d'Attraction (cours de sortilèges)
 

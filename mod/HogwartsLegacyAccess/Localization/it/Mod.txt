@@ -298,7 +298,7 @@ P_SNAKE	Porta dei serpenti. Due dischi con otto posizioni e tempo limitato. Q ed
 P_SNAKE_TOP	Disco superiore a posto.	
 P_SNAKE_BOTTOM	Disco inferiore a posto.	
 P_AGAIN	Si ricomincia.	
-P_SPELL	Traccia la forma. Spingi bene il mouse nella direzione annunciata e lascialo lì; un suono sordo indica la direzione sbagliata. Alla campana, premi il tasto annunciato. Forma:	
+P_SPELL	Traccia la forma. Premi la freccia della direzione annunciata, due frecce per una diagonale; resta fino alla successiva. Un suono sordo indica la direzione sbagliata. Alla campana, premi il tasto annunciato. Forma:	learning a spell, keyboard
 P_PENDULUM	Porte del pendolo. Un tic dalla porta più vicina indica che il pendolo è sul suo segno. Fermalo allora con Arresto Momentum: la porta resta aperta.	
 P_MOTH_NEAR	La falena è vicina al suo posto: spegni la luce.	
 P_BELLS	Campane. La melodia della mappa: {0}. Quando suoni una campana viene detta la nota.	0 list of notes

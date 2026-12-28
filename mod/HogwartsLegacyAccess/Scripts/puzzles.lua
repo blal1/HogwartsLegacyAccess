@@ -301,6 +301,35 @@ end
 -- Learning a spell: the mouse draws.
 function M.drawing() return M.active ~= nil and M.active.game.hooked == true end
 
+-- The game looks from the spark to the mouse pointer. An arrow puts the pointer ahead of the spark on that side; it stays
+-- the direction until another arrow is pressed. Both positions are read again each time, so no screen size is needed.
+local AHEAD, wayX, wayY = 250, 0, 0
+local function point(w, name)
+  local v = Game.field(w, name)
+  local x, y = Game.try(function() return v.X end), Game.try(function() return v.Y end)
+  if type(x) == "number" and type(y) == "number" then return x, y end
+end
+function M.steer()
+  local w = M.active.object
+  if Game.call(w, "GetIsMiniGameActive") ~= true then wayX, wayY = 0, 0 end
+  local x, y = Speech.arrows()
+  if x ~= 0 or y ~= 0 then wayX, wayY = x, y end
+  if wayX == 0 and wayY == 0 then return end
+  local long = math.sqrt(wayX * wayX + wayY * wayY)
+  local spark = Game.field(w, "PlayerSparkBP")
+  -- What the game itself does with the stick of a controller.
+  Game.call(spark, "Update Cone", { X = wayX / long, Y = wayY / long })
+  local sx, sy = point(w, "PlayerSparkScreenPosition")
+  local mx, my = point(w, "MousePosition")
+  if not sx or not mx then return end
+  local dx, dy = sx + wayX / long * AHEAD - mx, sy + wayY / long * AHEAD - my
+  if math.abs(dx) + math.abs(dy) < 20 then
+    local side = os.clock() * 60 // 1 % 2 == 0 and 1 or -1
+    dx, dy = side * 4, 0  -- the game looks only when the mouse moves
+  end
+  Speech.nudge(dx * 0.4, dy * 0.4)
+end
+
 -- Called every 60 ms.
 function M.tick()
   local a = M.active
@@ -435,20 +464,29 @@ function M.init()
     local keys = drawingOf(ctx:get()).keys
     keys[#keys + 1] = Speech.clean(Game.withKeys(Game.translate("InputAction_" .. Game.str(val(key)))))
   end)
-  Game.hook(GAME .. "OnMinigameFullyLoaded", function(ctx)
-    local w = ctx:get()
+  local function begin(w)
     local name = Game.str(Game.field(w, "SpellName")):gsub("^Spell_", "")
     drawingOf(w).shape = M.shape(name)
     M.active = { game = MINIGAMES[5], object = w, state = {} }
+    -- Opened before the hooks were there (first time in a session): the keys are read from the buttons.
+    local keys = drawing.keys
+    for _, b in ipairs(#keys == 0 and Game.values(Game.field(w, "Buttons")) or {}) do
+      local s = Speech.clean(Game.withKeys(Game.translate(Game.widgetText(Game.field(b, "ButtonKey")))))
+      keys[#keys + 1] = s ~= "" and s or Game.keyOf("UMGSpellMinigameOption1", "Space")
+    end
+    Speech.log("drawing " .. name .. ", " .. #drawing.shape .. " parts, " .. #keys .. " keys")
     Speech.output(Text.join({ Game.gameText("Spell_" .. name) or name, drawingHelp() }), true)
-  end)
-  Game.hook(GAME .. "OnPreDrawComplete", function()
+  end
+  Game.hook(GAME .. "OnMinigameFullyLoaded", function(ctx) begin(ctx:get()) end)
+  local function late(w) if not M.drawing() then begin(w) end end
+  Game.hook(GAME .. "OnPreDrawComplete", function(ctx)
+    late(ctx:get())
     Speech.sound("interact")
     Speech.output(Text.join({ Game.gameText("SpellMinigame_Start") or "", Game.keyOf("UMGStartSpellMiniGame", "Space") }), false)
   end)
   Game.hook(GAME .. "OnInputSuccess", function() Speech.sound("right") end)
   Game.hook(GAME .. "OnInputFailure", function() Speech.sound("wrong") end)
-  Game.hook(GAME .. "OnMinigameFailure", function() drawing.next = 1 Speech.output(Loc.get("P_AGAIN"), true) end)
+  Game.hook(GAME .. "OnMinigameFailure", function(ctx) late(ctx:get()) drawing.next = 1 Speech.output(Loc.get("P_AGAIN"), true) end)
   Game.hook(GAME .. "OnMinigameSuccess", function() Speech.sound("arrived") M.active = nil end)
   Game.hook("/Game/Gameplay/Blueprints/Overland/BP_MusicPuzzle.BP_MusicPuzzle_C:BellHit", function(_, note)
     Speech.output(Game.str(val(note)), true, false)

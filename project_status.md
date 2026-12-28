@@ -116,3 +116,8 @@
   - 0.6.7 hooked Blueprint functions one by one, 8.5 seconds each: FindAllOf never returns classes. Now classes are read from living widgets and actors (Game.sawClass).
   - Keys for the mouse (native/mouse.h, config mouse_keys): Enter left click, right Ctrl right click, arrows draw spells and raise Wingardium objects. SendInput, only while the game has the focus and the pointer is above it. Not tried in the game yet.
   - To check in the next log: "hook /Game..." lines close together, no "slow: hooks" above 60 ms.
+
+- 0.6.9 (2026-12-28): from the log of 12:49-12:52 (0.6.8). Fig walked on; the player reached the ruins and the drawing of Revelio, and failed eight times.
+  - Cause: the screen opened just before its hooks were installed, so no shape, no directions, no arrows. Now any first message of the screen starts the help.
+  - Arrows steer in a closed loop: PlayerSparkScreenPosition and MousePosition are read, nudge() moves the mouse ahead of the spark; also "Update Cone", as the stick does. Not tried in the game yet.
+  - UI_DT_SpellMiniGameData: StoryDelay -1, EasyDelay 3, NormalDelay 1.5, HardDelay 0.75 seconds before the chasing spark. -1 very likely means none in the Story difficulty.

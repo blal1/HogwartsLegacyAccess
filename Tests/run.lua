@@ -731,6 +731,17 @@ do
   local steps = P.shape("Lumos"); board.live = true; P.tick(); eq("first direction", take(), "!" .. steps[1].words)
   if steps[2] then spark.at = steps[2].start; P.tick(); eq("second direction", take(), "!" .. steps[2].words) end
   board.window = true; played = {}; P.tick(); eq("bell", played[1], "parry"); eq("key", take(), "!InputAction_F"); drawn.OnMinigameSuccess(ctx); eq("drawing over", P.active, nil)
+  -- the screen was there before the hooks: the first message of the game starts it all; arrows lead the pointer ahead of the spark
+  board.addr = board.addr + 7000; board.live = false; board.Buttons = { W("Button", { ButtonKey = W("T") }), W("Button", { ButtonKey = W("T") }) }
+  drawn.OnPreDrawComplete(ctx); eq("late start", P.drawing(), true); eq("shape told late", take():find(steps[1].words, 1, true) ~= nil, true)
+  local arrows, nudge, sent, cone = Speech.arrows, Speech.nudge, nil, nil
+  spark["Update Cone"] = function(_, v) cone = v end
+  board.live, board.PlayerSparkScreenPosition, board.MousePosition = true, { X = 100, Y = 500 }, { X = 100, Y = 500 }
+  Speech.arrows = function() return 0, -1 end; Speech.nudge = function(x, y) sent = { x, y } end
+  P.steer(); eq("mouse up", sent[1] == 0 and sent[2] < 0, true); eq("cone up", cone.X == 0 and cone.Y == -1, true)
+  Speech.arrows = function() return 0, 0 end; sent = nil; P.steer(); eq("direction stays", sent[2] < 0, true)
+  board.live = false; sent = nil; P.steer(); eq("a new try starts without", sent, nil)
+  Speech.arrows, Speech.nudge = arrows, nudge; drawn.OnMinigameSuccess(ctx)
   -- rescuing a beast: ready, gate, too far, done
   local rescue = {}; Game.hook = function(p, f) rescue[p:match("[^:]*$")] = f end; local Care = require("care"); Care.init()
   local sack = W("CaptureDevice", { CurrentDistance = 500 }); function sack:GetNumGatesPassed() return 1 end; function sack:GetTotalNumGates() return 3 end
