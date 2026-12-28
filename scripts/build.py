@@ -18,7 +18,7 @@ with ThreadPoolExecutor(4) as ex:
     lib = list(ex.map(cc, files)); 
 main = cc(src / 'lua.c')
 dll, cpp, exe = out / 'hla_bridge.dll', root / 'native/bridge.cpp', out / 'lua.exe'
-if not newer(dll, cpp, root / 'native/pad.h'):
+if not newer(dll, cpp, root / 'native/pad.h', root / 'native/mouse.h'):
     run('g++', '-O2', '-Wall', '-std=c++17', '-shared', '-static', '-s', f'-I{src}', f'-I{root/"native"}', cpp, *lib, '-o', dll, '-lwinmm')
 if not exe.exists(): run('gcc', *lib, main, '-o', exe)
 shutil.copy2(root / 'lib/prism/win-x64/prism.dll', out)

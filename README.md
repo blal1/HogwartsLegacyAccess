@@ -93,6 +93,19 @@ Le mod n'utilise que des touches que le jeu laisse libres pendant la partie.
 - **Suppr** : répéter le dernier message.
 - **Alt + Page précédente** et **Alt + Page suivante** : relire les messages passés.
 
+### Sans souris
+
+La souris n'est pas nécessaire pendant le jeu :
+
+- **Flèches** : tourner la caméra. C'est une touche du jeu, le mod la laisse passer.
+- **Entrée** : clic gauche, donc lancer de base. Maintenez-la pour un clic maintenu.
+- **Contrôle droit**, maintenu : clic droit, donc viser. Il marche aussi dans les menus quand une aide demande un clic droit.
+- **F1 à F4** : changer de groupe de sorts, à la place de la molette. Ce sont des touches du jeu.
+- Pendant l'apprentissage d'un sort, les **flèches** tracent la forme.
+- Avec Wingardium Leviosa, les **flèches haut et bas** lèvent et baissent l'objet.
+
+Dans les menus, Entrée valide l'élément choisi, comme avant.
+
 ### Dans les menus
 
 - **Flèches haut et bas** : se déplacer.
@@ -281,7 +294,7 @@ Ne bougez pas la souris. Le zoom s'entend au centre, la rotation du côté où i
 
 ### Apprentissage des sorts
 
-Le mod annonce la forme, puis chaque direction. Poussez franchement la souris dans la direction dite. À la cloche, appuyez sur la touche annoncée.
+Le mod annonce la forme, puis chaque direction. Maintenez la flèche de la direction dite, ou poussez franchement la souris. À la cloche, appuyez sur la touche annoncée.
 
 ### Plateau d'Attraction (cours de sortilèges)
 
@@ -367,6 +380,7 @@ Ouvrez `HogwartsLegacyAccess\Scripts\config.lua` avec un éditeur de texte comme
 - `read_prompts` : dire l'action possible et sa touche. Oui.
 - `read_legend` : dire les touches d'un nouvel écran. Oui.
 - `gamepad` : touches du mod à la manette. Oui.
+- `mouse_keys` : Entrée, Contrôle droit et flèches à la place de la souris. Oui.
 - `move_cursor` : placer le curseur de la souris sur le bouton choisi dans la Salle sur Demande. Oui.
 
 ### Combat

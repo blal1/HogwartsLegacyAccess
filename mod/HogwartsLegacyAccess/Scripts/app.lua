@@ -9,7 +9,7 @@ local World, Parts, Interact, Scenes = require("world"), require("parts"), requi
 local Portraits, Court, Tutorial = require("portraits"), require("court"), require("tutorial")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.7"
+local VERSION = "0.6.8"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -18,7 +18,7 @@ local actions = {
   down = function() Menus.move(1) end,
   left = function() Menus.adjust(-1) end,
   right = function() Menus.adjust(1) end,
-  click = function() Menus.click() end,
+  click = function() if not Puzzles.drawing() then Menus.click() end end,
   status = function() Hud.readStatus(Flight.status(), Stealth.status(), Walk.state()) end,
   objective = Guide.readObjective,
   whereAmI = Places.whereAmI,
@@ -38,6 +38,7 @@ local actions = {
       local puzzle, room = Puzzles.help(), Rooms.help()
       if room ~= "" then Speech.output(room, not puzzle) puzzle = true end
       Speech.output(Loc.get("HELP_GAME"), not puzzle, false)
+      if Config.mouse_keys and not Loc.pad then Speech.output(Loc.get("HELP_MOUSE"), false, false) end
     end
   end,
 }
@@ -90,6 +91,18 @@ local function pollPad()
   local now = Game.call(Game.first("UIManager"), "GetLastUsedInputDevice")
   if now ~= device then device = now Loc.pad = now == 2 end  -- EInputDeviceUsed.Gamepad
 end
+-- What the keys may do in place of the mouse: in menus Enter already chooses, while writing nothing.
+local function pollMouse()
+  Loc.mouseKeys = Config.mouse_keys ~= false and not Loc.pad
+  local mode = 0
+  if Config.mouse_keys ~= false then
+    if Puzzles.drawing() then mode = 7
+    elseif Menus.typing or Menus.keyWindow() then mode = 0
+    elseif Menus.isOpen() then mode = 2
+    else mode = Care.holding() and 11 or 3 end
+  end
+  Speech.mouse(mode)
+end
 local function keys()
   for _ = 1, 8 do
     local code = Speech.key()
@@ -105,14 +118,14 @@ LoopInGameThreadWithDelay(15, function() Game.guard("keys", keys) end)
 
 local started, ticks = false, 0
 local polls = { { "health", Hud.pollHealth }, { "no fly", Hud.pollNoFly }, { "menus", Menus.poll }, { "fight", Combat.poll }, { "mount", Flight.poll }, { "puzzles", Puzzles.poll },
-  { "parts", Parts.poll }, { "area", Guide.poll }, { "settings", Hud.checkSettings }, { "pad", pollPad } }
+  { "parts", Parts.poll }, { "area", Guide.poll }, { "settings", Hud.checkSettings }, { "pad", pollPad }, { "mouse", pollMouse } }
 LoopInGameThreadWithDelay(500, function()
   Game.guard("tick", function()
     ticks = ticks + 1
     if started then Game.guard("film", Scenes.film) end
     if started and ticks % 2 == 0 then Game.guard("events", Events.poll) end
+    Game.guard("hooks", Game.refreshHooks, ticks % 4 == 1)
     if ticks % 4 == 1 then
-      Game.refreshHooks()
       local lang = Loc.file(Game.language())
       if lang ~= Loc.lang then Loc.load(ROOT, lang) end
     end

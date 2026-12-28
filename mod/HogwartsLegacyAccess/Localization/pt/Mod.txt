@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	gire o analógico no sentido horário
 MOVE_COUNTER_PAD	gire o analógico no sentido anti-horário	
 MOVE_BACK_FORTH_PAD	mova o analógico para a frente e para trás	
 PAD_WITH	botão do mapa com {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} não se move. Recue alguns metros para liberar o caminho e veja o que há por perto.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} não se move. Recue alguns metros para liberar o caminho e veja o que há por perto.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} parou a {1} metros. Chegue bem perto.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Enter (clique esquerdo)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Ctrl direito (clique direito)	keyboard key that does the right mouse button
+MOUSE_MOVE	setas (ou mouse)	what moves the camera, in place of the mouse
+HELP_MOUSE	Sem mouse: as setas giram a câmera. Enter é o clique esquerdo: feitiço básico. Ctrl direito pressionado é o clique direito: mirar.	help during the game, after the other keys: no mouse is needed

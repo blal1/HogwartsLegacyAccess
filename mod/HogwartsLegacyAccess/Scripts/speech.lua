@@ -26,6 +26,11 @@ function M.padKeep(bits)
   if bits ~= kept and bridge and bridge.padkeep then kept = bits bridge.padkeep(bits) end
 end
 function M.padTap(bit) if bridge and bridge.padtap then bridge.padtap(bit) end end
+-- Keys in place of the mouse: 1 Enter, 2 right Ctrl, 4 arrows draw, 8 arrows raise and lower.
+local mouse = 0
+function M.mouse(bits)
+  if bits ~= mouse and bridge and bridge.mouse then mouse = bits bridge.mouse(bits) end
+end
 function M.focused() return bridge ~= nil and bridge.focused() end
 -- Plays Sounds/<name>.wav. angle: degrees from straight ahead, positive to the right. volume and pitch default to 1.
 function M.sound(name, angle, volume, pitch)

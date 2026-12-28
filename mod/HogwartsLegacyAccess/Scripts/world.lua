@@ -27,7 +27,7 @@ local function sort(actor)
   local class = actor:GetClass()
   local id = class:GetAddress()
   local names = work.classes[id]
-  if names == nil then names = namesOf(class) work.classes[id] = names end
+  if names == nil then names = namesOf(class) work.classes[id] = names Game.sawClass(class) end
   if not names then return end
   for _, n in ipairs(names) do
     local l = work.lists[n] or {}

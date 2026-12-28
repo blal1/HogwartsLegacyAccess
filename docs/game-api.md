@@ -121,3 +121,6 @@
 - Texts: Gamepad_FaceButton_Bottom gives <img src="Win_buttonA"/>; spoken name in Win_buttonA_Pronunciation (also X1_, P4_, P5_ names).
 - UIManager:GetLastUsedInputDevice(): EInputDeviceUsed, 1 keyboard and mouse, 2 controller.
 - Spell places 1 to 4 are Y, B, A, X (AM_SpellButton1 to 4). Drawing spells: left stick. Lock: left stick outer ring, right stick inner ring, both held for 2 s.
+- FindAllOf (UE4SS) never returns classes, only instances: FindAllOf("BlueprintGeneratedClass") is empty. StaticFindObject costs about 10 ms when nothing is found.
+- AIPerformTaskWaitForPlayer: a person in a "follow" quest waits until the player is within ProximityRadius (500 or 1000 = 5 or 10 metres).
+- Mouse only: basic cast, aim, WingardiumUpDown (MouseY), drawing in UI_BP_SpellMiniGame (pointer compared with the spark). The camera also turns with the arrows (CameraMove_X/Y); loadouts have F1 to F4.

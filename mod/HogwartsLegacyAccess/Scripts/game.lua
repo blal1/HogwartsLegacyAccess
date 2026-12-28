@@ -278,44 +278,53 @@ local function install(h)
   if ok then Speech.log("hook " .. h.path) else Speech.log("ERROR hook " .. h.path .. ": " .. h.error) end
 end
 
--- Every two seconds. Looking for each function by itself took 1.8 seconds, so: one search for all Blueprint classes,
--- and only the functions of a class that is new are looked for. Native functions are there from the start.
-local byClass, declared, known, round, turn = {}, 0, {}, 0, 0
-function M.refreshHooks()
+-- Looking for each function by itself takes 10 ms and froze the game (0.6.5). FindAllOf does not give classes (0.6.7: hooks
+-- came one by one, minutes late). So the classes are read from what exists: widgets here, actors in world.lua.
+local byClass, declared, seen, queue, round, turn, names = {}, 0, {}, {}, 0, 0, {}
+local BUDGET = 0.05  -- seconds of work each half second
+-- A class that is in use, with its parents: their functions are hooked soon.
+function M.sawClass(class)
+  for _ = 1, 25 do
+    local id = M.address(class)
+    if not id or seen[id] then return end
+    seen[id] = true
+    local name = M.str(M.try(function() return class:GetFName() end)):lower()
+    if name == "userwidget" or name == "actor" or name == "" then return end
+    for _, h in ipairs(byClass[name] or {}) do
+      if h.class ~= id then h.class = id queue[#queue + 1] = h end
+    end
+    class = M.try(function() return class:GetSuperStruct() end)
+  end
+end
+
+-- Twice a second; look: also search for new classes.
+function M.refreshHooks(look)
   for i = declared + 1, #M.hooks do
     local h = M.hooks[i]
-    local class = h.path:match("%.([%w_]+):")
-    if h.path:match("^/Script/") or not class then install(h)
+    local path = not h.path:match("^/Script/") and h.path:match("^(.*):")
+    if not path then install(h)
     else
-      class = class:lower()
-      byClass[class] = byClass[class] or {}
+      local class = path:match("([%w_]+)$"):lower()
+      if not byClass[class] then byClass[class] = {} names[#names + 1] = path end
       table.insert(byClass[class], h)
     end
   end
   declared = #M.hooks
-  round = round + 1
-  -- Addresses are used again after a class was unloaded: now and then all names are read anew.
-  if round % 15 == 0 then known = {} end
-  local now = {}
-  for _, c in ipairs(M.try(FindAllOf, "BlueprintGeneratedClass") or {}) do
-    local id = M.try(function() return c:GetAddress() end)
-    if id then
-      now[id] = true
-      if not known[id] then
-        for _, h in ipairs(byClass[M.str(M.try(function() return c:GetFName() end)):lower()] or {}) do
-          if h.class ~= id or not h.addr then h.class = id install(h) end
-        end
-      end
+  if look then
+    round = round + 1
+    -- Addresses are used again after a class was unloaded: now and then all names are read anew.
+    if round % 15 == 0 then seen = {} end
+    for _, w in ipairs(M.try(FindAllOf, "UserWidget") or {}) do
+      M.sawClass(M.try(function() return w:GetClass() end))
+    end
+    -- What is neither widget nor actor: one class is looked for by its name.
+    for _ = 1, #names do
+      turn = turn % #names + 1
+      if not byClass[names[turn]:match("([%w_]+)$"):lower()][1].class then M.sawClass(StaticFindObject(names[turn])) break end
     end
   end
-  known = now
-  -- For safety one missing function is looked for the slow way, now and then.
-  if round % 4 == 0 and declared > 0 then
-    for _ = 1, declared do
-      turn = turn % declared + 1
-      if not M.hooks[turn].addr then install(M.hooks[turn]) break end
-    end
-  end
+  local from = os.clock()
+  while queue[1] and os.clock() - from < BUDGET do install(table.remove(queue, 1)) end
 end
 
 -- A native function that is missing means a game update renamed it.

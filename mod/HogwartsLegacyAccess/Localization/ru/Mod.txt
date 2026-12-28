@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	вращайте стик по часовой стрелке
 MOVE_COUNTER_PAD	вращайте стик против часовой стрелки	
 MOVE_BACK_FORTH_PAD	двигайте стик вперёд и назад	
 PAD_WITH	кнопка карты и {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} стоит на месте. Отойдите на несколько метров, чтобы освободить проход, затем проверьте, что рядом.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} стоит на месте. Отойдите на несколько метров, чтобы освободить проход, затем проверьте, что рядом.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} стоит на месте, метров до цели: {1}. Подойдите вплотную.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Enter (левая кнопка мыши)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Правый Ctrl (правая кнопка мыши)	keyboard key that does the right mouse button
+MOUSE_MOVE	стрелки (или мышь)	what moves the camera, in place of the mouse
+HELP_MOUSE	Без мыши: стрелки поворачивают камеру. Enter — левая кнопка: базовое заклинание. Удерживайте правый Ctrl — правая кнопка: прицел.	help during the game, after the other keys: no mouse is needed

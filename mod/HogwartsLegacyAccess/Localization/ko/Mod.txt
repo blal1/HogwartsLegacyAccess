@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	스틱을 시계 방향으로 돌리세요
 MOVE_COUNTER_PAD	스틱을 시계 반대 방향으로 돌리세요	
 MOVE_BACK_FORTH_PAD	스틱을 앞뒤로 움직이세요	
 PAD_WITH	지도 버튼과 {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} 움직이지 않습니다. 몇 미터 물러나 길을 비켜 준 뒤 가까운 것을 확인하세요.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} 움직이지 않습니다. 몇 미터 물러나 길을 비켜 준 뒤 가까운 것을 확인하세요.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} {1}미터 앞에서 멈췄습니다. 바로 옆까지 다가가세요.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Enter(왼쪽 클릭)	keyboard key that does the left mouse button
+MOUSE_RIGHT	오른쪽 Ctrl(오른쪽 클릭)	keyboard key that does the right mouse button
+MOUSE_MOVE	화살표 키(또는 마우스)	what moves the camera, in place of the mouse
+HELP_MOUSE	마우스 없이: 화살표 키로 카메라를 돌립니다. Enter는 왼쪽 클릭(기본 주문), 오른쪽 Ctrl을 누르고 있으면 오른쪽 클릭(조준)입니다.	help during the game, after the other keys: no mouse is needed

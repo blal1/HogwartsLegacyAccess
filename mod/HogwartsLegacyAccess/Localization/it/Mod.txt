@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	ruota la levetta in senso orario
 MOVE_COUNTER_PAD	ruota la levetta in senso antiorario	
 MOVE_BACK_FORTH_PAD	muovi la levetta avanti e indietro	
 PAD_WITH	pulsante della mappa con {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} non si muove. Arretra di qualche metro per lasciare libero il passaggio, poi guarda cosa c'è vicino.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} non si muove. Arretra di qualche metro per lasciare libero il passaggio, poi guarda cosa c'è vicino.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} si è fermato a {1} metri. Avvicinati del tutto.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Invio (clic sinistro)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Ctrl destro (clic destro)	keyboard key that does the right mouse button
+MOUSE_MOVE	frecce (o mouse)	what moves the camera, in place of the mouse
+HELP_MOUSE	Senza mouse: le frecce girano la visuale. Invio è il clic sinistro: incantesimo base. Ctrl destro tenuto premuto è il clic destro: mirare.	help during the game, after the other keys: no mouse is needed

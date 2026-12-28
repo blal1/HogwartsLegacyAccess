@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	أدر العصا باتجاه عقارب الساعة
 MOVE_COUNTER_PAD	أدر العصا عكس عقارب الساعة	
 MOVE_BACK_FORTH_PAD	حرك العصا إلى الأمام والخلف	
 PAD_WITH	زر الخريطة مع {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} لا يتحرك. تراجع بضعة أمتار لإفساح الطريق ثم تفقد ما حولك.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} لا يتحرك. تراجع بضعة أمتار لإفساح الطريق ثم تفقد ما حولك.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} توقف على بعد {1} متر. اقترب منه تمامًا.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Enter (النقر الأيسر)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Ctrl الأيمن (النقر الأيمن)	keyboard key that does the right mouse button
+MOUSE_MOVE	مفاتيح الأسهم (أو الماوس)	what moves the camera, in place of the mouse
+HELP_MOUSE	بدون ماوس: الأسهم تدير الكاميرا. Enter هو النقر الأيسر: التعويذة الأساسية. الضغط المستمر على Ctrl الأيمن هو النقر الأيمن: التصويب.	help during the game, after the other keys: no mouse is needed

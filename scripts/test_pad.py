@@ -5,7 +5,7 @@ src, out = root / 'third_party/lua/src', root / 'build/padtest'
 out.mkdir(parents=True, exist_ok=True)
 def run(*a, cwd=root):
     if subprocess.run([str(x) for x in a], cwd=cwd).returncode: sys.exit(f'FAILED: {a[0]}')
-run('g++', '-std=c++17', '-Wall', '-static', 'Tests/pad.cpp', '-o', out / 'pad.exe'); run(out / 'pad.exe')
+for t in ('pad', 'mouse'): run('g++', '-std=c++17', '-Wall', '-static', f'Tests/{t}.cpp', '-o', out / f'{t}.exe'); run(out / f'{t}.exe')
 (out / 'fake.c').write_text('#include <windows.h>\n#include <xinput.h>\n__declspec(dllexport) WORD g_buttons;\n'
     'DWORD WINAPI FakeGet(DWORD u, XINPUT_STATE* s) { if (u) return ERROR_DEVICE_NOT_CONNECTED; ZeroMemory(s, sizeof *s); s->Gamepad.wButtons = g_buttons; return 0; }\n')
 (out / 'fake.def').write_text('LIBRARY XINPUT1_3.dll\nEXPORTS\n FakeGet @2 NONAME\n g_buttons @50 DATA\n')

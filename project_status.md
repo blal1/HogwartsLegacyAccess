@@ -110,3 +110,9 @@
   - Fig stood still for 11 minutes, about 21 metres from the ice wall and 8 above it: that fits the end of SplineFollowerForAI_Fig_Follow_02a, before he goes down to the wall. Cause not known (freezes, or the player in his way). New message FOLLOW_STILL after 40 seconds; the log notes both positions.
   - Basic cast in the list of spells was read as "Spell_Stupefy".
   - To check in the next log: as many "hook ..." lines as before (122 in this session), "slow: tick" gone.
+
+- 0.6.8 (2026-12-28): from the log of 12:03-12:13 (0.6.7). The barrier of the first quest was destroyed: 0.6.7 is past the first block.
+  - Fig then stood 5 metres away: BP_PT_Fig_Follow_04 ends with AIPerformTaskWaitForPlayer, radius 500. The guide was silent from 5 metres on. Now it leads up to 3 metres when the person stands, FOLLOW_WAITS after 12 seconds, FOLLOW_STILL only when right beside. Likely cause, not proven: no positions in the log (the line for it failed, "%d" with fractions).
+  - 0.6.7 hooked Blueprint functions one by one, 8.5 seconds each: FindAllOf never returns classes. Now classes are read from living widgets and actors (Game.sawClass).
+  - Keys for the mouse (native/mouse.h, config mouse_keys): Enter left click, right Ctrl right click, arrows draw spells and raise Wingardium objects. SendInput, only while the game has the focus and the pointer is above it. Not tried in the game yet.
+  - To check in the next log: "hook /Game..." lines close together, no "slow: hooks" above 60 ms.

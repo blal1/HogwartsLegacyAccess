@@ -17,6 +17,7 @@ Loc.gameText = function(k) return k == "cbi_Keyboard_Space_Pronunciation" and "E
 eq("key image", Text.clean('Appuyez sur <img src="cbi_Keyboard_Space"/> pour l\'activer.', Loc.keyName), "Appuyez sur Espace pour l'activer.")
 eq("letter key", Text.clean('<img src="cbi_Keyboard_F"/>', Loc.keyName), "F")
 eq("mouse key", Loc.keyName("Mouse_LeftClick"), "LeftClick")
+Loc.mouseKeys = true eq("key for the mouse", Loc.keyName("Mouse_LeftClick"):match("%((.*)%)"), "clic gauche") Loc.mouseKeys = false
 for c, f in pairs({ ["fr-FR"] = "fr", ["es-MX"] = "es", ["pt-BR"] = "pt", ["zh-CN"] = "zh-cn", ["zh-Hans"] = "zh-cn", ["zh-TW"] = "zh-tw", ["zh-Hant-TW"] = "zh-tw", [""] = "en" }) do eq("culture " .. c, Loc.file(c), f) end
 eq("on target", Text.closeness(0, 180), 1.0); eq("far", Text.closeness(-300, 180), 0)
 eq("tags", Text.clean("<Bold>Bonjour</>  toi\nici", Loc.keyName), "Bonjour toi ici")
@@ -79,17 +80,23 @@ do
   Game.hooks = {}
   for _, p in ipairs({ "/Script/Phoenix.A:F", "/Game/UI/B.B_C:F", "/Game/UI/B.B_C:G", "/Game/UI/D.D_C:F" }) do Game.hook(p, function() end) end
   RegisterHook = function(p) reg[#reg + 1] = p end
-  local classes, b = {}, W("BlueprintGeneratedClass")
+  local classes, b, sub = {}, W("Class"), W("Class")
   function b:GetFName() return { ToString = function() return "b_C" end } end  -- capitals differ in the game
-  FindAllOf = function(c) return c == "BlueprintGeneratedClass" and classes or nil end
+  function sub:GetFName() return { ToString = function() return "Sub_C" end } end
+  function sub:GetSuperStruct() return b end
+  FindAllOf = function(c) return c == "UserWidget" and classes or nil end  -- classes themselves are never found
+  local one = { GetClass = function() return sub end }
   there["/Script/Phoenix.A:F"] = W("F")
   Game.refreshHooks() eq("native at once", table.concat(reg, " "), "/Script/Phoenix.A:F")
-  n = 0 Game.refreshHooks() eq("nothing new, no search", n, 0)
-  classes = { b } there["/Game/UI/B.B_C:F"], there["/Game/UI/B.B_C:G"] = W("F"), W("G")
-  Game.refreshHooks() eq("both of the class", #reg, 3)
-  for _ = 1, 40 do Game.refreshHooks() end eq("only once", #reg, 3)
-  classes = {} Game.refreshHooks() b.addr = b.addr + 5000 classes = { b } there["/Game/UI/B.B_C:F"] = W("F")
-  Game.refreshHooks() eq("loaded again", #reg, 4)
+  n = 0 Game.refreshHooks() eq("no search in between", n, 0)
+  classes = { one } there["/Game/UI/B.B_C:F"], there["/Game/UI/B.B_C:G"] = W("F"), W("G")
+  Game.refreshHooks(true) eq("both of the parent class at once", #reg, 3)
+  for _ = 1, 40 do Game.refreshHooks(true) end eq("only once", #reg, 3)
+  b.addr = b.addr + 5000 sub.addr = sub.addr + 5000 there["/Game/UI/B.B_C:F"] = W("F")
+  Game.refreshHooks(true) eq("loaded again", #reg, 4)
+  there["/Game/UI/D.D_C"], there["/Game/UI/D.D_C:F"] = W("Class"), W("F")
+  there["/Game/UI/D.D_C"].GetFName = function() return { ToString = function() return "D_C" end } end
+  for _ = 1, 3 do Game.refreshHooks(true) end eq("found by its name", #reg, 5)
   StaticFindObject, FindAllOf, os.clock, RegisterHook, Game.hooks = table.unpack(save)
   Game.find = function(p) return StaticFindObject(p) end  -- the tests below change what exists all the time
 end

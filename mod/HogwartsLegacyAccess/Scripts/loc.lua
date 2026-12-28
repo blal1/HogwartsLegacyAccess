@@ -44,7 +44,10 @@ function M.get(key, ...)
   return Text.format(s, ...)
 end
 
+local MOUSE = { Mouse_LeftClick = "MOUSE_LEFT", Mouse_RightClick = "MOUSE_RIGHT", Keyboard_Mouse = "MOUSE_MOVE" }
+M.mouseKeys = false  -- set by app.lua
 function M.keyName(id)
+  if M.mouseKeys and MOUSE[id] then return raw(MOUSE[id]) or id end
   -- Keys: cbi_Keyboard_Space. Buttons of a controller: Win_buttonA, P5_button_Cross; the stick pushed aside has no text for one kind.
   local s = M.gameText("cbi_" .. id .. "_Pronunciation") or M.gameText(id .. "_Pronunciation") or M.gameText((id:gsub("^X1_([LR]Stick_)", "Win_%1")) .. "_Pronunciation")
   if s then return s end

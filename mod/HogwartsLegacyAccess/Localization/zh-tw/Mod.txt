@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	順時針轉動搖桿
 MOVE_COUNTER_PAD	逆時針轉動搖桿	
 MOVE_BACK_FORTH_PAD	前後移動搖桿	
 PAD_WITH	地圖鍵加{0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0}停住不動。後退幾公尺讓出道路，然後查看附近的事物。	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0}停住不動。後退幾公尺讓出道路，然後查看附近的事物。	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0}停在{1}公尺外。請走到近旁。	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Enter（左鍵）	keyboard key that does the left mouse button
+MOUSE_RIGHT	右Ctrl（右鍵）	keyboard key that does the right mouse button
+MOUSE_MOVE	方向鍵（或滑鼠）	what moves the camera, in place of the mouse
+HELP_MOUSE	不用滑鼠：方向鍵轉動鏡頭。Enter是左鍵：基本施法。按住右Ctrl是右鍵：瞄準。	help during the game, after the other keys: no mouse is needed

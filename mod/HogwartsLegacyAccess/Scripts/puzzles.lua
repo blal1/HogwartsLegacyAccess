@@ -298,6 +298,9 @@ local function findMinigame(current)
   end
 end
 
+-- Learning a spell: the mouse draws.
+function M.drawing() return M.active ~= nil and M.active.game.hooked == true end
+
 -- Called every 60 ms.
 function M.tick()
   local a = M.active

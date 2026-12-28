@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	Stick im Uhrzeigersinn drehen
 MOVE_COUNTER_PAD	Stick gegen den Uhrzeigersinn drehen	
 MOVE_BACK_FORTH_PAD	Stick vor und zurück bewegen	
 PAD_WITH	Kartentaste mit {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} bleibt stehen. Geh ein paar Meter zurück, um den Weg freizumachen, und sieh dann nach, was in der Nähe ist.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} bleibt stehen. Geh ein paar Meter zurück, um den Weg freizumachen, und sieh dann nach, was in der Nähe ist.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} ist stehen geblieben, {1} Meter entfernt. Geh ganz nah heran.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Eingabe (Linksklick)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Strg rechts (Rechtsklick)	keyboard key that does the right mouse button
+MOUSE_MOVE	Pfeiltasten (oder Maus)	what moves the camera, in place of the mouse
+HELP_MOUSE	Ohne Maus: Die Pfeiltasten drehen die Kamera. Eingabe ist der Linksklick: Basiszauber. Strg rechts gehalten ist der Rechtsklick: zielen.	help during the game, after the other keys: no mouse is needed

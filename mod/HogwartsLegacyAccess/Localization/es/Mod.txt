@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	gira el stick en sentido horario
 MOVE_COUNTER_PAD	gira el stick en sentido antihorario	
 MOVE_BACK_FORTH_PAD	mueve el stick adelante y atrás	
 PAD_WITH	botón del mapa con {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} no se mueve. Retrocede unos metros para dejarle paso y luego mira lo que hay cerca.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} no se mueve. Retrocede unos metros para dejarle paso y luego mira lo que hay cerca.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} se ha detenido a {1} metros. Acércate del todo.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Intro (clic izquierdo)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Ctrl derecho (clic derecho)	keyboard key that does the right mouse button
+MOUSE_MOVE	flechas (o ratón)	what moves the camera, in place of the mouse
+HELP_MOUSE	Sin ratón: las flechas giran la cámara. Intro es el clic izquierdo: hechizo básico. Ctrl derecho mantenido es el clic derecho: apuntar.	help during the game, after the other keys: no mouse is needed

@@ -81,6 +81,8 @@ local function float()
   floating.d, floating.h = d, h
 end
 
+function M.holding() return held ~= nil and Game.valid(held) end
+
 function M.poll()
   if not Game.player() then enteredAt, rescue, place = nil, nil, {} return end
   enteredAt = enteredAt or os.clock()

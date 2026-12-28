@@ -342,12 +342,14 @@ function M.follow(pos, nav)
     Speech.output(Loc.get("FOLLOW_FAR", l.name, math.floor(d + 0.5)), false)
   end
   l.last = d
-  -- Standing for long with the player beside them: often the player blocks the way, or the game waits for something.
-  if d < 6 and l.since and now - l.since > 40 and l.stillAt ~= l.since then
-    l.stillAt = l.since
+  -- Standing: either they wait for the player to come close, or the player blocks the way, or the game waits for something.
+  local still = l.since and now - l.since or 0
+  local kind = d > ARRIVED and still > 12 and "FOLLOW_WAITS" or d <= ARRIVED and still > 40 and "FOLLOW_STILL"
+  if kind and l[kind] ~= l.since then
+    l[kind] = l.since
     local p = trail[#trail]
-    Speech.log(string.format("stands still at %d %d %d, player %d %d %d", p.X, p.Y, p.Z, pos.X, pos.Y, pos.Z))
-    Speech.notify(Loc.get("FOLLOW_STILL", l.name))
+    Speech.log(string.format("stands still at %.0f %.0f %.0f, player %.0f %.0f %.0f", p.X, p.Y, p.Z, pos.X, pos.Y, pos.Z))
+    Speech.notify(Loc.get(kind, l.name, math.floor(d + 0.5)))
   end
 end
 
@@ -379,7 +381,9 @@ function M.tick(menuOpen)
   end
   -- A person who walks on: the guide stays, and is quiet while the player is near.
   if not M.back and (follows(dest) or leader and leader.walked >= 3) then
-    if Text.distance(pos, dest) > ARRIVED + 2 then
+    -- One who stands often waits until the player is close, 5 metres in the first quest: lead right up to them.
+    local still = leader and leader.since and os.clock() - leader.since > 5
+    if Text.distance(pos, dest) > ARRIVED + (still and 0 or 2) then
       if M.path then floors(M.path, pos) end
       local a = Text.relativeAngle(pos, target, yaw)
       Speech.sound("guide", a, 1, math.abs(a) < 12 and 1.5 or math.abs(a) <= 90 and 1 or 0.75)

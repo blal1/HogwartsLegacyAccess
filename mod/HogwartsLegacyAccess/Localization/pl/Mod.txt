@@ -932,4 +932,9 @@ MOVE_CLOCKWISE_PAD	obracaj gałkę zgodnie z ruchem wskazówek zegara
 MOVE_COUNTER_PAD	obracaj gałkę przeciwnie do ruchu wskazówek zegara	
 MOVE_BACK_FORTH_PAD	poruszaj gałką w przód i w tył	
 PAD_WITH	przycisk mapy z: {0}	replaces a key name in a text; 0 a button of the controller
-FOLLOW_STILL	{0} stoi w miejscu. Cofnij się o kilka metrów, aby zrobić przejście, a potem sprawdź, co jest w pobliżu.	0 name; the person to follow has stood still for a while
+FOLLOW_STILL	{0} stoi w miejscu. Cofnij się o kilka metrów, aby zrobić przejście, a potem sprawdź, co jest w pobliżu.	0 name; the person to follow has stood still for a while, the player is right beside them
+FOLLOW_WAITS	{0} stoi {1} m od ciebie. Podejdź całkiem blisko.	0 name, 1 metres; the person to follow stands and waits for the player to come close
+MOUSE_LEFT	Enter (lewy przycisk myszy)	keyboard key that does the left mouse button
+MOUSE_RIGHT	Prawy Ctrl (prawy przycisk myszy)	keyboard key that does the right mouse button
+MOUSE_MOVE	strzałki (lub mysz)	what moves the camera, in place of the mouse
+HELP_MOUSE	Bez myszy: strzałki obracają kamerę. Enter to lewy przycisk: podstawowe zaklęcie. Przytrzymany prawy Ctrl to prawy przycisk: celowanie.	help during the game, after the other keys: no mouse is needed
