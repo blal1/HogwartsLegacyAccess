@@ -283,6 +283,12 @@ function M.name(item)
   local class = Game.className(o)
   if class == "UI_BP_CreatureToBreedButton_C" or class == "UI_BP_CreatureButton_C" then return M.beast(Game.field(o, "CreatureState")) end
   if class == "UI_BP_Loom_C" then return text("Menu_Loom_Upgrades") end
+  if class == TAB then
+    -- "Category_SaveLoad": the texts of the game write some of these keys in small letters.
+    local id = Game.str(Game.field(o, "CategoryID"))
+    local s = Game.gameText(id) or Game.gameText((id:gsub("_(.*)$", string.lower)))
+    return s or Speech.clean(Game.widgetText(Game.field(o, "categoryTitle")))
+  end
 end
 
 return M

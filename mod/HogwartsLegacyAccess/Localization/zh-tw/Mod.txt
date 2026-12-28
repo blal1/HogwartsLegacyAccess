@@ -687,3 +687,17 @@ ONBACK	仰面翻倒
 PICTURE_SHOWS	畫面：{0}	0 what a little film shows
 FILM_PROPHET	《預言家日報》頭版：蘭洛克的妖精叛亂，真相還是胡言？動態照片裡，一個身穿鎧甲、肩飾骷髏的禿頭老妖精轉過頭來，怒視讀者。	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	名單後面依次出現寧靜的景色：夕陽下的霍格華茲、活米村的廣場、綠色山谷、秋日林中的歪斜塔樓、海岸、夜晚的村莊。	behind the names of the credits
+T_POT	陶罐	
+T_JUG	水壺	
+T_CRATE	木箱	
+T_BASKET	籃子	
+T_BUCKET	水桶	
+T_BOTTLE	瓶子	
+T_VASE	花瓶	
+T_DECOR	可打碎的擺設	things that only break
+ROUTE_CLIMB	{0}公尺後攀爬：{1}。	0 metres, 1 key
+ROUTE_LEDGE	{0}公尺後有落差，向下{1}公尺。	0 metres to it, 1 height
+FOLLOW_FAR	{0}正在走遠：{1}公尺。	0 name, 1 metres
+FOLLOW_START	跟隨：{0}。聲音引導已開啟，按F7停止。	0 name
+GOAL	目標：{0}	0 quest or person
+AWAY	距離{0}公尺	0 metres

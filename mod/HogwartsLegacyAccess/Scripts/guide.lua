@@ -1,10 +1,15 @@
 -- Finding the way: spoken direction of the destination, and tones that follow the game's own route.
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
 local Hud, Flight, Interact = require("hud"), require("flight"), require("interact")
+local World, Things = require("world"), require("things")
+World.want("NPC_Character")
 local M = { on = false, chosen = nil }  -- chosen: { name, position() } picked with Page Up / Page Down
 local STEP_AHEAD, ARRIVED, ARRIVED_FLYING = 4, 3, 15  -- metres
 local REROUTE = 4          -- seconds between two searches for a way to the chosen thing
 local FLOOR, LOOK = 2, 12  -- metres: height that counts as another floor, how far ahead on the route
+
+local STEP_SEEN, STEEP = 6, 0.9  -- metres: how early a ledge is announced, height that must be climbed
+local FAR = 20                   -- metres: the person to follow is getting away
 
 local vec = Game.vec
 local function where() return Game.where() end
@@ -27,7 +32,77 @@ local function pathOf(nav)
   return points(Game.call(nav, "GetPath")) or (Game.call(nav, "HasGuidePath") == true and points(Game.call(nav, "GetGuidePath")) or nil)
 end
 
-function M.choose(item) M.chosen, M.route, M.routeAt = item, nil, nil end
+-- objective items of the list stand for the quest itself.
+function M.choose(item)
+  if item and item.objective then item = nil end
+  M.chosen, M.route, M.routeAt, M.reached = item, nil, nil, nil
+end
+
+-- The person the quest points at ("Follow Professor Fig"): actor and name, or nil. The marker of the quest knows both.
+function M.person(dest, nav)
+  local b = nav and Game.call(Game.manager("BeaconManager"), "GetBeaconByHandleBP", Game.field(nav, "MissionBeaconHandle"))
+  local actor = b and Game.try(function() return b.DynamicBeaconObject:Get() end)
+  if not (Game.valid(actor) and Game.isA(actor, "/Script/Phoenix.NPC_Character")) then
+    actor = nil
+    local best = 3
+    for _, a in ipairs(World.of("NPC_Character")) do
+      local at = Game.position(a)
+      local d = at and Text.distance(at, dest)
+      if d and d < best then best, actor = d, a end
+    end
+  end
+  if not actor then return nil end
+  local name = b and (Game.gameText(Game.str(Game.field(b, "BeaconName"))) or Game.gameText(Game.str(Game.field(b, "BeaconLocName")))) or ""
+  if name == "" then name = Things.ownName(Things.component(actor), actor) end
+  if name == "" then name = Hud.quest() end
+  return actor, Speech.clean(name)
+end
+
+-- Where that person walked, one point per metre: it leads around cliffs, over ledges and through gaps.
+local trail = {}
+M.leader = nil  -- { id, name, walked }
+local function track(dest, nav)
+  local actor, name = nil, nil
+  if dest then actor, name = M.person(dest, nav) end
+  if not actor then M.leader, trail = nil, {} return end
+  local id, at = Game.address(actor), Game.position(actor)
+  if not at then return end
+  if not M.leader or M.leader.id ~= id then M.leader, trail = { id = id, walked = 0 }, {} end
+  if M.leader.name ~= name then Speech.log("quest points at " .. Game.className(actor) .. ": " .. name) end
+  M.leader.name = name
+  local d = #trail > 0 and Text.distance(trail[#trail], at) or 0
+  if d > 12 then trail, d = {}, 0 end  -- put somewhere else by the game
+  if #trail == 0 or d >= 1 then
+    trail[#trail + 1] = at
+    M.leader.walked = M.leader.walked + d
+    if #trail > 600 then table.remove(trail, 1) end
+  end
+end
+
+-- The rest of the trail from where the player is; nil when the player is not near it.
+local function trailFrom(pos)
+  local best, bestD = nil, 6
+  for i = #trail, 1, -1 do
+    local d = Text.distance(trail[i], pos)
+    if d < bestD - 0.5 then best, bestD = i, d end
+  end
+  if not best or best == #trail then return nil end
+  return table.move(trail, best, #trail, 1, {})
+end
+
+-- The way over the ground that people of the game would take, ledges to climb included.
+local function overGround(from, to)
+  local lib, me = Game.default("NavigationSystemV1", "NavigationSystem"), Game.player()
+  local function feet(p) return { X = p.X, Y = p.Y, Z = p.Z - 80 } end
+  local way = points(Game.field(Game.call(lib, "FindPathToLocationSynchronously", me, feet(from), feet(to), me, nil), "PathPoints"))
+  if not way then return nil end
+  for _, p in ipairs(way) do p.Z = p.Z + 80 end
+  -- It may end early: good as long as it brings the player nearer.
+  local rest = Text.distance(way[#way], to)
+  return (rest < 5 or rest + 4 < Text.distance(from, to)) and way or nil
+end
+
+local function source(s) if s ~= M.source then M.source = s Speech.log("route: " .. s) end end
 
 -- The game's own way to the chosen thing; asked again every few seconds. nil: straight line.
 local function routeTo(pos, to)
@@ -37,14 +112,33 @@ local function routeTo(pos, to)
   if Text.distance(pos, to) < STEP_AHEAD then return nil end
   local nav, out, missing = Game.first("PathNavigationManager"), {}, {}
   if nav and Game.try(function() return nav:FindPath(pos, to, out, missing) end) == true then M.route = points(out.OutPath or out) end
+  local own = M.route
+  M.route = own or overGround(pos, to)
+  source(own and "map" or M.route and "ground" or "none")
   return M.route
 end
 
 -- Says once when the way soon leads to another floor.
-local floorSaid
+local floorSaid, ledgeSaid
 local function floors(path, pos)
   local n, seen = nil, 0
   for i, p in ipairs(path) do if not n or Text.distance(p, pos) < Text.distance(path[n], pos) then n = i end end
+  -- A ledge: up with the jump key, or down.
+  local before = Text.distance(pos, path[n])
+  for i = n + 1, #path do
+    if before > STEP_SEEN then break end
+    local a, b = path[i - 1], path[i]
+    local dz, flat = (b.Z - a.Z) / 100, math.sqrt((b.X - a.X) ^ 2 + (b.Y - a.Y) ^ 2) / 100
+    if math.abs(dz) > STEEP and math.abs(dz) > flat then
+      if not ledgeSaid or Text.distance(ledgeSaid, a) > 3 then
+        ledgeSaid = a
+        local metres = math.floor(before + 0.5)
+        Speech.output(dz > 0 and Loc.get("ROUTE_CLIMB", metres, Game.keyOf("Jump", "Space")) or Loc.get("ROUTE_LEDGE", metres, math.floor(-dz + 0.5)), false, false)
+      end
+      return
+    end
+    before = before + Text.distance(a, b)
+  end
   for i = n + 1, #path do
     seen = seen + Text.distance(path[i - 1], path[i])
     if seen > LOOK then break end
@@ -75,7 +169,14 @@ local function nextTarget(pos)
   local dest, nav = destination()
   if not dest then return nil end
   if Flight.on then return dest, dest, false end  -- the route is made for walking
-  local path = pathOf(nav)
+  -- Behind a person: where that person walked; else the route of the quest; else a way over the ground.
+  local path = M.leader and trailFrom(pos)
+  if path then source("trail")
+  else
+    path = pathOf(nav)
+    if path and M.leader and Text.distance(path[#path], dest) > 8 then path = nil end  -- made for an earlier place
+    if path then source("quest") else path = routeTo(pos, dest) end
+  end
   M.path = path
   return path and Text.nextPoint(path, pos, STEP_AHEAD) or dest, dest, path ~= nil
 end
@@ -83,6 +184,14 @@ end
 -- "3 o'clock, 12 metres, 4 metres above"
 function M.describe(pos, yaw, to)
   return Flight.describe(pos, yaw, to)
+end
+
+-- The quest as an entry of the list: always the first one, however far.
+function M.objective(pos)
+  local dest = destination()
+  if not dest then return nil end
+  return { objective = true, kind = M.leader and "person" or "place", actor = nil, distance = Text.distance(pos, dest),
+    name = Loc.get("GOAL", M.leader and M.leader.name or Hud.quest()), position = function() return (destination()) end }
 end
 
 function M.readObjective()
@@ -114,14 +223,25 @@ function M.face()
   if not target then Speech.output(Loc.get("NO_DESTINATION"), true, false) return end
   local yaw = math.deg(math.atan(target.Y - pos.Y, target.X - pos.X))
   local ring = Flight.ring()
-  pc:SetControlRotation({ Pitch = ring and Flight.elevation(pos, ring) or 0, Yaw = yaw, Roll = 0 })
+  local view = { Pitch = ring and Flight.elevation(pos, ring) or 0, Yaw = yaw, Roll = 0 }
+  pc:SetControlRotation(view)
+  -- The camera on foot has an arm of its own; this is how the game's own scenes turn it.
+  Game.call(Game.default("CameraStackStatics", "CameraStack"), "ForceSetPlayerCameraArmRotation", Game.player(), 0, view)
+  Game.later(300, "camera", function()
+    local at, now = where()
+    local off = at and math.abs((now - yaw + 180) % 360 - 180)
+    Speech.log("camera turned, off by " .. tostring(off and math.floor(off)))
+    if off and off > 30 and Text.distance(at, pos) < 1 then Speech.output(M.describe(at, now, target), false, false) end
+  end)
   local metres = math.floor(Text.distance(pos, M.chosen and M.chosen.position() or target) + 0.5)
   if ring then Flight.sayRing(true) return end
-  Speech.output(M.chosen and Loc.get("FACING_TO", M.chosen.name, metres) or Loc.get("FACING", metres), true, false)
+  Speech.output(M.chosen and Loc.get("FACING_TO", M.chosen.name, metres) or M.leader and Loc.get("FACING_TO", M.leader.name, metres) or Loc.get("FACING", metres), true, false)
 end
 
 function M.toggle()
   if not M.on then
+    if M.reached then M.choose(nil) end  -- been there: back to the quest
+    M.declined = nil
     local pos = where()
     if not pos then Speech.output(Loc.get("NOT_IN_GAME"), true, false) return end
     local target, _, routed = nextTarget(pos)
@@ -129,9 +249,11 @@ function M.toggle()
     M.on = true
     floorSaid = nil
     Speech.output(M.chosen and Text.join({ Loc.get("GUIDE_TO", M.chosen.name), not routed and not Flight.on and Text.distance(pos, target) > STEP_AHEAD and Loc.get("NO_ROUTE") or "" })
+      or M.leader and Text.join({ Loc.get("GUIDE_TO", M.leader.name), Loc.get("AWAY", math.floor(Text.distance(pos, destination() or target) + 0.5)), not routed and Loc.get("NO_ROUTE") or "" })
       or Loc.get(routed and "GUIDE_ON" or "GUIDE_ON_STRAIGHT"), true, false)
   else
     M.on = false
+    M.declined = M.leader and M.leader.id
     Speech.output(Loc.get("GUIDE_OFF"), true, false)
   end
 end
@@ -157,6 +279,26 @@ function M.poll()
     elseif pos then Speech.notify(Loc.get("AREA_LEFT")) end
   end
   M.inArea = inside
+  M.follow(pos, nav)
+end
+
+-- "Follow Professor Fig": the guide starts by itself as soon as the person walks, and warns when they get away.
+local farSaid = -100
+function M.follow(pos, nav)
+  local dest = nav and destination()
+  track(dest, nav)
+  local l = M.leader
+  if not l or Flight.on or M.chosen or M.declined == l.id or l.walked < 3 then return end
+  if not M.on and Config.follow_auto ~= false then
+    M.on, floorSaid = true, nil
+    Speech.output(Loc.get("FOLLOW_START", l.name), false)
+  end
+  local d, now = Text.distance(pos, dest), os.clock()
+  if d > FAR and d > (l.last or 0) + 0.5 and now - farSaid > 12 then
+    farSaid = now
+    Speech.output(Loc.get("FOLLOW_FAR", l.name, math.floor(d + 0.5)), false)
+  end
+  l.last = d
 end
 
 function M.tick(menuOpen)
@@ -164,6 +306,7 @@ function M.tick(menuOpen)
   local pos, yaw = where()
   if not pos then return end
   local target, dest = nextTarget(pos)
+  local leader = not M.chosen and M.leader
   if not target then M.on = false Speech.notify(Loc.get("NO_DESTINATION")) return end
   if Flight.on then
     if Flight.ring() then return end  -- the ring has its own sound
@@ -185,9 +328,11 @@ function M.tick(menuOpen)
     return
   end
   -- A person who walks on: the guide stays, and is quiet while the player is near.
-  if follows(dest) then
+  if follows(dest) or leader and leader.walked >= 3 then
     if Text.distance(pos, dest) > ARRIVED + 2 then
-      Speech.sound("guide", Text.relativeAngle(pos, target, yaw), 1)
+      if M.path then floors(M.path, pos) end
+      local a = Text.relativeAngle(pos, target, yaw)
+      Speech.sound("guide", a, 1, math.abs(a) < 12 and 1.5 or math.abs(a) <= 90 and 1 or 0.75)
     elseif not told then
       told = true
       Speech.output(Loc.get("GUIDE_FOLLOW"), false, false)
@@ -195,7 +340,7 @@ function M.tick(menuOpen)
     return
   end
   if Text.distance(pos, dest) < ARRIVED then
-    M.on = false
+    M.on, M.reached = false, M.chosen ~= nil
     Speech.sound("arrived")
     Speech.notify(Text.join({ Loc.get("ARRIVED"), M.chosen and Interact.reason(M.chosen.actor, dest, pos, yaw) or "" }))
     return

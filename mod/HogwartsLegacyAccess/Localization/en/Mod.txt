@@ -687,3 +687,17 @@ ONBACK	stuck on its back
 PICTURE_SHOWS	Picture: {0}	0 what a little film shows
 FILM_PROPHET	Front page of the Daily Prophet: Ranrok's goblin rebellion, truth or gobbledegook? In the moving picture, a bald old goblin in armour with a skull on the shoulder turns and glares at the reader.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	Behind the names, quiet views follow one another: Hogwarts at sunset, a square in Hogsmeade, green valleys, a crooked tower in an autumn wood, the coast, the village at night.	behind the names of the credits
+T_POT	pot	
+T_JUG	jug	
+T_CRATE	crate	
+T_BASKET	basket	
+T_BUCKET	bucket	
+T_BOTTLE	bottle	
+T_VASE	vase	
+T_DECOR	breakable decor	things that only break
+ROUTE_CLIMB	Climb in {0} metres: {1}.	0 metres, 1 key
+ROUTE_LEDGE	Ledge in {0} metres, go down {1} metres.	0 metres to it, 1 height
+FOLLOW_FAR	{0} is getting away: {1} metres.	0 name, 1 metres
+FOLLOW_START	Follow {0}. Sound guide on, F7 stops it.	0 name
+GOAL	Goal: {0}	0 quest or person
+AWAY	{0} metres away	0 metres

@@ -687,3 +687,17 @@ ONBACK	coincé sur le dos
 PICTURE_SHOWS	Image : {0}	0 what a little film shows
 FILM_PROPHET	Une de la Gazette du sorcier : la rébellion gobeline de Ranrok, vérité ou charabia ? Sur la photo animée, un vieux gobelin chauve, en armure ornée d'un crâne à l'épaule, se retourne et fixe le lecteur d'un air mauvais.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	Derrière les noms défilent des vues paisibles : Poudlard au couchant, une place de Pré-au-Lard, des vallées vertes, une tour tordue dans un bois d'automne, la côte, le village la nuit.	behind the names of the credits
+T_POT	pot	
+T_JUG	cruche	
+T_CRATE	caisse	
+T_BASKET	panier	
+T_BUCKET	seau	
+T_BOTTLE	bouteille	
+T_VASE	vase	
+T_DECOR	décor cassable	things that only break
+ROUTE_CLIMB	À escalader dans {0} mètres : {1}.	0 metres, 1 key
+ROUTE_LEDGE	Rebord dans {0} mètres, descendez de {1} mètres.	0 metres to it, 1 height
+FOLLOW_FAR	{0} s'éloigne : {1} mètres.	0 name, 1 metres
+FOLLOW_START	À suivre : {0}. Guidage sonore activé, F7 pour l'arrêter.	0 name
+GOAL	Objectif : {0}	0 quest or person
+AWAY	à {0} mètres	0 metres

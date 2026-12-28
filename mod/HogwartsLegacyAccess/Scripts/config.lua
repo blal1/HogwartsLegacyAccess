@@ -22,6 +22,7 @@ return {
   stealth_sounds = true,       -- while sneaking: ticks from those near; high: looks at you, low: back turned
   puzzle_help = true,          -- explanation and progress near a puzzle
   world_events = true,         -- names what happens nearby: ghosts, butterflies, fireworks...
+  follow_auto = true,          -- "Follow somebody": the sound guide starts by itself (F7 stops it)
   scan_range = 40,             -- metres, for Page Up and Page Down
   sound_volume = 0.5,          -- 0 to 1, all sounds of the mod
   guide_interval_ms = 450,     -- time between two guide sounds

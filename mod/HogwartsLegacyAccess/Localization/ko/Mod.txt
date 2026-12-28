@@ -687,3 +687,17 @@ ONBACK	뒤집혀 꼼짝 못 함
 PICTURE_SHOWS	화면: {0}	0 what a little film shows
 FILM_PROPHET	예언자 일보 1면: 랜록의 고블린 반란, 진실인가 헛소리인가? 움직이는 사진 속에서 어깨에 해골이 달린 갑옷을 입은 늙은 대머리 고블린이 돌아보며 독자를 노려봄.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	이름 뒤로 고요한 풍경이 이어짐: 해 질 녘 호그와트, 호그스미드 광장, 푸른 골짜기, 가을 숲의 비뚤어진 탑, 해안, 밤의 마을.	behind the names of the credits
+T_POT	항아리	
+T_JUG	주전자	
+T_CRATE	상자	
+T_BASKET	바구니	
+T_BUCKET	양동이	
+T_BOTTLE	병	
+T_VASE	꽃병	
+T_DECOR	부서지는 장식물	things that only break
+ROUTE_CLIMB	{0}미터 앞에서 오르기: {1}.	0 metres, 1 key
+ROUTE_LEDGE	{0}미터 앞 턱, {1}미터 아래로 내려가기.	0 metres to it, 1 height
+FOLLOW_FAR	{0} 멀어지는 중: {1}미터.	0 name, 1 metres
+FOLLOW_START	따라가기: {0}. 소리 안내 켜짐, F7로 끄기.	0 name
+GOAL	목표: {0}	0 quest or person
+AWAY	{0}미터 거리	0 metres

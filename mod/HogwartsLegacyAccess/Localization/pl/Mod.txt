@@ -687,3 +687,17 @@ ONBACK	leży na grzbiecie
 PICTURE_SHOWS	Obraz: {0}	0 what a little film shows
 FILM_PROPHET	Pierwsza strona Proroka Codziennego: bunt goblinów Ranroka, prawda czy bełkot? Na ruchomym zdjęciu stary łysy goblin w zbroi z czaszką na ramieniu odwraca się i wbija wzrok w czytelnika.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	Za nazwiskami przesuwają się spokojne widoki: Hogwart o zachodzie, plac w Hogsmeade, zielone doliny, krzywa wieża w jesiennym lesie, wybrzeże, wioska nocą.	behind the names of the credits
+T_POT	garnek	
+T_JUG	dzban	
+T_CRATE	skrzynia	
+T_BASKET	kosz	
+T_BUCKET	wiadro	
+T_BOTTLE	butelka	
+T_VASE	wazon	
+T_DECOR	rozbijalna dekoracja	things that only break
+ROUTE_CLIMB	Wspinaczka za {0} m: {1}.	0 metres, 1 key
+ROUTE_LEDGE	Krawędź za {0} m, zejdź {1} m w dół.	0 metres to it, 1 height
+FOLLOW_FAR	{0} oddala się: {1} m.	0 name, 1 metres
+FOLLOW_START	Idź za: {0}. Przewodnik dźwiękowy włączony, F7 wyłącza.	0 name
+GOAL	Cel: {0}	0 quest or person
+AWAY	{0} m stąd	0 metres

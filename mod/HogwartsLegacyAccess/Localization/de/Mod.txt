@@ -687,3 +687,17 @@ ONBACK	liegt hilflos auf dem Rücken
 PICTURE_SHOWS	Bild: {0}	0 what a little film shows
 FILM_PROPHET	Titelseite des Tagespropheten: Ranroks Koboldaufstand, Wahrheit oder Kauderwelsch? Im bewegten Bild dreht sich ein kahler alter Kobold in Rüstung mit einem Totenkopf auf der Schulter um und starrt den Leser finster an.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	Hinter den Namen ziehen ruhige Ansichten vorbei: Hogwarts im Abendrot, ein Platz in Hogsmeade, grüne Täler, ein schiefer Turm im Herbstwald, die Küste, das Dorf bei Nacht.	behind the names of the credits
+T_POT	Topf	
+T_JUG	Krug	
+T_CRATE	Kiste	
+T_BASKET	Korb	
+T_BUCKET	Eimer	
+T_BOTTLE	Flasche	
+T_VASE	Vase	
+T_DECOR	zerbrechliche Deko	things that only break
+ROUTE_CLIMB	Klettern in {0} Metern: {1}.	0 metres, 1 key
+ROUTE_LEDGE	Kante in {0} Metern, {1} Meter hinunter.	0 metres to it, 1 height
+FOLLOW_FAR	{0} entfernt sich: {1} Meter.	0 name, 1 metres
+FOLLOW_START	Folgen: {0}. Tonführung an, F7 beendet sie.	0 name
+GOAL	Ziel: {0}	0 quest or person
+AWAY	{0} Meter entfernt	0 metres

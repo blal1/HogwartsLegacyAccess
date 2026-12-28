@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.6.2
+# Project Status: Hogwarts Legacy Access 0.6.3
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -48,6 +48,15 @@
   - No more "you fell" while a scene loads; the arrows of sliders are no buttons of their own; sliders say how far along they are.
   - Confirmed in game: the character creator works to the end (0.6.1).
 
+- 0.6.3 (2026-12-28): following people. From the log of 10:07-10:17 (first quest, cliff):
+  - The player stood on top of a ledge (about 5600, -5525, 9290); Fig waited 28 metres on and 8 metres below. The guide pointed straight at him, through the cliff.
+  - Guide: the person the quest points at (beacon of the mission) is known by name; their steps are recorded and followed. Else the route of the quest, FindPath, the navigation mesh, a straight line. "route: ..." in the log says which.
+  - The guide starts by itself when that person walks (follow_auto), names ledges to climb or go down, warns beyond 20 metres.
+  - F8 never turned the camera on foot (log: same direction before and after). Now CameraStackStatics:ForceSetPlayerCameraArmRotation, as the game's scenes do; the log says "camera turned, off by N".
+  - List: the goal first, then the companion; pots, jugs and crates named, one of each sort. Classes without a name are logged ("no name: ...").
+  - Pause menu: tabs without a text get their name from CategoryID.
+  - Not yet seen in the game: all of this.
+
 ## Known gaps
 - Three papers (Quest_NSL_BiomeDecoration, second and third Mysterious Map) have no picture in the game files; no data table gives them to the player either, so they look like cut content.
 - Films were converted with RAD Video Tools and watched at 1 or 2 frames a second. Not yet heard in the running game: timing against the voices is computed from the subtitle tables.
@@ -67,7 +76,7 @@
 - 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
-1. Start 0.6.2: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
+1. Start 0.6.3: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
 2. Start flow (Sorting Hat with Enter), prologue: prompts, nearby things, guide, first fight, first drop warning (are there false ones?).
 3. First lock, first spell lesson, first use of the spell menu (key T): these three can stop the story.
 4. Tests: `build/lua.exe Tests/run.lua`, `build/lua.exe Tests/chaos.lua [seed] [rounds] [coverage file]`, `python scripts/check_names.py CODE`, `python scripts/field_types.py CODE` after new game fields are used.

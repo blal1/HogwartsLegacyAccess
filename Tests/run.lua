@@ -577,6 +577,44 @@ do
   Guide.on = true; played = {}; Guide.tick(false); eq("guide sounds", played[1], "guide"); pos = { X = 5950, Y = 0, Z = 88 }; Guide.tick(false); eq("arrived", Guide.on, false); take()
   Guide.on = true; pos = { X = 0, Y = 0, Z = 88 }; for i = 1, 6 do goal = { X = 6000 + i * 50, Y = 0, Z = 88 } Guide.tick(false) end
   pos = goal; Guide.tick(false); eq("stays with a walker", Guide.on, true); eq("says it once", take(), Loc.get("GUIDE_FOLLOW")); Guide.tick(false); eq("then silent", take(), ""); Guide.on, Guide.chosen = false, nil
+  -- "Follow Professor Fig" over a ledge: starts by itself, follows his steps, names the ledge, stays on, warns
+  do
+    local fm, fg, ff, fi, ft = Game.manager, Game.first, Game.gameText, Game.isA, Game.default
+    pos = { X = 0, Y = 0, Z = 88 }; actors = {}
+    local fig = put("NPC_Character", 200, 0); fig.z = 88
+    local nav = W("Nav", { MissionBeaconHandle = 7 })
+    function nav:HasDestinationLocation() return true end; function nav:GetPathDestinationLocation() return fig:K2_GetActorLocation() end
+    local mark = W("Beacon", { BeaconName = "EleazarFig", DynamicBeaconObject = { Get = function() return fig end } })
+    local bm = W("BM"); function bm:GetBeaconByHandleBP(h) return h == 7 and mark or nil end
+    Game.manager = function(c) return c == "BeaconManager" and bm or nil end; Game.first = function(c) return c == "PathNavigationManager" and nav or nil end
+    Game.isA = function(o, c) return o == fig and c:find("NPC_Character", 1, true) ~= nil end
+    Game.gameText = function(k) return k == "EleazarFig" and "Professeur Fig" or ff(k) end
+    Guide.on, Guide.declined = false, nil; Guide.choose(nil); Guide.poll(); take(); eq("waits until he walks", Guide.on, false)
+    for x = 300, 600, 100 do fig.x = x Guide.poll() end
+    eq("starts by itself", Guide.on, true); eq("says whom", take(), Loc.get("FOLLOW_START", "Professeur Fig"))
+    fig.x, fig.z = 650, -112; Guide.poll()
+    for y = 100, 3000, 100 do fig.y = y Guide.poll() end
+    eq("warns when far", take():find(Loc.get("FOLLOW_FAR", "Professeur Fig", 20), 1, true) ~= nil, true)
+    pos = { X = 400, Y = 0, Z = 88 }; played = {}; Guide.tick(false)
+    eq("ledge", take(), Loc.get("ROUTE_LEDGE", 2, 2)); eq("sound of the way", played[1], "guide")
+    local item = Scan.build(pos)[1]; eq("quest first", item.name, Loc.get("GOAL", "Professeur Fig")); Guide.choose(item); eq("the quest itself", Guide.chosen, nil)
+    -- he is beside the ledge to the left (Y), but the way goes on ahead
+    local turned; local lib = W("Cam"); function lib:ForceSetPlayerCameraArmRotation(_, n, r) turned = r.Yaw end
+    Game.default = function(c, m) return c == "CameraStackStatics" and m == "CameraStack" and lib or nil end
+    local fw = Game.where; Game.where = function() return pos, 0, { SetControlRotation = function() end } end
+    Guide.face(); eq("turns to his steps, not through the wall", turned and turned < 60, true); take(); Game.where = fw
+    pos = { X = 650, Y = 2900, Z = -112 }; Guide.tick(false); eq("stays on beside him", Guide.on, true); take()
+    Guide.toggle(); eq("off", Guide.on, false); take(); fig.y = 4000; Guide.poll(); fig.y = 4200; Guide.poll(); eq("stays off when switched off", Guide.on, false); take()
+    -- no trail: the way over the ground
+    local ways = W("NavSys"); function ways:FindPathToLocationSynchronously(_, f, t) return W("Way", { PathPoints = list({ f, { X = 0, Y = -900, Z = 8 }, { X = 900, Y = -900, Z = 8 }, t }) }) end
+    Game.default = function(c, m) return m == "NavigationSystem" and ways or nil end; pos = { X = 0, Y = 0, Z = 88 }; now = now + 100
+    Guide.choose({ kind = "item", name = "Coffre", position = function() return { X = 3000, Y = 0, Z = 88 } end }); Guide.on = true; Guide.tick(false)
+    eq("way over the ground", Guide.path and #Guide.path, 4); eq("at body height", Guide.path and Guide.path[2].Z, 88); Guide.on = false; Guide.choose(nil); take()
+    Guide.toggle(); Guide.toggle(); take()
+    Game.manager, Game.first, Game.gameText, Game.isA, Game.default = fm, fg, ff, fi, ft; actors = {}; Guide.poll(); Guide.on, Guide.declined = false, nil; take()
+    local Things = require("things")
+    eq("pot", Things.decor(W("BP_Int_BCProps_Pot_001_W_C")), "T_POT"); eq("cairn is no decor", Things.decor(W("BP_Int_Cairn_Vessel_C")), nil); eq("chest is no decor", Things.decor(W("BP_Chest_C")), nil)
+  end
   -- drawing a spell: shape, each direction, the key, the end
   local drawn = {}; Game.hook = function(p, f) drawn[p:match("[^:]*$")] = f end; P.init()
   local spark = W("Spark", { NormalizedPerformanceSpeed = 1, IsRunning = true, at = 0 }); function spark:GetTotalDistanceAsPercent() return self.at end

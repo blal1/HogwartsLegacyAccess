@@ -96,3 +96,11 @@
 - Dugbog: HasTaskTag NPC.Reaction.HangingByTongue / NPC.Reaction.StuckOnBack.
 - Wingardium: BP_WingardiumSpell_C OnStart / OnStop, field Target.
 - Conjuration budget: hud.conjurationBudget.ProgressBar_CurrentlyUsed.Percent (0 to 1).
+
+## Following, routes, camera (2026-12-28)
+
+- Marker of the quest: PathNavigationManager.MissionBeaconHandle -> BeaconManager:GetBeaconByHandleBP -> BeaconInfo.DynamicBeaconObject (the person).
+- Navigation mesh: /Script/NavigationSystem.Default__NavigationSystemV1:FindPathToLocationSynchronously -> NavigationPath.PathPoints. Ledges are LinkStripActor (BP_NavLink_Climb_Biped_C).
+- Camera on foot: /Script/CameraStack.Default__CameraStackStatics:ForceSetPlayerCameraArmRotation(player, 0, rotation). SetControlRotation has no effect there.
+- First quest INT_01: fails when more than 65 metres from Fig in part 1, 15 metres in part 3.
+- Threads: no Lua outside the game thread; never RegisterKeyBind, ExecuteWithDelay, ExecuteAsync, LoopAsync.

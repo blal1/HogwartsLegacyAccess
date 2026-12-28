@@ -687,3 +687,17 @@ ONBACK	仰向けで動けない
 PICTURE_SHOWS	映像：{0}	0 what a little film shows
 FILM_PROPHET	日刊予言者新聞の一面：ランロクのゴブリン反乱、真実か、たわごとか？動く写真では、肩に髑髏のついた鎧を着た禿げた老ゴブリンが振り向き、読者をにらみつける。	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	名前の後ろに静かな風景が続く：夕暮れのホグワーツ、ホグズミードの広場、緑の谷、秋の森の傾いた塔、海岸、夜の村。	behind the names of the credits
+T_POT	つぼ	
+T_JUG	水差し	
+T_CRATE	木箱	
+T_BASKET	かご	
+T_BUCKET	バケツ	
+T_BOTTLE	びん	
+T_VASE	花瓶	
+T_DECOR	壊せる置物	things that only break
+ROUTE_CLIMB	{0}メートル先で登る：{1}。	0 metres, 1 key
+ROUTE_LEDGE	{0}メートル先に段差、{1}メートル降りる。	0 metres to it, 1 height
+FOLLOW_FAR	{0}が離れています：{1}メートル。	0 name, 1 metres
+FOLLOW_START	{0}について行く。音声ガイドをオンにしました。F7で停止。	0 name
+GOAL	目標：{0}	0 quest or person
+AWAY	{0}メートル先	0 metres

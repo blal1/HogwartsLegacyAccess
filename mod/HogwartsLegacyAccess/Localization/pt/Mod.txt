@@ -687,3 +687,17 @@ ONBACK	preso de costas
 PICTURE_SHOWS	Imagem: {0}	0 what a little film shows
 FILM_PROPHET	Capa do Profeta Diário: a rebelião dos duendes de Ranrok, verdade ou baboseira? Na foto animada, um velho duende careca, de armadura com uma caveira no ombro, vira-se e encara o leitor.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	Atrás dos nomes passam vistas tranquilas: Hogwarts ao pôr do sol, uma praça de Hogsmeade, vales verdes, uma torre torta num bosque de outono, a costa, a vila à noite.	behind the names of the credits
+T_POT	pote	
+T_JUG	jarro	
+T_CRATE	caixote	
+T_BASKET	cesto	
+T_BUCKET	balde	
+T_BOTTLE	garrafa	
+T_VASE	vaso	
+T_DECOR	decoração quebrável	things that only break
+ROUTE_CLIMB	Escalar em {0} metros: {1}.	0 metres, 1 key
+ROUTE_LEDGE	Borda em {0} metros, desça {1} metros.	0 metres to it, 1 height
+FOLLOW_FAR	{0} está se afastando: {1} metros.	0 name, 1 metres
+FOLLOW_START	Siga: {0}. Guia sonoro ligado, F7 para parar.	0 name
+GOAL	Objetivo: {0}	0 quest or person
+AWAY	a {0} metros	0 metres

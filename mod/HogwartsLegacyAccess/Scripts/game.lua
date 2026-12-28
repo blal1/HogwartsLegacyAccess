@@ -107,8 +107,8 @@ function M.call(o, name, ...)
 end
 
 -- Class default object, which carries the static functions of the game's libraries.
-function M.default(class)
-  local o = StaticFindObject("/Script/Phoenix.Default__" .. class)
+function M.default(class, module)
+  local o = StaticFindObject("/Script/" .. (module or "Phoenix") .. ".Default__" .. class)
   return M.valid(o) and o or nil
 end
 

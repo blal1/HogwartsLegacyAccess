@@ -687,3 +687,17 @@ ONBACK	bloccato sulla schiena
 PICTURE_SHOWS	Immagine: {0}	0 what a little film shows
 FILM_PROPHET	Prima pagina della Gazzetta del Profeta: la ribellione goblin di Ranrok, verità o fandonie? Nella foto animata un vecchio goblin calvo, in armatura con un teschio sulla spalla, si volta e fissa torvo il lettore.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	Dietro i nomi scorrono vedute tranquille: Hogwarts al tramonto, una piazza di Hogsmeade, valli verdi, una torre storta in un bosco autunnale, la costa, il villaggio di notte.	behind the names of the credits
+T_POT	vaso di coccio	
+T_JUG	brocca	
+T_CRATE	cassa	
+T_BASKET	cesto	
+T_BUCKET	secchio	
+T_BOTTLE	bottiglia	
+T_VASE	vaso	
+T_DECOR	oggetto fragile	things that only break
+ROUTE_CLIMB	Da scalare tra {0} metri: {1}.	0 metres, 1 key
+ROUTE_LEDGE	Sporgenza tra {0} metri, scendi di {1} metri.	0 metres to it, 1 height
+FOLLOW_FAR	{0} si allontana: {1} metri.	0 name, 1 metres
+FOLLOW_START	Segui: {0}. Guida sonora attiva, F7 per fermarla.	0 name
+GOAL	Obiettivo: {0}	0 quest or person
+AWAY	a {0} metri	0 metres

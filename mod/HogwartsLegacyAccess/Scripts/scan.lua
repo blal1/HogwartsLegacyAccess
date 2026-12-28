@@ -6,6 +6,7 @@ local World, Parts, Things, Events = require("world"), require("parts"), require
 local M = { items = {}, index = 0 }
 local KEEP_LIST = 6      -- seconds: pressing again within this time goes on in the same list
 local lastPress = -100
+local unnamed = {}  -- classes without a name, once each in the log
 for _, n in ipairs({ "Door", "Ladder", "FieldGuideHotSpot", "BP_BroomBalloon_C", "BP_FlyingBroom_Platform_C",
                      "BP_AncientMagic_Pickup_C", "BP_CooldownPickup_All_C" }) do World.want(n) end
 
@@ -58,6 +59,12 @@ local function build(pos)
     return item
   end
 
+  -- Whoever walks with the player can not be "noticed" like other people.
+  local cm = Game.manager("CompanionManager")
+  local friend = Game.call(cm, "GetPrimaryCompanionPawn")
+  if Game.valid(friend) then
+    add(friend, "person", Game.gameText(Game.str(Game.call(cm, "GetPrimaryCompanionNameBP"))) or Things.ownName(Things.component(friend), friend))
+  end
   for _, t in ipairs(Parts.all()) do add(t.actor, "puzzle", function() return Parts.describe(t.part, t.actor, t.place) end) end
   for _, t in ipairs(Events.all()) do
     local item = add(t.actor, "place", Events.name(t.event), t.position())
@@ -121,7 +128,12 @@ local function build(pos)
       local kind = Things.kindOf(f.actor)
       local dead = kind == "enemy" and Game.call(f.actor, "IsDead") == true
       if not dead and not Things.used(f.actor, kind) then
-        add(f.actor, kind, function() return Things.describe(f.c, f.actor, kind) end)
+        add(f.actor, kind, function()
+          local text, known = Things.describe(f.c, f.actor, kind)
+          local class = not known and Game.className(f.actor)
+          if class and not unnamed[class] then unnamed[class] = true Speech.log("no name: " .. class) end
+          return text, known
+        end)
       end
     end
   end
@@ -134,7 +146,14 @@ local function build(pos)
     if (a.minor or false) ~= (b.minor or false) then return not a.minor end
     return a.distance < b.distance
   end)
-  return items
+  -- Pots, crates and the like: only the nearest of each sort.
+  local out, had = { Guide.objective(pos) }, {}
+  for _, i in ipairs(items) do
+    local decor = i.actor and Things.decor(i.actor)
+    if not decor or not had[decor] then out[#out + 1] = i end
+    if decor then had[decor] = true end
+  end
+  return out
 end
 
 function M.move(step)

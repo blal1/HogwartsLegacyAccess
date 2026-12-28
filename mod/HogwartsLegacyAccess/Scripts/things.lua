@@ -40,6 +40,14 @@ local NAMES = {
 }
 local KINDNAMES = { { "^BP_HW_Toilet_", "T_TOILET" }, { "^BP_HW_Pastries_", "T_PASTRIES" }, { "^BP_HW_Candy_Bowl_", "T_SWEETBOWL" },
   { "^BP_Magical_%w*_?Interact", "T_SWEETBOWL" } }
+-- Things that only stand there and break: BP_Int_BCProps_Pot_001_W_C...
+local DECOR = { { "pot", "T_POT" }, { "jug", "T_JUG" }, { "crate", "T_CRATE" }, { "basket", "T_BASKET" }, { "bucket", "T_BUCKET" }, { "bottle", "T_BOTTLE" }, { "vase", "T_VASE" } }
+function M.decor(actor)
+  local rest = Game.className(actor):match("^BP_Int_(.*)")
+  if not rest or rest:find("Cairn", 1, true) or rest:find("Fastidio", 1, true) then return nil end
+  for _, d in ipairs(DECOR) do if rest:lower():find(d[1], 1, true) then return d[2] end end
+  return "T_DECOR"
+end
 local function nameOfClass(actor)
   local class = Game.className(actor)
   if NAMES[class] then return Loc.get(NAMES[class]) end
@@ -164,6 +172,8 @@ function M.describe(component, actor, kind, prompt)
     extra = M.station(actor)
   end
   local has = name ~= ""
+  local decor = M.decor(actor)
+  if not has and decor then return Text.join({ Loc.get(decor), M.action(component) }), false end
   if not has then name = WORDS[kind] and Game.gameText(WORDS[kind]) or Loc.get(kind == "beast" and "N_BEAST" or "N_THING") end
   local alive = kind == "enemy" or kind == "person" or kind == "beast"
   return Text.join({ name, extra, (prompt or not alive) and M.action(component) or "", not alive and M.lock(actor) or "",

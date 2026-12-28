@@ -687,3 +687,17 @@ ONBACK	عالق على ظهره
 PICTURE_SHOWS	الصورة: {0}	0 what a little film shows
 FILM_PROPHET	الصفحة الأولى من المتنبئ اليومي: تمرد عفاريت رانروك، حقيقة أم هراء؟ في الصورة المتحركة عفريت عجوز أصلع بدرع على كتفه جمجمة يلتفت ويحدق في القارئ بغضب.	newspaper in the opening scene; the headline is drawn in English
 FILM_CREDITS	خلف الأسماء تتوالى مناظر هادئة: هوغوورتس عند الغروب، ساحة في هوغزميد، وديان خضراء، برج مائل في غابة خريفية، الساحل، والقرية ليلاً.	behind the names of the credits
+T_POT	قدر	
+T_JUG	إبريق	
+T_CRATE	صندوق	
+T_BASKET	سلة	
+T_BUCKET	دلو	
+T_BOTTLE	زجاجة	
+T_VASE	مزهرية	
+T_DECOR	زينة قابلة للكسر	things that only break
+ROUTE_CLIMB	تسلّق بعد {0} متر: {1}.	0 metres, 1 key
+ROUTE_LEDGE	حافة بعد {0} متر، انزل {1} متر.	0 metres to it, 1 height
+FOLLOW_FAR	{0} يبتعد: {1} متر.	0 name, 1 metres
+FOLLOW_START	اتبع: {0}. الدليل الصوتي يعمل، F7 لإيقافه.	0 name
+GOAL	الهدف: {0}	0 quest or person
+AWAY	على بعد {0} متر	0 metres
