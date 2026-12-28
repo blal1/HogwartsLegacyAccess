@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	スティックを時計回りに回す
 MOVE_COUNTER_PAD	スティックを反時計回りに回す	
 MOVE_BACK_FORTH_PAD	スティックを前後に動かす	
 PAD_WITH	地図ボタンと{0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0}が止まっています。数メートル下がって道を空け、近くの物を確認してください。	0 name; the person to follow has stood still for a while

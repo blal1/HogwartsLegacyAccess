@@ -104,3 +104,9 @@
   - Texts KEY_PAD for the help and the puzzles; names of buttons come from the game (they were not read before).
   - Tests: python scripts/test_pad.py (filter, and the real DLL against a false XInput).
   - NOT confirmed in the running game or with a real controller.
+
+- 0.6.7 (2026-12-28): from the log of 11:16-11:43 (0.6.5, first quest).
+  - The game froze about 1.8 seconds every few seconds ("slow: tick 1800 ms"): refreshHooks looked for 180 functions one by one with StaticFindObject, which goes through all objects. Now one search for Blueprint classes, and functions only for new ones. Game.find keeps what StaticFindObject found (films: 35 ms twice a second before).
+  - Fig stood still for 11 minutes, about 21 metres from the ice wall and 8 above it: that fits the end of SplineFollowerForAI_Fig_Follow_02a, before he goes down to the wall. Cause not known (freezes, or the player in his way). New message FOLLOW_STILL after 40 seconds; the log notes both positions.
+  - Basic cast in the list of spells was read as "Spell_Stupefy".
+  - To check in the next log: as many "hook ..." lines as before (122 in this session), "slow: tick" gone.

@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	gira el stick en sentido horario
 MOVE_COUNTER_PAD	gira el stick en sentido antihorario	
 MOVE_BACK_FORTH_PAD	mueve el stick adelante y atrás	
 PAD_WITH	botón del mapa con {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} no se mueve. Retrocede unos metros para dejarle paso y luego mira lo que hay cerca.	0 name; the person to follow has stood still for a while

@@ -161,9 +161,9 @@ local film, played, said, last = nil, 0, 0, nil
 -- Twice a second. The clock runs only while the film does, so a pause keeps its place.
 function M.film(now)
   now = now or os.clock()
-  local p = StaticFindObject(PLAYERS[1])
+  local p = Game.find(PLAYERS[1])
   if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true and Game.call(p, "IsPaused") ~= true then
-    local other = StaticFindObject(PLAYERS[2])
+    local other = Game.find(PLAYERS[2])
     if Game.valid(other) and Game.call(other, "IsPlaying") == true then p = other end
   end
   if not Game.valid(p) or Game.call(p, "IsPlaying") ~= true then

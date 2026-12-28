@@ -5,7 +5,7 @@ local M = {}
 local FROM_MAP, NORMAL_ONLY = 1, 0
 
 local function manager()
-  local d = StaticFindObject("/Script/Phoenix.Default__FastTravelManager")
+  local d = Game.find("/Script/Phoenix.Default__FastTravelManager")
   local m = Game.valid(d) and Game.try(function() return d:Get() end)
   return Game.valid(m) and m or nil
 end

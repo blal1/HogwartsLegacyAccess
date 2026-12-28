@@ -14,7 +14,7 @@ local cls
 
 local function classes()
   if not cls then
-    local function c(n) return StaticFindObject("/Script/UMG." .. n) end
+    local function c(n) return Game.find("/Script/UMG." .. n) end
     cls = { button = c("Button"), panel = c("PanelWidget"), user = c("UserWidget"),
             switcher = c("WidgetSwitcher"), scroll = c("ScrollBox"), text = c("TextBlock"), rich = c("RichTextBlock") }
   end
@@ -269,7 +269,7 @@ local CURSOR_LIB = "/Game/UI/Nurturing/FL_NurturingFunctionLibary"
 local NEED_CURSOR = { UI_BP_CharacterSelectButton_C = true, UI_BP_SavedGameButton_C = true }
 local askedForLib = false
 function M.moveCursor(item)
-  local function library() return StaticFindObject(CURSOR_LIB .. ".Default__FL_NurturingFunctionLibary_C") end
+  local function library() return Game.find(CURSOR_LIB .. ".Default__FL_NurturingFunctionLibary_C") end
   local lib = library()
   if Config.move_cursor and not askedForLib and not Game.valid(lib) and NEED_CURSOR[Game.className(item.owner)] then
     askedForLib = true

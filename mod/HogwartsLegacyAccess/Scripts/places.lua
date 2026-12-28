@@ -86,7 +86,7 @@ function M.whereAmI()
   local region = Speech.clean(Game.translate(Game.try(function() return info.RegionName end)))
   local room = Speech.clean(Game.translate(Game.call(Game.first("MapHogwarts"), "GetMapLocationName")))
   local parts = { room, region, Walk.state() }
-  local default = StaticFindObject("/Script/GameScheduler.Default__Scheduler")
+  local default = Game.find("/Script/GameScheduler.Default__Scheduler")
   local s = Game.call(default, "Get")
   if Game.valid(s) then
     local h, min = Game.call(s, "GetSimulatedHourBP"), Game.call(s, "GetSimulatedMinuteBP")

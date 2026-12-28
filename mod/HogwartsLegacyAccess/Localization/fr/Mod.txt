@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	tournez le stick dans le sens des aiguilles d'une montre
 MOVE_COUNTER_PAD	tournez le stick dans le sens inverse des aiguilles d'une montre	
 MOVE_BACK_FORTH_PAD	bougez le stick d'avant en arrière	
 PAD_WITH	bouton de la carte avec {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} ne bouge plus. Reculez de quelques mètres pour lui laisser le passage, puis regardez ce qui est autour de vous.	0 name; the person to follow has stood still for a while

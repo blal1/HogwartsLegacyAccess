@@ -11,6 +11,7 @@ end
 local function name(id)
   id = Game.str(id)
   if id == "" or id == "None" then return Game.gameText("Empty") or "-" end
+  id = id:gsub("^Spell_", "")
   return Game.gameText("Spell_" .. id) or Game.gameText(id) or id
 end
 

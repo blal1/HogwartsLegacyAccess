@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	스틱을 시계 방향으로 돌리세요
 MOVE_COUNTER_PAD	스틱을 시계 반대 방향으로 돌리세요	
 MOVE_BACK_FORTH_PAD	스틱을 앞뒤로 움직이세요	
 PAD_WITH	지도 버튼과 {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} 움직이지 않습니다. 몇 미터 물러나 길을 비켜 준 뒤 가까운 것을 확인하세요.	0 name; the person to follow has stood still for a while

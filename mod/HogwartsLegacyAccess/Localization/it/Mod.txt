@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	ruota la levetta in senso orario
 MOVE_COUNTER_PAD	ruota la levetta in senso antiorario	
 MOVE_BACK_FORTH_PAD	muovi la levetta avanti e indietro	
 PAD_WITH	pulsante della mappa con {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} non si muove. Arretra di qualche metro per lasciare libero il passaggio, poi guarda cosa c'è vicino.	0 name; the person to follow has stood still for a while

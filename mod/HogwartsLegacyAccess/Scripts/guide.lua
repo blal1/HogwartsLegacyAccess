@@ -78,6 +78,7 @@ local function track(dest, nav)
   if #trail == 0 or d >= 1 then
     trail[#trail + 1] = at
     M.leader.walked = M.leader.walked + d
+    M.leader.since = os.clock()
     if #trail > 600 then table.remove(trail, 1) end
   end
 end
@@ -341,6 +342,13 @@ function M.follow(pos, nav)
     Speech.output(Loc.get("FOLLOW_FAR", l.name, math.floor(d + 0.5)), false)
   end
   l.last = d
+  -- Standing for long with the player beside them: often the player blocks the way, or the game waits for something.
+  if d < 6 and l.since and now - l.since > 40 and l.stillAt ~= l.since then
+    l.stillAt = l.since
+    local p = trail[#trail]
+    Speech.log(string.format("stands still at %d %d %d, player %d %d %d", p.X, p.Y, p.Z, pos.X, pos.Y, pos.Z))
+    Speech.notify(Loc.get("FOLLOW_STILL", l.name))
+  end
 end
 
 function M.tick(menuOpen)

@@ -65,8 +65,8 @@ function M.help()
   local vault = near("BP_OL_Vault_C", pos, 60)
   local value = vault and Game.field(vault, "Vault List")
   if type(value) == "number" then
-    local lib = StaticFindObject("/Script/Engine.Default__KismetNodeHelperLibrary")
-    local enum = StaticFindObject("/Game/Gameplay/Vaults/Blueprints/E_AVA_OL_VaultList.E_AVA_OL_VaultList")
+    local lib = Game.find("/Script/Engine.Default__KismetNodeHelperLibrary")
+    local enum = Game.find("/Game/Gameplay/Vaults/Blueprints/E_AVA_OL_VaultList.E_AVA_OL_VaultList")
     local name = Game.valid(enum) and Game.str(Game.call(lib, "GetEnumeratorUserFriendlyName", enum, value)) or ""
     for _, k in ipairs(KINDS) do
       if name:find(k[1], 1, true) then return Text.join({ Game.gameText("Map_TreasureVault") or "", Loc.get(k[2]) }) end

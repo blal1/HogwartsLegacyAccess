@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	turn the stick clockwise
 MOVE_COUNTER_PAD	turn the stick anticlockwise	
 MOVE_BACK_FORTH_PAD	move the stick back and forth	
 PAD_WITH	map button with {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} is standing still. Step back a few metres to clear the way, then look at what is near you.	0 name; the person to follow has stood still for a while

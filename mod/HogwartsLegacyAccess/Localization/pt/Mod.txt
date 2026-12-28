@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	gire o analógico no sentido horário
 MOVE_COUNTER_PAD	gire o analógico no sentido anti-horário	
 MOVE_BACK_FORTH_PAD	mova o analógico para a frente e para trás	
 PAD_WITH	botão do mapa com {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} não se move. Recue alguns metros para liberar o caminho e veja o que há por perto.	0 name; the person to follow has stood still for a while

@@ -93,7 +93,7 @@ end
 
 -- Spells -----------------------------------------------------------------------------------------------------------
 
-local function spellName(id) return Game.gameText("Spell_" .. id) or Game.gameText(id) or id end
+local function spellName(id) id = id:gsub("^Spell_", "") return Game.gameText("Spell_" .. id) or Game.gameText(id) or id end
 
 local function slots()
   local ring = Game.first("UI_BP_ActionHUD_PC_C")
@@ -104,7 +104,7 @@ end
 
 -- "Spells 1: Accio, Levioso, ..." in the order of the keys 1 to 4. ready: also says which ones are not ready.
 function M.spells(ready)
-  local m = StaticFindObject("/Script/Phoenix.Default__SpellManagerBPInterface")
+  local m = Game.find("/Script/Phoenix.Default__SpellManagerBPInterface")
   if not Game.valid(m) then return "" end
   local set = call(m, "GetCurrentSpellLoadoutIndex")
   local out = {}

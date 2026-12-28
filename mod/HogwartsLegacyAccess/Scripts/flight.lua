@@ -20,7 +20,7 @@ local function call(o, name, ...)
 end
 
 local function world(name)
-  local o = StaticFindObject(name)
+  local o = Game.find(name)
   return Game.valid(o) and o or nil
 end
 

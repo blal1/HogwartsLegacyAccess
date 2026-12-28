@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	obracaj gałkę zgodnie z ruchem wskazówek zegara
 MOVE_COUNTER_PAD	obracaj gałkę przeciwnie do ruchu wskazówek zegara	
 MOVE_BACK_FORTH_PAD	poruszaj gałką w przód i w tył	
 PAD_WITH	przycisk mapy z: {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} stoi w miejscu. Cofnij się o kilka metrów, aby zrobić przejście, a potem sprawdź, co jest w pobliżu.	0 name; the person to follow has stood still for a while

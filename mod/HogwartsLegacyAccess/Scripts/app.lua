@@ -9,7 +9,7 @@ local World, Parts, Interact, Scenes = require("world"), require("parts"), requi
 local Portraits, Court, Tutorial = require("portraits"), require("court"), require("tutorial")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.6"
+local VERSION = "0.6.7"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 

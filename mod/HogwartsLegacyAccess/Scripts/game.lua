@@ -27,6 +27,21 @@ end
 
 function M.valid(o) return o ~= nil and M.try(function() return o:IsValid() end) == true end
 
+-- StaticFindObject goes through all objects of the game, about 12 ms when there is nothing to find. What was found is kept;
+-- what is missing is looked for again after some seconds.
+local found, missing = {}, {}
+function M.find(path)
+  local o = found[path]
+  if o ~= nil and M.valid(o) then return o end
+  local now = os.clock()
+  if missing[path] and now >= missing[path] and now - missing[path] < 3 then return nil end
+  o = StaticFindObject(path)
+  if M.valid(o) then found[path], missing[path] = o, nil return o end
+  found[path], missing[path] = nil, now
+  return o
+end
+function M.forget() found, missing = {}, {} end
+
 function M.str(v)
   if v == nil then return "" end
   if type(v) == "string" then return v end
@@ -116,7 +131,7 @@ end
 
 -- Class default object, which carries the static functions of the game's libraries.
 function M.default(class, module)
-  local o = StaticFindObject("/Script/" .. (module or "Phoenix") .. ".Default__" .. class)
+  local o = M.find("/Script/" .. (module or "Phoenix") .. ".Default__" .. class)
   return M.valid(o) and o or nil
 end
 
@@ -127,7 +142,7 @@ function M.manager(class)
 end
 
 function M.component(actor, path)
-  local class = StaticFindObject(path)
+  local class = M.find(path)
   local c = M.valid(class) and M.call(actor, "GetComponentByClass", class)
   return M.valid(c) and c or nil
 end
@@ -160,7 +175,7 @@ function M.recent(class, seconds)
 end
 
 function M.isA(o, path)
-  local c = StaticFindObject(path)
+  local c = M.find(path)
   return M.valid(c) and M.try(function() return o:IsA(c) end) == true
 end
 
@@ -180,7 +195,7 @@ function M.where()
 end
 
 function M.language()
-  local k = StaticFindObject("/Script/Engine.Default__KismetInternationalizationLibrary")
+  local k = M.find("/Script/Engine.Default__KismetInternationalizationLibrary")
   return M.str(M.try(function() return k:GetCurrentLanguage() end))
 end
 
@@ -201,7 +216,7 @@ local function riderOf(pawn)
   if M.isA(pawn, "/Script/Phoenix.FlyingBroom") then
     rider = M.field(pawn, "MountedCharacter")
   elseif not M.isA(pawn, BIPED) then
-    local class = StaticFindObject("/Script/Phoenix.Creature_MountComponent")
+    local class = M.find("/Script/Phoenix.Creature_MountComponent")
     local c = M.valid(class) and M.try(function() return pawn:GetComponentByClass(class) end)
     rider = M.valid(c) and M.field(c, "RiderCharacter")
   end
@@ -218,7 +233,7 @@ function M.player()
   local rider = riderOf(p)
   if rider then return rider end
   -- The game's own Blueprints use this one everywhere.
-  local class = StaticFindObject("/Script/Phoenix.Default__Biped_Player")
+  local class = M.find("/Script/Phoenix.Default__Biped_Player")
   local biped = M.valid(class) and M.try(function() return class:GetTheBipedPlayer() end)
   return M.valid(biped) and biped or p
 end
@@ -253,15 +268,52 @@ function M.hook(path, f)
   M.hooks[#M.hooks + 1] = { path = path, f = f }
 end
 
+local function install(h)
+  local fn = StaticFindObject(h.path)
+  local addr = M.valid(fn) and M.address(fn) or nil
+  if not addr or addr == h.addr then return end
+  local ok, e = pcall(RegisterHook, h.path, function(...) M.guard(h.path, h.f, ...) end)
+  h.addr = addr
+  h.error = not ok and tostring(e) or nil
+  if ok then Speech.log("hook " .. h.path) else Speech.log("ERROR hook " .. h.path .. ": " .. h.error) end
+end
+
+-- Every two seconds. Looking for each function by itself took 1.8 seconds, so: one search for all Blueprint classes,
+-- and only the functions of a class that is new are looked for. Native functions are there from the start.
+local byClass, declared, known, round, turn = {}, 0, {}, 0, 0
 function M.refreshHooks()
-  for _, h in ipairs(M.hooks) do
-    local fn = StaticFindObject(h.path)
-    local addr = M.valid(fn) and M.address(fn) or nil
-    if addr and addr ~= h.addr then
-      local ok, e = pcall(RegisterHook, h.path, function(...) M.guard(h.path, h.f, ...) end)
-      h.addr = addr
-      h.error = not ok and tostring(e) or nil
-      if ok then Speech.log("hook " .. h.path) else Speech.log("ERROR hook " .. h.path .. ": " .. h.error) end
+  for i = declared + 1, #M.hooks do
+    local h = M.hooks[i]
+    local class = h.path:match("%.([%w_]+):")
+    if h.path:match("^/Script/") or not class then install(h)
+    else
+      class = class:lower()
+      byClass[class] = byClass[class] or {}
+      table.insert(byClass[class], h)
+    end
+  end
+  declared = #M.hooks
+  round = round + 1
+  -- Addresses are used again after a class was unloaded: now and then all names are read anew.
+  if round % 15 == 0 then known = {} end
+  local now = {}
+  for _, c in ipairs(M.try(FindAllOf, "BlueprintGeneratedClass") or {}) do
+    local id = M.try(function() return c:GetAddress() end)
+    if id then
+      now[id] = true
+      if not known[id] then
+        for _, h in ipairs(byClass[M.str(M.try(function() return c:GetFName() end)):lower()] or {}) do
+          if h.class ~= id or not h.addr then h.class = id install(h) end
+        end
+      end
+    end
+  end
+  known = now
+  -- For safety one missing function is looked for the slow way, now and then.
+  if round % 4 == 0 and declared > 0 then
+    for _ = 1, declared do
+      turn = turn % declared + 1
+      if not M.hooks[turn].addr then install(M.hooks[turn]) break end
     end
   end
 end

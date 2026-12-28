@@ -67,6 +67,32 @@ local function W(class, props)
   return w
 end
 StaticFindObject = function(p) return p:match("%.([%w_]+)$") end
+-- Searches are kept, missing ones not repeated at once; hooks only for classes that are new.
+do
+  local Game = require("game")
+  local save, clock, reg = { StaticFindObject, FindAllOf, os.clock, RegisterHook, Game.hooks }, 100, {}
+  local n, there = 0, {}
+  os.clock = function() return clock end
+  StaticFindObject = function(p) n = n + 1 return there[p] end
+  eq("missing", Game.find("/Game/X.X"), nil) Game.find("/Game/X.X") eq("not again at once", n, 1)
+  there["/Game/X.X"] = W("X") clock = 104 eq("found later", Game.find("/Game/X.X"), there["/Game/X.X"]) Game.find("/Game/X.X") eq("kept", n, 2)
+  Game.hooks = {}
+  for _, p in ipairs({ "/Script/Phoenix.A:F", "/Game/UI/B.B_C:F", "/Game/UI/B.B_C:G", "/Game/UI/D.D_C:F" }) do Game.hook(p, function() end) end
+  RegisterHook = function(p) reg[#reg + 1] = p end
+  local classes, b = {}, W("BlueprintGeneratedClass")
+  function b:GetFName() return { ToString = function() return "b_C" end } end  -- capitals differ in the game
+  FindAllOf = function(c) return c == "BlueprintGeneratedClass" and classes or nil end
+  there["/Script/Phoenix.A:F"] = W("F")
+  Game.refreshHooks() eq("native at once", table.concat(reg, " "), "/Script/Phoenix.A:F")
+  n = 0 Game.refreshHooks() eq("nothing new, no search", n, 0)
+  classes = { b } there["/Game/UI/B.B_C:F"], there["/Game/UI/B.B_C:G"] = W("F"), W("G")
+  Game.refreshHooks() eq("both of the class", #reg, 3)
+  for _ = 1, 40 do Game.refreshHooks() end eq("only once", #reg, 3)
+  classes = {} Game.refreshHooks() b.addr = b.addr + 5000 classes = { b } there["/Game/UI/B.B_C:F"] = W("F")
+  Game.refreshHooks() eq("loaded again", #reg, 4)
+  StaticFindObject, FindAllOf, os.clock, RegisterHook, Game.hooks = table.unpack(save)
+  Game.find = function(p) return StaticFindObject(p) end  -- the tests below change what exists all the time
+end
 local clicked = 0
 local function button(label, opt)
   opt = opt or {}

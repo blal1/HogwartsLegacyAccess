@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	顺时针转动摇杆
 MOVE_COUNTER_PAD	逆时针转动摇杆	
 MOVE_BACK_FORTH_PAD	前后移动摇杆	
 PAD_WITH	地图键加{0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0}停住不动。后退几米让出道路，然后查看附近的事物。	0 name; the person to follow has stood still for a while

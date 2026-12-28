@@ -932,3 +932,4 @@ MOVE_CLOCKWISE_PAD	Stick im Uhrzeigersinn drehen
 MOVE_COUNTER_PAD	Stick gegen den Uhrzeigersinn drehen	
 MOVE_BACK_FORTH_PAD	Stick vor und zurück bewegen	
 PAD_WITH	Kartentaste mit {0}	replaces a key name in a text; 0 a button of the controller
+FOLLOW_STILL	{0} bleibt stehen. Geh ein paar Meter zurück, um den Weg freizumachen, und sieh dann nach, was in der Nähe ist.	0 name; the person to follow has stood still for a while

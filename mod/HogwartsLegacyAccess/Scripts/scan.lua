@@ -21,7 +21,7 @@ local senses = {}  -- found once: this is asked for every thing near the player
 local function noticed(component)
   local answer
   for _, s in ipairs(SENSES) do
-    if not Game.valid(senses[s]) then senses[s] = StaticFindObject("/Script/Phoenix.AISense_CogGroup_" .. s) end
+    if not Game.valid(senses[s]) then senses[s] = Game.find("/Script/Phoenix.AISense_CogGroup_" .. s) end
     local class = senses[s]
     local v = Game.valid(class) and Game.call(component, "IsRegisteredForSense", class)
     if v == true then return true end
