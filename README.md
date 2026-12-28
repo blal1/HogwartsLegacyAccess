@@ -1,511 +1,511 @@
 # Hogwarts Legacy Access
 
-Mod d'accessibilité pour **Hogwarts Legacy : L'Héritage de Poudlard** (PC, Steam). Il permet de jouer avec un lecteur d'écran et au son, sans voir l'écran.
+[Français](README.fr.md)
 
-Le mod dit ce qu'un joueur voyant verrait : menus, objets proches, chemin, ennemis, énigmes, portraits. **Il informe, il ne joue pas à votre place** : il ne vise pas, ne résout pas les énigmes et ne révèle pas ce que le jeu cache.
+An accessibility mod for **Hogwarts Legacy** (PC, Steam). It lets you play with a screen reader and by ear, without seeing the screen.
 
-## Sommaire
+The mod tells you what a sighted player would see: menus, nearby things, the way to go, enemies, puzzles, portraits. **It informs you, it does not play for you**: it does not aim, solve puzzles or reveal what the game hides.
 
-1. État du mod
-2. Ce qu'il faut
+## Contents
+
+1. Status
+2. Requirements
 3. Installation
-4. Premier démarrage
-5. Toutes les touches
-6. Les menus
-7. Se déplacer et trouver son chemin
-8. Les combats
-9. La furtivité
-10. Le vol et les courses
-11. Les énigmes et les mini-jeux
-12. La Salle sur Demande et les animaux
-13. Images, films et portraits
-14. Les sons du mod
-15. Les réglages
-16. Les langues
-17. En cas de problème
-18. Limites connues
-19. Désinstallation
-20. Pour les développeurs
-21. Licences et droits
+4. First start
+5. All the keys
+6. Menus
+7. Moving and finding your way
+8. Fights
+9. Stealth
+10. Flying and races
+11. Puzzles and minigames
+12. Room of Requirement and beasts
+13. Pictures, films and portraits
+14. Sounds of the mod
+15. Settings
+16. Languages
+17. Troubleshooting
+18. Known limits
+19. Uninstalling
+20. For developers
+21. Licences and rights
 
-## 1. État du mod
+## 1. Status
 
-Le mod est en développement.
+The mod is in development. Current version: 0.6.10.
 
-Vu dans le jeu :
+Seen working in the game:
 
-- le mod se charge et parle avec NVDA ;
-- la langue est reconnue ;
-- les options d'accessibilité et la licence se passent au clavier ;
-- la création du personnage fonctionne jusqu'au bout.
+- the mod loads and speaks through NVDA;
+- the language of the game is detected;
+- the accessibility options and the licence can be passed with the keyboard;
+- character creation works to the end;
+- the Revelio lesson can be completed with the arrow keys.
 
-Le reste a été écrit à partir des fichiers du jeu et vérifié par des tests automatiques. Une grande partie **n'a pas encore été confirmée en jouant** : combats, vol, énigmes et suivi des personnages notamment. Vos retours et le journal du jeu sont donc précieux (voir partie 17).
+The rest was written from the game's files and checked by automated tests. Much of it **has not been confirmed by playing yet**, notably fights, flying, puzzles and following characters. Your reports and the game log are therefore valuable (see part 17).
 
-## 2. Ce qu'il faut
+## 2. Requirements
 
-- Windows et Hogwarts Legacy, version Steam.
-- **UE4SS**, l'outil qui charge les mods dans ce type de jeu. Version utilisée ici : 4.0.0.
-- Un lecteur d'écran. NVDA est celui qui a été testé. Le mod passe par la bibliothèque Prism, qui choisit la meilleure sortie vocale disponible.
-- Un clavier et une souris, ou une manette (voir partie 5).
-- Un casque ou des écouteurs : beaucoup de sons indiquent une direction.
+- Windows and the Steam version of Hogwarts Legacy.
+- **UE4SS**, the tool that loads mods in this kind of game. Version used here: 4.0.0.
+- A screen reader. NVDA is the one that was tested. The mod speaks through the Prism library, which picks the best speech output available.
+- A keyboard, or a controller (see part 5). The mouse is not needed while playing.
+- Headphones: many sounds give a direction.
+- Until a ready-made release exists: Python 3 and GCC (`gcc` and `g++`) in the PATH, to build the mod.
 
 ## 3. Installation
 
-Fermez le jeu avant de commencer.
+There is no ready-made download yet: the mod has to be built from this repository. Close the game first.
 
-Le dossier où tout se passe s'appelle ici « dossier du programme ». Dans le dossier du jeu, c'est `Phoenix\Binaries\Win64`, celui qui contient `HogwartsLegacy.exe`.
+The "program folder" below is `Phoenix\Binaries\Win64` inside the game's folder, the one that contains `HogwartsLegacy.exe`.
 
-1. Installez UE4SS dans le dossier du programme. Vous devez y trouver le fichier `dwmapi.dll` et le dossier `ue4ss`.
-2. Copiez le dossier `HogwartsLegacyAccess` dans `ue4ss\Mods`.
-3. Vérifiez que `ue4ss\Mods\HogwartsLegacyAccess` contient :
-   - les dossiers `Scripts`, `Localization` et `Sounds` ;
-   - le fichier vide `enabled.txt`, qui active le mod ;
-   - dans `Scripts`, les fichiers `hla_bridge.dll` et `prism.dll`.
-4. Lancez votre lecteur d'écran, puis le jeu.
+1. Install UE4SS in the program folder. You should find the file `dwmapi.dll` and the folder `ue4ss` there. In UE4SS-settings.ini, this project uses an EngineVersionOverride of 4.27, with hot reload off.
+2. Get the code: `git clone https://github.com/blal1/HogwartsLegacyAccess.git`
+3. In the folder of the project, run `python scripts/build.py`.
+4. Open `scripts/deploy.py`, change the path of the game at the top to yours, then run `python scripts/deploy.py`. It runs the tests, then copies the mod.
+5. Check that `ue4ss\Mods\HogwartsLegacyAccess` contains:
+   - the folders `Scripts`, `Localization` and `Sounds`;
+   - the empty file `enabled.txt`, which turns the mod on;
+   - in `Scripts`, the files `hla_bridge.dll` and `prism.dll`.
+6. Start your screen reader, then the game.
 
-Pour mettre à jour, fermez le jeu et recopiez le dossier par-dessus l'ancien. Si vous avez modifié `Scripts\config.lua`, gardez-en une copie, car il sera remplacé.
+To update, close the game, run `git pull`, then build and deploy again. If you changed the installed `Scripts\config.lua`, keep a copy, because it will be replaced.
 
-Si vous travaillez depuis le dossier du projet, `python scripts/deploy.py` fait cette copie (voir partie 20).
+## 4. First start
 
-## 4. Premier démarrage
+- The mod says its name, its version, that it is loaded, and that F9 gives help.
+- If it also says that some functions are broken, a game update has probably changed something.
+- **F9 is the key to remember**: the help depends on where you are (menu, map, flight, puzzle, normal play).
 
-- Le mod dit « Hogwarts Legacy Access, numéro de version, chargé. F9 pour l'aide ».
-- S'il annonce aussi que des fonctions sont en panne, une mise à jour du jeu a sans doute changé quelque chose.
-- **F9 est la touche à retenir** : l'aide change selon l'endroit (menu, carte, vol, énigme, jeu normal).
+The game has its own menu reader and accessibility options. The mod adds to them. If you hear every text twice, turn off the game's menu narration and keep your screen reader.
 
-Le jeu possède son propre lecteur de menus et ses propres options d'accessibilité. Le mod les complète. Si vous entendez chaque texte deux fois, coupez la lecture des menus du jeu et gardez votre lecteur d'écran.
+## 5. All the keys
 
-## 5. Toutes les touches
+The mod only uses keys that the game leaves free during play.
 
-Le mod n'utilise que des touches que le jeu laisse libres pendant la partie.
+### While playing
 
-### Pendant le jeu
+- **Page Down**: next nearby thing.
+- **Page Up**: previous nearby thing.
+- **F5**: health, ancient magic, spells, stealth, height when flying.
+- **Alt + F5**: place, time, collections of the region.
+- **F6**: quest objective, direction and distance.
+- **Alt + F6**: full description of the quest.
+- **F7**: turn the sound guide on or off.
+- **F8**: turn towards the chosen thing or the objective.
+- **F9**: help.
+- **Delete**: repeat the last message.
+- **Alt + Page Up** and **Alt + Page Down**: go through past messages.
 
-- **Page suivante** : élément proche suivant.
-- **Page précédente** : élément proche précédent.
-- **F5** : santé, magie ancestrale, sorts, discrétion, hauteur en vol.
-- **Alt + F5** : lieu, heure, collections de la région.
-- **F6** : objectif de la quête, direction et distance.
-- **Alt + F6** : description complète de la quête.
-- **F7** : allumer ou éteindre le guidage sonore.
-- **F8** : se tourner vers l'élément choisi ou l'objectif.
-- **F9** : aide.
-- **Suppr** : répéter le dernier message.
-- **Alt + Page précédente** et **Alt + Page suivante** : relire les messages passés.
+### Without a mouse
 
-### Sans souris
+- **Arrow keys**: turn the camera. This is a key of the game, the mod lets it through.
+- **Enter**: left click, so basic cast. Hold it for a held click.
+- **Right Ctrl**, held: right click, so aim. It also works in menus when a hint asks for a right click.
+- **F1 to F4**: change spell set, instead of the wheel. These are keys of the game.
+- While learning a spell, the **arrow keys** draw the shape.
+- With Wingardium Leviosa, **up and down arrows** raise and lower the object.
 
-La souris n'est pas nécessaire pendant le jeu :
+### In menus
 
-- **Flèches** : tourner la caméra. C'est une touche du jeu, le mod la laisse passer.
-- **Entrée** : clic gauche, donc lancer de base. Maintenez-la pour un clic maintenu.
-- **Contrôle droit**, maintenu : clic droit, donc viser. Il marche aussi dans les menus quand une aide demande un clic droit.
-- **F1 à F4** : changer de groupe de sorts, à la place de la molette. Ce sont des touches du jeu.
-- Pendant l'apprentissage d'un sort, les **flèches** tracent la forme.
-- Avec Wingardium Leviosa, les **flèches haut et bas** lèvent et baissent l'objet.
+- **Up and down arrows**: move.
+- **Left and right arrows**: move a slider or change a value.
+- **Enter**: confirm.
+- **Page Up** and **Page Down**: go through past messages.
+- **Delete**: repeat.
+- **F9**: read the whole screen, then the useful keys.
 
-Dans les menus, Entrée valide l'élément choisi, comme avant.
+### With a controller
 
-### Dans les menus
+The game already uses every button, so the mod uses the **map button**, the small one left of the centre (View). Pressed alone, it still opens the map, when you release it. **Held with another button**, it gives the keys of the mod:
 
-- **Flèches haut et bas** : se déplacer.
-- **Flèches gauche et droite** : régler un curseur ou changer une valeur.
-- **Entrée** : valider.
-- **Page précédente** et **Page suivante** : relire les messages passés.
-- **Suppr** : répéter.
-- **F9** : lire tout l'écran, puis les touches utiles.
+- **D-pad left and right**: previous or next nearby thing; in a menu, past messages.
+- **D-pad up**: turn the sound guide on or off.
+- **D-pad down**: turn towards the chosen thing or the objective. Twice: look straight at it.
+- **A**: objective, direction and distance.
+- **Y**: full description of the quest.
+- **X**: health, ancient magic, spells.
+- **B**: place, time, collections.
+- **Left stick click**: repeat.
+- **LB and RB**: go through past messages.
+- **Menu** (Start): help.
 
-### Avec une manette
+The game does not receive these combinations. Sticks and triggers stay with the game, so you can walk at the same time.
 
-Le jeu utilise déjà tous les boutons. Le mod se sert donc du **bouton de la carte**, le petit bouton à gauche du centre (Affichage ou View). Pressé seul, il ouvre toujours la carte, au moment où vous le relâchez. **Maintenu avec un autre bouton**, il donne les touches du mod :
+In menus, without the map button:
 
-- **Gauche et droite** de la croix : élément proche précédent ou suivant ; dans un menu, messages passés.
-- **Haut** : allumer ou éteindre le guidage sonore.
-- **Bas** : se tourner vers l'élément choisi ou l'objectif. Deux fois : regarder droit vers lui.
-- **A** : objectif, direction et distance.
-- **Y** : description complète de la quête.
-- **X** : santé, magie ancestrale, sorts.
-- **B** : lieu, heure, collections.
-- **Clic du stick gauche** : répéter.
-- **LB et RB** : relire les messages passés.
-- **Menu** (Start) : aide.
+- **D-pad**: move, change a slider.
+- **A**: confirm what you chose with the D-pad. If you chose nothing, A stays with the game.
+- **B**: back, as usual in the game.
 
-Le jeu ne reçoit pas ces combinaisons. Les sticks et les gâchettes restent au jeu : vous pouvez marcher en même temps.
+The mod's hints mention the controller or the keyboard, depending on what you used last.
 
-Dans les menus, sans le bouton de la carte :
+On a PlayStation controller, A is Cross, B is Circle, X is Square and Y is Triangle. Turn on **Steam Input** for it in the game's properties on Steam, otherwise the mod may not see it.
 
-- **Croix directionnelle** : se déplacer, régler un curseur.
-- **A** : valider l'élément choisi avec la croix. Si vous n'avez rien choisi, A reste au jeu.
-- **B** : retour, comme d'habitude dans le jeu.
+If the mod says that a controller is connected, the keys are ready. If not, it does not see the controller and the game keeps all its buttons. To turn all this off, set `gamepad = false` in `config.lua`.
 
-Les aides du mod parlent de la manette ou du clavier selon ce que vous venez d'utiliser.
+The game's normal keys always work. When an action is possible, the mod announces the game key to use.
 
-Manette PlayStation : A est Croix, B est Rond, X est Carré, Y est Triangle. Activez **Steam Input** pour cette manette dans les propriétés du jeu sur Steam, sinon le mod risque de ne pas la voir.
+## 6. Menus
 
-Si le mod dit « Manette connectée », les touches sont prêtes. Sinon, il ne voit pas la manette et le jeu garde tous ses boutons. Pour tout désactiver, mettez `gamepad = false` dans `config.lua`.
+- The arrow keys go through the visible buttons in reading order.
+- The mod also says what the screen shows without words: selected, locked, new, empty.
+- Enter handles buttons that must be held, and confirmations.
 
-Les touches normales du jeu fonctionnent toujours. Quand une action est possible, le mod annonce la touche du jeu à utiliser.
+### Character creation
 
-## 6. Les menus
+Faces, hairstyles, eyebrows, marks, eyes and glasses have a description. The colours given are approximate. First and last name are typed on the keyboard.
 
-- Les flèches parcourent les boutons visibles dans l'ordre de lecture.
-- Le mod dit aussi ce que l'écran montre sans mot : sélectionné, verrouillé, nouveau, vide.
-- Les boutons à maintenir et les confirmations sont pris en charge par Entrée.
+### Field guide during a tutorial
 
-### Création du personnage
+The game sometimes locks the page: the tabs and the exit key do nothing until a step is done. The mod says so and reads the step again. Choose the button it names with the arrows, then press Enter.
 
-Les visages, coiffures, sourcils, marques, yeux et lunettes ont une description. Les couleurs indiquées sont approximatives. Le prénom et le nom se tapent au clavier.
+### Map
 
-### Guide du sorcier pendant un tutoriel
+- **Left and right**: change list, between Floo Flames, quests and places.
+- **Up and down**: choose.
+- **Enter**: travel, follow the quest, or guide to the place.
 
-Le jeu bloque parfois la page : les onglets et la touche de sortie ne font rien tant qu'une étape n'est pas faite. Le mod le dit et relit l'étape, par exemple « Sélectionnez le menu Défis ». Choisissez alors ce bouton avec les flèches et Entrée.
+Only Floo Flames that you have unlocked let you travel.
 
-### Carte
+### Spell menu
 
-- **Gauche et droite** : changer de liste, entre feux de Cheminette, quêtes et lieux.
-- **Haut et bas** : choisir.
-- **Entrée** : voyager, suivre la quête ou guider vers le lieu.
+The game normally asks you to drag spells with the mouse. With the mod:
 
-Seuls les feux de Cheminette déjà débloqués permettent de voyager.
+1. Enter on a spell takes it.
+2. Up and down choose its key.
+3. Enter puts it there.
 
-### Menu des sorts
+### Tool wheel
 
-Le jeu demande normalement de glisser les sorts à la souris. Avec le mod :
+The arrow keys go round the eight places: potions, plants, mounts.
 
-1. Entrée sur un sort le prend.
-2. Haut et bas choisissent sa touche.
-3. Entrée le place.
+## 7. Moving and finding your way
 
-### Roue des outils
+### Knowing what is around you
 
-Les flèches font le tour des huit places : potions, plantes, montures.
+Page Down goes through the list of what is near. Each announcement gives the name, state, possible action, direction, distance and place in the list.
 
-## 7. Se déplacer et trouver son chemin
+- The quest objective comes first, if the game marks it.
+- Then come the other things, from nearest to farthest.
+- Things without a name come later, and portraits last.
+- The range is 40 metres on foot and 300 metres in flight.
+- Pots, crates and baskets are grouped: only the nearest of each kind is listed.
 
-### Savoir ce qui est autour
+If you wait more than six seconds, the list is made again.
 
-Page suivante parcourt la liste de ce qui est proche. Chaque annonce donne le nom, l'état, l'action possible, la direction, la distance et la place dans la liste.
+### The sound guide
 
-- L'objectif de la quête vient en premier, s'il est repéré par le jeu.
-- Viennent ensuite les autres éléments, du plus proche au plus loin.
-- Les choses sans nom passent après, et les portraits à la fin.
-- La portée est de 40 mètres à pied et de 300 mètres en vol.
-- Les pots, caisses et paniers sont regroupés : seul le plus proche de chaque sorte est cité.
+1. Choose a thing with Page Down. If you choose nothing, the target is the quest objective.
+2. Press F7.
+3. Turn until you hear the sound right in the centre.
 
-Attendre plus de six secondes refait la liste.
+How to read this sound:
 
-### Le guidage sonore
+- it comes from the side you have to go to;
+- high: you are facing the right way;
+- normal: the way is ahead of you, to the side;
+- low: you have to turn around.
 
-1. Choisissez un élément avec Page suivante. Sans choix, la cible est l'objectif de la quête.
-2. Appuyez sur F7.
-3. Tournez-vous jusqu'à entendre le son bien au centre.
+The guide follows the steps of the person to reach, or the game's own route. If there is none, it looks for a way on the ground, then falls back to the straight line, and says so. In that last case there may be a wall or a cliff in between.
 
-Comment lire ce son :
+F8 turns the camera towards the next part of the way. Press it again within five seconds to look straight at the chosen thing, even if it is high up. This helps before casting Accio at an object on a ledge.
 
-- il vient du côté où il faut aller ;
-- aigu : vous êtes en face ;
-- normal : la direction est devant vous, sur le côté ;
-- grave : il faut faire demi-tour.
+### Following a character
 
-Le guide suit les pas de la personne à rejoindre ou l'itinéraire du jeu. S'il n'y en a pas, il cherche un passage au sol, puis indique la ligne droite, et il le dit. Dans ce dernier cas, il peut y avoir un mur ou une falaise sur le trajet.
+When a quest asks you to follow someone, the guide starts by itself as soon as that person walks.
 
-F8 tourne la caméra vers la prochaine étape du chemin. Appuyez une deuxième fois dans les cinq secondes pour regarder droit vers l'élément choisi, même s'il est en hauteur. C'est utile avant de lancer Accio sur un objet posé sur une corniche.
+- It follows their steps, even around an obstacle.
+- It announces ledges to climb or go down.
+- It warns you when the person is more than 12 metres away, because some quests fail if you go too far.
+- F7 stops it.
 
-### Suivre un personnage
+### Leaving the area of a quest
 
-Quand la quête demande de suivre quelqu'un, le guidage démarre seul dès que cette personne marche.
+The game then starts a countdown. The mod says the time left and guides you to where you came from, or to the person to follow.
 
-- Il suit ses pas, même autour d'un obstacle.
-- Il annonce les rebords à monter ou à descendre.
-- Il prévient quand la personne est à plus de 12 mètres, car certaines quêtes échouent si on s'éloigne trop.
-- F7 l'arrête.
+### A step without a marker
 
-### Sortir de la zone d'une quête
+Some steps have no marker, even for a sighted player: you have to search. The mod says so. Use Page Down to find out what is around.
 
-Le jeu lance alors un compte à rebours. Le mod dit le temps restant et guide vers l'endroit d'où vous venez, ou vers la personne à suivre.
+### Dangers and obstacles on foot
 
-### Une étape sans repère
+- Stone sound: you are walking into an obstacle.
+- Falling sound: there is a drop of more than two metres ahead. The lower the sound, the more dangerous the fall.
+- A separate sound marks what can be climbed.
+- The mod also announces water, ladders, and moments when the game moves you.
 
-Certaines étapes n'ont aucun repère, même pour un joueur voyant : il faut chercher. Le mod le dit. Utilisez alors Page suivante pour savoir ce qui est autour.
+## 8. Fights
 
-### Dangers et obstacles à pied
+- Start and end of the fight, number of enemies left, name of the targeted enemy.
+- A growl comes from the direction of the attacking enemy.
+- **Shield sound**: the attack can be blocked with Protego.
+- **Sound of wings**: you have to dodge.
+- **Short high tick**: this is the perfect moment.
+- Colour or type of an enemy's shield, vulnerable enemies, phases of bosses.
+- A tick when a spell is ready again, higher from key 1 to key 4.
+- Health alerts at 50, 25 and 10 percent.
+- Ancient magic ready, objects to throw, ground attacks.
 
-- Son de pierre : vous marchez contre un obstacle.
-- Son de chute : il y a un vide de plus de deux mètres devant. Plus il est grave, plus la chute est dangereuse.
-- Un son particulier signale ce qui peut être escaladé.
-- Le mod annonce aussi l'eau, les échelles et les moments où le jeu vous déplace.
+## 9. Stealth
 
-## 8. Les combats
+- Says when the Disillusionment charm starts and ends.
+- Says who becomes suspicious, and in which direction.
+- Ticks mark nearby guards: **high, they are looking towards you; low, their back is turned**.
+- In the list of nearby things, each enemy is given with the way they face.
+- Entering and leaving forbidden areas.
 
-- Début et fin du combat, nombre d'ennemis restants, nom de l'ennemi visé.
-- Un grognement vient de la direction de l'ennemi qui attaque.
-- **Son de bouclier** : l'attaque peut être bloquée avec Protego.
-- **Bruit d'ailes** : il faut esquiver.
-- **Petit tic aigu** : c'est le moment parfait.
-- Couleur ou type de bouclier ennemi, ennemi vulnérable, phases des boss.
-- Un tic quand un sort est de nouveau prêt, plus aigu de la touche 1 à la touche 4.
-- Alerte de santé à 50, 25 et 10 pour cent.
-- Magie ancestrale prête, objets à lancer, attaques au sol.
+## 10. Flying and races
 
-## 9. La furtivité
+- Start and end of flight, hovering or moving forward, height, boost left.
+- Stone sound for an obstacle straight ahead.
+- No-fly zones, with their countdown.
 
-- Annonce du sortilège de Désillusion, actif ou non.
-- Annonce de qui devient méfiant, et dans quelle direction.
-- Des tics indiquent les gardes proches : **aigu, il regarde vers vous ; grave, il vous tourne le dos**.
-- Dans la liste des éléments proches, chaque ennemi est donné avec son orientation.
-- Entrée et sortie des zones interdites.
+In a race, the next ring is heard in its direction:
 
-## 10. Le vol et les courses
+- high: it is above you;
+- low: it is below you;
+- twice as fast: it is straight ahead.
 
-- Début et fin du vol, vol stationnaire ou en avant, hauteur, réserve d'accélération.
-- Son de pierre pour un obstacle droit devant.
-- Zones où le vol est interdit, avec leur compte à rebours.
+The mod never steers for you.
 
-En course, le prochain anneau s'entend dans sa direction :
+## 11. Puzzles and minigames
 
-- aigu : il est plus haut que vous ;
-- grave : il est plus bas ;
-- deux fois plus rapide : il est droit devant.
+Near a puzzle, F9 explains the rule, the keys and the sounds. Common rule: **the higher the sound, the closer you are to the right position**.
 
-Le mod ne pilote jamais.
+### Locks (Alohomora)
 
-## 11. Les énigmes et les mini-jeux
+- The outer ring is heard on the left, the inner ring on the right.
+- Turn them with short presses.
+- When both are in place, let go of everything and wait two seconds.
+- In Story difficulty, the game can open the lock automatically with F.
 
-Près d'une énigme, F9 explique la règle, les touches et les sons. Règle commune : **plus le son est aigu, plus vous êtes près de la bonne position**.
+### Flying keys
 
-### Serrures (Alohomora)
+The sound follows the key. Press Space at the double note.
 
-- L'anneau extérieur s'entend à gauche, l'anneau intérieur à droite.
-- Tournez-les par petites pressions.
-- Quand les deux sont en place, lâchez tout et attendez deux secondes.
-- En difficulté Histoire, le jeu peut ouvrir la serrure automatiquement avec F.
+### Snake door
 
-### Clés volantes
+The top dial is heard on the left, the bottom one on the right. Time is limited.
 
-Le son suit la clé. Appuyez sur Espace à la double note.
+### Telescope
 
-### Porte aux serpents
+Do not move the mouse. Zoom is heard in the centre, rotation on the side you have to turn to.
 
-Le cadran du haut s'entend à gauche, celui du bas à droite. Le temps est limité.
+### Learning spells
 
-### Télescope
+The mod announces the shape, then each direction. Press the arrow of the direction it says, or two arrows together for a diagonal. The direction stays until the next arrow. At the bell, press the key it announces.
 
-Ne bougez pas la souris. Le zoom s'entend au centre, la rotation du côté où il faut tourner.
+### Summoner's Court
 
-### Apprentissage des sorts
+Accio pulls the ball while the spell is held. A released ball still rolls a little.
 
-Le mod annonce la forme, puis chaque direction. Appuyez sur la flèche de la direction dite, deux flèches ensemble pour une diagonale. La direction reste jusqu'à la flèche suivante. À la cloche, appuyez sur la touche annoncée.
+- A tick follows the ball. The higher and faster it is, the closer the ball is to the edge.
+- The mod says which zone the ball reaches: 10, 20, 30 or 50 points.
+- The alert sound marks the last centimetres before the fall.
+- When the ball stops, the mod gives its points, for you and for your opponent.
 
-### Plateau d'Attraction (cours de sortilèges)
+The mod does not say when to let go: that is the game.
 
-Accio attire la balle tant que le sort est maintenu. Une balle relâchée roule encore un peu.
+### Others
 
-- Un tic suit la balle. Plus il est aigu et rapide, plus elle est près du bord.
-- Le mod dit la zone atteinte : 10, 20, 30 ou 50 points.
-- Le son d'alerte signale les derniers centimètres avant la chute.
-- À l'arrêt, le mod donne les points de la balle, pour vous et pour l'adversaire.
+- Merlin Trials: rule and progress of all nine kinds.
+- Arithmancy doors: the pictures on the dice and doors are described.
+- Bells, pendulum doors, cubes with symbols, moths, platforms, statues and bridges to repair.
+- Treasure vaults, hidden passages, walls of light, the chess room and slabs that break.
 
-Le mod ne dit pas quand relâcher : c'est le jeu.
+## 12. Room of Requirement and beasts
 
-### Autres
+- Placing objects, and the budget available.
+- Content and time left of cauldrons and pots.
+- State of beasts: male or female, hunger, brushing, product to collect.
+- Help while catching a beast.
 
-- Épreuves de Merlin : règle et progression des neuf sortes.
-- Portes d'arithmancie : les images des dés et des portes sont décrites.
-- Cloches, portes à pendule, cubes à symboles, papillons, plateformes, statues et ponts à réparer.
-- Chambres au trésor, passages cachés, murs de lumière, salle d'échecs et dalles qui cassent.
+## 13. Pictures, films and portraits
 
-## 12. La Salle sur Demande et les animaux
+- **Story films**: fifteen have a timed description.
+- **Silent demonstrations** of spells, talents and lessons: 94 descriptions.
+- **Illustrated papers and treasure maps**: described when you open them.
+- **Moving portraits**: all 136 are described.
 
-- Placement des objets et budget disponible.
-- Contenu et temps restant des chaudrons et des pots.
-- État des animaux : mâle ou femelle, faim, brossage, produit à récolter.
-- Aide pendant la capture d'un animal.
+For a portrait, stop in front of it, less than four metres away. The description is read once, then again after five minutes at the earliest. Portraits within fifteen metres are also at the end of the list of nearby things.
 
-## 13. Images, films et portraits
+## 14. Sounds of the mod
 
-- **Films de l'histoire** : quinze ont une description minutée.
-- **Démonstrations muettes** des sorts, talents et leçons : 94 descriptions.
-- **Papiers illustrés et cartes au trésor** : décrits quand on les ouvre.
-- **Portraits animés** : les 136 portraits sont décrits.
+The sounds are WAV files in `HogwartsLegacyAccess\Sounds`. You can replace one with another WAV of the same name. To learn them before playing, open them from that folder.
 
-Pour un portrait, arrêtez-vous devant, à moins de quatre mètres. La description est lue une fois, puis de nouveau au plus tôt cinq minutes après. Les portraits à moins de quinze mètres figurent aussi à la fin de la liste des éléments proches.
+### Finding your way
 
-## 14. Les sons du mod
+- `guide`: direction to follow.
+- `arrived`: arrival, success.
+- `wall`: obstacle.
+- `edge`: drop ahead.
+- `climb`: can be climbed.
+- `ladder`: ladder.
+- `ring`: ring of a race.
 
-Les sons sont des fichiers WAV dans `HogwartsLegacyAccess\Sounds`. Vous pouvez en remplacer un par un autre WAV du même nom. Pour les écouter tranquillement avant de jouer, ouvrez-les depuis ce dossier.
+### Nearby things
 
-### Orientation
+- `person`, `beast`, `enemy`: person, beast, enemy.
+- `chest`, `door`, `item`, `plant`: chest, door, item, plant.
+- `place`, `puzzle`: place or other, part of a puzzle.
+- `interact`: an action is possible.
 
-- `guide` : direction à suivre.
-- `arrived` : arrivée, réussite.
-- `wall` : obstacle.
-- `edge` : vide devant.
-- `climb` : on peut grimper.
-- `ladder` : échelle.
-- `ring` : anneau d'une course.
+### Fights and stealth
 
-### Éléments proches
+- `parry`: block.
+- `dodge`: dodge.
+- `alert`: danger or suspicion.
+- `sentry`: guard nearby.
+- `health`: low health.
+- `boost`: enemy vulnerable, boost full.
 
-- `person`, `beast`, `enemy` : personne, animal, ennemi.
-- `chest`, `door`, `item`, `plant` : coffre, porte, objet, plante.
-- `place`, `puzzle` : lieu ou divers, élément d'énigme.
-- `interact` : une action est possible.
+### Puzzles
 
-### Combat et furtivité
+- `right` and `wrong`: right, wrong.
+- `tick`: moment or step.
+- `crack` and `broken`: slab cracking, slab broken.
 
-- `parry` : bloquer.
-- `dodge` : esquiver.
-- `alert` : danger ou soupçon.
-- `sentry` : garde proche.
-- `health` : santé basse.
-- `boost` : ennemi vulnérable, réserve pleine.
+## 15. Settings
 
-### Énigmes
+Open `HogwartsLegacyAccess\Scripts\config.lua` with a text editor such as Notepad. Change the value after the equals sign, save, then restart the game. Keep the comma at the end of the line. `true` means on, `false` means off. The default is given after each setting.
 
-- `right` et `wrong` : juste, faux.
-- `tick` : moment ou étape.
-- `crack` et `broken` : dalle qui craque, dalle cassée.
+### Reading
 
-## 15. Les réglages
+- `read_subtitles`: read subtitles. Off, because dialogue is voiced.
+- `read_pickups`: items, money, collections. On.
+- `read_targets`: name of the targeted enemy. On.
+- `read_demos`: describe silent demonstrations. On.
+- `read_portraits`: describe a portrait when you stop in front of it. On.
+- `read_prompts`: say the possible action and its key. On.
+- `read_legend`: say the keys of a new screen. On.
+- `gamepad`: keys of the mod on the controller. On.
+- `mouse_keys`: Enter, Right Ctrl and arrows instead of the mouse. On.
+- `move_cursor`: put the mouse pointer on the chosen button in the Room of Requirement. On.
 
-Ouvrez `HogwartsLegacyAccess\Scripts\config.lua` avec un éditeur de texte comme le Bloc-notes. Changez la valeur après le signe égal, enregistrez, puis relancez le jeu. Gardez la virgule à la fin de la ligne. `true` veut dire oui, `false` veut dire non.
+### Fights
 
-### Lecture
+- `parry_tones`: sounds for blocking and dodging. On.
+- `cooldown_sound`: tick when a spell is ready. On.
+- `combat_info`: start, end, enemies left, ancient magic. On.
+- `attack_sounds`: growl of the attacking enemy. On.
+- `health_alerts`: health alerts. On.
 
-- `read_subtitles` : lire les sous-titres. Non par défaut, car les dialogues ont des voix.
-- `read_pickups` : objets, argent, collections. Oui.
-- `read_targets` : nom de l'ennemi visé. Oui.
-- `read_demos` : décrire les démonstrations muettes. Oui.
-- `read_portraits` : décrire un portrait quand on s'arrête devant. Oui.
-- `read_prompts` : dire l'action possible et sa touche. Oui.
-- `read_legend` : dire les touches d'un nouvel écran. Oui.
-- `gamepad` : touches du mod à la manette. Oui.
-- `mouse_keys` : Entrée, Contrôle droit et flèches à la place de la souris. Oui.
-- `move_cursor` : placer le curseur de la souris sur le bouton choisi dans la Salle sur Demande. Oui.
+### Moving
 
-### Combat
+- `wall_sound`: sound against an obstacle. On.
+- `edge_warning`: sound before a drop. On.
+- `follow_auto`: automatic guide to follow someone. On.
+- `scan_range`: range of the list on foot, in metres. 40.
+- `guide_interval_ms`: time between two guide sounds, in milliseconds. 450. The minimum is 200.
 
-- `parry_tones` : sons pour bloquer et esquiver. Oui.
-- `cooldown_sound` : tic quand un sort est prêt. Oui.
-- `combat_info` : début, fin, ennemis restants, magie ancestrale. Oui.
-- `attack_sounds` : grognement de l'ennemi qui attaque. Oui.
-- `health_alerts` : alertes de santé. Oui.
+### Flying
 
-### Déplacement
+- `flight_info`: flight announcements. On.
+- `flight_obstacles`: sound before an obstacle. On.
+- `race_sound`: sound of the next ring. On.
+- `flight_scan_range`: range of the list in flight, in metres. 300.
 
-- `wall_sound` : son contre un obstacle. Oui.
-- `edge_warning` : son avant un vide. Oui.
-- `follow_auto` : guidage automatique pour suivre quelqu'un. Oui.
-- `scan_range` : portée de la liste à pied, en mètres. 40.
-- `guide_interval_ms` : temps entre deux sons du guide, en millisecondes. 450. Le minimum est 200.
+### Stealth, puzzles and world
 
-### Vol
+- `stealth_info`: stealth announcements. On.
+- `stealth_sounds`: ticks of guards. On.
+- `puzzle_help`: explanations and progress of puzzles. On.
+- `world_events`: ghosts, moths, fireworks and other events. On.
 
-- `flight_info` : annonces de vol. Oui.
-- `flight_obstacles` : son avant un obstacle. Oui.
-- `race_sound` : son du prochain anneau. Oui.
-- `flight_scan_range` : portée de la liste en vol, en mètres. 300.
+### General
 
-### Furtivité, énigmes et monde
+- `sound_volume`: volume of the mod's sounds, from 0 to 1. 0.5.
+- `debug`: write everything that is said to the log. On.
 
-- `stealth_info` : annonces de furtivité. Oui.
-- `stealth_sounds` : tics des gardes. Oui.
-- `puzzle_help` : explications et progression des énigmes. Oui.
-- `world_events` : fantômes, papillons, feux d'artifice et autres événements. Oui.
+## 16. Languages
 
-### Général
+The mod follows the language of the game: Arabic, English, French, German, Italian, Japanese, Korean, Polish, Portuguese, Russian, Simplified Chinese, Spanish and Traditional Chinese. English is the fallback.
 
-- `sound_volume` : volume des sons du mod, de 0 à 1. 0.5. Le séparateur est un point, pas une virgule.
-- `debug` : écrire dans le journal tout ce qui est dit. Oui.
+Whenever possible, the mod uses the game's own text. The mod's own texts are in `Localization`, one folder per language. Apart from French and English, the translations have not been reviewed by native speakers. Corrections are welcome.
 
-## 16. Les langues
+## 17. Troubleshooting
 
-Le mod suit la langue du jeu : allemand, anglais, arabe, chinois simplifié, chinois traditionnel, coréen, espagnol, français, italien, japonais, polonais, portugais et russe. L'anglais sert de secours.
+### The mod does not speak
 
-Chaque fois que c'est possible, le mod reprend le texte du jeu lui-même. Les textes propres au mod sont dans `Localization`, un dossier par langue. Hormis le français et l'anglais, les traductions n'ont pas été relues par des personnes dont c'est la langue maternelle.
+1. Check that the screen reader was started before the game.
+2. Check that `dwmapi.dll`, the `ue4ss` folder and `enabled.txt` are there.
+3. Check that `hla_bridge.dll` and `prism.dll` are in `Scripts`. An antivirus may have removed them.
 
-## 17. En cas de problème
+### A key does not respond
 
-### Le mod ne parle pas
+- The game window must be active.
+- On some laptops, you have to hold Fn for F5 to F9.
 
-1. Vérifiez que le lecteur d'écran est lancé avant le jeu.
-2. Vérifiez la présence de `dwmapi.dll`, du dossier `ue4ss` et du fichier `enabled.txt`.
-3. Vérifiez que `hla_bridge.dll` et `prism.dll` sont dans `Scripts`. Un antivirus peut les avoir retirés.
+### A menu is stuck or a thing has no name
 
-### Une touche ne répond pas
+Press F9, listen to the screen, then note where you are and what you did. The log contains the rest. You can then [open an issue](https://github.com/blal1/HogwartsLegacyAccess/issues).
 
-- La fenêtre du jeu doit être active.
-- Sur certains ordinateurs portables, il faut tenir la touche Fn pour les touches F5 à F9.
+### The log
 
-### Un menu est bloqué ou un objet n'a pas de nom
+The file is `ue4ss\UE4SS.log`, in the program folder. It is overwritten at every start: **copy it before starting the game again**.
 
-Appuyez sur F9, écoutez l'écran, puis notez où vous êtes et ce que vous avez fait. Le journal contient le reste.
+- `[HLA] SAY`: what the mod said.
+- `ERROR`: an error of the mod.
+- `no name:`: a thing without a known name.
+- `route:`: the way chosen by the guide.
+- `slow:`: something in the mod took more than 30 milliseconds. Useful if the game slows down.
 
-### Le journal
+Before you send it to anyone, be aware that it may contain your user name and your character's name.
 
-Le fichier est `ue4ss\UE4SS.log`, dans le dossier du programme. Il est réécrit à chaque lancement : **copiez-le avant de relancer le jeu**.
+### The game closes by itself
 
-- `[HLA] SAY` : ce que le mod a dit.
-- `ERROR` : une erreur du mod.
-- `no name:` : un objet sans nom connu.
-- `route:` : le chemin choisi par le guide.
-- `slow:` : une action du mod qui a pris plus de 30 millisecondes. Utile si le jeu ralentit.
+First let Steam verify the game's files. Then try without the mod by renaming `enabled.txt`. If the game still closes, the mod is not the cause.
 
-Avant de l'envoyer à quelqu'un, sachez qu'il peut contenir votre pseudo et le nom de votre personnage.
+## 18. Known limits
 
-### Le jeu se ferme tout seul
+- **Cutscenes played by the game engine** have no audio description. Their dialogue is voiced.
+- Three papers have no picture in the game's files, so they have no description.
+- The timing of the film descriptions was computed from the subtitles and has not been checked by ear yet.
+- Colours in character creation are approximate.
+- A game update may break part of the mod.
+- The controller has not been tried in the game yet. Only controllers that Windows sees as Xbox controllers work with the mod.
 
-Faites d'abord vérifier les fichiers du jeu par Steam. Puis essayez sans le mod en renommant `enabled.txt`. Si le jeu se ferme encore, le mod n'en est pas la cause.
+## 19. Uninstalling
 
-## 18. Limites connues
+- **Remove only this mod**: delete `ue4ss\Mods\HogwartsLegacyAccess`.
+- **Remove UE4SS too**: delete `dwmapi.dll` and the `ue4ss` folder. This removes every mod that uses it.
 
-- Les **scènes jouées par le moteur du jeu** n'ont pas d'audiodescription. Leurs dialogues ont des voix.
-- Trois papiers n'ont pas d'image dans les fichiers du jeu, donc pas de description.
-- Le minutage des descriptions de films a été calculé à partir des sous-titres et n'a pas encore été vérifié à l'oreille.
-- Les couleurs de la création de personnage sont approximatives.
-- Une mise à jour du jeu peut casser une partie du mod.
-- La manette n'a pas encore été essayée dans le jeu. Seules les manettes vues par Windows comme des manettes Xbox fonctionnent avec le mod.
+The mod does not replace any file of the game.
 
-## 19. Désinstallation
+## 20. For developers
 
-- **Enlever seulement ce mod** : supprimez `ue4ss\Mods\HogwartsLegacyAccess`.
-- **Enlever aussi UE4SS** : supprimez `dwmapi.dll` et le dossier `ue4ss`. Cela retire tous les mods qui l'utilisent.
+### How it works
 
-Le mod ne remplace aucun fichier du jeu.
+- UE4SS loads `Scripts/main.lua`, which starts `app.lua` in the game's thread.
+- The Lua modules read the state of the game and react to its functions.
+- `hla_bridge.dll`, written in C++, watches the keyboard, plays the sounds and passes speech to `prism.dll`.
 
-## 20. Pour les développeurs
+**Essential rule**: all Lua runs in the game's thread. `RegisterKeyBind`, `ExecuteWithDelay`, `ExecuteAsync` and `LoopAsync` are forbidden, because they most likely caused crashes. A test checks this.
 
-### Fonctionnement
+### Folders
 
-- UE4SS charge `Scripts/main.lua`, qui lance `app.lua` dans le fil du jeu.
-- Les modules Lua lisent l'état du jeu et réagissent à ses fonctions.
-- `hla_bridge.dll`, écrit en C++, surveille le clavier, joue les sons et transmet la parole à `prism.dll`.
+- `mod/HogwartsLegacyAccess`: the mod (scripts, languages, sounds).
+- `native`: the C++ code of the bridge.
+- `lib/prism`: the speech output library.
+- `third_party/lua`: Lua, for the bridge and the tests.
+- `scripts`: build, deployment and analysis tools.
+- `Tests`: tests that run outside the game.
+- `docs`: technical notes, including `docs/game-api.md`.
+- `project_status.md`: what is done, verified and still to do.
 
-**Règle essentielle** : tout le Lua s'exécute dans le fil du jeu. `RegisterKeyBind`, `ExecuteWithDelay`, `ExecuteAsync` et `LoopAsync` sont interdits, car ils ont vraisemblablement causé des plantages. Un test le vérifie.
+### Main modules
 
-### Dossiers du projet
+- Speech and texts: `speech`, `loc`, `text`.
+- Protected access to the game: `game`, `world`.
+- Menus: `menus`, `buttons`, `screens`, `looks`, `spellmenu`, `wheel`, `travel`, `places`.
+- Orientation: `scan`, `things`, `parts`, `guide`, `walk`, `portraits`, `events`.
+- Action: `hud`, `interact`, `combat`, `stealth`, `flight`, `puzzles`, `shapes`, `rooms`, `care`, `scenes`.
+- Settings and keys: `config`, `keys`.
 
-- `mod/HogwartsLegacyAccess` : le mod (scripts, langues, sons).
-- `native` : le code C++ du pont.
-- `lib/prism` : la bibliothèque de sortie vocale.
-- `third_party/lua` : Lua, pour le pont et les tests.
-- `scripts` : construction, déploiement et outils d'analyse.
-- `Tests` : tests hors du jeu.
-- `docs` : notes techniques, dont `docs/game-api.md`.
-- `project_status.md` : ce qui est fait, vérifié et à faire.
+### Build, test, install
 
-### Modules principaux
-
-- Parole et textes : `speech`, `loc`, `text`.
-- Accès protégé au jeu : `game`, `world`.
-- Menus : `menus`, `buttons`, `screens`, `looks`, `spellmenu`, `wheel`, `travel`, `places`.
-- Orientation : `scan`, `things`, `parts`, `guide`, `walk`, `portraits`, `events`.
-- Action : `hud`, `interact`, `combat`, `stealth`, `flight`, `puzzles`, `shapes`, `rooms`, `care`, `scenes`.
-- Réglages et touches : `config`, `keys`.
-
-### Construire, tester, installer
-
-Il faut Python 3 et GCC (`gcc` et `g++`) dans le PATH.
+You need Python 3 and GCC (`gcc` and `g++`) in the PATH.
 
 ```
 python scripts/build.py
@@ -514,24 +514,25 @@ build/lua.exe Tests/chaos.lua
 python scripts/deploy.py
 ```
 
-- `build.py` construit `hla_bridge.dll` et `lua.exe`.
-- `run.lua` contient les tests. `chaos.lua` fait tourner tout le mod face à un jeu qui répond n'importe quoi.
-- `deploy.py` relance les tests, puis copie le mod dans le jeu, qui doit être fermé. Le chemin du jeu est écrit au début du script : adaptez-le.
+- `build.py` builds `hla_bridge.dll` and `lua.exe`.
+- `run.lua` contains the tests. `chaos.lua` runs the whole mod against a game that answers nonsense.
+- `deploy.py` runs the tests again, then copies the mod into the game, which must be closed. The path of the game is at the top of the script: change it to yours.
 
-### Ajouter un texte
+### Adding a text
 
-Chaque fichier `Localization/<langue>/Mod.txt` contient une ligne par texte : clé, tabulation, texte, tabulation, commentaire. Les treize langues doivent avoir les mêmes clés et les mêmes repères `{0}`, `{1}`. `scripts/addloc.py` ajoute un texte dans toutes les langues à la fois, et les tests vérifient l'ensemble.
+Each `Localization/<language>/Mod.txt` has one line per text: key, tab, text, tab, comment. All thirteen languages must have the same keys and the same placeholders `{0}`, `{1}`. `scripts/addloc.py` adds a text to all languages at once, and the tests check the whole set.
 
-### Ne pas publier
+### Never publish
 
-- Le dossier `decompiled`, les images et les films extraits du jeu.
-- `sounds-local`, qui contient des sons d'un autre jeu.
+- The `decompiled` folder, or pictures and films extracted from the game.
+- `sounds-local`, which contains sounds from another game.
 - `recon-records`.
 
-## 21. Licences et droits
+These folders are ignored by git and are not part of this repository.
 
-- Projet de fan, sans lien avec Warner Bros. Games, Portkey Games ou Avalanche Software.
-- **Prism** est sous licence MPL 2.0. Sa licence et ses mentions sont dans `lib/prism` et sont copiées avec le mod.
-- **Lua** et **UE4SS** gardent chacun leur propre licence.
-- `sounds-local` contient des sons de Manamon, qui appartiennent à VGStorm. Ils servent uniquement sur l'ordinateur de l'auteur et **ne doivent jamais être distribués**.
-- Aucune licence n'a encore été choisie pour le code du mod lui-même.
+## 21. Licences and rights
+
+- This is a fan project, not affiliated with Warner Bros. Games, Portkey Games or Avalanche Software.
+- **Prism** is under the MPL 2.0 licence. Its licence and notices are in `lib/prism` and are copied with the mod.
+- **Lua** and **UE4SS** each keep their own licence.
+- No licence has been chosen yet for the code of the mod itself.
