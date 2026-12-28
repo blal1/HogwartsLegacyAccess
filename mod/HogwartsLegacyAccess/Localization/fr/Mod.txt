@@ -701,3 +701,141 @@ FOLLOW_FAR	{0} s'éloigne : {1} mètres.	0 name, 1 metres
 FOLLOW_START	À suivre : {0}. Guidage sonore activé, F7 pour l'arrêter.	0 name
 GOAL	Objectif : {0}	0 quest or person
 AWAY	à {0} mètres	0 metres
+PORTRAIT	Portrait animé, sans description	portrait the mod does not know
+PORTRAIT_SAY	Portrait : {0}	0 description
+PORTRAIT_SLEEPYGRAMA	Une vieille dame vêtue de noir, assise dans un haut fauteuil de bois hérissé de pointes. Les yeux clos, elle somnole ; sa tête penche et se balance.	
+PORTRAIT_SIRCHUMY	Un gentilhomme à perruque poudrée grise, gilet rouge brodé et nœud doré au cou. Il fait la moue et penche la tête d'un côté puis de l'autre.	
+PORTRAIT_2PRETTY	Une jeune femme en robe crème, allongée sur un canapé bleu. Elle prend la pose, encore et encore : une main dans les cheveux, la tête renversée en arrière.	
+PORTRAIT_SIRSHUSH	Un vieux gentilhomme à perruque blanche et manteau vert, vu de profil. Il regarde droit devant lui, l'air sévère, et bouge à peine.	
+PORTRAIT_SIRTHINKER	Un homme brun en chemise et bretelles, à côté d'une bouteille gainée d'osier. Il se caresse le menton du bout des doigts, perdu dans ses pensées.	
+PORTRAIT_MSLOVELY	Une femme rousse en robe crème, accoudée à une grosse tête de pierre. La joue contre la main, elle relève parfois le visage, rêveuse.	
+PORTRAIT_MOTHERCOMB	Une femme en robe crème fait la toilette d'un Niffleur bleu assis sur un coussin. L'animal se laisse caresser la tête, le museau en l'air.	
+PORTRAIT_ROMEOJULIET	Deux amoureux de part et d'autre d'un muret, dans un bois : une femme en robe blanche et un homme brun. Il lui tient le bras et la dévore des yeux ; elle détourne le regard, puis revient vers lui.	
+PORTRAIT_GRAMAGRAMPS	Deux personnes attablées dans une cuisine : une femme aux cheveux gris en robe bleue, les mains occupées, et un homme qui tient un panier de fruits violets. Les murs sont couverts de tableaux.	
+PORTRAIT_FAKESLEEPER	Une jeune femme en robe blanche dort debout, appuyée à une table fleurie. Derrière elle, un gentilhomme à perruque hésite, puis lui tapote l'épaule pour la réveiller.	
+PORTRAIT_THEKIDDOS	Quatre jeunes femmes posent ensemble, trois en blanc et une en brun. Celle de devant porte des pains et une grande coupe de fruits ; elles clignent des yeux et jettent des regards autour d'elles.	
+PORTRAIT_CHUMCREW	Un homme à grosse moustache noire et très haut chapeau haut-de-forme, assis avec un crapaud sur le genou. Derrière lui, un jeune homme accoudé à des piles de livres observe la scène.	
+PORTRAIT_MOTHERINGHOUSEELFS	Une femme en robe bleue, assise, deux elfes de maison blottis contre ses genoux. Elle caresse la tête de l'un pendant que l'autre regarde autour de lui.	
+PORTRAIT_WORKINGWM	Une femme penchée sur un gros chaudron, devant une cheminée qui flambe. Elle s'active des deux mains, puis se redresse, une main sur son dos douloureux.	
+PORTRAIT_ASTRONOMER	Un jeune homme brun penché sur un gros globe sombre et brillant, à la lueur d'une lampe. Il le tourne entre ses mains et l'examine sous tous les angles.	
+PORTRAIT_UNCLEWIXER	Un homme à béret noir bouffant et tunique rayée à pois noirs. Il fait signe de la main, s'incline bien bas, puis se redresse avec un petit sourire.	
+PORTRAIT_GIRLCHESS	Une sorcière à chapeau noir et robe verte à collerette blanche, assise dans un fauteuil près d'un échiquier. Elle fait tourner une pièce entre ses doigts en réfléchissant.	
+PORTRAIT_GIRLSTANDINGCASTLE	Une femme rousse à chignon, en veste bleu vif bordée d'or. Derrière elle, des montagnes et un château ; elle tourne la tête pour admirer le paysage.	
+PORTRAIT_GIRLSTANDINGGLASS	Une femme au teint très pâle, en robe rouge sombre, devant une vitrine de curiosités. Elle lève un verre d'un air dédaigneux.	
+PORTRAIT_GIRLBYDOORBM	Une vieille sorcière à lunettes rondes et large chapeau brun orné d'une fleur. Elle lit un grand livre vert devant une fenêtre ronde envahie de plantes grimpantes.	
+PORTRAIT_GENERICMALE021V2	Un barbu à chapeau pointu noir, collerette blanche et robe vert sombre, près d'une fenêtre à barreaux. Une main sur le ventre, il regarde autour de lui avec méfiance.	
+PORTRAIT_GENERICMALE023	Un jeune homme brun en veste violette, cravate et gants blancs. Il se tient bien droit, puis s'incline légèrement devant un mur à motifs.	
+PORTRAIT_GENERICMALE024	Un vieux sorcier à longue barbe blanche, lunettes rondes, chapeau pointu tordu et cape verte. Au milieu des ruines et des arbres moussus, il regarde autour de lui avec bonté.	
+PORTRAIT_GENERICMALE025	Un seigneur barbu en long manteau rose et gris, au pied d'un escalier de pierre, sous une lanterne. La main sur le cœur, il contemple fièrement l'horizon.	
+PORTRAIT_GENERICMALE026	Un homme à longs cheveux gris et barbe, en manteau bleu à boutons d'argent. Assis, penché en avant, le menton sur son poing ganté, il rumine de sombres pensées.	
+PORTRAIT_GENERICMALE027	Un homme à bonnet bleu et long manteau bleu, sous des arches couvertes de lierre. Il lit un livre vert, le referme à moitié et lève les yeux pour réfléchir.	
+PORTRAIT_GENERICMALE028	Un chevalier moustachu en armure complète, un plumet jaune sur le casque. Il pose fièrement, un pied sur un tabouret, une main sur la hanche, près d'un rideau rouge.	
+PORTRAIT_GENERICMALE028V2	Un chevalier à moustache blanche en armure complète, devant un rideau doré. Il se caresse le menton de son gant de fer et regarde d'un côté, puis de l'autre.	
+PORTRAIT_GENERICMALE029	Un homme noir à chapeau à plume et robe verte, assis dans un fauteuil de bois sculpté. Il regarde de côté, puis baisse la tête et tend la paume.	
+PORTRAIT_GENERICMALE030	Un vieil homme à longue barbe grise, en robe violette à motifs, assis dans un fauteuil de cuir. Il lit un livre vert à la lumière d'une lampe, les sourcils froncés.	
+PORTRAIT_MANBYDOOR02BM	Un vieil homme à longue barbe blanche et longue robe violette à motifs, devant une porte de bois sculpté. Il tient son col et promène un regard plein d'autorité.	
+PORTRAIT_WOMANKITCHEN01BM	Une femme brune à grosse écharpe marron, dans une cuisine décorée de fleurs séchées. Elle regarde autour d'elle d'un air sévère, puis se plie de rire.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFBANNER	Une personne en tenue de Quidditch, casque de cuir et grosses lunettes, devant une bannière de Gryffondor au lion rouge. Elle porte un balai sur l'épaule.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFFLYING01	Une joueuse de Quidditch de Gryffondor, en rouge et or, vole sur son balai. Elle plane devant une tente rayée rouge et or et lève le poing en signe de victoire.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFTROPHIESA	Une joueuse de Quidditch de Gryffondor dans une salle remplie de coupes, un grand trophée sous le bras. De sa main libre, elle salue la foule.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING01	Une femme rousse souriante, en cape brune, une petite tour derrière elle. Elle montre fièrement une coupe en or à plusieurs anses.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING02	Une joueuse de Quidditch de Poufsouffle, en jaune, vole sur son balai parmi les anneaux de but. Elle monte, descend et salue entre deux bannières à damier.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING01	Une personne souriante en tenue de Quidditch bleue de Serdaigle, casque et grosses lunettes, vole sur un balai au-dessus des tribunes. Elle monte et descend, puis lève le poing ; derrière, un château.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING02	Une personne en tenue de Quidditch bleue de Serdaigle vole sur un balai devant les tours de Poudlard. Elle lève un bras triomphant au-dessus d'une tente verte.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING03	Une personne aux cheveux courts, en longue robe de Quidditch bleue de Serdaigle marquée d'un R. Un balai sur l'épaule, elle regarde de côté devant un panneau de bois ajouré.	
+PORTRAIT_FEMALEQUIDDITCH01SLYFLYING01	Une personne à grosses lunettes, en tenue de Quidditch verte et blanche de Serpentard, vole sur un balai près d'un but en forme de panier. Elle lève le poing, la cape au vent.	
+PORTRAIT_FEMALEQUIDDITCH02GRYFFTROPHIESC	Une joueuse de Quidditch de Gryffondor, en maillot rouge marqué d'un G et gants épais. Une main sur la hanche, elle regarde autour d'elle avec assurance devant la bannière au lion.	
+PORTRAIT_MALEQUIDDITCH01GRYFFBANNER	Un joueur de Quidditch de Gryffondor aux cheveux en bataille, en longue robe rouge sombre. Un balai sur l'épaule, il pose devant une bannière rouge et or.	
+PORTRAIT_MALEQUIDDITCH01HUFFBOX01	Un joueur de Quidditch de Poufsouffle, en robe jaune et noire, pose sur la pelouse. Il a un pied sur un coffre ouvert de balles de Quidditch, une coupe à côté.	
+PORTRAIT_MALEQUIDDITCH01RAVTROPHIESA	Un joueur de Quidditch de Serdaigle à casque de cuir, en maillot bleu marqué d'un R, parmi les trophées. Une grande coupe sous le bras, il lève le poing.	
+PORTRAIT_MALEQUIDDITCH01SLYFLYING01	Un joueur de Quidditch de Serpentard aux cheveux noirs et courts, en maillot vert marqué d'un S. Un balai sur l'épaule, il regarde de côté devant un panneau de bois ajouré.	
+PORTRAIT_MALEQUIDDITCH02HUFFBANNER01	Un joueur de Quidditch de Poufsouffle à casque et grosses lunettes, en maillot jaune marqué d'un H et cape jaune. Il se caresse le menton ; derrière lui, une banderole au nom de Poufsouffle.	
+PORTRAIT_MALEQUIDDITCH02RAVBOX01	Un joueur de Quidditch de Serdaigle souriant, en bleu et gris, marqué d'un R. Les mains sur les hanches, il pose un pied sur une grosse malle rouge.	
+PORTRAIT_CAT01	Un chat siamois aux yeux bleus, assis sur une pile de vieilles valises. Il tourne la tête et vous fixe.	
+PORTRAIT_CAT04	Un chat roux assis sur une coiffeuse, devant un grand miroir ovale au cadre doré. Il regarde autour de lui à la lueur des bougies.	
+PORTRAIT_CAT07	Un chat roux allongé de tout son long sur un canapé de velours rouge. Il tourne la tête, calme comme un sphinx.	
+PORTRAIT_CAT11	Un gros chat roux au visage rayé et aux yeux jaunes, assis sur un fauteuil vert. Il regarde fixement devant lui, puis détourne la tête.	
+PORTRAIT_CAT15	Un chat noir aux yeux jaunes, assis sous une arche de pierre blanche, devant une prairie. Il surveille ce qui se passe autour de lui.	
+PORTRAIT_HIPPOGRIFFA	Un hippogriffe brun clair couché dans la mousse, au pied d'un vieil arbre. Il tourne sa tête d'aigle et monte la garde.	
+PORTRAIT_CENTAUR01	Un centaure aux cheveux blancs dans une clairière. Il bande son arc et vise, presque immobile.	
+PORTRAIT_GENERICFEMALE009	Une sorcière à lunettes, chapeau pointu noir et robe sombre galonnée, dans une bibliothèque. Elle remue les mains comme pour expliquer une leçon, près d'un grand sablier.	
+PORTRAIT_GENERICFEMALE011	Une femme rousse en robe brune à manches blanches, dans un jardin. Une main sur la hanche, elle regarde autour d'elle d'un air décidé.	
+PORTRAIT_GENERICFEMALE013	Une femme noire coiffée d'un foulard, en gilet brun, assise sur une banquette bleue. Elle lève un doigt en réfléchissant, devant des étagères de livres et de potions.	
+PORTRAIT_GENERICFEMALE015	Une femme à petit chapeau incliné et chemisier rose, assise dans un fauteuil doré. Les mains sur les genoux, elle regarde de côté d'un air hautain.	
+PORTRAIT_GENERICFEMALE017	Une vieille femme en robe violette bordée d'or, sur un fond sombre. Une main sur le front, un bras tendu, elle fait mine de s'évanouir comme une tragédienne.	
+PORTRAIT_NIFFLER01	Un Niffleur bleu fouille l'herbe parmi des fleurs blanches. Il lève le museau, renifle, puis se remet à chercher.	
+PORTRAIT_NIFFLER03	Un Niffleur bleu bien dodu, assis sur une étagère de bois parmi des pots de fleurs. Il se tient le ventre à deux pattes et remue le museau.	
+PORTRAIT_MALE09C	Un homme à barbiche grise, petit bonnet sombre et robe de soie rouge sombre. Une main sur la hanche, il vous regarde calmement devant une fenêtre de bois ajouré.	
+PORTRAIT_MALE10B	Un jeune homme noir de profil, en toque blanche et veste blanche bordée d'or. Il regarde au loin avec beaucoup de dignité.	
+PORTRAIT_MALE11B	Un homme noir en long manteau rouge et écharpe rouge orangé, dans un bureau. La main sur le cœur, il penche la tête, comme ému.	
+PORTRAIT_MALE12A	Un vieux sorcier à longue barbe blanche, chapeau pointu rose et robe bleue. La main contre la poitrine, il promène un regard plein de sagesse.	
+PORTRAIT_MALE13A	Un homme à épaisse barbe brune, chapeau à plume et chemise verte. Une main sur la poitrine, il tourne le visage de côté.	
+PORTRAIT_MALE13C	Un chevalier aux cheveux longs, sans casque, en armure brillante, devant une bannière verte. Une main sur la hanche, il se caresse le menton et prend une pose héroïque.	
+PORTRAIT_MALE13E	Un chevalier aux cheveux longs, en armure, assis parmi des ruines couvertes de lierre. Il regarde au loin, puis baisse tristement la tête.	
+PORTRAIT_MALE14A	Un jeune homme à turban bleu et tunique beige rayée, sous une arche de pierre sculptée. Une main sur la poitrine, il regarde de côté.	
+PORTRAIT_MALE14C	Un homme noir à barbe courte, écharpe rouge et manteau rouge sombre. Il vous regarde droit dans les yeux, le visage grave.	
+PORTRAIT_MALE15C	Un homme aux cheveux longs, en simple tunique grise, dans une grange sombre, près d'une chaise de bois. Une main sur la hanche, il se frotte le menton et regarde autour de lui.	
+PORTRAIT_MALE18B	Un moine en robe de bure, les cheveux coupés au bol, lit assis. Il tient haut son petit livre, en détourne les yeux, puis reprend sa lecture.	
+PORTRAIT_CAT05	Un chat noir aux yeux jaunes, assis sur un fauteuil doré devant une bibliothèque. Il tourne la tête pour suivre quelque chose.	
+PORTRAIT_CAT08	Un chat roux au visage rayé, couché sur un fauteuil de cuir rouge, un crâne et de vieux livres derrière lui. Il vous fixe, les oreilles dressées.	
+PORTRAIT_CAT10	Un chat tricolore, blanc, noir et orange, aux yeux bleus, assis bien droit devant un mur bleu décoré. Il tourne la tête d'un côté puis de l'autre.	
+PORTRAIT_CAT14	Un chat roux au poitrail blanc, assis devant des boiseries sombres. Il vous regarde, puis se détourne.	
+PORTRAIT_CAT16	Un chat roux, debout devant un treillis de bois. La queue bien dressée, il la balance doucement et tourne la tête.	
+PORTRAIT_HIPPOGRIFFB	Un hippogriffe brun doré couché dans un jardin, parmi des fleurs jaunes et blanches. Il tient haut sa tête d'aigle et regarde autour de lui.	
+PORTRAIT_CENTAUR02	Un centaure à barbe noire et robe brune, devant une forêt. Torse nu, des flèches au côté, il scrute l'horizon.	
+PORTRAIT_GENERICFEMALE010	Une femme aux cheveux crépus, en robe verte, sous une arche de pierres brutes, près d'un pré en fleurs. Elle lève une main et déclame, l'autre sur le cœur.	
+PORTRAIT_GENERICFEMALE012	Une dame élégante en robe rose et gants blancs, assise près d'un échiquier. Elle tourne une pièce entre ses doigts et lève les yeux en réfléchissant.	
+PORTRAIT_GENERICFEMALE014	Une vieille femme à large chapeau noir et écharpe verte, près d'une fenêtre à barreaux et d'une grande sphère armillaire. Elle lève un gobelet avec un sourire satisfait.	
+PORTRAIT_GENERICFEMALE016	Une vieille dame à boucles blanches, en robe verte, assise dans un fauteuil rouge. Elle lève la main en parlant et détourne la tête.	
+PORTRAIT_GENERICFEMALE018	Une femme brune en robe médiévale rouge à ceinture dorée. Elle lève un gobelet et vous regarde, une main sur la hanche.	
+PORTRAIT_NIFFLER02	Un Niffleur brun doré, assis sur une étagère de bois devant un pot de lavande. Il se frotte les petites mains et remue son long museau.	
+PORTRAIT_MALE09B	Un homme à barbiche grise et petit bonnet sombre, dans la pénombre. Il lit un livre, l'approche de ses yeux, puis vous regarde.	
+PORTRAIT_MALE10A	Un jeune homme à turban bleu et tunique rayée, dans une pièce richement meublée, près d'une lampe rouge. La main sur le cœur, il penche la tête en souriant.	
+PORTRAIT_MALE11A	Un jeune homme noir en toque blanche et longue robe blanche, devant un mur de bois sombre. Une main à la ceinture, il regarde autour de lui, très droit.	
+PORTRAIT_MALE11C	Un homme à chapeau brun à plume blanche et chemise verte, vu de profil. Il détourne la tête, et la plume se balance.	
+PORTRAIT_MALE12B	Un homme bouclé en long manteau rouge vif et pantalon bleu. Il se tient au pied d'un escalier, sous une lanterne allumée, une main gantée sur le ventre.	
+PORTRAIT_MALE13B	Un chevalier en armure monte un cheval caparaçonné à plumet rouge. Parmi les rochers, il regarde au loin, puis baisse la tête.	
+PORTRAIT_MALE13D	Un chevalier en armure, debout près de son cheval caparaçonné qui lève une patte avant. À la lueur des lanternes, il se caresse le menton et réfléchit.	
+PORTRAIT_MALE13F	Un chevalier en armure complète, visière baissée, monte un cheval caparaçonné orné d'une fleur jaune. Il se penche vers sa monture devant une tente de tournoi.	
+PORTRAIT_MALE14B	Un jeune homme à turban bleu et tunique grise rayée, devant un meuble de bois plein de tiroirs. Une main sur la poitrine, il vous regarde avec tendresse.	
+PORTRAIT_MALE15A	Un homme aux cheveux longs, en simple chemise grise, assis sur un banc dans une cave, devant un énorme tonneau. Le menton dans la main, il broie du noir à côté d'une chope en cuivre.	
+PORTRAIT_MALE17B	Un homme à chapeau à plume et tunique verte, devant un mur de pierre sombre. Il lit un livre vert, l'approche de son visage, puis lève les yeux vers vous.	
+PORTRAIT_MALE18D	Un moine rondelet en robe de bure à ceinture de corde, dans une cave, devant un énorme tonneau. Il lève un verre, l'air très content.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM01	Un vieux sorcier à haut chapeau pointu rouge et robe bleue, assis sur un banc bleu. Il dort, un doigt contre le nez.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM02	Un homme à barbiche grise, bonnet sombre et robe rouge, dort dans son fauteuil. Sa tête est tombée sur son épaule.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM03	Un homme noir à écharpe rouge et manteau rouge sombre dort debout contre un mur bleu. Sa joue repose sur sa main.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM04	Un homme à petit chapeau pointu tordu et pourpoint à manches rouges dort dans un fauteuil de bois sculpté. Il s'est affaissé sur le côté, la tête pendante.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM05	Une sorcière à lunettes, large chapeau noir et robe sombre galonnée, dort dans un fauteuil jaune. Sa tête est complètement renversée, le visage au plafond.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM06	Une personne aux cheveux gris, en veste brune, dort debout, la tête sur la poitrine. Elle se réveille en sursaut, bouge une main, puis se rendort.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM07	Une vieille femme à large chapeau noir et écharpe verte dort les bras croisés, parmi des livres et un crâne. Elle ouvre les yeux un instant, puis se rendort.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM08	Une personne endormie dans un fauteuil doré sculpté, pliée en deux. Un grand chapeau pointu gris lui cache tout le visage et dodeline doucement.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM09	Une femme noire aux cheveux crépus retenus par un foulard, en gilet jaune, dort debout. Sa tête dodeline devant un mur couvert d'un dessin d'astronomie.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM10	Un jeune homme noir en toque blanche et veste blanche dort devant une armoire sombre. Les bras repliés, il a la joue posée sur la main.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM11	Une femme aux cheveux gris tressés dort dans un fauteuil de cuir. Elle est penchée en avant, le visage dans la main.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM12	Un homme à bonnet bleu et manteau bleu dort, la joue sur la main. Il se frotte le visage, puis se rendort.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM13	Une vieille dame à lunettes et chignon gris, en robe violette à col doré. Elle dort assise, la tête penchée sur l'épaule.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM14	Une personne à écharpe verte et chemisier crème, endormie assise. Un large chapeau brun rabattu cache son visage, appuyé sur une main.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM15	Un sorcier à chapeau pointu noir et collerette blanche dort à la lueur des bougies. Sa tête repose sur ses mains jointes, comme sur un oreiller.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM16	Une femme noire à la chevelure crépue et volumineuse, en robe verte, dort debout dans un jardin. Elle se réveille à moitié, chasse quelque chose de la main et se rendort.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM17	Un vieux sorcier à barbe blanche, lunettes et chapeau bleu tordu, dort dehors, adossé à des pierres. Sa tête pend sur le côté, et sa barbe avec.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM18	Une personne vêtue de noir, endormie sur un banc de pierre sculptée, sous un arbre. Un grand chapeau pointu noir lui glisse sur le visage quand sa tête roule.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM19	Un homme à épaisses boucles grises et lunettes, en manteau bleu foncé, dort près d'un escalier de pierre. Son menton est tombé sur sa poitrine.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM20	Une femme noire aux cheveux crépus retenus par un foulard bleu, en gilet brun et nœud rose. Elle dort debout contre un mur de pierre, la tête basse.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM21	Un homme à longue barbe grise dort debout, les bras croisés, devant une bannière de Gryffondor. Sa tête part en arrière, puis il se redresse et entrouvre les yeux.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM22	Une personne en veste brune mouchetée, endormie et penchée en avant devant un mur de bois sculpté. Un chapeau pointu violet à broche dorée lui cache tout le visage.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM23	Un homme noir à lunettes, chapeau à plume et robe verte, dort plié en deux sur son siège. La plume tremble au rythme de son souffle.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM24	Une vieille sorcière à lunettes, large chapeau brun et écharpe rose. Elle dort les bras croisés, le menton levé, à côté d'un grand gobelet.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM25	Un homme noir à écharpe rouge dort devant un mur de pierre sombre. Sa joue repose sur ses mains jointes, comme sur un oreiller.	
+PORTRAIT_GIRLMIRRORSIT	Une femme brune assise à un secrétaire plein de tiroirs. Elle tient un miroir doré et s'admire sous tous les angles.	
+PORTRAIT_GIRLREADSTAND	Une femme aux cheveux gris, en longue robe bleue, dans un cabinet sombre éclairé aux bougies. Elle lit un livre debout, près d'un crâne et d'une pile de vieux volumes.	
+PORTRAIT_MALEQUIDDITCH01	Un homme barbu à longs cheveux clairs, en queue-de-pie bleue, dans un jardin. Un balai en travers des épaules, il salue à grands gestes.	
+PORTRAIT_MALEREPOSE01	Un homme brun en veste de velours violet et cravate blanche, assis face à vous. Il ne bouge pas et promène lentement son regard, très digne.	
+PORTRAIT_CYMBALS	Un barbu en robe rouge et petit bonnet rouge tient deux grandes cymbales. Il attend, sérieux, puis les lève et les frappe l'une contre l'autre.	
+PORTRAIT_VIOLINSTANDING	Une femme aux cheveux gris, en tailleur rouge, joue du violon debout. Son bras lui cache le visage quand elle tire l'archet.	
+PORTRAIT_BONGOS	Un gentilhomme à perruque blanche et gilet bleu foncé, assis sur une chaise sculptée. Il tape sur un tambour du plat des mains, avec le plus grand sérieux.	
+PORTRAIT_DANCINGFEMALE	Une femme brune en longue robe marron et grosse écharpe. Elle danse seule, à petits pas, sur une scène sombre.	
+PORTRAIT_DANCINGMALE	Un homme bouclé et moustachu, en long manteau bleu, danse seul sur une scène sombre. Il avance d'un pas, balance les bras et sourit.	
+PORTRAIT_DRUMS	Une jeune femme aux longs cheveux bruns, en robe bleue bordée d'or. Les yeux clos, elle joue d'un tambour posé sur ses genoux.	
+PORTRAIT_FLUTE	Un barbu en gilet gris et culotte blanche joue de la flûte sur une jambe. Il se plie en deux, puis se redresse sans s'arrêter.	
+PORTRAIT_FLUTESITTING	Un vieil homme à barbe blanche, en costume violet à motifs, assis dans un fauteuil jaune. Il joue de la flûte, les yeux mi-clos.	
+PORTRAIT_GUITAR	Une femme brune souriante, en robe rouge et or, assise dans un fauteuil. Elle joue d'un instrument à cordes au ventre rond, comme une grande mandoline.	

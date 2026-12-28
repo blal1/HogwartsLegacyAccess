@@ -701,3 +701,141 @@ FOLLOW_FAR	{0} oddala się: {1} m.	0 name, 1 metres
 FOLLOW_START	Idź za: {0}. Przewodnik dźwiękowy włączony, F7 wyłącza.	0 name
 GOAL	Cel: {0}	0 quest or person
 AWAY	{0} m stąd	0 metres
+PORTRAIT	Ruchomy portret, bez opisu	portrait the mod does not know
+PORTRAIT_SAY	Portret: {0}	0 description
+PORTRAIT_SLEEPYGRAMA	Stara kobieta ubrana na czarno siedzi na wysokim drewnianym krześle pełnym kolców. Ma zamknięte oczy, a jej głowa opada i kołysze się, gdy drzemie.	
+PORTRAIT_SIRCHUMY	Dżentelmen w szarej pudrowanej peruce, haftowanej czerwonej kamizelce i ze złotą kokardą pod szyją. Wydyma usta i przechyla głowę z boku na bok.	
+PORTRAIT_2PRETTY	Młoda kobieta w kremowej sukni półleży na niebieskiej sofie. Przybiera jedną pozę za drugą, z ręką we włosach i odrzuconą do tyłu głową.	
+PORTRAIT_SIRSHUSH	Stary dżentelmen w białej peruce i zielonym surducie, widziany z profilu. Patrzy prosto przed siebie z surową miną i prawie się nie rusza.	
+PORTRAIT_SIRTHINKER	Ciemnowłosy mężczyzna w koszuli i szelkach, obok butelki w wiklinowym oplocie. Zamyślony, gładzi się po brodzie opuszkami palców.	
+PORTRAIT_MSLOVELY	Rudowłosa kobieta w kremowej sukni opiera się o wielką kamienną głowę. Wspiera policzek na dłoni, a potem marzycielsko unosi twarz.	
+PORTRAIT_MOTHERCOMB	Kobieta w kremowej sukni pielęgnuje futro niebieskiego niuchacza siedzącego na poduszce. Zwierzę daje się głaskać po głowie i zadziera pyszczek.	
+PORTRAIT_ROMEOJULIET	Para zakochanych po dwóch stronach niskiego muru, w lesie: kobieta w białej sukni i ciemnowłosy mężczyzna. On trzyma ją za ramię i wpatruje się w nią; ona odwraca wzrok, a potem znów na niego spogląda.	
+PORTRAIT_GRAMAGRAMPS	Dwie osoby siedzą przy kuchennym stole: siwowłosa kobieta w niebieskiej sukni, z zajętymi rękami, i mężczyzna trzymający kosz fioletowych owoców. Ściany są całe w obrazach.	
+PORTRAIT_FAKESLEEPER	Młoda kobieta w białej sukni śpi na stojąco, oparta o stół z kwiatami. Za nią dżentelmen w peruce waha się, po czym klepie ją w ramię, żeby ją obudzić.	
+PORTRAIT_THEKIDDOS	Cztery młode kobiety pozują razem, trzy w bieli i jedna w brązie. Ta z przodu niesie bochenki chleba i dużą misę owoców; wszystkie mrugają i zerkają dookoła.	
+PORTRAIT_CHUMCREW	Mężczyzna z wielkimi czarnymi wąsami i w bardzo wysokim cylindrze siedzi z ropuchą na kolanie. Za nim młody mężczyzna opiera się o stosy książek i patrzy.	
+PORTRAIT_MOTHERINGHOUSEELFS	Kobieta w niebieskiej sukni siedzi z dwoma skrzatami domowymi przytulonymi do jej kolan. Głaszcze jednego z nich po głowie, a drugi rozgląda się dookoła.	
+PORTRAIT_WORKINGWM	Kobieta pochyla się nad dużym kotłem przed buchającym ogniem kominkiem. Pracuje obiema rękami, a potem prostuje się, z dłonią na obolałych plecach.	
+PORTRAIT_ASTRONOMER	Młody ciemnowłosy mężczyzna pochyla się w świetle lampy nad dużą, ciemną, lśniącą kulą. Obraca ją w dłoniach i ogląda ze wszystkich stron.	
+PORTRAIT_UNCLEWIXER	Mężczyzna w oklapniętej czarnej czapce i pasiastej tunice w czarne kropki. Macha ręką, kłania się nisko, a potem prostuje się z lekkim uśmiechem.	
+PORTRAIT_GIRLCHESS	Czarownica w czarnym kapeluszu i zielonej sukni z białą kryzą siedzi w fotelu przy szachownicy. Rozmyślając, obraca w palcach figurę szachową.	
+PORTRAIT_GIRLSTANDINGCASTLE	Rudowłosa kobieta z kokiem, w jaskrawoniebieskim żakiecie ze złotymi obszyciami. Za nią widać góry i zamek; odwraca głowę, żeby popatrzeć na krajobraz.	
+PORTRAIT_GIRLSTANDINGGLASS	Bardzo blada kobieta w ciemnoczerwonej sukni stoi przed gablotą z osobliwościami. Z pogardliwą miną unosi kieliszek.	
+PORTRAIT_GIRLBYDOORBM	Stara czarownica w okrągłych okularach i szerokim brązowym kapeluszu ozdobionym kwiatem. Czyta dużą zieloną książkę na tle okrągłego okna porośniętego pnączami.	
+PORTRAIT_GENERICMALE021V2	Brodaty mężczyzna w czarnym spiczastym kapeluszu, białej kryzie i ciemnozielonej szacie, przy zakratowanym oknie. Rozgląda się nieufnie, z jedną ręką na brzuchu.	
+PORTRAIT_GENERICMALE023	Ciemnowłosy młody mężczyzna w fioletowym żakiecie i białym fularze, w białych rękawiczkach. Stoi bardzo prosto, a potem kłania się lekko na tle wzorzystej ściany.	
+PORTRAIT_GENERICMALE024	Stary czarodziej z długą białą brodą, w okrągłych okularach, krzywym spiczastym kapeluszu i zielonej pelerynie. Stoi wśród ruin i omszałych drzew i życzliwie rozgląda się dookoła.	
+PORTRAIT_GENERICMALE025	Brodaty lord w długim różowo-szarym płaszczu stoi u stóp kamiennych schodów, pod latarnią. Z ręką na sercu dumnie spogląda w dal.	
+PORTRAIT_GENERICMALE026	Mężczyzna z długimi siwymi włosami i brodą, w niebieskim płaszczu ze srebrnymi guzikami. Siedzi pochylony, z brodą opartą na pięści w rękawiczce, pogrążony w ponurych myślach.	
+PORTRAIT_GENERICMALE027	Mężczyzna w niebieskiej czapce i długim niebieskim płaszczu stoi pod arkadami porośniętymi bluszczem. Czyta zieloną książkę, przymyka ją i w zamyśleniu podnosi wzrok.	
+PORTRAIT_GENERICMALE028	Wąsaty rycerz w pełnej zbroi, z żółtym pióropuszem na hełmie. Dumnie opiera stopę na stołku, z ręką na biodrze, obok czerwonej zasłony.	
+PORTRAIT_GENERICMALE028V2	Rycerz w pełnej zbroi, z białymi wąsami, na tle złotej zasłony. Gładzi się po brodzie żelazną rękawicą i spogląda to w jedną, to w drugą stronę.	
+PORTRAIT_GENERICMALE029	Czarnoskóry mężczyzna w kapeluszu z piórem i zielonej szacie siedzi na rzeźbionym drewnianym krześle. Patrzy w bok, a potem spuszcza głowę i wyciąga otwartą dłoń.	
+PORTRAIT_GENERICMALE030	Stary mężczyzna z długą siwą brodą, w fioletowej wzorzystej szacie, siedzi w skórzanym fotelu. Czyta zieloną książkę przy świetle lampy, marszcząc brwi.	
+PORTRAIT_MANBYDOOR02BM	Stary mężczyzna z długą białą brodą, w długiej fioletowej wzorzystej szacie, stoi przed rzeźbionymi drewnianymi drzwiami. Trzyma się za kołnierz i rozgląda się władczo.	
+PORTRAIT_WOMANKITCHEN01BM	Brązowowłosa kobieta w grubym brązowym szalu stoi w kuchni ozdobionej suszonymi kwiatami. Surowo rozgląda się dookoła, a potem pochyla się ze śmiechem.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFBANNER	Osoba grająca w quidditcha, w skórzanym hełmie i goglach, stoi na tle sztandaru Gryffindoru z czerwonym lwem. Na jednym ramieniu trzyma miotłę.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFFLYING01	Zawodniczka quidditcha z Gryffindoru, w czerwieni i złocie, leci na miotle. Unosi się przed namiotem w czerwono-złote pasy i zwycięsko wznosi pięść.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFTROPHIESA	Zawodniczka quidditcha z Gryffindoru stoi w sali pełnej pucharów, z dużym trofeum pod pachą. Wolną ręką macha do tłumu.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING01	Uśmiechnięta rudowłosa kobieta w brązowej pelerynie, a za nią mała wieża. Dumnie pokazuje złoty puchar z kilkoma uchwytami.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING02	Zawodniczka quidditcha z Hufflepuffu, w żółtym stroju, lata na miotle wśród pętli bramkowych. Wznosi się, opada i macha między dwoma sztandarami w szachownicę.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING01	Uśmiechnięta osoba z drużyny quidditcha Ravenclawu, w niebieskim stroju, hełmie i goglach, leci na miotle nad trybunami. Wznosi się i opada, a potem unosi pięść; w tle widać zamek.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING02	Osoba z drużyny quidditcha Ravenclawu, w niebieskim stroju, leci na miotle na tle wież Hogwartu. Triumfalnie unosi rękę nad zielonym namiotem.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING03	Krótkowłosa osoba z drużyny quidditcha Ravenclawu, w długiej niebieskiej szacie z literą R. Z miotłą na ramieniu patrzy w bok na tle rzeźbionego drewnianego parawanu.	
+PORTRAIT_FEMALEQUIDDITCH01SLYFLYING01	Osoba z drużyny quidditcha Slytherinu, w goglach, w zieleni i bieli, leci na miotle obok bramki w kształcie kosza. Unosi pięść, a peleryna powiewa na wietrze.	
+PORTRAIT_FEMALEQUIDDITCH02GRYFFTROPHIESC	Zawodniczka quidditcha z Gryffindoru w czerwonej koszulce z literą G i grubych rękawicach. Z ręką na biodrze pewnie rozgląda się na tle sztandaru z lwem.	
+PORTRAIT_MALEQUIDDITCH01GRYFFBANNER	Zawodnik quidditcha z Gryffindoru o potarganych włosach, w długiej ciemnoczerwonej szacie. Z miotłą na ramieniu pozuje na tle czerwono-złotego sztandaru.	
+PORTRAIT_MALEQUIDDITCH01HUFFBOX01	Zawodnik quidditcha z Hufflepuffu, w żółto-czarnej szacie, pozuje na trawie. Opiera stopę na otwartej skrzyni z piłkami do quidditcha, a obok stoi puchar.	
+PORTRAIT_MALEQUIDDITCH01RAVTROPHIESA	Zawodnik quidditcha z Ravenclawu w skórzanym hełmie i niebieskiej koszulce z literą R stoi wśród trofeów. Z dużym pucharem pod pachą unosi pięść.	
+PORTRAIT_MALEQUIDDITCH01SLYFLYING01	Zawodnik quidditcha ze Slytherinu o krótkich czarnych włosach, w zielonej koszulce z literą S. Z miotłą na ramieniu patrzy w bok na tle rzeźbionego drewnianego parawanu.	
+PORTRAIT_MALEQUIDDITCH02HUFFBANNER01	Zawodnik quidditcha z Hufflepuffu w hełmie i goglach, w żółtej koszulce z literą H i żółtej pelerynie. Gładzi się po brodzie; za nim wisi sztandar z napisem Hufflepuff.	
+PORTRAIT_MALEQUIDDITCH02RAVBOX01	Uśmiechnięty zawodnik quidditcha z Ravenclawu, w niebiesko-szarym stroju z literą R. Z rękami na biodrach pozuje, opierając stopę na dużym czerwonym kufrze.	
+PORTRAIT_CAT01	Kot syjamski o niebieskich oczach siedzi na stosie starych walizek. Odwraca głowę i wpatruje się w ciebie.	
+PORTRAIT_CAT04	Rudy kot siedzi na toaletce, przed dużym owalnym lustrem w złotej ramie. Rozgląda się w blasku świec.	
+PORTRAIT_CAT07	Rudy kot leży wyciągnięty na czerwonej aksamitnej sofie. Odwraca głowę, spokojny jak sfinks.	
+PORTRAIT_CAT11	Duży rudy kot o pręgowanym pyszczku i żółtych oczach siedzi na zielonym fotelu. Wpatruje się przed siebie, a potem odwraca głowę.	
+PORTRAIT_CAT15	Czarny kot o żółtych oczach siedzi pod białym kamiennym łukiem, na tle łąki. Obserwuje, co się wokół niego dzieje.	
+PORTRAIT_HIPPOGRIFFA	Jasnobrązowy hipogryf leży na mchu u stóp starego drzewa. Obraca orlą głowę i czuwa.	
+PORTRAIT_CENTAUR01	Białowłosy centaur stoi na leśnej polanie. Napina łuk i mierzy strzałą, prawie się nie poruszając.	
+PORTRAIT_GENERICFEMALE009	Czarownica w okularach, czarnym spiczastym kapeluszu i ciemnej sukni z plecionymi zdobieniami stoi w bibliotece. Porusza rękami, jakby objaśniała lekcję, obok dużej klepsydry.	
+PORTRAIT_GENERICFEMALE011	Rudowłosa kobieta w brązowej sukni z białymi rękawami stoi w ogrodzie. Z ręką na biodrze rozgląda się ze zdecydowaną miną.	
+PORTRAIT_GENERICFEMALE013	Czarnoskóra kobieta w chustce na głowie i brązowej kamizelce siedzi na niebieskiej ławce. Rozmyślając, unosi palec, na tle półek z książkami i eliksirami.	
+PORTRAIT_GENERICFEMALE015	Kobieta w małym przekrzywionym kapeluszu i różowej bluzce siedzi w złotym fotelu. Z rękami na kolanach wyniośle spogląda w bok.	
+PORTRAIT_GENERICFEMALE017	Stara kobieta w fioletowej sukni ze złotymi obszyciami, na ciemnym tle. Z dłonią na czole i wyciągniętą ręką udaje omdlenie niczym aktorka.	
+PORTRAIT_NIFFLER01	Niebieski niuchacz grzebie w trawie wśród białych kwiatów. Unosi pyszczek, węszy, a potem znów zaczyna szukać.	
+PORTRAIT_NIFFLER03	Pulchny niebieski niuchacz siedzi na drewnianej półce wśród doniczek z kwiatami. Trzyma się obiema łapkami za brzuch i rusza pyszczkiem.	
+PORTRAIT_MALE09C	Mężczyzna z siwą kozią bródką, w małej ciemnej czapce i ciemnoczerwonej jedwabnej szacie. Z ręką na biodrze spokojnie patrzy na ciebie na tle rzeźbionego drewnianego okna.	
+PORTRAIT_MALE10B	Młody czarnoskóry mężczyzna z profilu, w białej czapce i białym żakiecie ze złotymi obszyciami. Z wielką godnością spogląda w dal.	
+PORTRAIT_MALE11B	Czarnoskóry mężczyzna w długim czerwonym płaszczu i pomarańczowoczerwonym szalu, w gabinecie. Z ręką na sercu przechyla głowę, jakby wzruszony.	
+PORTRAIT_MALE12A	Stary czarodziej z długą białą brodą, w różowym spiczastym kapeluszu i niebieskiej szacie. Przyciska dłoń do piersi i mądrym wzrokiem rozgląda się dookoła.	
+PORTRAIT_MALE13A	Mężczyzna z gęstą brązową brodą, w kapeluszu z piórem i zielonej koszuli. Z ręką na piersi odwraca twarz w bok.	
+PORTRAIT_MALE13C	Długowłosy rycerz w lśniącej zbroi, bez hełmu, na tle zielonego sztandaru. Z ręką na biodrze gładzi się po brodzie i przybiera bohaterską pozę.	
+PORTRAIT_MALE13E	Długowłosy rycerz w zbroi siedzi wśród ruin porośniętych bluszczem. Spogląda w dal, a potem smutno spuszcza głowę.	
+PORTRAIT_MALE14A	Młody mężczyzna w niebieskim turbanie i pasiastej beżowej tunice, pod rzeźbionym kamiennym łukiem. Z ręką na piersi patrzy w bok.	
+PORTRAIT_MALE14C	Czarnoskóry mężczyzna z krótką brodą, w czerwonym szalu i ciemnoczerwonym płaszczu. Patrzy prosto na ciebie z poważną miną.	
+PORTRAIT_MALE15C	Długowłosy mężczyzna w prostej szarej tunice stoi w ciemnej stodole, obok drewnianego krzesła. Z ręką na biodrze pociera brodę i rozgląda się dookoła.	
+PORTRAIT_MALE18B	Mnich w brązowym habicie, z włosami obciętymi od garnka, siedzi i czyta. Trzyma w górze małą książkę, odrywa od niej wzrok i znów zaczyna czytać.	
+PORTRAIT_CAT05	Czarny kot o żółtych oczach siedzi na złotym fotelu, przed regałem z książkami. Obraca głowę, śledząc coś wzrokiem.	
+PORTRAIT_CAT08	Rudy kot o pręgowanym pyszczku leży na czerwonym skórzanym fotelu, a za nim widać czaszkę i stare książki. Wpatruje się w ciebie, nastawiając uszy.	
+PORTRAIT_CAT10	Szylkretowy kot, biało-czarno-pomarańczowy, o niebieskich oczach, siedzi bardzo prosto na tle niebieskiej zdobionej ściany. Obraca głowę z boku na bok.	
+PORTRAIT_CAT14	Rudy kot z białą piersią siedzi na tle ciemnej drewnianej boazerii. Patrzy na ciebie, a potem się odwraca.	
+PORTRAIT_CAT16	Rudy kot stoi przed drewnianym parawanem. Trzyma ogon wysoko w górze, łagodnie nim macha i obraca głowę.	
+PORTRAIT_HIPPOGRIFFB	Złocistobrązowy hipogryf leży w ogrodzie, wśród żółtych i białych kwiatów. Trzyma orlą głowę wysoko i rozgląda się dookoła.	
+PORTRAIT_CENTAUR02	Ciemnobrody centaur o brązowej sierści stoi na tle lasu. Z nagim torsem i strzałami u boku wypatruje czegoś na horyzoncie.	
+PORTRAIT_GENERICFEMALE010	Kobieta o kręconych włosach, w zielonej sukni, stoi pod surowym kamiennym łukiem, przy ukwieconej łące. Unosi jedną rękę i deklamuje, a drugą trzyma na sercu.	
+PORTRAIT_GENERICFEMALE012	Elegancka dama w różowej sukni i białych rękawiczkach siedzi przy szachownicy. Obraca figurę w palcach i w zamyśleniu podnosi wzrok.	
+PORTRAIT_GENERICFEMALE014	Stara kobieta w szerokim czarnym kapeluszu i zielonym szalu stoi przy zakratowanym oknie, obok dużej sfery armilarnej. Z zadowolonym uśmiechem unosi kielich.	
+PORTRAIT_GENERICFEMALE016	Stara dama z białymi lokami, w zielonej sukni, siedzi w czerwonym fotelu. Mówiąc, unosi rękę i odwraca głowę.	
+PORTRAIT_GENERICFEMALE018	Ciemnowłosa kobieta w czerwonej średniowiecznej sukni ze złotym pasem. Unosi kielich i patrzy na ciebie, z ręką na biodrze.	
+PORTRAIT_NIFFLER02	Złocistobrązowy niuchacz siedzi na drewnianej półce, przed doniczką lawendy. Zaciera małe rączki i rusza długim pyszczkiem.	
+PORTRAIT_MALE09B	Mężczyzna z siwą kozią bródką i w małej ciemnej czapce, w półmroku. Czyta książkę, przysuwa ją bliżej oczu, a potem patrzy na ciebie.	
+PORTRAIT_MALE10A	Młody mężczyzna w niebieskim turbanie i pasiastej tunice stoi w bogato urządzonym pokoju, obok czerwonej lampy. Z ręką na sercu i z uśmiechem przechyla głowę.	
+PORTRAIT_MALE11A	Młody czarnoskóry mężczyzna w białej czapce i długiej białej szacie, na tle ciemnej drewnianej ściany. Trzyma dłoń przy pasie i rozgląda się, mocno wyprostowany.	
+PORTRAIT_MALE11C	Mężczyzna w brązowym kapeluszu z białym piórem i zielonej koszuli, widziany z profilu. Odwraca głowę, a pióro się kołysze.	
+PORTRAIT_MALE12B	Mężczyzna o kręconych włosach, w długim jaskrawoczerwonym płaszczu i niebieskich spodniach. Stoi u stóp schodów pod zapaloną latarnią, z dłonią w rękawiczce na brzuchu.	
+PORTRAIT_MALE13B	Rycerz w zbroi jedzie na opancerzonym koniu z czerwonym pióropuszem. Wśród skał spogląda w dal, a potem spuszcza głowę.	
+PORTRAIT_MALE13D	Rycerz w zbroi stoi obok swojego opancerzonego konia, który unosi przednią nogę. W świetle latarni gładzi się po brodzie i rozmyśla.	
+PORTRAIT_MALE13F	Rycerz w pełnej zbroi, z opuszczoną przyłbicą, siedzi na opancerzonym koniu ozdobionym żółtym kwiatem. Pochyla się ku koniowi na tle namiotu turniejowego.	
+PORTRAIT_MALE14B	Młody mężczyzna w niebieskim turbanie i pasiastej szarej tunice, na tle drewnianej szafki pełnej szuflad. Z ręką na piersi patrzy na ciebie czule.	
+PORTRAIT_MALE15A	Długowłosy mężczyzna w prostej szarej koszuli siedzi na ławce w piwnicy, przed ogromną beczką. Z brodą opartą na dłoni duma obok miedzianego kubka.	
+PORTRAIT_MALE17B	Mężczyzna w kapeluszu z piórem i zielonej tunice stoi na tle ciemnej kamiennej ściany. Czyta zieloną książkę, przysuwa ją bliżej, a potem podnosi na ciebie wzrok.	
+PORTRAIT_MALE18D	Pulchny mnich w brązowym habicie przepasanym sznurem stoi w piwnicy, przed ogromną beczką. Unosi szklankę i wygląda na bardzo zadowolonego.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM01	Stary czarodziej w wysokim czerwonym spiczastym kapeluszu i niebieskiej szacie siedzi na niebieskiej ławce. Śpi z palcem przyciśniętym do nosa.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM02	Mężczyzna z siwą kozią bródką, w ciemnej czapce i czerwonej szacie, śpi na krześle. Głowa opadła mu na ramię.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM03	Czarnoskóry mężczyzna w czerwonym szalu i ciemnoczerwonym płaszczu śpi na stojąco przy niebieskiej ścianie. Opiera policzek na dłoni.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM04	Mężczyzna w małym krzywym spiczastym kapeluszu i kaftanie z czerwonymi rękawami śpi na rzeźbionym drewnianym krześle. Osunął się na bok, a głowa mu zwisa.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM05	Czarownica w okularach, szerokim czarnym kapeluszu i ciemnej sukni z plecionymi zdobieniami śpi w żółtym fotelu. Głowę ma całkiem odrzuconą do tyłu, z twarzą ku sufitowi.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM06	Osoba o siwych włosach, w brązowej kurtce, śpi na stojąco, z głową na piersi. Budzi się gwałtownie, porusza ręką, a potem znów przysypia.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM07	Stara kobieta w szerokim czarnym kapeluszu i zielonym szalu śpi ze skrzyżowanymi rękami, wśród książek i obok czaszki. Na chwilę otwiera oczy, a potem znów zapada w drzemkę.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM08	Ktoś śpi w złotym rzeźbionym fotelu, w głębokim pochyleniu do przodu. Duży szary spiczasty kapelusz zasłania całą twarz i lekko się kiwa.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM09	Czarnoskóra kobieta o kręconych włosach przewiązanych chustką, w żółtej kamizelce, śpi na stojąco. Głowa jej się kiwa na tle ściany pokrytej rysunkiem astronomicznym.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM10	Młody czarnoskóry mężczyzna w białej czapce i białym żakiecie śpi przed ciemną szafą. Ma skrzyżowane ręce, a jego policzek spoczywa na dłoni.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM11	Siwa kobieta z zaplecionymi włosami śpi w skórzanym fotelu. Jest pochylona do przodu, z twarzą opartą na dłoni.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM12	Mężczyzna w niebieskiej czapce i niebieskim płaszczu śpi z policzkiem na dłoni. Pociera twarz, a potem znów zasypia.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM13	Stara dama w okularach, z siwym kokiem, w fioletowej sukni ze złotym kołnierzem. Śpi na siedząco, z głową przechyloną na ramię.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM14	Ktoś w zielonym szalu i kremowej bluzce, pogrążony we śnie na siedząco. Naciągnięty szeroki brązowy kapelusz zasłania twarz, która spoczywa na dłoni.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM15	Czarodziej w czarnym spiczastym kapeluszu i białej kryzie śpi przy blasku świec. Jego głowa leży na złożonych dłoniach jak na poduszce.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM16	Czarnoskóra kobieta z burzą kręconych włosów, w zielonej sukni, śpi na stojąco w ogrodzie. Lekko się przebudza, odgania coś ręką i znów przysypia.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM17	Stary czarodziej z białą brodą, w okularach i zgiętym niebieskim kapeluszu, śpi na dworze, oparty o kamienie. Głowa zwisa mu na bok, a wraz z nią broda.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM18	Ktoś w czarnym stroju śpi na rzeźbionej kamiennej ławce, pod drzewem. Duży czarny spiczasty kapelusz zsuwa się na twarz, gdy głowa się przetacza.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM19	Mężczyzna z gęstymi siwymi lokami, w okularach i ciemnoniebieskim płaszczu, śpi obok kamiennych schodów. Broda opadła mu na pierś.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM20	Czarnoskóra kobieta o kręconych włosach przewiązanych niebieską chustką, w brązowej kamizelce i różowej muszce. Śpi na stojąco przy kamiennej ścianie, ze spuszczoną głową.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM21	Mężczyzna z długą siwą brodą śpi na stojąco, ze skrzyżowanymi rękami, na tle sztandaru Gryffindoru. Głowa opada mu do tyłu, po czym prostuje się i na wpół otwiera oczy.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM22	Ktoś w brązowej nakrapianej kurtce, pogrążony we śnie i w pochyleniu do przodu, na tle rzeźbionej drewnianej ściany. Fioletowy spiczasty kapelusz ze złotą broszą zasłania całą twarz.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM23	Czarnoskóry mężczyzna w okularach, kapeluszu z piórem i zielonej szacie śpi na krześle, mocno pochylony do przodu. Pióro drży w rytm jego oddechu.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM24	Stara czarownica w okularach, szerokim brązowym kapeluszu i różowym szalu. Śpi ze skrzyżowanymi rękami i uniesioną brodą, obok dużego kielicha.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM25	Czarnoskóry mężczyzna w czerwonym szalu śpi na tle ciemnej kamiennej ściany. Jego policzek leży na złożonych dłoniach jak na poduszce.	
+PORTRAIT_GIRLMIRRORSIT	Brązowowłosa kobieta siedzi przy biurku z wieloma szufladami. Unosi złote ręczne lusterko i podziwia się z każdej strony.	
+PORTRAIT_GIRLREADSTAND	Siwowłosa kobieta w długiej niebieskiej sukni stoi w ciemnym gabinecie oświetlonym świecami. Czyta książkę, obok czaszki i stosu starych tomów.	
+PORTRAIT_MALEQUIDDITCH01	Mężczyzna z długimi jasnymi włosami i brodą, w niebieskim fraku, stoi w ogrodzie. Z miotłą w poprzek ramion macha zamaszyście.	
+PORTRAIT_MALEREPOSE01	Ciemnowłosy mężczyzna w fioletowym aksamitnym żakiecie i białym fularze siedzi zwrócony do ciebie. Pozostaje w bezruchu i powoli spogląda z boku na bok, pełen godności.	
+PORTRAIT_CYMBALS	Brodaty mężczyzna w czerwonej szacie i małej czerwonej czapce trzyma dwa duże talerze perkusyjne. Czeka z powagą, a potem unosi je i z hukiem zderza ze sobą.	
+PORTRAIT_VIOLINSTANDING	Siwowłosa kobieta w czerwonym kostiumie stoi i gra na skrzypcach. Gdy prowadzi smyczek, ramię zasłania jej twarz.	
+PORTRAIT_BONGOS	Dżentelmen w białej peruce i granatowej kamizelce, siedzący na rzeźbionym krześle. Uderza w bęben otwartymi dłońmi, traktując to bardzo poważnie.	
+PORTRAIT_DANCINGFEMALE	Ciemnowłosa kobieta w długiej brązowej sukni i grubym szalu. Tańczy sama na ciemnej scenie, drobnymi krokami.	
+PORTRAIT_DANCINGMALE	Wąsaty mężczyzna o kręconych włosach, w długim niebieskim płaszczu, tańczy sam na ciemnej scenie. Robi krok naprzód, wymachuje rękami i uśmiecha się.	
+PORTRAIT_DRUMS	Młoda kobieta z długimi brązowymi włosami, w niebieskiej sukni ze złotymi obszyciami. Gra na bębnie trzymanym na kolanach, z zamkniętymi oczami.	
+PORTRAIT_FLUTE	Brodaty mężczyzna w szarej kamizelce i białych bryczesach gra na flecie, stojąc na jednej nodze. Pochyla się aż do ziemi, a potem prostuje, nie przerywając gry.	
+PORTRAIT_FLUTESITTING	Stary mężczyzna z białą brodą, w fioletowym wzorzystym kostiumie, siedzący w żółtym fotelu. Gra na flecie z na wpół przymkniętymi oczami.	
+PORTRAIT_GUITAR	Uśmiechnięta ciemnowłosa kobieta w czerwono-złotej sukni, siedząca w fotelu. Gra na instrumencie strunowym o okrągłym pudle, podobnym do dużej mandoliny.	

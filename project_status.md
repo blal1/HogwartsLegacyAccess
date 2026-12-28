@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.6.3
+# Project Status: Hogwarts Legacy Access 0.6.4
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -57,11 +57,16 @@
   - Pause menu: tabs without a text get their name from CategoryID.
   - Not yet seen in the game: all of this.
 
+- 0.6.4 (2026-12-28): moving portraits (portraits.lua). All 136 pictures of the 8 Bink atlases were converted at 2048 pixels and watched; one description each, 13 languages.
+  - Read once when the player stops in front (4 metres, 30 degrees, right side of the wall; again after 5 minutes). Option read_portraits. Not in fights.
+  - Page Up / Page Down: within 15 metres, after everything else, first sentence only, one of each.
+  - Not yet seen in the game: that the picture looks along the Y axis of the frame (from the place of its sound source).
+
 ## Known gaps
 - Three papers (Quest_NSL_BiomeDecoration, second and third Mysterious Map) have no picture in the game files; no data table gives them to the player either, so they look like cut content.
 - Films were converted with RAD Video Tools and watched at 1 or 2 frames a second. Not yet heard in the running game: timing against the voices is computed from the subtitle tables.
 - In-engine cutscenes (level sequences under Cinematics) have NO audio description: they are not video files, so they cannot be watched outside the game. This is the main gap for the story. Subtitles are the game's own.
-- Moving portraits on the walls (Movies/Atlas) are not announced: no class tells where they hang.
+- In-engine cutscenes: filming them during play was proposed; the user decided against it (2026-12-28).
 - Second reading of the game files: 1052 of 1300 files opened, 248 judged by their name pattern.
 - Only the running game can confirm: which of the new classes are really placed, the side of the beam door, the arrow of better/worse gear, AreAllies on thrown plants, the 0.45 s lead of the dragon ring, the order of the star gate.
 - The choice of sounds rests on names and measurements, nobody has heard them in the game yet.
@@ -76,7 +81,7 @@
 - 17:09 crash: a console script (dev/repl.lua) probably called a method on a null InputText (fault inside UE4SS.dll; pcall does not catch it). Always check IsValid() before any call, and do not run the console while the user plays.
 
 ## Next
-1. Start 0.6.3: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
+1. Start 0.6.4: loading message, no "BROKEN" message, then the log (UE4SS.log: "ERROR" lines).
 2. Start flow (Sorting Hat with Enter), prologue: prompts, nearby things, guide, first fight, first drop warning (are there false ones?).
 3. First lock, first spell lesson, first use of the spell menu (key T): these three can stop the story.
 4. Tests: `build/lua.exe Tests/run.lua`, `build/lua.exe Tests/chaos.lua [seed] [rounds] [coverage file]`, `python scripts/check_names.py CODE`, `python scripts/field_types.py CODE` after new game fields are used.

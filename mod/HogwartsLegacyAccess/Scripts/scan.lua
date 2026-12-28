@@ -3,6 +3,7 @@
 local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require("speech"), require("game"), require("config")
 local Guide, Flight, Stealth = require("guide"), require("flight"), require("stealth")
 local World, Parts, Things, Events = require("world"), require("parts"), require("things"), require("events")
+local Portraits = require("portraits")
 local M = { items = {}, index = 0 }
 local KEEP_LIST = 6      -- seconds: pressing again within this time goes on in the same list
 local lastPress = -100
@@ -141,15 +142,20 @@ local function build(pos)
   for _, b in ipairs(Game.objects(Game.field(Game.manager("BeaconManager"), "CurrentProximityHudBeacons"))) do
     add(nil, "place", Speech.clean(Game.translate(Game.field(b, "BeaconLocName"))), Game.vec(Game.field(b, "BeaconWorldPosition")))
   end
-  -- Things without any name come last.
+  for _, p in ipairs(Portraits.list(pos)) do
+    local item = add(p.actor, "place", function() return Portraits.short(p.actor) end, p.at)
+    if item then item.last, item.sort = true, p.key end
+  end
+  -- Things without any name come late, portraits last.
+  local function rank(i) return i.last and 2 or i.minor and 1 or 0 end
   table.sort(items, function(a, b)
-    if (a.minor or false) ~= (b.minor or false) then return not a.minor end
+    if rank(a) ~= rank(b) then return rank(a) < rank(b) end
     return a.distance < b.distance
   end)
-  -- Pots, crates and the like: only the nearest of each sort.
+  -- Pots, crates, copies of a portrait: only the nearest of each sort.
   local out, had = { Guide.objective(pos) }, {}
   for _, i in ipairs(items) do
-    local decor = i.actor and Things.decor(i.actor)
+    local decor = i.sort or i.actor and Things.decor(i.actor)
     if not decor or not had[decor] then out[#out + 1] = i end
     if decor then had[decor] = true end
   end

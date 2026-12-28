@@ -42,7 +42,7 @@ for _, lang in ipairs({ "fr", "de", "es", "it", "pt", "pl", "ru", "ja", "ko", "z
 end
 Loc.load("mod/HogwartsLegacyAccess", "fr")
 for _, m in ipairs({ "main", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens",
-  "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes", "events" }) do
+  "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes", "events", "portraits" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for k in src:gmatch('"([A-Z][A-Z_]*[A-Z])"') do
     if k:match("^[NPSV]_") or k:match("^DIR_") or k:match("^LIST_") or k:match("^MOVE_") or k:match("^PLACE_") or src:find('Loc%.get%([^\n]*"' .. k .. '"') then eq(m .. " uses " .. k, Loc.tables.en[k] ~= nil, true) end
@@ -355,7 +355,7 @@ end
 
 -- Every sound named in the code has its file, mono 44100 Hz 16 bit.
 for _, m in ipairs({ "menus", "hud", "guide", "scan", "puzzles", "walk", "combat", "flight", "stealth",
-  "parts", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "events" }) do
+  "parts", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "events", "portraits" }) do
   local f = io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua"); local src = f:read("a"); f:close()
   for name in src:gmatch('Speech%.sound%("(%w+)"') do
     local w = io.open("mod/HogwartsLegacyAccess/Sounds/" .. name .. ".wav", "rb")
@@ -407,6 +407,33 @@ do
     return l
   end
   -- a ladder ahead, a cube base that is solved while the player is near
+  -- portraits: read when the player stops in front, once; not from behind, not beside; last in the list, first sentence only
+  do
+    local Portraits, yaw, old = require("portraits"), 0, Game.where
+    Game.where = function() return pos, yaw end
+    local function wall(x, y, name, out)
+      local a = put("AmbientPaintingActor", x, y, { PaintingHandle = { RowName = name } })
+      function a:GetActorRightVector() return { X = out, Y = 0, Z = 0 } end
+      return a
+    end
+    wall(300, 0, "cat04", -1); wall(200, 0, "Cat01", 1)
+    pos = { X = -100, Y = 0, Z = 0 }; Portraits.poll(); pos = { X = 0, Y = 0, Z = 0 }; Portraits.poll(); eq("walking past a portrait", take(), "")
+    yaw = 90; Portraits.poll(); eq("portrait beside", take(), "")
+    yaw = 0; Portraits.poll(); eq("portrait read", take(), Loc.get("PORTRAIT_SAY", Loc.get("PORTRAIT_CAT04")))
+    now = now + 60; Portraits.poll(); eq("portrait once", take(), "")
+    wall(400, 0, "Cat04", -1); wall(500, 0, "NewOne", -1)
+    local items = Scan.build(pos)
+    eq("portraits in the list", #items, 2)
+    eq("short name", items[1].name, "Portrait : Un chat roux assis sur une coiffeuse, devant un grand miroir ovale au cadre doré")
+    eq("unknown portrait", items[2] and items[2].name, Loc.get("PORTRAIT"))
+    put("Ladder", 900, 0); eq("portraits last", Scan.build(pos)[1].kind, "ladder"); actors.Ladder = nil
+    local n = 0
+    for k, v in pairs(Loc.tables.en) do
+      if k:match("^PORTRAIT_") and k ~= "PORTRAIT_SAY" then n = n + 1 eq("two sentences " .. k, v:find(". ", 1, true) ~= nil, true) end
+    end
+    eq("all portraits", n, 136)
+    actors.AmbientPaintingActor = nil; Game.where = old; take()
+  end
   local ladder = put("Ladder", 500, 0); function ladder:GetLadderBottomZ() return 0 end; function ladder:GetLadderTopZ() return 400 end
   local base = put("BP_StackLock_C", 300, 0, { On = false })
   Parts.poll(); take(); played = {}
@@ -468,7 +495,7 @@ do
   end
   -- no part of the mod may run Lua outside the game's thread: that crashed the game
   for _, m in ipairs({ "main", "app", "game", "menus", "hud", "guide", "speech", "scan", "puzzles", "combat", "travel", "looks", "flight", "stealth", "buttons", "wheel", "screens",
-    "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes", "events" }) do
+    "world", "parts", "things", "interact", "scenes", "places", "walk", "spellmenu", "care", "rooms", "shapes", "events", "portraits" }) do
     local f = assert(io.open("mod/HogwartsLegacyAccess/Scripts/" .. m .. ".lua")); local code = f:read("a"):gsub("%-%-[^\n]*", ""); f:close()
     for _, bad in ipairs({ "RegisterKeyBind", "ExecuteWithDelay", "ExecuteAsync", "LoopAsync" }) do eq(m .. " without " .. bad, code:find(bad, 1, true), nil) end
   end

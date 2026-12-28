@@ -701,3 +701,141 @@ FOLLOW_FAR	{0} is getting away: {1} metres.	0 name, 1 metres
 FOLLOW_START	Follow {0}. Sound guide on, F7 stops it.	0 name
 GOAL	Goal: {0}	0 quest or person
 AWAY	{0} metres away	0 metres
+PORTRAIT	Moving portrait, no description	portrait the mod does not know
+PORTRAIT_SAY	Portrait: {0}	0 description
+PORTRAIT_SLEEPYGRAMA	An old woman dressed in black sits in a tall, spiky wooden chair. Her eyes are closed, her head droops and sways as she dozes.	
+PORTRAIT_SIRCHUMY	A gentleman in a grey powdered wig, with an embroidered red waistcoat and a golden bow at his neck. He pouts and tilts his head from side to side.	
+PORTRAIT_2PRETTY	A young woman in a cream dress reclines on a blue sofa. She strikes one pose after another, a hand in her hair, her head thrown back.	
+PORTRAIT_SIRSHUSH	An old gentleman in a white wig and a green coat, seen in profile. He looks straight ahead with a severe face and barely moves.	
+PORTRAIT_SIRTHINKER	A dark-haired man in shirt and braces, next to a wicker-covered bottle. He strokes his chin with his fingertips, lost in thought.	
+PORTRAIT_MSLOVELY	A red-haired woman in a cream dress leans on a large stone head. She rests her cheek on her hand, then lifts her face dreamily.	
+PORTRAIT_MOTHERCOMB	A woman in a cream dress grooms a blue Niffler sitting on a cushion. The animal lets her stroke its head and holds up its snout.	
+PORTRAIT_ROMEOJULIET	Two lovers on either side of a low wall, in a wood: a woman in a white dress and a dark-haired man. He holds her arm and gazes at her; she looks away, then back.	
+PORTRAIT_GRAMAGRAMPS	Two people sit at a kitchen table: a grey-haired woman in a blue dress, busy with her hands, and a man holding a basket of purple fruit. The walls are covered with paintings.	
+PORTRAIT_FAKESLEEPER	A young woman in a white dress sleeps standing, leaning on a table with flowers. Behind her, a gentleman in a wig hesitates, then taps her on the shoulder to wake her.	
+PORTRAIT_THEKIDDOS	Four young women pose together, three in white and one in brown. The one in front carries loaves of bread and a large bowl of fruit; they blink and glance around.	
+PORTRAIT_CHUMCREW	A man with a big black moustache and a very tall top hat sits with a toad on his knee. Behind him, a young man leans on piles of books and watches.	
+PORTRAIT_MOTHERINGHOUSEELFS	A woman in a blue dress sits with two house-elves pressed against her knees. She strokes the head of one of them while the other looks around.	
+PORTRAIT_WORKINGWM	A woman bends over a large cauldron in front of a blazing fireplace. She works with both hands, then straightens up, a hand on her aching back.	
+PORTRAIT_ASTRONOMER	A young dark-haired man leans over a large, dark, shining globe, by lamplight. He turns it in his hands and looks at it from every side.	
+PORTRAIT_UNCLEWIXER	A man in a floppy black cap and a striped tunic with black dots. He waves, takes a deep bow, then straightens up with a little smile.	
+PORTRAIT_GIRLCHESS	A witch in a black hat and a green dress with a white ruff sits in an armchair by a chessboard. She turns a chess piece between her fingers while she thinks.	
+PORTRAIT_GIRLSTANDINGCASTLE	A red-haired woman with a bun, in a bright blue jacket with gold trim. Behind her are mountains and a castle; she turns her head to look at the landscape.	
+PORTRAIT_GIRLSTANDINGGLASS	A very pale woman in a dark red dress stands in front of a cabinet of curiosities. She holds up a glass with a disdainful look.	
+PORTRAIT_GIRLBYDOORBM	An old witch with round glasses and a wide brown hat decorated with a flower. She reads a large green book in front of a round window covered in creepers.	
+PORTRAIT_GENERICMALE021V2	A bearded man in a black pointed hat, a white ruff and a dark green robe, near a barred window. He looks around warily, one hand on his stomach.	
+PORTRAIT_GENERICMALE023	A dark-haired young man in a purple jacket and white cravat, wearing white gloves. He holds himself very straight, then takes a slight bow in front of a patterned wall.	
+PORTRAIT_GENERICMALE024	An old wizard with a long white beard, round glasses, a crooked pointed hat and a green cloak. He stands among ruins and mossy trees and looks around kindly.	
+PORTRAIT_GENERICMALE025	A bearded lord in a long pink and grey coat stands at the foot of a stone staircase, under a lantern. A hand on his heart, he gazes proudly into the distance.	
+PORTRAIT_GENERICMALE026	A man with long grey hair and a beard, in a blue coat with silver buttons. He sits leaning forward, his chin on his gloved fist, deep in gloomy thoughts.	
+PORTRAIT_GENERICMALE027	A man in a blue cap and a long blue coat stands under arches covered in ivy. He reads a green book, closes it halfway and looks up to think.	
+PORTRAIT_GENERICMALE028	A moustached knight in full armour, a yellow plume on his helmet. He proudly rests one foot on a stool, a hand on his hip, next to a red curtain.	
+PORTRAIT_GENERICMALE028V2	A knight in full armour with a white moustache, in front of a golden curtain. He strokes his chin with his iron glove and looks to one side, then the other.	
+PORTRAIT_GENERICMALE029	A Black man in a feathered hat and a green robe sits in a carved wooden chair. He looks to the side, then lowers his head and holds out his palm.	
+PORTRAIT_GENERICMALE030	An old man with a long grey beard, in a purple patterned robe, sits in a leather armchair. He reads a green book by lamplight, frowning.	
+PORTRAIT_MANBYDOOR02BM	An old man with a long white beard and a long purple patterned robe stands in front of a carved wooden door. He holds his collar and looks around with authority.	
+PORTRAIT_WOMANKITCHEN01BM	A brown-haired woman with a thick brown scarf stands in a kitchen decorated with dried flowers. She looks sternly around, then bends down laughing.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFBANNER	A Quidditch player in a leather helmet and goggles stands in front of a Gryffindor banner with a red lion. The player carries a broom over one shoulder.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFFLYING01	A Gryffindor Quidditch player, in red and gold, flies on a broom. She hovers in front of a striped red and gold tent and raises her fist in victory.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFTROPHIESA	A Gryffindor Quidditch player stands in a room full of cups, a large trophy under her arm. She waves to the crowd with her free hand.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING01	A smiling red-haired woman in a brown cloak, with a small tower behind her. She proudly shows a golden cup with several handles.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING02	A Hufflepuff Quidditch player, in yellow, flies on a broom among the goal hoops. She rises, drops and waves between two chequered banners.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING01	A smiling Ravenclaw Quidditch player, in blue, with helmet and goggles, flies on a broom above the stands. The player rises and falls, then raises a fist; behind is a castle.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING02	A Ravenclaw Quidditch player, in blue, flies on a broom in front of the towers of Hogwarts. The player raises an arm in triumph above a green tent.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING03	A short-haired Ravenclaw Quidditch player, in a long blue robe with a letter R. A broom over one shoulder, the player looks to the side in front of a carved wooden screen.	
+PORTRAIT_FEMALEQUIDDITCH01SLYFLYING01	A Slytherin Quidditch player with goggles, in green and white, flies on a broom near a basket-shaped goal. The player raises a fist, cape in the wind.	
+PORTRAIT_FEMALEQUIDDITCH02GRYFFTROPHIESC	A Gryffindor Quidditch player in a red jersey with a letter G and thick gloves. A hand on her hip, she looks around with confidence in front of the lion banner.	
+PORTRAIT_MALEQUIDDITCH01GRYFFBANNER	A Gryffindor Quidditch player with tousled hair, in a long dark red robe. A broom over his shoulder, he poses in front of a red and gold banner.	
+PORTRAIT_MALEQUIDDITCH01HUFFBOX01	A Hufflepuff Quidditch player, in a yellow and black robe, poses on the grass. He has one foot on an open chest of Quidditch balls, with a cup beside it.	
+PORTRAIT_MALEQUIDDITCH01RAVTROPHIESA	A Ravenclaw Quidditch player in a leather helmet, in a blue jersey with a letter R, stands among the trophies. A large cup under his arm, he raises his fist.	
+PORTRAIT_MALEQUIDDITCH01SLYFLYING01	A Slytherin Quidditch player with short black hair, in a green jersey with a letter S. A broom over his shoulder, he looks to the side in front of a carved wooden screen.	
+PORTRAIT_MALEQUIDDITCH02HUFFBANNER01	A Hufflepuff Quidditch player with helmet and goggles, in a yellow jersey with a letter H and a yellow cape. He strokes his chin; behind him is a banner that says Hufflepuff.	
+PORTRAIT_MALEQUIDDITCH02RAVBOX01	A smiling Ravenclaw Quidditch player, in blue and grey with a letter R. Hands on his hips, he poses with one foot on a large red trunk.	
+PORTRAIT_CAT01	A Siamese cat with blue eyes sits on a pile of old suitcases. It turns its head and stares at you.	
+PORTRAIT_CAT04	A ginger cat sits on a dressing table, in front of a large oval mirror with a golden frame. It looks around by candlelight.	
+PORTRAIT_CAT07	A ginger cat lies stretched out on a red velvet sofa. It turns its head, calm as a sphinx.	
+PORTRAIT_CAT11	A large ginger cat with a striped face and yellow eyes sits on a green armchair. It stares ahead, then turns its head away.	
+PORTRAIT_CAT15	A black cat with yellow eyes sits under a white stone arch, in front of a meadow. It watches what goes on around it.	
+PORTRAIT_HIPPOGRIFFA	A light brown Hippogriff lies in the moss at the foot of an old tree. It turns its eagle head and keeps watch.	
+PORTRAIT_CENTAUR01	A white-haired centaur stands in a forest clearing. He draws his bow and aims an arrow, almost without moving.	
+PORTRAIT_GENERICFEMALE009	A witch with glasses, a black pointed hat and a dark braided dress stands in a library. She moves her hands as if explaining a lesson, near a large hourglass.	
+PORTRAIT_GENERICFEMALE011	A red-haired woman in a brown dress with white sleeves stands in a garden. A hand on her hip, she looks around with a determined face.	
+PORTRAIT_GENERICFEMALE013	A Black woman in a headscarf and a brown waistcoat sits on a blue bench. She raises a finger as she thinks, in front of shelves of books and potions.	
+PORTRAIT_GENERICFEMALE015	A woman in a small tilted hat and a pink blouse sits in a golden armchair. Hands on her knees, she looks to the side with a haughty air.	
+PORTRAIT_GENERICFEMALE017	An old woman in a violet dress with gold trim, in front of a dark background. A hand on her forehead and an arm stretched out, she pretends to faint like an actress.	
+PORTRAIT_NIFFLER01	A blue Niffler digs about in the grass among white flowers. It lifts its snout, sniffs, then starts searching again.	
+PORTRAIT_NIFFLER03	A plump blue Niffler sits on a wooden shelf among flower pots. It holds its belly with both paws and wiggles its snout.	
+PORTRAIT_MALE09C	A man with a grey goatee, a small dark cap and a dark red silk robe. A hand on his hip, he looks at you calmly in front of a carved wooden window.	
+PORTRAIT_MALE10B	A young Black man in profile, wearing a white cap and a white jacket with gold trim. He looks into the distance with great dignity.	
+PORTRAIT_MALE11B	A Black man in a long red coat and an orange-red scarf, in a study. A hand on his heart, he tilts his head as if touched.	
+PORTRAIT_MALE12A	An old wizard with a long white beard, a pink pointed hat and a blue robe. He clasps his hand to his chest and looks around wisely.	
+PORTRAIT_MALE13A	A man with a thick brown beard, a feathered hat and a green shirt. A hand on his chest, he turns his face to one side.	
+PORTRAIT_MALE13C	A long-haired knight in shining armour, without a helmet, in front of a green banner. A hand on his hip, he strokes his chin and strikes a heroic pose.	
+PORTRAIT_MALE13E	A long-haired knight in armour sits among ivy-covered ruins. He looks into the distance, then sadly lowers his head.	
+PORTRAIT_MALE14A	A young man in a blue turban and a striped beige tunic, under a carved stone arch. A hand on his chest, he looks to the side.	
+PORTRAIT_MALE14C	A Black man with a short beard, wearing a red scarf and a dark red coat. He looks straight at you with a serious face.	
+PORTRAIT_MALE15C	A long-haired man in a simple grey tunic stands in a dark barn, near a wooden chair. A hand on his hip, he rubs his chin and looks around.	
+PORTRAIT_MALE18B	A monk in a brown habit, with a bowl haircut, sits reading. He holds up his small book, looks away from it and starts reading again.	
+PORTRAIT_CAT05	A black cat with yellow eyes sits on a golden armchair, in front of a bookcase. It turns its head to follow something.	
+PORTRAIT_CAT08	A ginger cat with a striped face lies on a red leather armchair, a skull and old books behind it. It stares at you, ears pricked.	
+PORTRAIT_CAT10	A tortoiseshell cat, white, black and orange, with blue eyes, sits very straight in front of a blue decorated wall. It turns its head from side to side.	
+PORTRAIT_CAT14	A ginger cat with a white chest sits in front of dark wood panelling. It looks at you, then turns away.	
+PORTRAIT_CAT16	A ginger cat stands in front of a wooden screen. It holds its tail up in the air, waves it gently and turns its head.	
+PORTRAIT_HIPPOGRIFFB	A golden brown Hippogriff lies in a garden, among yellow and white flowers. It holds its eagle head high and looks around.	
+PORTRAIT_CENTAUR02	A dark-bearded centaur with a brown coat stands in front of a forest. Bare-chested, arrows at his side, he scans the horizon.	
+PORTRAIT_GENERICFEMALE010	A curly-haired woman in a green dress stands under a rough stone arch, by a meadow in flower. She raises a hand and declaims, the other on her heart.	
+PORTRAIT_GENERICFEMALE012	An elegant lady in a pink dress with white gloves sits by a chessboard. She turns a piece between her fingers and looks up, thinking.	
+PORTRAIT_GENERICFEMALE014	An old woman in a wide black hat and a green scarf stands by a barred window, near a large armillary sphere. She raises a goblet with a satisfied smile.	
+PORTRAIT_GENERICFEMALE016	An old lady with white curls, in a green dress, sits in a red armchair. She raises her hand as she talks and turns her head away.	
+PORTRAIT_GENERICFEMALE018	A dark-haired woman in a red medieval dress with a golden belt. She holds up a goblet and looks at you, a hand on her hip.	
+PORTRAIT_NIFFLER02	A golden brown Niffler sits on a wooden shelf in front of a pot of lavender. It rubs its little hands together and moves its long snout.	
+PORTRAIT_MALE09B	A man with a grey goatee and a small dark cap, in half-light. He reads a book, brings it closer to his eyes, then looks at you.	
+PORTRAIT_MALE10A	A young man in a blue turban and a striped tunic stands in a richly furnished room, near a red lamp. A hand on his heart, he tilts his head with a smile.	
+PORTRAIT_MALE11A	A young Black man in a white cap and a long white robe, in front of a dark wooden wall. He holds a hand to his belt and looks around, very upright.	
+PORTRAIT_MALE11C	A man in a brown hat with a white feather and a green shirt, seen in profile. He turns his head away, and the feather sways.	
+PORTRAIT_MALE12B	A curly-haired man in a long bright red coat and blue trousers. He stands at the foot of a staircase under a lit lantern, a gloved hand on his stomach.	
+PORTRAIT_MALE13B	A knight in armour rides an armoured horse with a red plume. Among the rocks, he looks into the distance, then lowers his head.	
+PORTRAIT_MALE13D	A knight in armour stands beside his armoured horse, which raises a front leg. By the light of the lanterns, he strokes his chin and thinks.	
+PORTRAIT_MALE13F	A knight in full armour, visor down, rides an armoured horse decorated with a yellow flower. He leans towards his horse in front of a tournament tent.	
+PORTRAIT_MALE14B	A young man in a blue turban and a striped grey tunic, in front of a wooden cabinet full of drawers. A hand on his chest, he looks at you tenderly.	
+PORTRAIT_MALE15A	A long-haired man in a simple grey shirt sits on a bench in a cellar, in front of a huge barrel. His chin on his hand, he broods beside a copper mug.	
+PORTRAIT_MALE17B	A man in a feathered hat and a green tunic stands in front of a dark stone wall. He reads a green book, brings it closer, then looks up at you.	
+PORTRAIT_MALE18D	A plump monk in a brown habit with a rope belt stands in a cellar, in front of a huge barrel. He raises a glass and looks very pleased.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM01	An old wizard in a tall red pointed hat and a blue robe sits on a blue bench. He is asleep, one finger pressed against his nose.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM02	A man with a grey goatee, a dark cap and a red robe sleeps in his chair. His head has fallen onto his shoulder.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM03	A Black man in a red scarf and a dark red coat sleeps standing against a blue wall. He rests his cheek on his hand.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM04	A man in a small crooked pointed hat and a doublet with red sleeves sleeps in a carved wooden chair. He has slumped to one side, his head hanging.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM05	A witch with glasses, a wide black hat and a dark braided dress sleeps in a yellow armchair. Her head is thrown right back, her face to the ceiling.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM06	A person with grey hair and a brown jacket sleeps standing, head on chest. They wake with a start, move a hand, then nod off again.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM07	An old woman in a wide black hat and a green scarf sleeps with her arms crossed, among books and a skull. She opens her eyes for a moment, then dozes off again.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM08	Someone asleep in a golden carved armchair, bent right forward. A large grey pointed hat hides the whole face and nods gently.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM09	A Black woman with curly hair held by a scarf, in a yellow waistcoat, sleeps standing. Her head nods in front of a wall covered with an astronomical drawing.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM10	A young Black man in a white cap and a white jacket sleeps in front of a dark cupboard. His arms are folded and his cheek rests on his hand.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM11	A grey-haired woman with plaited hair sleeps in a leather armchair. She is bent forward, her face resting in her hand.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM12	A man in a blue cap and a blue coat sleeps with his cheek on his hand. He rubs his face, then goes back to sleep.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM13	An old lady with glasses and a grey bun, in a violet dress with a gold collar. She sleeps sitting up, her head tilted onto her shoulder.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM14	Someone in a green scarf and a cream blouse, sleeping while sitting up. A wide brown hat pulled down hides the face, which rests on one hand.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM15	A wizard in a black pointed hat and a white ruff sleeps by candlelight. His head lies on his joined hands, like on a pillow.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM16	A Black woman with a cloud of curly hair, in a green dress, sleeps standing in a garden. She wakes a little, waves something away with her hand and nods off again.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM17	An old wizard with a white beard, glasses and a bent blue hat sleeps outdoors, leaning against stones. His head hangs to one side, and his beard with it.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM18	Someone dressed in black asleep on a carved stone bench, under a tree. A large black pointed hat slides over the face as the head rolls.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM19	A man with thick grey curls and glasses, in a dark blue coat, sleeps near a stone staircase. His chin has dropped onto his chest.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM20	A Black woman with curly hair held by a blue scarf, in a brown waistcoat and a pink bow tie. She sleeps standing against a stone wall, her head down.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM21	A man with a long grey beard sleeps standing, arms crossed, in front of a Gryffindor banner. His head falls back, then he straightens up and half opens his eyes.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM22	Someone in a brown speckled jacket, asleep and bent forward in front of a carved wooden wall. A purple pointed hat with a golden brooch hides the whole face.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM23	A Black man with glasses, a feathered hat and a green robe sleeps bent right forward in his chair. The feather trembles with his breathing.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM24	An old witch with glasses, a wide brown hat and a pink scarf. She sleeps with her arms crossed, her chin up, next to a large goblet.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM25	A Black man in a red scarf sleeps in front of a dark stone wall. His cheek lies on his joined hands, like on a pillow.	
+PORTRAIT_GIRLMIRRORSIT	A brown-haired woman sits at a desk with many drawers. She holds up a golden hand mirror and admires herself from every side.	
+PORTRAIT_GIRLREADSTAND	A grey-haired woman in a long blue dress stands in a dark study lit by candles. She reads a book, near a skull and a pile of old volumes.	
+PORTRAIT_MALEQUIDDITCH01	A man with long fair hair and a beard, in a blue tailcoat, stands in a garden. A broom across his shoulders, he waves broadly.	
+PORTRAIT_MALEREPOSE01	A dark-haired man in a purple velvet jacket and a white cravat sits facing you. He stays still and looks slowly from side to side, very dignified.	
+PORTRAIT_CYMBALS	A bearded man in a red robe and a small red cap holds two large cymbals. He waits seriously, then lifts them and crashes them together.	
+PORTRAIT_VIOLINSTANDING	A grey-haired woman in a red suit stands and plays the violin. Her arm hides her face as she draws the bow.	
+PORTRAIT_BONGOS	A gentleman in a white wig and a dark blue waistcoat, sitting in a carved chair. He taps a drum with the palms of his hands, taking it very seriously.	
+PORTRAIT_DANCINGFEMALE	A dark-haired woman in a long brown dress and a thick scarf. She dances alone on a dark stage, with small steps.	
+PORTRAIT_DANCINGMALE	A curly-haired man with a moustache, in a long blue coat, dances alone on a dark stage. He steps forward, swings his arms and smiles.	
+PORTRAIT_DRUMS	A young woman with long brown hair, in a blue dress with gold trim. She plays a drum held on her lap, her eyes closed.	
+PORTRAIT_FLUTE	A bearded man in a grey waistcoat and white breeches plays the flute standing on one leg. He bends right down, then straightens up without stopping.	
+PORTRAIT_FLUTESITTING	An old man with a white beard and a purple patterned costume, sitting in a yellow armchair. He plays the flute with his eyes half closed.	
+PORTRAIT_GUITAR	A smiling dark-haired woman in a red and gold dress, sitting in an armchair. She plays a round-bodied string instrument, like a large mandolin.	

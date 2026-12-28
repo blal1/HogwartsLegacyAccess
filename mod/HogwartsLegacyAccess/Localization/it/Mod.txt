@@ -701,3 +701,141 @@ FOLLOW_FAR	{0} si allontana: {1} metri.	0 name, 1 metres
 FOLLOW_START	Segui: {0}. Guida sonora attiva, F7 per fermarla.	0 name
 GOAL	Obiettivo: {0}	0 quest or person
 AWAY	a {0} metri	0 metres
+PORTRAIT	Ritratto animato, senza descrizione	portrait the mod does not know
+PORTRAIT_SAY	Ritratto: {0}	0 description
+PORTRAIT_SLEEPYGRAMA	Un'anziana vestita di nero siede su un'alta sedia di legno piena di punte. Ha gli occhi chiusi, e la testa le ciondola e oscilla mentre sonnecchia.	
+PORTRAIT_SIRCHUMY	Un gentiluomo con una parrucca grigia incipriata, un panciotto rosso ricamato e un fiocco dorato al collo. Fa il broncio e inclina la testa da un lato all'altro.	
+PORTRAIT_2PRETTY	Una giovane donna con un abito color crema è adagiata su un divano blu. Assume una posa dopo l'altra, una mano tra i capelli, la testa gettata all'indietro.	
+PORTRAIT_SIRSHUSH	Un anziano gentiluomo con una parrucca bianca e una giacca verde, visto di profilo. Guarda dritto davanti a sé con espressione severa e si muove appena.	
+PORTRAIT_SIRTHINKER	Un uomo dai capelli scuri in camicia e bretelle, accanto a una bottiglia rivestita di vimini. Si accarezza il mento con la punta delle dita, assorto nei suoi pensieri.	
+PORTRAIT_MSLOVELY	Una donna dai capelli rossi con un abito color crema è appoggiata a una grande testa di pietra. Posa la guancia sulla mano, poi solleva il viso con aria sognante.	
+PORTRAIT_MOTHERCOMB	Una donna con un abito color crema cura il pelo di uno Snaso blu seduto su un cuscino. L'animale si lascia accarezzare la testa e tiene il muso all'insù.	
+PORTRAIT_ROMEOJULIET	Due innamorati ai due lati di un muretto, in un bosco: una donna con un abito bianco e un uomo dai capelli scuri. Lui le tiene il braccio e la contempla; lei distoglie lo sguardo, poi torna a guardarlo.	
+PORTRAIT_GRAMAGRAMPS	Due persone sono sedute al tavolo di una cucina: una donna dai capelli grigi con un abito blu, con le mani indaffarate, e un uomo che regge un cesto di frutti viola. Le pareti sono coperte di quadri.	
+PORTRAIT_FAKESLEEPER	Una giovane donna con un abito bianco dorme in piedi, appoggiata a un tavolo con dei fiori. Dietro di lei un gentiluomo in parrucca esita, poi le dà un colpetto sulla spalla per svegliarla.	
+PORTRAIT_THEKIDDOS	Quattro giovani donne posano insieme, tre in bianco e una in marrone. Quella davanti porta delle pagnotte e una grande ciotola di frutta; tutte sbattono le palpebre e si guardano intorno.	
+PORTRAIT_CHUMCREW	Un uomo con grandi baffi neri e un cilindro altissimo siede con un rospo sul ginocchio. Dietro di lui, un giovane si appoggia a pile di libri e osserva.	
+PORTRAIT_MOTHERINGHOUSEELFS	Una donna con un abito blu è seduta con due elfi domestici stretti alle sue ginocchia. Accarezza la testa di uno di loro mentre l'altro si guarda intorno.	
+PORTRAIT_WORKINGWM	Una donna è china su un grande calderone davanti a un camino in cui divampa il fuoco. Lavora con entrambe le mani, poi si raddrizza, una mano sulla schiena dolorante.	
+PORTRAIT_ASTRONOMER	Un giovane dai capelli scuri è chino su un grande globo scuro e lucente, alla luce di una lampada. Lo gira tra le mani e lo guarda da ogni lato.	
+PORTRAIT_UNCLEWIXER	Un uomo con un floscio berretto nero e una tunica a righe con pois neri. Saluta con la mano, fa un profondo inchino, poi si raddrizza con un sorrisetto.	
+PORTRAIT_GIRLCHESS	Una strega con un cappello nero e un abito verde dalla gorgiera bianca siede in poltrona davanti a una scacchiera. Rigira un pezzo degli scacchi tra le dita mentre pensa.	
+PORTRAIT_GIRLSTANDINGCASTLE	Una donna dai capelli rossi raccolti in uno chignon, con una giacca blu acceso dalle rifiniture dorate. Dietro di lei ci sono montagne e un castello; gira la testa per guardare il paesaggio.	
+PORTRAIT_GIRLSTANDINGGLASS	Una donna pallidissima con un abito rosso scuro è in piedi davanti a una vetrina di curiosità. Tiene alzato un bicchiere con sguardo sprezzante.	
+PORTRAIT_GIRLBYDOORBM	Un'anziana strega con occhiali tondi e un largo cappello marrone ornato da un fiore. Legge un grande libro verde davanti a una finestra rotonda coperta di rampicanti.	
+PORTRAIT_GENERICMALE021V2	Un uomo barbuto con un cappello a punta nero, una gorgiera bianca e una veste verde scuro, vicino a una finestra con le sbarre. Si guarda intorno con diffidenza, una mano sullo stomaco.	
+PORTRAIT_GENERICMALE023	Un giovane dai capelli scuri con una giacca viola, una cravatta bianca annodata al collo e guanti bianchi. Sta ben dritto, poi accenna un inchino davanti a una parete decorata a motivi.	
+PORTRAIT_GENERICMALE024	Un anziano mago con una lunga barba bianca, occhiali tondi, un cappello a punta storto e un mantello verde. È in piedi tra rovine e alberi coperti di muschio e si guarda intorno con aria gentile.	
+PORTRAIT_GENERICMALE025	Un lord barbuto con un lungo cappotto rosa e grigio è in piedi ai piedi di una scalinata di pietra, sotto una lanterna. Con una mano sul cuore, guarda fiero in lontananza.	
+PORTRAIT_GENERICMALE026	Un uomo con lunghi capelli grigi e la barba, con un cappotto blu dai bottoni d'argento. Siede proteso in avanti, il mento sul pugno guantato, immerso in cupi pensieri.	
+PORTRAIT_GENERICMALE027	Un uomo con un berretto blu e un lungo cappotto blu è in piedi sotto arcate coperte d'edera. Legge un libro verde, lo chiude a metà e alza lo sguardo per riflettere.	
+PORTRAIT_GENERICMALE028	Un cavaliere baffuto in armatura completa, con un pennacchio giallo sull'elmo. Poggia fieramente un piede su uno sgabello, una mano sul fianco, accanto a una tenda rossa.	
+PORTRAIT_GENERICMALE028V2	Un cavaliere in armatura completa con i baffi bianchi, davanti a una tenda dorata. Si accarezza il mento con il guanto di ferro e guarda da un lato, poi dall'altro.	
+PORTRAIT_GENERICMALE029	Un uomo dalla pelle nera con un cappello piumato e una veste verde siede su una sedia di legno intagliato. Guarda di lato, poi abbassa la testa e tende il palmo della mano.	
+PORTRAIT_GENERICMALE030	Un anziano con una lunga barba grigia, in una veste viola a motivi, siede in una poltrona di pelle. Legge un libro verde alla luce di una lampada, con la fronte aggrottata.	
+PORTRAIT_MANBYDOOR02BM	Un anziano con una lunga barba bianca e una lunga veste viola a motivi è in piedi davanti a una porta di legno intagliato. Si tiene il colletto e si guarda intorno con autorità.	
+PORTRAIT_WOMANKITCHEN01BM	Una donna dai capelli castani con una spessa sciarpa marrone è in piedi in una cucina decorata con fiori secchi. Si guarda intorno severa, poi si china ridendo.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFBANNER	Una persona che gioca a Quidditch, con casco di cuoio e occhialoni, è in piedi davanti a uno stendardo di Grifondoro con un leone rosso. Porta una scopa su una spalla.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFFLYING01	Una giocatrice di Quidditch di Grifondoro, in rosso e oro, vola su una scopa. Si libra davanti a un tendone a strisce rosse e oro e alza il pugno in segno di vittoria.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFTROPHIESA	Una giocatrice di Quidditch di Grifondoro è in piedi in una sala piena di coppe, con un grande trofeo sotto il braccio. Saluta la folla con la mano libera.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING01	Una donna sorridente dai capelli rossi con un mantello marrone, con una piccola torre alle spalle. Mostra orgogliosa una coppa d'oro con diversi manici.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING02	Una giocatrice di Quidditch di Tassorosso, in giallo, vola su una scopa tra gli anelli delle porte. Sale, scende e saluta con la mano tra due stendardi a scacchi.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING01	Una persona sorridente della squadra di Quidditch di Corvonero, in blu, con casco e occhialoni, vola su una scopa sopra gli spalti. Sale e scende, poi alza un pugno; sullo sfondo c'è un castello.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING02	Una persona della squadra di Quidditch di Corvonero, in blu, vola su una scopa davanti alle torri di Hogwarts. Alza un braccio in segno di trionfo sopra un tendone verde.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING03	Una persona dai capelli corti della squadra di Quidditch di Corvonero, con una lunga veste blu con la lettera R. Con una scopa su una spalla, guarda di lato davanti a un paravento di legno intagliato.	
+PORTRAIT_FEMALEQUIDDITCH01SLYFLYING01	Una persona della squadra di Quidditch di Serpeverde con gli occhialoni, in verde e bianco, vola su una scopa vicino a una porta a forma di canestro. Alza un pugno, con il mantello al vento.	
+PORTRAIT_FEMALEQUIDDITCH02GRYFFTROPHIESC	Una giocatrice di Quidditch di Grifondoro con una maglia rossa con la lettera G e guanti spessi. Con una mano sul fianco, si guarda intorno sicura di sé davanti allo stendardo con il leone.	
+PORTRAIT_MALEQUIDDITCH01GRYFFBANNER	Un giocatore di Quidditch di Grifondoro dai capelli arruffati, con una lunga veste rosso scuro. Con una scopa sulla spalla, posa davanti a uno stendardo rosso e oro.	
+PORTRAIT_MALEQUIDDITCH01HUFFBOX01	Un giocatore di Quidditch di Tassorosso, con una veste gialla e nera, posa sull'erba. Tiene un piede su un baule aperto pieno di palle da Quidditch, con una coppa accanto.	
+PORTRAIT_MALEQUIDDITCH01RAVTROPHIESA	Un giocatore di Quidditch di Corvonero con un casco di cuoio e una maglia blu con la lettera R è in piedi tra i trofei. Con una grande coppa sotto il braccio, alza il pugno.	
+PORTRAIT_MALEQUIDDITCH01SLYFLYING01	Un giocatore di Quidditch di Serpeverde dai corti capelli neri, con una maglia verde con la lettera S. Con una scopa sulla spalla, guarda di lato davanti a un paravento di legno intagliato.	
+PORTRAIT_MALEQUIDDITCH02HUFFBANNER01	Un giocatore di Quidditch di Tassorosso con casco e occhialoni, con una maglia gialla con la lettera H e un mantello giallo. Si accarezza il mento; dietro di lui c'è uno stendardo con la scritta Hufflepuff.	
+PORTRAIT_MALEQUIDDITCH02RAVBOX01	Un sorridente giocatore di Quidditch di Corvonero, in blu e grigio con la lettera R. Con le mani sui fianchi, posa con un piede su un grande baule rosso.	
+PORTRAIT_CAT01	Un gatto siamese dagli occhi azzurri è seduto su una pila di vecchie valigie. Gira la testa e ti fissa.	
+PORTRAIT_CAT04	Un gatto rosso è seduto su una toeletta, davanti a un grande specchio ovale con la cornice dorata. Si guarda intorno a lume di candela.	
+PORTRAIT_CAT07	Un gatto rosso è disteso su un divano di velluto rosso. Gira la testa, calmo come una sfinge.	
+PORTRAIT_CAT11	Un grosso gatto rosso dal muso tigrato e dagli occhi gialli è seduto su una poltrona verde. Fissa davanti a sé, poi volta la testa.	
+PORTRAIT_CAT15	Un gatto nero dagli occhi gialli è seduto sotto un arco di pietra bianca, davanti a un prato. Osserva ciò che accade intorno a lui.	
+PORTRAIT_HIPPOGRIFFA	Un Ippogrifo marrone chiaro è sdraiato nel muschio ai piedi di un vecchio albero. Gira la testa d'aquila e fa la guardia.	
+PORTRAIT_CENTAUR01	Un centauro dai capelli bianchi è in piedi in una radura del bosco. Tende l'arco e prende la mira con una freccia, quasi senza muoversi.	
+PORTRAIT_GENERICFEMALE009	Una strega con gli occhiali, un cappello a punta nero e un abito scuro con passamanerie intrecciate è in piedi in una biblioteca. Muove le mani come se spiegasse una lezione, vicino a una grande clessidra.	
+PORTRAIT_GENERICFEMALE011	Una donna dai capelli rossi con un abito marrone dalle maniche bianche è in piedi in un giardino. Con una mano sul fianco, si guarda intorno con espressione decisa.	
+PORTRAIT_GENERICFEMALE013	Una donna dalla pelle nera con un foulard in testa e un panciotto marrone siede su una panca blu. Alza un dito mentre riflette, davanti a scaffali di libri e pozioni.	
+PORTRAIT_GENERICFEMALE015	Una donna con un cappellino inclinato e una camicetta rosa siede in una poltrona dorata. Con le mani sulle ginocchia, guarda di lato con aria altezzosa.	
+PORTRAIT_GENERICFEMALE017	Un'anziana con un abito viola dalle rifiniture dorate, davanti a uno sfondo scuro. Con una mano sulla fronte e un braccio teso, finge di svenire come un'attrice.	
+PORTRAIT_NIFFLER01	Uno Snaso blu fruga nell'erba tra fiori bianchi. Solleva il muso, annusa, poi ricomincia a cercare.	
+PORTRAIT_NIFFLER03	Un paffuto Snaso blu è seduto su una mensola di legno tra vasi di fiori. Si tiene la pancia con entrambe le zampe e arriccia il muso.	
+PORTRAIT_MALE09C	Un uomo con un pizzetto grigio, un piccolo berretto scuro e una veste di seta rosso scuro. Con una mano sul fianco, ti guarda con calma davanti a una finestra di legno intagliato.	
+PORTRAIT_MALE10B	Un giovane dalla pelle nera di profilo, con un berretto bianco e una giacca bianca dalle rifiniture dorate. Guarda in lontananza con grande dignità.	
+PORTRAIT_MALE11B	Un uomo dalla pelle nera con un lungo cappotto rosso e una sciarpa rosso arancio, in uno studio. Con una mano sul cuore, inclina la testa come commosso.	
+PORTRAIT_MALE12A	Un anziano mago con una lunga barba bianca, un cappello a punta rosa e una veste blu. Si stringe la mano al petto e si guarda intorno con aria saggia.	
+PORTRAIT_MALE13A	Un uomo con una folta barba castana, un cappello piumato e una camicia verde. Con una mano sul petto, volta il viso da un lato.	
+PORTRAIT_MALE13C	Un cavaliere dai capelli lunghi in armatura scintillante, senza elmo, davanti a uno stendardo verde. Con una mano sul fianco, si accarezza il mento e assume una posa eroica.	
+PORTRAIT_MALE13E	Un cavaliere dai capelli lunghi in armatura siede tra rovine coperte d'edera. Guarda in lontananza, poi abbassa tristemente la testa.	
+PORTRAIT_MALE14A	Un giovane con un turbante blu e una tunica beige a righe, sotto un arco di pietra scolpita. Con una mano sul petto, guarda di lato.	
+PORTRAIT_MALE14C	Un uomo dalla pelle nera con la barba corta, una sciarpa rossa e un cappotto rosso scuro. Ti guarda dritto negli occhi con espressione seria.	
+PORTRAIT_MALE15C	Un uomo dai capelli lunghi con una semplice tunica grigia è in piedi in un fienile buio, vicino a una sedia di legno. Con una mano sul fianco, si strofina il mento e si guarda intorno.	
+PORTRAIT_MALE18B	Un monaco in saio marrone, con i capelli a scodella, legge seduto. Tiene alzato il suo libriccino, ne distoglie lo sguardo e ricomincia a leggere.	
+PORTRAIT_CAT05	Un gatto nero dagli occhi gialli è seduto su una poltrona dorata, davanti a una libreria. Gira la testa per seguire qualcosa.	
+PORTRAIT_CAT08	Un gatto rosso dal muso tigrato è sdraiato su una poltrona di pelle rossa, con un teschio e vecchi libri alle spalle. Ti fissa, con le orecchie dritte.	
+PORTRAIT_CAT10	Un gatto dal manto a squama di tartaruga, bianco, nero e arancione, con gli occhi azzurri, è seduto ben dritto davanti a una parete blu decorata. Gira la testa da un lato all'altro.	
+PORTRAIT_CAT14	Un gatto rosso dal petto bianco è seduto davanti a pannelli di legno scuro. Ti guarda, poi si volta.	
+PORTRAIT_CAT16	Un gatto rosso è in piedi davanti a un paravento di legno. Tiene la coda alta, la agita dolcemente e gira la testa.	
+PORTRAIT_HIPPOGRIFFB	Un Ippogrifo marrone dorato è sdraiato in un giardino, tra fiori gialli e bianchi. Tiene alta la testa d'aquila e si guarda intorno.	
+PORTRAIT_CENTAUR02	Un centauro dalla barba scura e dal manto marrone è in piedi davanti a una foresta. A petto nudo, con le frecce al fianco, scruta l'orizzonte.	
+PORTRAIT_GENERICFEMALE010	Una donna riccia con un abito verde è in piedi sotto un arco di pietra grezza, vicino a un prato in fiore. Alza una mano e declama, l'altra sul cuore.	
+PORTRAIT_GENERICFEMALE012	Un'elegante signora con un abito rosa e guanti bianchi siede davanti a una scacchiera. Rigira un pezzo tra le dita e alza lo sguardo, pensierosa.	
+PORTRAIT_GENERICFEMALE014	Un'anziana con un largo cappello nero e una sciarpa verde è in piedi accanto a una finestra con le sbarre, vicino a una grande sfera armillare. Alza un calice con un sorriso soddisfatto.	
+PORTRAIT_GENERICFEMALE016	Un'anziana signora dai riccioli bianchi, con un abito verde, siede in una poltrona rossa. Alza la mano mentre parla e volta la testa.	
+PORTRAIT_GENERICFEMALE018	Una donna dai capelli scuri con un abito medievale rosso e una cintura dorata. Tiene alzato un calice e ti guarda, una mano sul fianco.	
+PORTRAIT_NIFFLER02	Uno Snaso marrone dorato è seduto su una mensola di legno davanti a un vaso di lavanda. Si strofina le manine e muove il lungo muso.	
+PORTRAIT_MALE09B	Un uomo con un pizzetto grigio e un piccolo berretto scuro, nella penombra. Legge un libro, lo avvicina agli occhi, poi ti guarda.	
+PORTRAIT_MALE10A	Un giovane con un turbante blu e una tunica a righe è in piedi in una stanza riccamente arredata, vicino a una lampada rossa. Con una mano sul cuore, inclina la testa sorridendo.	
+PORTRAIT_MALE11A	Un giovane dalla pelle nera con un berretto bianco e una lunga veste bianca, davanti a una parete di legno scuro. Tiene una mano alla cintura e si guarda intorno, ben dritto.	
+PORTRAIT_MALE11C	Un uomo con un cappello marrone dalla piuma bianca e una camicia verde, visto di profilo. Volta la testa, e la piuma ondeggia.	
+PORTRAIT_MALE12B	Un uomo riccio con un lungo cappotto rosso acceso e pantaloni blu. È in piedi ai piedi di una scalinata sotto una lanterna accesa, una mano guantata sullo stomaco.	
+PORTRAIT_MALE13B	Un cavaliere in armatura monta un cavallo bardato con un'armatura e un pennacchio rosso. Tra le rocce, guarda in lontananza, poi abbassa la testa.	
+PORTRAIT_MALE13D	Un cavaliere in armatura è in piedi accanto al suo cavallo, anch'esso in armatura, che solleva una zampa anteriore. Alla luce delle lanterne, si accarezza il mento e riflette.	
+PORTRAIT_MALE13F	Un cavaliere in armatura completa, con la visiera abbassata, monta un cavallo in armatura ornato da un fiore giallo. Si china verso il cavallo davanti a una tenda da torneo.	
+PORTRAIT_MALE14B	Un giovane con un turbante blu e una tunica grigia a righe, davanti a un mobile di legno pieno di cassetti. Con una mano sul petto, ti guarda teneramente.	
+PORTRAIT_MALE15A	Un uomo dai capelli lunghi con una semplice camicia grigia siede su una panca in una cantina, davanti a un'enorme botte. Con il mento sulla mano, rimugina accanto a un boccale di rame.	
+PORTRAIT_MALE17B	Un uomo con un cappello piumato e una tunica verde è in piedi davanti a un muro di pietra scura. Legge un libro verde, lo avvicina, poi alza lo sguardo verso di te.	
+PORTRAIT_MALE18D	Un monaco paffuto in saio marrone con una corda per cintura è in piedi in una cantina, davanti a un'enorme botte. Alza un bicchiere e sembra molto soddisfatto.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM01	Un anziano mago con un alto cappello a punta rosso e una veste blu siede su una panca blu. Dorme, con un dito premuto contro il naso.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM02	Un uomo con un pizzetto grigio, un berretto scuro e una veste rossa dorme sulla sua sedia. La testa gli è caduta sulla spalla.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM03	Un uomo dalla pelle nera con una sciarpa rossa e un cappotto rosso scuro dorme in piedi contro una parete blu. Appoggia la guancia sulla mano.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM04	Un uomo con un piccolo cappello a punta storto e un farsetto dalle maniche rosse dorme su una sedia di legno intagliato. Si è accasciato da un lato, con la testa penzoloni.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM05	Una strega con gli occhiali, un largo cappello nero e un abito scuro con passamanerie intrecciate dorme in una poltrona gialla. Ha la testa completamente rovesciata all'indietro, il viso verso il soffitto.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM06	Una persona dai capelli grigi e con una giacca marrone dorme in piedi, la testa sul petto. Si sveglia di soprassalto, muove una mano, poi si riappisola.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM07	Un'anziana con un largo cappello nero e una sciarpa verde dorme a braccia conserte, tra libri e un teschio. Apre gli occhi per un attimo, poi si riassopisce.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM08	Qualcuno che dorme in una poltrona dorata e intagliata, con il corpo tutto piegato in avanti. Un grande cappello a punta grigio nasconde l'intero viso e ciondola dolcemente.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM09	Una donna dalla pelle nera con i capelli ricci raccolti da un foulard e un panciotto giallo dorme in piedi. La testa le ciondola davanti a una parete coperta da un disegno astronomico.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM10	Un giovane dalla pelle nera con un berretto bianco e una giacca bianca dorme davanti a un armadio scuro. Ha le braccia conserte e la guancia posata sulla mano.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM11	Una donna dai capelli grigi intrecciati dorme in una poltrona di pelle. È piegata in avanti, con il viso posato sulla mano.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM12	Un uomo con un berretto blu e un cappotto blu dorme con la guancia sulla mano. Si strofina il viso, poi si riaddormenta.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM13	Un'anziana signora con gli occhiali e uno chignon grigio, con un abito viola dal colletto dorato. Dorme seduta, la testa inclinata sulla spalla.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM14	Qualcuno con una sciarpa verde e una camicetta color crema, che dorme stando a sedere. Un largo cappello marrone calato nasconde il viso, che poggia su una mano.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM15	Un mago con un cappello a punta nero e una gorgiera bianca dorme a lume di candela. La sua testa è posata sulle mani giunte, come su un cuscino.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM16	Una donna dalla pelle nera con una nuvola di capelli ricci, con un abito verde, dorme in piedi in un giardino. Si sveglia un poco, scaccia qualcosa con la mano e si riappisola.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM17	Un anziano mago con la barba bianca, gli occhiali e un cappello blu piegato dorme all'aperto, appoggiato a delle pietre. La testa gli pende da un lato, e la barba con lei.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM18	Qualcuno in abiti neri che dorme su una panchina di pietra scolpita, sotto un albero. Un grande cappello a punta nero scivola sul viso mentre la testa ciondola.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM19	Un uomo con folti riccioli grigi e gli occhiali, con un cappotto blu scuro, dorme vicino a una scalinata di pietra. Il mento gli è caduto sul petto.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM20	Una donna dalla pelle nera con i capelli ricci raccolti da un foulard blu, con un panciotto marrone e un papillon rosa. Dorme in piedi contro un muro di pietra, a testa bassa.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM21	Un uomo con una lunga barba grigia dorme in piedi, a braccia conserte, davanti a uno stendardo di Grifondoro. La testa gli cade all'indietro, poi si raddrizza e socchiude gli occhi.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM22	Qualcuno con una giacca marrone screziata, che dorme con il corpo piegato in avanti davanti a una parete di legno intagliato. Un cappello a punta viola con una spilla dorata nasconde l'intero viso.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM23	Un uomo dalla pelle nera con gli occhiali, un cappello piumato e una veste verde dorme tutto piegato in avanti sulla sua sedia. La piuma trema al ritmo del suo respiro.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM24	Un'anziana strega con gli occhiali, un largo cappello marrone e una sciarpa rosa. Dorme a braccia conserte, il mento sollevato, accanto a un grande calice.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM25	Un uomo dalla pelle nera con una sciarpa rossa dorme davanti a un muro di pietra scura. La sua guancia è posata sulle mani giunte, come su un cuscino.	
+PORTRAIT_GIRLMIRRORSIT	Una donna dai capelli castani siede a una scrivania con molti cassetti. Tiene alzato uno specchietto dorato con il manico e si ammira da ogni lato.	
+PORTRAIT_GIRLREADSTAND	Una donna dai capelli grigi con un lungo abito blu è in piedi in uno studio buio illuminato da candele. Legge un libro, vicino a un teschio e a una pila di vecchi volumi.	
+PORTRAIT_MALEQUIDDITCH01	Un uomo con lunghi capelli biondi e la barba, con un frac blu, è in piedi in un giardino. Con una scopa di traverso sulle spalle, saluta con ampi gesti.	
+PORTRAIT_MALEREPOSE01	Un uomo dai capelli scuri con una giacca di velluto viola e una cravatta bianca annodata al collo siede rivolto verso di te. Resta immobile e guarda lentamente da un lato all'altro, molto dignitoso.	
+PORTRAIT_CYMBALS	Un uomo barbuto con una veste rossa e un piccolo berretto rosso regge due grandi piatti musicali. Aspetta con serietà, poi li solleva e li fa cozzare l'uno contro l'altro con fragore.	
+PORTRAIT_VIOLINSTANDING	Una donna dai capelli grigi con un completo rosso suona il violino in piedi. Il braccio le nasconde il viso mentre muove l'archetto.	
+PORTRAIT_BONGOS	Un gentiluomo con una parrucca bianca e un panciotto blu scuro, seduto su una sedia intagliata. Batte su un tamburo con i palmi delle mani, prendendo la cosa molto sul serio.	
+PORTRAIT_DANCINGFEMALE	Una donna dai capelli scuri con un lungo abito marrone e una spessa sciarpa. Balla da sola su un palco buio, a piccoli passi.	
+PORTRAIT_DANCINGMALE	Un uomo riccio con i baffi, con un lungo cappotto blu, balla da solo su un palco buio. Fa un passo avanti, fa oscillare le braccia e sorride.	
+PORTRAIT_DRUMS	Una giovane donna dai lunghi capelli castani, con un abito blu dalle rifiniture dorate. Suona un tamburo che tiene in grembo, a occhi chiusi.	
+PORTRAIT_FLUTE	Un uomo barbuto con un panciotto grigio e calzoni bianchi al ginocchio suona il flauto in equilibrio su una gamba sola. Si piega fino in basso, poi si raddrizza senza smettere.	
+PORTRAIT_FLUTESITTING	Un anziano con la barba bianca e un costume viola a motivi, seduto in una poltrona gialla. Suona il flauto con gli occhi socchiusi.	
+PORTRAIT_GUITAR	Una donna sorridente dai capelli scuri con un abito rosso e oro, seduta in poltrona. Suona uno strumento a corde dalla cassa tonda, simile a un grande mandolino.	

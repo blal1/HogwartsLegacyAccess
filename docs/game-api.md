@@ -88,6 +88,7 @@
 
 - Demonstration films: UI_BP_MediaWidget_C:SetMediaSource(NewSource). GetFullName gives folder and name; ArrestoMomentum and Stupefy exist in two folders with different films.
 - Opening newspaper: own BinkMediaPlayer T_NewspaperMediaPlayer_D, film ATL_DailyProphet.
+- Moving portraits: AmbientPaintingActor (VFX_BP_AmbientPainting_Frame_C; in the Room of Requirement BP_Sanc_AmbientPainting_Frame_C as child actor of BP_Sanc_AmbientPainting_NN_C). PaintingHandle.RowName names the picture (DT_ATL_*), AtlasHandle.RowName the film. The picture looks along +Y of the actor. Capitals of a name can differ from the table (FName).
 - Broken state: ObjectStateManager (class default) GetObjectStateInfo(actor):IsBroken().
 - One-way door: beam = BP_CampB_2m_PostA.ChildActor; it breaks when dot(beam right vector, beam - instigator) > 0. OpenAmount is a target angle, not a state.
 - Manhole: RelatedLadder.bPlayerClimbingEnabled; bIsCoverOff is never set.

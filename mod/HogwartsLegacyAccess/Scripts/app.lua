@@ -6,9 +6,10 @@ local Menus, Hud, Guide, Keys = require("menus"), require("hud"), require("guide
 local Puzzles, Scan, Walk = require("puzzles"), require("scan"), require("walk")
 local Combat, Flight, Stealth = require("combat"), require("flight"), require("stealth")
 local World, Parts, Interact, Scenes = require("world"), require("parts"), require("interact"), require("scenes")
+local Portraits = require("portraits")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.3"
+local VERSION = "0.6.4"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -119,6 +120,7 @@ end)
 
 LoopInGameThreadWithDelay(500, function()
   if started then Game.guard("stealth", function() Stealth.tick(Menus.isOpen()) end) end
+  if started and not Menus.isOpen() then Game.guard("portraits", Portraits.poll) end
 end)
 
 LoopInGameThreadWithDelay(350, function()

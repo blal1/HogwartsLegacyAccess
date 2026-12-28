@@ -701,3 +701,141 @@ FOLLOW_FAR	{0} entfernt sich: {1} Meter.	0 name, 1 metres
 FOLLOW_START	Folgen: {0}. Tonführung an, F7 beendet sie.	0 name
 GOAL	Ziel: {0}	0 quest or person
 AWAY	{0} Meter entfernt	0 metres
+PORTRAIT	Bewegtes Porträt, keine Beschreibung	portrait the mod does not know
+PORTRAIT_SAY	Porträt: {0}	0 description
+PORTRAIT_SLEEPYGRAMA	Eine alte, schwarz gekleidete Frau sitzt auf einem hohen Holzstuhl voller Spitzen. Ihre Augen sind geschlossen, ihr Kopf sinkt herab und schwankt, während sie döst.	
+PORTRAIT_SIRCHUMY	Ein Herr mit grauer Puderperücke, bestickter roter Weste und einer goldenen Schleife am Hals. Er zieht einen Schmollmund und neigt den Kopf von einer Seite zur anderen.	
+PORTRAIT_2PRETTY	Eine junge Frau in einem cremefarbenen Kleid räkelt sich auf einem blauen Sofa. Sie nimmt eine Pose nach der anderen ein, eine Hand im Haar, den Kopf in den Nacken geworfen.	
+PORTRAIT_SIRSHUSH	Ein alter Herr mit weißer Perücke und grünem Rock, im Profil zu sehen. Er blickt mit strenger Miene geradeaus und bewegt sich kaum.	
+PORTRAIT_SIRTHINKER	Ein dunkelhaariger Mann in Hemd und Hosenträgern neben einer mit Korb umflochtenen Flasche. Er streicht sich gedankenverloren mit den Fingerspitzen übers Kinn.	
+PORTRAIT_MSLOVELY	Eine rothaarige Frau in einem cremefarbenen Kleid lehnt an einem großen Kopf aus Stein. Sie stützt die Wange auf die Hand und hebt dann verträumt das Gesicht.	
+PORTRAIT_MOTHERCOMB	Eine Frau in einem cremefarbenen Kleid pflegt das Fell eines blauen Nifflers, der auf einem Kissen sitzt. Das Tier lässt sich den Kopf streicheln und streckt die Schnauze hoch.	
+PORTRAIT_ROMEOJULIET	Ein Liebespaar im Wald, durch eine niedrige Mauer getrennt: eine Frau in einem weißen Kleid und ein dunkelhaariger Mann. Er hält ihren Arm und schaut sie unverwandt an; sie blickt weg, dann wieder zu ihm.	
+PORTRAIT_GRAMAGRAMPS	Zwei Menschen sitzen an einem Küchentisch: eine grauhaarige Frau in einem blauen Kleid, deren Hände beschäftigt sind, und ein Mann, der einen Korb mit violetten Früchten hält. Die Wände hängen voller Gemälde.	
+PORTRAIT_FAKESLEEPER	Eine junge Frau in einem weißen Kleid schläft im Stehen, an einen Tisch mit Blumen gelehnt. Hinter ihr zögert ein Herr mit Perücke und tippt ihr dann auf die Schulter, um sie zu wecken.	
+PORTRAIT_THEKIDDOS	Vier junge Frauen posieren zusammen, drei in Weiß und eine in Braun. Die vorderste trägt Brotlaibe und eine große Schale mit Obst; sie blinzeln und schauen umher.	
+PORTRAIT_CHUMCREW	Ein Mann mit großem schwarzem Schnurrbart und sehr hohem Zylinder sitzt da, eine Kröte auf dem Knie. Hinter ihm lehnt ein junger Mann auf Bücherstapeln und schaut zu.	
+PORTRAIT_MOTHERINGHOUSEELFS	Eine Frau in einem blauen Kleid sitzt da, zwei Hauselfen an ihre Knie geschmiegt. Sie streichelt einem von ihnen den Kopf, während der andere sich umschaut.	
+PORTRAIT_WORKINGWM	Eine Frau beugt sich vor einem lodernden Kaminfeuer über einen großen Kessel. Sie arbeitet mit beiden Händen und richtet sich dann auf, eine Hand am schmerzenden Rücken.	
+PORTRAIT_ASTRONOMER	Ein junger dunkelhaariger Mann beugt sich im Lampenlicht über eine große, dunkel glänzende Kugel. Er dreht sie in den Händen und betrachtet sie von allen Seiten.	
+PORTRAIT_UNCLEWIXER	Ein Mann mit schlaffer schwarzer Mütze und gestreiftem Kittel mit schwarzen Punkten. Er winkt, verbeugt sich tief und richtet sich mit einem kleinen Lächeln wieder auf.	
+PORTRAIT_GIRLCHESS	Eine Hexe mit schwarzem Hut und grünem Kleid mit weißer Halskrause sitzt in einem Sessel an einem Schachbrett. Sie dreht eine Schachfigur zwischen den Fingern, während sie nachdenkt.	
+PORTRAIT_GIRLSTANDINGCASTLE	Eine rothaarige Frau mit Haarknoten, in einer leuchtend blauen Jacke mit goldenen Borten. Hinter ihr sieht man Berge und ein Schloss; sie wendet den Kopf, um die Landschaft zu betrachten.	
+PORTRAIT_GIRLSTANDINGGLASS	Eine sehr blasse Frau in einem dunkelroten Kleid steht vor einem Kuriositätenkabinett. Sie hält mit verächtlichem Blick ein Glas hoch.	
+PORTRAIT_GIRLBYDOORBM	Eine alte Hexe mit runder Brille und breitem braunem Hut, den eine Blume schmückt. Sie liest in einem großen grünen Buch, vor einem runden Fenster voller Kletterpflanzen.	
+PORTRAIT_GENERICMALE021V2	Ein bärtiger Mann mit schwarzem Spitzhut, weißer Halskrause und dunkelgrüner Robe, neben einem vergitterten Fenster. Er schaut sich misstrauisch um, eine Hand auf dem Bauch.	
+PORTRAIT_GENERICMALE023	Ein dunkelhaariger junger Mann in violetter Jacke mit weißem Halstuch und weißen Handschuhen. Er hält sich sehr gerade und verbeugt sich dann leicht vor einer gemusterten Wand.	
+PORTRAIT_GENERICMALE024	Ein alter Zauberer mit langem weißem Bart, runder Brille, schiefem Spitzhut und grünem Umhang. Er steht zwischen Ruinen und moosbewachsenen Bäumen und schaut sich freundlich um.	
+PORTRAIT_GENERICMALE025	Ein bärtiger Lord in einem langen rosa-grauen Mantel steht unter einer Laterne am Fuß einer Steintreppe. Eine Hand auf dem Herzen, blickt er stolz in die Ferne.	
+PORTRAIT_GENERICMALE026	Ein Mann mit langem grauem Haar und Bart, in einem blauen Mantel mit silbernen Knöpfen. Er sitzt vorgebeugt da, das Kinn auf die behandschuhte Faust gestützt, in düstere Gedanken versunken.	
+PORTRAIT_GENERICMALE027	Ein Mann mit blauer Mütze und langem blauem Mantel steht unter efeubewachsenen Bögen. Er liest in einem grünen Buch, klappt es halb zu und blickt nachdenklich auf.	
+PORTRAIT_GENERICMALE028	Ein Ritter mit Schnurrbart in voller Rüstung, mit einem gelben Federbusch auf dem Helm. Er stellt stolz einen Fuß auf einen Schemel, eine Hand in die Hüfte gestemmt, neben einem roten Vorhang.	
+PORTRAIT_GENERICMALE028V2	Ein Ritter in voller Rüstung mit weißem Schnurrbart vor einem goldenen Vorhang. Er streicht sich mit dem Eisenhandschuh übers Kinn und schaut erst zur einen, dann zur anderen Seite.	
+PORTRAIT_GENERICMALE029	Ein Schwarzer Mann mit Federhut und grüner Robe sitzt auf einem geschnitzten Holzstuhl. Er schaut zur Seite, senkt dann den Kopf und streckt die offene Hand aus.	
+PORTRAIT_GENERICMALE030	Ein alter Mann mit langem grauem Bart, in einer violett gemusterten Robe, sitzt in einem Ledersessel. Er liest bei Lampenlicht mit gerunzelter Stirn in einem grünen Buch.	
+PORTRAIT_MANBYDOOR02BM	Ein alter Mann mit langem weißem Bart und langer violett gemusterter Robe steht vor einer geschnitzten Holztür. Er fasst sich an den Kragen und schaut gebieterisch umher.	
+PORTRAIT_WOMANKITCHEN01BM	Eine braunhaarige Frau mit dickem braunem Schal steht in einer Küche, die mit Trockenblumen geschmückt ist. Sie schaut streng umher und beugt sich dann lachend vor.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFBANNER	Jemand in Quidditch-Montur, mit Lederhelm und Schutzbrille, steht vor einem Gryffindor-Banner mit rotem Löwen. Über einer Schulter liegt ein Besen.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFFLYING01	Eine Quidditch-Spielerin von Gryffindor, in Rot und Gold, fliegt auf einem Besen. Sie schwebt vor einem rot-gold gestreiften Zelt und reckt siegreich die Faust.	
+PORTRAIT_FEMALEQUIDDITCH01GRYFFTROPHIESA	Eine Quidditch-Spielerin von Gryffindor steht in einem Raum voller Pokale, eine große Trophäe unter dem Arm. Mit der freien Hand winkt sie der Menge zu.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING01	Eine lächelnde rothaarige Frau in einem braunen Umhang, hinter ihr ein kleiner Turm. Sie zeigt stolz einen goldenen Pokal mit mehreren Henkeln.	
+PORTRAIT_FEMALEQUIDDITCH01HUFFFLYING02	Eine Quidditch-Spielerin von Hufflepuff, in Gelb, fliegt auf einem Besen zwischen den Torringen umher. Sie steigt auf, sinkt ab und winkt zwischen zwei karierten Bannern.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING01	Jemand aus dem Quidditch-Team von Ravenclaw, lächelnd, in Blau, mit Helm und Schutzbrille, fliegt auf einem Besen über den Tribünen. Es geht auf und ab, dann reckt sich eine Faust in die Höhe; dahinter steht ein Schloss.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING02	Jemand aus dem Quidditch-Team von Ravenclaw, in Blau, fliegt auf einem Besen vor den Türmen von Hogwarts. Über einem grünen Zelt reckt sich triumphierend ein Arm in die Höhe.	
+PORTRAIT_FEMALEQUIDDITCH01RAVFLYING03	Jemand aus dem Quidditch-Team von Ravenclaw, mit kurzem Haar und langer blauer Robe mit dem Buchstaben R. Einen Besen über der Schulter, geht der Blick zur Seite, vor einer geschnitzten Holzwand.	
+PORTRAIT_FEMALEQUIDDITCH01SLYFLYING01	Jemand aus dem Quidditch-Team von Slytherin, mit Schutzbrille, in Grün und Weiß, fliegt auf einem Besen neben einem korbförmigen Tor. Eine Faust reckt sich in die Höhe, der Umhang weht im Wind.	
+PORTRAIT_FEMALEQUIDDITCH02GRYFFTROPHIESC	Eine Quidditch-Spielerin von Gryffindor in einem roten Trikot mit dem Buchstaben G und dicken Handschuhen. Eine Hand in die Hüfte gestemmt, schaut sie sich vor dem Löwenbanner selbstbewusst um.	
+PORTRAIT_MALEQUIDDITCH01GRYFFBANNER	Ein Quidditch-Spieler von Gryffindor mit zerzaustem Haar, in einer langen dunkelroten Robe. Einen Besen über der Schulter, posiert er vor einem rot-goldenen Banner.	
+PORTRAIT_MALEQUIDDITCH01HUFFBOX01	Ein Quidditch-Spieler von Hufflepuff, in gelb-schwarzer Robe, posiert auf dem Rasen. Er hat einen Fuß auf eine offene Truhe mit Quidditch-Bällen gestellt, daneben steht ein Pokal.	
+PORTRAIT_MALEQUIDDITCH01RAVTROPHIESA	Ein Quidditch-Spieler von Ravenclaw mit Lederhelm, in einem blauen Trikot mit dem Buchstaben R, steht zwischen den Trophäen. Einen großen Pokal unter dem Arm, reckt er die Faust.	
+PORTRAIT_MALEQUIDDITCH01SLYFLYING01	Ein Quidditch-Spieler von Slytherin mit kurzem schwarzem Haar, in einem grünen Trikot mit dem Buchstaben S. Einen Besen über der Schulter, schaut er vor einer geschnitzten Holzwand zur Seite.	
+PORTRAIT_MALEQUIDDITCH02HUFFBANNER01	Ein Quidditch-Spieler von Hufflepuff mit Helm und Schutzbrille, in einem gelben Trikot mit dem Buchstaben H und gelbem Umhang. Er streicht sich übers Kinn; hinter ihm hängt ein Banner mit der Aufschrift Hufflepuff.	
+PORTRAIT_MALEQUIDDITCH02RAVBOX01	Ein lächelnder Quidditch-Spieler von Ravenclaw, in Blau und Grau mit dem Buchstaben R. Die Hände in die Hüften gestemmt, posiert er mit einem Fuß auf einer großen roten Truhe.	
+PORTRAIT_CAT01	Eine Siamkatze mit blauen Augen sitzt auf einem Stapel alter Koffer. Sie dreht den Kopf und starrt dich an.	
+PORTRAIT_CAT04	Eine rote Katze sitzt auf einem Frisiertisch, vor einem großen ovalen Spiegel mit goldenem Rahmen. Sie schaut sich im Kerzenschein um.	
+PORTRAIT_CAT07	Eine rote Katze liegt ausgestreckt auf einem roten Samtsofa. Sie dreht den Kopf, ruhig wie eine Sphinx.	
+PORTRAIT_CAT11	Eine große rote Katze mit gestreiftem Gesicht und gelben Augen sitzt auf einem grünen Sessel. Sie starrt geradeaus und wendet dann den Kopf ab.	
+PORTRAIT_CAT15	Eine schwarze Katze mit gelben Augen sitzt unter einem weißen Steinbogen, vor einer Wiese. Sie beobachtet, was um sie herum geschieht.	
+PORTRAIT_HIPPOGRIFFA	Ein hellbrauner Hippogreif liegt im Moos am Fuß eines alten Baumes. Er dreht seinen Adlerkopf und hält Wache.	
+PORTRAIT_CENTAUR01	Ein weißhaariger Zentaur steht auf einer Waldlichtung. Er spannt seinen Bogen und zielt mit einem Pfeil, fast ohne sich zu bewegen.	
+PORTRAIT_GENERICFEMALE009	Eine Hexe mit Brille, schwarzem Spitzhut und dunklem Kleid mit Flechtborten steht in einer Bibliothek. Sie bewegt die Hände, als würde sie eine Lektion erklären, neben einer großen Sanduhr.	
+PORTRAIT_GENERICFEMALE011	Eine rothaarige Frau in einem braunen Kleid mit weißen Ärmeln steht in einem Garten. Eine Hand in die Hüfte gestemmt, schaut sie sich mit entschlossener Miene um.	
+PORTRAIT_GENERICFEMALE013	Eine Schwarze Frau mit Kopftuch und brauner Weste sitzt auf einer blauen Bank. Sie hebt beim Nachdenken einen Finger, vor Regalen voller Bücher und Zaubertränke.	
+PORTRAIT_GENERICFEMALE015	Eine Frau mit kleinem schrägem Hut und rosa Bluse sitzt in einem goldenen Sessel. Die Hände auf den Knien, schaut sie hochmütig zur Seite.	
+PORTRAIT_GENERICFEMALE017	Eine alte Frau in einem violetten Kleid mit goldenen Borten vor dunklem Hintergrund. Eine Hand an der Stirn und einen Arm ausgestreckt, tut sie wie eine Schauspielerin so, als fiele sie in Ohnmacht.	
+PORTRAIT_NIFFLER01	Ein blauer Niffler wühlt zwischen weißen Blumen im Gras. Er hebt die Schnauze, schnuppert und sucht dann weiter.	
+PORTRAIT_NIFFLER03	Ein rundlicher blauer Niffler sitzt auf einem Holzregal zwischen Blumentöpfen. Er hält sich mit beiden Pfoten den Bauch und wackelt mit der Schnauze.	
+PORTRAIT_MALE09C	Ein Mann mit grauem Spitzbart, kleiner dunkler Mütze und dunkelroter Seidenrobe. Eine Hand in die Hüfte gestemmt, schaut er dich vor einem geschnitzten Holzfenster ruhig an.	
+PORTRAIT_MALE10B	Ein junger Schwarzer Mann im Profil, mit weißer Mütze und weißer Jacke mit goldenen Borten. Er blickt mit großer Würde in die Ferne.	
+PORTRAIT_MALE11B	Ein Schwarzer Mann in einem langen roten Mantel und mit orangerotem Schal, in einem Arbeitszimmer. Eine Hand auf dem Herzen, neigt er wie gerührt den Kopf.	
+PORTRAIT_MALE12A	Ein alter Zauberer mit langem weißem Bart, rosa Spitzhut und blauer Robe. Er drückt die Hand an die Brust und schaut weise umher.	
+PORTRAIT_MALE13A	Ein Mann mit dichtem braunem Bart, Federhut und grünem Hemd. Eine Hand auf der Brust, wendet er das Gesicht zur Seite.	
+PORTRAIT_MALE13C	Ein langhaariger Ritter in glänzender Rüstung, ohne Helm, vor einem grünen Banner. Eine Hand in die Hüfte gestemmt, streicht er sich übers Kinn und nimmt eine heldenhafte Pose ein.	
+PORTRAIT_MALE13E	Ein langhaariger Ritter in Rüstung sitzt zwischen efeubewachsenen Ruinen. Er blickt in die Ferne und senkt dann traurig den Kopf.	
+PORTRAIT_MALE14A	Ein junger Mann mit blauem Turban und gestreiftem beigem Gewand unter einem gemeißelten Steinbogen. Eine Hand auf der Brust, schaut er zur Seite.	
+PORTRAIT_MALE14C	Ein Schwarzer Mann mit kurzem Bart, rotem Schal und dunkelrotem Mantel. Er schaut dir mit ernster Miene direkt ins Gesicht.	
+PORTRAIT_MALE15C	Ein langhaariger Mann in einem schlichten grauen Kittel steht in einer dunklen Scheune, neben einem Holzstuhl. Eine Hand in die Hüfte gestemmt, reibt er sich das Kinn und schaut sich um.	
+PORTRAIT_MALE18B	Ein Mönch in brauner Kutte, mit Topfschnitt, sitzt da und liest. Er hält sein kleines Buch hoch, blickt davon auf und liest dann weiter.	
+PORTRAIT_CAT05	Eine schwarze Katze mit gelben Augen sitzt auf einem goldenen Sessel, vor einem Bücherschrank. Sie dreht den Kopf, um etwas mit dem Blick zu verfolgen.	
+PORTRAIT_CAT08	Eine rote Katze mit gestreiftem Gesicht liegt auf einem roten Ledersessel, hinter ihr ein Totenschädel und alte Bücher. Sie starrt dich mit gespitzten Ohren an.	
+PORTRAIT_CAT10	Eine Schildpattkatze, weiß, schwarz und orange, mit blauen Augen, sitzt sehr aufrecht vor einer blau verzierten Wand. Sie dreht den Kopf von einer Seite zur anderen.	
+PORTRAIT_CAT14	Eine rote Katze mit weißer Brust sitzt vor einer dunklen Holztäfelung. Sie schaut dich an und wendet sich dann ab.	
+PORTRAIT_CAT16	Eine rote Katze steht vor einem hölzernen Wandschirm. Sie hält den Schwanz hoch in die Luft, wedelt sanft damit und dreht den Kopf.	
+PORTRAIT_HIPPOGRIFFB	Ein goldbrauner Hippogreif liegt in einem Garten zwischen gelben und weißen Blumen. Er hält seinen Adlerkopf hoch und schaut sich um.	
+PORTRAIT_CENTAUR02	Ein Zentaur mit dunklem Bart und braunem Fell steht vor einem Wald. Mit nacktem Oberkörper, Pfeile an der Seite, sucht er den Horizont ab.	
+PORTRAIT_GENERICFEMALE010	Eine lockige Frau in einem grünen Kleid steht unter einem grob gehauenen Steinbogen, an einer blühenden Wiese. Sie hebt eine Hand und deklamiert, die andere auf dem Herzen.	
+PORTRAIT_GENERICFEMALE012	Eine elegante Dame in einem rosa Kleid mit weißen Handschuhen sitzt an einem Schachbrett. Sie dreht eine Figur zwischen den Fingern und blickt nachdenklich auf.	
+PORTRAIT_GENERICFEMALE014	Eine alte Frau mit breitem schwarzem Hut und grünem Schal steht an einem vergitterten Fenster, neben einer großen Armillarsphäre. Sie hebt mit zufriedenem Lächeln einen Kelch.	
+PORTRAIT_GENERICFEMALE016	Eine alte Dame mit weißen Locken, in einem grünen Kleid, sitzt in einem roten Sessel. Sie hebt beim Sprechen die Hand und wendet den Kopf ab.	
+PORTRAIT_GENERICFEMALE018	Eine dunkelhaarige Frau in einem roten mittelalterlichen Kleid mit goldenem Gürtel. Sie hält einen Kelch hoch und schaut dich an, eine Hand in die Hüfte gestemmt.	
+PORTRAIT_NIFFLER02	Ein goldbrauner Niffler sitzt auf einem Holzregal, vor einem Topf Lavendel. Er reibt sich die kleinen Hände und bewegt seine lange Schnauze.	
+PORTRAIT_MALE09B	Ein Mann mit grauem Spitzbart und kleiner dunkler Mütze, im Halbdunkel. Er liest in einem Buch, hält es sich näher an die Augen und schaut dich dann an.	
+PORTRAIT_MALE10A	Ein junger Mann mit blauem Turban und gestreiftem Gewand steht in einem reich eingerichteten Raum, neben einer roten Lampe. Eine Hand auf dem Herzen, neigt er lächelnd den Kopf.	
+PORTRAIT_MALE11A	Ein junger Schwarzer Mann mit weißer Mütze und langer weißer Robe vor einer dunklen Holzwand. Er hält eine Hand am Gürtel und schaut sich um, in sehr aufrechter Haltung.	
+PORTRAIT_MALE11C	Ein Mann mit braunem Hut mit weißer Feder und grünem Hemd, im Profil zu sehen. Er wendet den Kopf ab, und die Feder wippt.	
+PORTRAIT_MALE12B	Ein lockiger Mann in einem langen leuchtend roten Mantel und blauer Hose. Er steht unter einer brennenden Laterne am Fuß einer Treppe, eine behandschuhte Hand auf dem Bauch.	
+PORTRAIT_MALE13B	Ein Ritter in Rüstung reitet auf einem gepanzerten Pferd mit rotem Federbusch. Zwischen den Felsen blickt er in die Ferne und senkt dann den Kopf.	
+PORTRAIT_MALE13D	Ein Ritter in Rüstung steht neben seinem gepanzerten Pferd, das ein Vorderbein hebt. Im Schein der Laternen streicht er sich übers Kinn und denkt nach.	
+PORTRAIT_MALE13F	Ein Ritter in voller Rüstung, mit geschlossenem Visier, reitet auf einem gepanzerten Pferd, das mit einer gelben Blume geschmückt ist. Er beugt sich vor einem Turnierzelt zu seinem Pferd hinab.	
+PORTRAIT_MALE14B	Ein junger Mann mit blauem Turban und gestreiftem grauem Gewand vor einem Holzschrank voller Schubladen. Eine Hand auf der Brust, schaut er dich zärtlich an.	
+PORTRAIT_MALE15A	Ein langhaariger Mann in einem schlichten grauen Hemd sitzt in einem Keller auf einer Bank, vor einem riesigen Fass. Das Kinn auf die Hand gestützt, grübelt er neben einem Kupferbecher.	
+PORTRAIT_MALE17B	Ein Mann mit Federhut und grünem Wams steht vor einer dunklen Steinmauer. Er liest in einem grünen Buch, hält es näher heran und blickt dann zu dir auf.	
+PORTRAIT_MALE18D	Ein rundlicher Mönch in brauner Kutte mit einem Strick als Gürtel steht in einem Keller, vor einem riesigen Fass. Er hebt ein Glas und sieht sehr zufrieden aus.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM01	Ein alter Zauberer mit hohem rotem Spitzhut und blauer Robe sitzt auf einer blauen Bank. Er schläft, einen Finger an die Nase gedrückt.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM02	Ein Mann mit grauem Spitzbart, dunkler Mütze und roter Robe schläft auf seinem Stuhl. Der Kopf ist ihm auf die Schulter gesunken.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM03	Ein Schwarzer Mann mit rotem Schal und dunkelrotem Mantel schläft im Stehen an einer blauen Wand. Er stützt die Wange auf die Hand.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM04	Ein Mann mit kleinem schiefem Spitzhut und einem Wams mit roten Ärmeln schläft auf einem geschnitzten Holzstuhl. Er ist zur Seite gesackt, sein Kopf hängt herab.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM05	Eine Hexe mit Brille, breitem schwarzem Hut und dunklem Kleid mit Flechtborten schläft in einem gelben Sessel. Ihr Kopf ist ganz nach hinten gefallen, das Gesicht zur Decke gerichtet.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM06	Eine Person mit grauem Haar und brauner Jacke schläft im Stehen, den Kopf auf der Brust. Sie schreckt hoch, bewegt eine Hand und nickt dann wieder ein.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM07	Eine alte Frau mit breitem schwarzem Hut und grünem Schal schläft mit verschränkten Armen zwischen Büchern und einem Totenschädel. Sie öffnet kurz die Augen und döst dann wieder ein.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM08	Jemand schläft in einem goldenen geschnitzten Sessel, ganz nach vorn gebeugt. Ein großer grauer Spitzhut verdeckt das ganze Gesicht und nickt sanft.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM09	Eine Schwarze Frau mit lockigem Haar, das ein Tuch zusammenhält, und gelber Weste schläft im Stehen. Ihr Kopf nickt vor einer Wand, die mit einer astronomischen Zeichnung bedeckt ist.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM10	Ein junger Schwarzer Mann mit weißer Mütze und weißer Jacke schläft vor einem dunklen Schrank. Seine Arme sind verschränkt, und seine Wange ruht auf der Hand.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM11	Eine grauhaarige Frau mit geflochtenem Haar schläft in einem Ledersessel. Sie ist nach vorn gebeugt, das Gesicht in die Hand gestützt.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM12	Ein Mann mit blauer Mütze und blauem Mantel schläft, die Wange auf der Hand. Er reibt sich das Gesicht und schläft dann weiter.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM13	Eine alte Dame mit Brille und grauem Haarknoten, in einem violetten Kleid mit goldenem Kragen. Sie schläft im Sitzen, den Kopf auf die Schulter geneigt.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM14	Jemand mit grünem Schal und cremefarbener Bluse, im Sitzen eingeschlafen. Ein breiter, heruntergezogener brauner Hut verdeckt das Gesicht, das auf einer Hand ruht.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM15	Ein Zauberer mit schwarzem Spitzhut und weißer Halskrause schläft bei Kerzenschein. Sein Kopf liegt auf den aneinandergelegten Händen wie auf einem Kissen.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM16	Eine Schwarze Frau mit einer Wolke aus lockigem Haar, in einem grünen Kleid, schläft im Stehen in einem Garten. Sie wacht ein wenig auf, wedelt etwas mit der Hand weg und nickt wieder ein.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM17	Ein alter Zauberer mit weißem Bart, Brille und geknicktem blauem Hut schläft im Freien, an Steine gelehnt. Sein Kopf hängt zur Seite und sein Bart mit ihm.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM18	Jemand in schwarzer Kleidung schläft auf einer gemeißelten Steinbank unter einem Baum. Ein großer schwarzer Spitzhut rutscht über das Gesicht, während der Kopf hin und her rollt.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM19	Ein Mann mit dichten grauen Locken und Brille, in einem dunkelblauen Mantel, schläft neben einer Steintreppe. Das Kinn ist ihm auf die Brust gesunken.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM20	Eine Schwarze Frau mit lockigem Haar, das ein blaues Tuch zusammenhält, mit brauner Weste und rosa Fliege. Sie schläft im Stehen an einer Steinmauer, den Kopf gesenkt.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM21	Ein Mann mit langem grauem Bart schläft im Stehen, mit verschränkten Armen, vor einem Gryffindor-Banner. Sein Kopf fällt nach hinten, dann richtet er sich auf und öffnet halb die Augen.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM22	Jemand in einer braun gesprenkelten Jacke, schlafend und nach vorn gebeugt, vor einer geschnitzten Holzwand. Ein violetter Spitzhut mit goldener Brosche verdeckt das ganze Gesicht.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM23	Ein Schwarzer Mann mit Brille, Federhut und grüner Robe schläft ganz nach vorn gebeugt auf seinem Stuhl. Die Feder zittert im Takt seines Atems.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM24	Eine alte Hexe mit Brille, breitem braunem Hut und rosa Schal. Sie schläft mit verschränkten Armen und erhobenem Kinn neben einem großen Kelch.	
+PORTRAIT_AMBIENTPAINTINGSLEEPINGHM25	Ein Schwarzer Mann mit rotem Schal schläft vor einer dunklen Steinmauer. Seine Wange liegt auf den aneinandergelegten Händen wie auf einem Kissen.	
+PORTRAIT_GIRLMIRRORSIT	Eine braunhaarige Frau sitzt an einem Schreibtisch mit vielen Schubladen. Sie hält einen goldenen Handspiegel hoch und bewundert sich von allen Seiten.	
+PORTRAIT_GIRLREADSTAND	Eine grauhaarige Frau in einem langen blauen Kleid steht in einem dunklen, von Kerzen erhellten Arbeitszimmer. Sie liest in einem Buch, neben einem Totenschädel und einem Stapel alter Bände.	
+PORTRAIT_MALEQUIDDITCH01	Ein Mann mit langem blondem Haar und Bart, in einem blauen Frack, steht in einem Garten. Einen Besen quer über den Schultern, winkt er mit ausladender Geste.	
+PORTRAIT_MALEREPOSE01	Ein dunkelhaariger Mann in violetter Samtjacke und mit weißem Halstuch sitzt dir zugewandt. Er bleibt still und schaut langsam von einer Seite zur anderen, sehr würdevoll.	
+PORTRAIT_CYMBALS	Ein bärtiger Mann in roter Robe und mit kleiner roter Mütze hält zwei große Becken. Er wartet ernst, dann hebt er sie und schlägt sie krachend zusammen.	
+PORTRAIT_VIOLINSTANDING	Eine grauhaarige Frau in einem roten Anzug steht da und spielt Geige. Ihr Arm verdeckt ihr Gesicht, während sie den Bogen führt.	
+PORTRAIT_BONGOS	Ein Herr mit weißer Perücke und dunkelblauer Weste, auf einem geschnitzten Stuhl sitzend. Er schlägt mit den Handflächen auf eine Trommel und nimmt es sehr ernst.	
+PORTRAIT_DANCINGFEMALE	Eine dunkelhaarige Frau in einem langen braunen Kleid und mit dickem Schal. Sie tanzt allein auf einer dunklen Bühne, mit kleinen Schritten.	
+PORTRAIT_DANCINGMALE	Ein lockiger Mann mit Schnurrbart, in einem langen blauen Mantel, tanzt allein auf einer dunklen Bühne. Er tritt vor, schwingt die Arme und lächelt.	
+PORTRAIT_DRUMS	Eine junge Frau mit langem braunem Haar, in einem blauen Kleid mit goldenen Borten. Sie spielt mit geschlossenen Augen eine Trommel, die sie auf dem Schoß hält.	
+PORTRAIT_FLUTE	Ein bärtiger Mann in grauer Weste und weißer Kniehose spielt Flöte und steht dabei auf einem Bein. Er beugt sich tief hinunter und richtet sich wieder auf, ohne aufzuhören.	
+PORTRAIT_FLUTESITTING	Ein alter Mann mit weißem Bart und violett gemustertem Kostüm, in einem gelben Sessel sitzend. Er spielt mit halb geschlossenen Augen Flöte.	
+PORTRAIT_GUITAR	Eine lächelnde dunkelhaarige Frau in einem rot-goldenen Kleid, in einem Sessel sitzend. Sie spielt ein Saiteninstrument mit rundem Korpus, das einer großen Mandoline ähnelt.	
