@@ -57,13 +57,16 @@ Fermez le jeu avant de commencer.
 
 Le dossier où tout se passe s'appelle ici « dossier du programme ». Dans le dossier du jeu, c'est `Phoenix\Binaries\Win64`, celui qui contient `HogwartsLegacy.exe`.
 
-1. Installez UE4SS dans le dossier du programme. Vous devez y trouver le fichier `dwmapi.dll` et le dossier `ue4ss`.
-2. Copiez le dossier `HogwartsLegacyAccess` dans `ue4ss\Mods`.
-3. Vérifiez que `ue4ss\Mods\HogwartsLegacyAccess` contient :
+1. Téléchargez `UE4SS_v4.0.0.zip` sur la [page d'UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) et extrayez-le dans le dossier du programme. Vous devez y trouver le fichier `dwmapi.dll` et le dossier `ue4ss`.
+2. Réglez UE4SS comme pour les essais de ce mod, avec un éditeur de texte comme le Bloc-notes :
+   - dans `ue4ss\UE4SS-settings.ini`, sous `[EngineVersionOverride]`, écrivez `MajorVersion = 4` et `MinorVersion = 27` ;
+   - dans `ue4ss\Mods\mods.txt`, remplacez chaque `1` en fin de ligne par `0`. Cela désactive les mods fournis avec UE4SS, dont celui-ci n'a pas besoin.
+3. Téléchargez `HogwartsLegacyAccess-VERSION.zip` dans la [dernière version](https://github.com/blal1/HogwartsLegacyAccess/releases/latest) et extrayez-le dans `ue4ss\Mods`.
+4. Vérifiez que `ue4ss\Mods\HogwartsLegacyAccess` contient :
    - les dossiers `Scripts`, `Localization` et `Sounds` ;
    - le fichier vide `enabled.txt`, qui active le mod ;
    - dans `Scripts`, les fichiers `hla_bridge.dll` et `prism.dll`.
-4. Lancez votre lecteur d'écran, puis le jeu.
+5. Lancez votre lecteur d'écran, puis le jeu.
 
 Pour mettre à jour, fermez le jeu et recopiez le dossier par-dessus l'ancien. Si vous avez modifié `Scripts\config.lua`, gardez-en une copie, car il sera remplacé.
 
@@ -241,8 +244,8 @@ Certaines étapes n'ont aucun repère, même pour un joueur voyant : il faut che
 
 - Début et fin du combat, nombre d'ennemis restants, nom de l'ennemi visé.
 - Un grognement vient de la direction de l'ennemi qui attaque.
-- **Son de bouclier** : l'attaque peut être bloquée avec Protego.
-- **Bruit d'ailes** : il faut esquiver.
+- **Son métallique** : l'attaque peut être bloquée avec Protego.
+- **Souffle d'air** : il faut esquiver.
 - **Petit tic aigu** : c'est le moment parfait.
 - Couleur ou type de bouclier ennemi, ennemi vulnérable, phases des boss.
 - Un tic quand un sort est de nouveau prêt, plus aigu de la touche 1 à la touche 4.
@@ -536,4 +539,4 @@ Chaque fichier `Localization/<langue>/Mod.txt` contient une ligne par texte : cl
 - **Prism** est sous licence MPL 2.0. Sa licence et ses mentions sont dans `lib/prism` et sont copiées avec le mod.
 - **Lua** et **UE4SS** gardent chacun leur propre licence.
 - `sounds-local` contient des sons de Manamon, qui appartiennent à VGStorm. Ils servent uniquement sur l'ordinateur de l'auteur et **ne doivent jamais être distribués**.
-- Aucune licence n'a encore été choisie pour le code du mod lui-même.
+- Le mod lui-même est sous [licence MIT](LICENSE).

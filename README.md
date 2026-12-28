@@ -51,25 +51,27 @@ The rest was written from the game's files and checked by automated tests. Much 
 - A screen reader. NVDA is the one that was tested. The mod speaks through the Prism library, which picks the best speech output available.
 - A keyboard, or a controller (see part 5). The mouse is not needed while playing.
 - Headphones: many sounds give a direction.
-- Until a ready-made release exists: Python 3 and GCC (`gcc` and `g++`) in the PATH, to build the mod.
 
 ## 3. Installation
 
-There is no ready-made download yet: the mod has to be built from this repository. Close the game first.
+Close the game before you start.
 
 The "program folder" below is `Phoenix\Binaries\Win64` inside the game's folder, the one that contains `HogwartsLegacy.exe`.
 
-1. Install UE4SS in the program folder. You should find the file `dwmapi.dll` and the folder `ue4ss` there. In UE4SS-settings.ini, this project uses an EngineVersionOverride of 4.27, with hot reload off.
-2. Get the code: `git clone https://github.com/blal1/HogwartsLegacyAccess.git`
-3. In the folder of the project, run `python scripts/build.py`.
-4. Open `scripts/deploy.py`, change the path of the game at the top to yours, then run `python scripts/deploy.py`. It runs the tests, then copies the mod.
-5. Check that `ue4ss\Mods\HogwartsLegacyAccess` contains:
+1. Download `UE4SS_v4.0.0.zip` from the [UE4SS 4.0.0 page](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) and extract it into the program folder. You should then find the file `dwmapi.dll` and the folder `ue4ss` there.
+2. Set up UE4SS the way this mod is tested, with a text editor such as Notepad:
+   - in `ue4ss\UE4SS-settings.ini`, under `[EngineVersionOverride]`, write `MajorVersion = 4` and `MinorVersion = 27`;
+   - in `ue4ss\Mods\mods.txt`, change every `1` at the end of a line to `0`. This turns off the mods that come with UE4SS, which this one does not need.
+3. Download `HogwartsLegacyAccess-VERSION.zip` from the [latest release](https://github.com/blal1/HogwartsLegacyAccess/releases/latest) and extract it into `ue4ss\Mods`.
+4. Check that `ue4ss\Mods\HogwartsLegacyAccess` contains:
    - the folders `Scripts`, `Localization` and `Sounds`;
    - the empty file `enabled.txt`, which turns the mod on;
    - in `Scripts`, the files `hla_bridge.dll` and `prism.dll`.
-6. Start your screen reader, then the game.
+5. Start your screen reader, then the game.
 
-To update, close the game, run `git pull`, then build and deploy again. If you changed the installed `Scripts\config.lua`, keep a copy, because it will be replaced.
+To update, close the game and extract the new version over the old one. If you changed `Scripts\config.lua`, keep a copy, because it will be replaced.
+
+To build the mod yourself, see part 20.
 
 ## 4. First start
 
@@ -239,8 +241,8 @@ Some steps have no marker, even for a sighted player: you have to search. The mo
 
 - Start and end of the fight, number of enemies left, name of the targeted enemy.
 - A growl comes from the direction of the attacking enemy.
-- **Shield sound**: the attack can be blocked with Protego.
-- **Sound of wings**: you have to dodge.
+- **Ringing metal**: the attack can be blocked with Protego.
+- **Rush of air**: you have to dodge.
 - **Short high tick**: this is the perfect moment.
 - Colour or type of an enemy's shield, vulnerable enemies, phases of bosses.
 - A tick when a spell is ready again, higher from key 1 to key 4.
@@ -517,6 +519,7 @@ python scripts/deploy.py
 - `build.py` builds `hla_bridge.dll` and `lua.exe`.
 - `run.lua` contains the tests. `chaos.lua` runs the whole mod against a game that answers nonsense.
 - `deploy.py` runs the tests again, then copies the mod into the game, which must be closed. The path of the game is at the top of the script: change it to yours.
+- `package.py` builds, tests and makes the zip of a release in `build`.
 
 ### Adding a text
 
@@ -535,4 +538,4 @@ These folders are ignored by git and are not part of this repository.
 - This is a fan project, not affiliated with Warner Bros. Games, Portkey Games or Avalanche Software.
 - **Prism** is under the MPL 2.0 licence. Its licence and notices are in `lib/prism` and are copied with the mod.
 - **Lua** and **UE4SS** each keep their own licence.
-- No licence has been chosen yet for the code of the mod itself.
+- The mod itself is under the [MIT licence](LICENSE).
