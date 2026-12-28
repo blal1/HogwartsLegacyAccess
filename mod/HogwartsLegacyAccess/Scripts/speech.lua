@@ -19,6 +19,13 @@ function M.key()
   local code = bridge and bridge.key and bridge.key() or 0
   return code > 0 and code or nil
 end
+-- Controller: pad() -> state (2: in place), presses read. padKeep(bits): buttons of the mod in menus. padTap(bit): a press for the game.
+function M.pad() if bridge and bridge.pad then return bridge.pad() end return 0, 0 end
+local kept = 0
+function M.padKeep(bits)
+  if bits ~= kept and bridge and bridge.padkeep then kept = bits bridge.padkeep(bits) end
+end
+function M.padTap(bit) if bridge and bridge.padtap then bridge.padtap(bit) end end
 function M.focused() return bridge ~= nil and bridge.focused() end
 -- Plays Sounds/<name>.wav. angle: degrees from straight ahead, positive to the right. volume and pitch default to 1.
 function M.sound(name, angle, volume, pitch)

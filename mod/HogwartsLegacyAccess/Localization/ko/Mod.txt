@@ -913,3 +913,22 @@ N_WELL	공을 끌어당기는 소용돌이	Summoner's Court: a place on the tabl
 N_WALLBUTTON	벽 버튼	a button on a wall that a spell must hit
 N_COLUMN	부술 수 있는 기둥	a pillar that can be broken
 N_PRINTS	발자국	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	컨트롤러가 연결되었습니다. 가운데 왼쪽의 작은 지도 버튼을 누른 채 다른 버튼을 누르면 모드 기능입니다. 메뉴 버튼과 함께: 도움말.	controller seen for the first time
+HELP_MENU_PAD	십자 키: 이동. A: 선택. 왼쪽과 오른쪽: 슬라이더 조절. 지도 버튼을 누른 채 왼쪽이나 오른쪽: 이전 메시지, 왼쪽 스틱 누르기: 반복, 메뉴: 화면 읽기.	menu help for a controller
+HELP_GAME_PAD	지도 버튼을 누른 채 왼쪽과 오른쪽: 가까운 것. 위: 선택한 것이나 목표로 소리 안내. 아래: 그쪽으로 돌기. A: 목표, 방향, 거리. Y: 퀘스트 설명. X: 체력, 주문, 고대 마법. B: 현재 위치와 시각. 왼쪽 스틱 누르기: 반복. LB와 RB: 이전 메시지. 메뉴: 도움말. 지도 버튼만 누르면 지도가 열립니다.	game help for a controller
+CONFIRM_PAD	확인하려면 A를 다시 누르세요.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	빠른 이동: 십자 키 위아래로 플루 불꽃을 고르고 A로 이동하세요.	
+AMOUNT_HELP_PAD	왼쪽과 오른쪽: 수량 변경. A: 확인. B: 취소.	window that asks how many
+SPELL_PLACE_PAD	{0}: 위아래로 자리를 고르고 A.	0 spell
+HELP_SPELLS_PAD	주문 메뉴. A로 주문을 집고 위아래로 자리를 고른 뒤 A로 놓습니다. 자리 1부터 4는 Y, B, A, X입니다.	
+HELP_MAP_PAD	지도. 좌우: 플루 불꽃, 퀘스트, 장소. 위아래: 선택. A: 이동, 추적 또는 안내.	
+NO_MARKER_PAD	이 단계에는 게임 표식이 없습니다. 지도 버튼과 오른쪽: 주변에 있는 것.	a quest is active, but this step has no marker
+P_LOCK_PAD	자물쇠. 왼쪽 스틱은 바깥 고리를 돌리고 왼쪽에서 들립니다. 오른쪽 스틱은 안쪽 고리를 돌리고 오른쪽에서 들립니다. 소리가 높을수록 가깝습니다. 둘 다 맞으면 두 스틱을 기울인 채 2초간 움직이지 마세요.	
+P_CABINET_PAD	날아다니는 열쇠. 날아가는 곳에서 들리며 높을수록 자물쇠에 가깝습니다. 경고음이 나면 곧 지나갑니다. 이중음에 A를 누르세요. 틀려도 거의 손해가 없습니다.	
+P_TELESCOPE_PAD	망원경. 왼쪽 스틱을 건드리지 마세요. 왼쪽과 오른쪽 트리거: 확대, 가운데에서 들립니다. 오른쪽 스틱 좌우: 회전, 돌려야 할 쪽에서 들립니다. 소리가 높을수록 가깝습니다.	
+P_SNAKE_PAD	뱀의 문. 여덟 위치가 있는 다이얼 두 개와 제한 시간. 왼쪽 스틱 좌우는 위 다이얼을 돌리고 왼쪽에서 들립니다. 오른쪽 스틱 좌우는 아래 다이얼을 돌리고 오른쪽에서 들립니다. 소리가 높을수록 가깝습니다. 시간이 다 되면 체력을 조금 잃고 다시 시작합니다.	
+P_SPELL_PAD	모양을 그리세요. 왼쪽 스틱을 안내된 방향으로 끝까지 밀고 유지하세요. 둔한 소리는 잘못된 방향입니다. 종소리가 나면 안내된 버튼을 누르세요. 모양:	
+MOVE_CLOCKWISE_PAD	스틱을 시계 방향으로 돌리세요	
+MOVE_COUNTER_PAD	스틱을 시계 반대 방향으로 돌리세요	
+MOVE_BACK_FORTH_PAD	스틱을 앞뒤로 움직이세요	
+PAD_WITH	지도 버튼과 {0}	replaces a key name in a text; 0 a button of the controller

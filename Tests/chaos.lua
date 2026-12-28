@@ -7,7 +7,7 @@ local watched, pressed = {}, {}
 print = function(s) logs[#logs + 1] = tostring(s) end
 package.preload["hla_bridge"] = function() return { speak = function(t) assert(type(t) == "string") end,
   play = function(n, pan, vol, pitch) assert(type(n) == "string") for _, v in pairs({ pan, vol, pitch }) do assert(type(v) == "number" and v == v) end return true end,
-  status = function() return "ok" end, watch = function(k) assert(type(k) == "number") watched[#watched + 1] = k end, key = function() return table.remove(pressed, 1) or 0 end, focused = function() return true end, block = function() return true end } end
+  status = function() return "ok" end, watch = function(k) assert(type(k) == "number") watched[#watched + 1] = k end, key = function() return table.remove(pressed, 1) or 0 end, focused = function() return true end, pad = function() return 2, 5 end, padkeep = function(b) assert(type(b) == "number") end, padtap = function(b) assert(type(b) == "number") end, block = function() return true end } end
 local thing
 local function word() return ({ "", "None", "Accio", "{Protego}", "Door", "x_1" })[math.random(6)] end
 local types = dofile("Tests/types.lua")
@@ -123,7 +123,7 @@ local function check()
   for k in pairs(Game.errors) do Game.errors[k] = nil end
 end
 for round = 1, tonumber(arg[2]) or 300 do
-  for i = 1, 8 do pressed[i] = watched[math.random(#watched)] + (math.random(4) == 1 and 1000 or 0) end
+  for i = 1, 8 do pressed[i] = watched[math.random(#watched)] + (math.random(4) == 1 and 1000 or 0) if math.random(3) == 1 then pressed[i] = math.random(2, 3) * 1000 + math.random(0, 15) end end
   for i, f in ipairs(loops) do Game.guard("loop " .. i, f) end
   for _, h in ipairs(Game.hooks) do
     if not argKind[h] then

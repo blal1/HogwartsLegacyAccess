@@ -913,3 +913,22 @@ N_WELL	wir przyciągający kule	Summoner's Court: a place on the table that pull
 N_WALLBUTTON	przycisk na ścianie	a button on a wall that a spell must hit
 N_COLUMN	kruchy filar	a pillar that can be broken
 N_PRINTS	ślady stóp	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Pad podłączony. Przytrzymaj przycisk mapy, mały na lewo od środka, z innym przyciskiem, aby użyć funkcji moda. Z przyciskiem Menu: pomoc.	controller seen for the first time
+HELP_MENU_PAD	Krzyżak: poruszanie. A: wybór. Lewo i prawo: zmiana suwaka. Przytrzymany przycisk mapy z lewo lub prawo: wcześniejsze komunikaty; z wciśnięciem lewej gałki: powtórzenie; z Menu: odczytanie ekranu.	menu help for a controller
+HELP_GAME_PAD	Przytrzymaj przycisk mapy, potem: lewo i prawo, rzeczy w pobliżu. Góra: przewodnik dźwiękowy do wybranej rzeczy lub celu. Dół: zwróć się ku niej. A: cel, kierunek i odległość. Y: opis zadania. X: zdrowie, zaklęcia, starożytna magia. B: gdzie jestem, godzina. Wciśnięcie lewej gałki: powtórz. Górne przyciski boczne: wcześniejsze komunikaty. Menu: pomoc. Sam przycisk mapy otwiera mapę.	game help for a controller
+CONFIRM_PAD	Naciśnij A ponownie, aby potwierdzić.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Szybka podróż: wybierz płomień Fiuu krzyżakiem w górę i w dół, A, aby wyruszyć.	
+AMOUNT_HELP_PAD	Lewo i prawo: zmiana ilości. A: potwierdzenie. B: anulowanie.	window that asks how many
+SPELL_PLACE_PAD	{0}: wybierz miejsce górą i dołem, potem A.	0 spell
+HELP_SPELLS_PAD	Menu zaklęć. A bierze zaklęcie; góra i dół wybierają miejsce; A je umieszcza. Miejsca od 1 do 4 to Y, B, A i X.	
+HELP_MAP_PAD	Mapa. Lewo i prawo: płomienie Fiuu, zadania, miejsca. Góra i dół: wybór. A: podróż, śledzenie lub przewodnik.	
+NO_MARKER_PAD	Gra nie pokazuje znacznika dla tego kroku. Przycisk mapy z prawo: co jest wokół ciebie.	a quest is active, but this step has no marker
+P_LOCK_PAD	Zamek. Lewa gałka obraca zewnętrzny pierścień, słyszany z lewej; prawa wewnętrzny, z prawej. Im wyższy dźwięk, tym bliżej. Gdy oba są na miejscu, trzymaj obie gałki wychylone bez ruchu przez dwie sekundy.	
+P_CABINET_PAD	Latający klucz. Słyszysz, gdzie leci; im wyższy dźwięk, tym bliżej zamka. Dźwięk ostrzegawczy: zaraz przeleci. Naciśnij A przy podwójnej nucie. Pomyłka prawie nic nie kosztuje.	
+P_TELESCOPE_PAD	Teleskop. Nie dotykaj lewej gałki. Lewy i prawy spust: zoom, słyszany na środku. Prawa gałka w lewo i prawo: obrót, słyszany po stronie, w którą trzeba obracać. Im wyższy dźwięk, tym bliżej.	
+P_SNAKE_PAD	Drzwi z wężami. Dwie tarcze po osiem pozycji i limit czasu. Lewa gałka w lewo lub prawo obraca górną, słyszaną z lewej; prawa dolną, z prawej. Im wyższy dźwięk, tym bliżej. Gdy czas minie, tracisz trochę zdrowia i zaczynasz od nowa.	
+P_SPELL_PAD	Narysuj kształt. Wychyl lewą gałkę do końca w podanym kierunku i trzymaj; głuchy dźwięk oznacza zły kierunek. Na dźwięk dzwonka naciśnij podany przycisk. Kształt:	
+MOVE_CLOCKWISE_PAD	obracaj gałkę zgodnie z ruchem wskazówek zegara	
+MOVE_COUNTER_PAD	obracaj gałkę przeciwnie do ruchu wskazówek zegara	
+MOVE_BACK_FORTH_PAD	poruszaj gałką w przód i w tył	
+PAD_WITH	przycisk mapy z: {0}	replaces a key name in a text; 0 a button of the controller

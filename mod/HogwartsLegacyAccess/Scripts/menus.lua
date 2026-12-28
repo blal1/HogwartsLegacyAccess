@@ -214,6 +214,8 @@ local function indexOf(items)
   end
 end
 
+local function keepPad() end  -- set below
+
 function M.move(step)
   M.typing = nil
   if Wheel.open() then Wheel.move(step) return true end
@@ -232,6 +234,7 @@ function M.move(step)
     if items[i].button then Game.try(function() items[i].button.OnUnhovered:Broadcast() end) end
   end
   M.current = { id = item.id }
+  keepPad(true)
   if item.label then
     Speech.output(item.label, true)
     Speech.output(Loc.get("POSITION", target, #items), false, false)
@@ -299,6 +302,30 @@ local function focused()
   return screen, i and items[i]
 end
 
+-- Controller in menus: the cross moves through the list of the mod, A presses what is chosen there. Without a choice A stays with the game.
+local CROSS, A = 15, 4096
+keepPad = function(arrows)
+  if not Config.gamepad then return end
+  local bits = arrows and CROSS or 0
+  if M.typing then bits = A
+  elseif arrows then
+    if Wheel.open() then bits = CROSS + A
+    else
+      local screen, item = focused()
+      if item and not screen.name:find("OptionPanel") then bits = CROSS + A end
+    end
+  end
+  Speech.padKeep(bits)
+end
+
+-- A press of a kept button. False: the mod has no use for it, the game shall have it.
+function M.padClick()
+  if Wheel.open() or M.typing then return M.click() end
+  local screen, item = focused()
+  if not item or screen.name:find("OptionPanel") or M.keyWindow() then return false end
+  return M.click()
+end
+
 function M.click()
   if Wheel.open() then Wheel.confirm() return true end
   if M.keyWindow() then return true end
@@ -359,17 +386,20 @@ function M.click()
   return true
 end
 
+-- True when a menu is open; second value: false when the game has to react to the arrow itself.
 function M.adjust(direction)
-  if Wheel.open() then Wheel.move(direction) return true end
+  if Wheel.open() then Wheel.move(direction) return true, true end
   if M.keyWindow() then return true end
   local screen, item = focused()
   if not screen then return false end
+  local own = true
   -- Map: Floo Flames, quests, places.
-  if Travel.mapOpen() and (not item or item.label) then M.current = nil Places.change(direction) return true end
+  if Travel.mapOpen() and (not item or item.label) then M.current = nil Places.change(direction) return true, true end
   if item and item.owner and Game.className(item.owner):find("Slider") then
     local owner = item.owner
     -- A slider that has the focus also gets the arrow from the game: one press must stay one step.
-    if Game.field(owner, "bHasFocus") ~= true then
+    own = Game.field(owner, "bHasFocus") ~= true
+    if own then
       Game.call(owner, direction > 0 and "StepUp" or "StepDown")
       Game.try(function() owner.SettingsSliderFinished:Broadcast(owner, owner.LastValue) end)
     end
@@ -379,8 +409,9 @@ function M.adjust(direction)
   else
     -- Amounts and pages: the game itself reacts to the arrow, the mod says what changed.
     sayChanges(screen, textsOf(screen.widget), function() return true end)
+    own = false
   end
-  return true
+  return true, own
 end
 
 -- A new screen on top: its keys are read after the game's own title. Also warns when two voices would speak.
@@ -412,7 +443,9 @@ function M.poll()
   local screen = readable()
   Screens.countdown(screen)
   -- In a list the arrows belong to the mod; in a window without buttons (amounts) and while writing, to the game.
-  Speech.blockArrows(Wheel.open() or (screen ~= nil and not M.typing and not screen.name:find("HowMany") and not M.keyWindow()))
+  local arrows = Wheel.open() or (screen ~= nil and not M.typing and not screen.name:find("HowMany") and not M.keyWindow())
+  Speech.blockArrows(arrows)
+  keepPad(arrows)
   local map = Travel.mapOpen()
   if map and not mapWas then Speech.output(Loc.get("TRAVEL_HELP"), false) end
   mapWas = map

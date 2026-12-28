@@ -30,13 +30,23 @@ function M.load(root, lang)
 end
 
 function M.has(key) return ((M.tables[M.lang] or {})[key] or (M.tables.en or {})[key]) ~= nil end
+local function raw(key) return (M.tables[M.lang] or {})[key] or (M.tables.en or {})[key] end
+
+-- With a controller in hand (M.pad): KEY_PAD if there is one, else the F keys in the text become buttons.
+M.pad = false
+local BUTTONS = { ["F5"] = "Win_buttonX", ["F6"] = "Win_buttonA", ["F7"] = "Win_Dpad_Up", ["F8"] = "Win_Dpad_Down", ["F9"] = "Win_buttonStart" }
 function M.get(key, ...)
-  local s = (M.tables[M.lang] or {})[key] or (M.tables.en or {})[key] or key
+  local s = raw(key) or key
+  if M.pad then
+    local p = raw(key .. "_PAD")
+    s = p or s:gsub("F[5-9]", function(f) return Text.format(raw("PAD_WITH") or f, M.keyName(BUTTONS[f])) end)
+  end
   return Text.format(s, ...)
 end
 
 function M.keyName(id)
-  local s = M.gameText("cbi_" .. id .. "_Pronunciation")
+  -- Keys: cbi_Keyboard_Space. Buttons of a controller: Win_buttonA, P5_button_Cross; the stick pushed aside has no text for one kind.
+  local s = M.gameText("cbi_" .. id .. "_Pronunciation") or M.gameText(id .. "_Pronunciation") or M.gameText((id:gsub("^X1_([LR]Stick_)", "Win_%1")) .. "_Pronunciation")
   if s then return s end
   return (id:gsub("^Keyboard_", ""):gsub("^Mouse_", ""):gsub("_", " "))
 end

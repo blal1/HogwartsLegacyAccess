@@ -114,3 +114,10 @@
 - Used up or not for the player: CognitionStimuliSourceComponent:IsRegisteredForSense(AISense_CogGroup_*) false for all four senses.
 - Field guide: UI_BP_FieldGuide_C.LockedToPage (row of tabs hidden, tabs refused). DoesTutorialPreventExitingPauseMenu / BackingOut: tutorials Gear, HogsmeadeMap, FastTravel, FastTravelHW 1 to 3, Overland. Box on the screen: UIManager.TutorialSystem.CurrentTutorialScreen.
 - Summoner's Court: BP_CrokinoleMangager_C, boxes "PointBox 10/20/30/50" (names with a space), edge 1766 cm from the start line. Ball: Active (the player's turn and not played), ActiveOpponentBall, isred, Fell, BonusPoints (100). Accio pulls while held; a released ball rolls on (linear damping 0.9).
+
+## Controller (0.6.6, from the files)
+
+- The game imports XINPUT1_3.dll by number: 2 XInputGetState, 3 XInputSetState. Every button has an action in DefaultInput.ini, so there is no free one.
+- Texts: Gamepad_FaceButton_Bottom gives <img src="Win_buttonA"/>; spoken name in Win_buttonA_Pronunciation (also X1_, P4_, P5_ names).
+- UIManager:GetLastUsedInputDevice(): EInputDeviceUsed, 1 keyboard and mouse, 2 controller.
+- Spell places 1 to 4 are Y, B, A, X (AM_SpellButton1 to 4). Drawing spells: left stick. Lock: left stick outer ring, right stick inner ring, both held for 2 s.

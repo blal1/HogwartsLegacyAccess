@@ -913,3 +913,22 @@ N_WELL	redemoinho que atrai as bolas	Summoner's Court: a place on the table that
 N_WALLBUTTON	botão de parede	a button on a wall that a spell must hit
 N_COLUMN	pilar quebrável	a pillar that can be broken
 N_PRINTS	pegadas	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Controle conectado. Segure o botão do mapa, o pequeno à esquerda do centro, com outro botão para as teclas do mod. Com o botão Menu: ajuda.	controller seen for the first time
+HELP_MENU_PAD	Direcional: mover. A: selecionar. Esquerda e direita: ajustar um controle. Botão do mapa segurado com esquerda ou direita: mensagens anteriores; com clique do analógico esquerdo: repetir; com Menu: ler a tela.	menu help for a controller
+HELP_GAME_PAD	Segure o botão do mapa e use: esquerda e direita, coisas próximas. Cima: guia sonoro até o escolhido ou o objetivo. Baixo: virar-se para ele. A: objetivo, direção e distância. Y: descrição da missão. X: vida, feitiços, magia ancestral. B: onde estou, hora. Clique do analógico esquerdo: repetir. Botões superiores: mensagens anteriores. Menu: ajuda. O botão do mapa sozinho abre o mapa.	game help for a controller
+CONFIRM_PAD	Pressione A de novo para confirmar.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Viagem rápida: escolha uma chama de Flu com cima e baixo no direcional, A para viajar.	
+AMOUNT_HELP_PAD	Esquerda e direita: mudar a quantidade. A: confirmar. B: cancelar.	window that asks how many
+SPELL_PLACE_PAD	{0}: escolha um lugar com cima e baixo, depois A.	0 spell
+HELP_SPELLS_PAD	Menu de feitiços. A pega um feitiço; cima e baixo escolhem o lugar; A o coloca. Os lugares 1 a 4 são Y, B, A e X.	
+HELP_MAP_PAD	Mapa. Esquerda e direita: chamas de Flu, missões, lugares. Cima e baixo: escolher. A: viajar, acompanhar ou guiar.	
+NO_MARKER_PAD	O jogo não mostra marcador para esta etapa. Botão do mapa com direita: o que está à sua volta.	a quest is active, but this step has no marker
+P_LOCK_PAD	Fechadura. O analógico esquerdo gira o anel externo, ouvido à esquerda; o direito, o interno, à direita. Quanto mais agudo, mais perto. Com os dois no lugar, mantenha os dois analógicos empurrados sem mexer por dois segundos.	
+P_CABINET_PAD	Chave voadora. Você ouve onde ela voa; quanto mais agudo, mais perto da fechadura. Um aviso: vai atravessar. Aperte A na nota dupla. Errar quase não custa nada.	
+P_TELESCOPE_PAD	Telescópio. Não toque no analógico esquerdo. Gatilhos esquerdo e direito: zoom, ouvido no centro. Analógico direito para os lados: rotação, ouvida do lado para onde girar. Quanto mais agudo, mais perto.	
+P_SNAKE_PAD	Porta das serpentes. Dois mostradores de oito posições e tempo limitado. O analógico esquerdo para os lados gira o de cima, ouvido à esquerda; o direito, o de baixo, à direita. Quanto mais agudo, mais perto. Se o tempo acabar, você perde um pouco de vida e recomeça.	
+P_SPELL_PAD	Desenhe a forma. Empurre o analógico esquerdo até o fim na direção anunciada e mantenha; um som abafado indica direção errada. No sino, aperte o botão anunciado. Forma:	
+MOVE_CLOCKWISE_PAD	gire o analógico no sentido horário	
+MOVE_COUNTER_PAD	gire o analógico no sentido anti-horário	
+MOVE_BACK_FORTH_PAD	mova o analógico para a frente e para trás	
+PAD_WITH	botão do mapa com {0}	replaces a key name in a text; 0 a button of the controller

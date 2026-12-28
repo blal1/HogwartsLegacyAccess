@@ -913,3 +913,22 @@ N_WELL	remolino que atrae las bolas	Summoner's Court: a place on the table that 
 N_WALLBUTTON	botón de pared	a button on a wall that a spell must hit
 N_COLUMN	pilar rompible	a pillar that can be broken
 N_PRINTS	huellas	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Mando conectado. Mantén el botón del mapa, el pequeño a la izquierda del centro, con otro botón para las teclas del mod. Con el botón Menú: ayuda.	controller seen for the first time
+HELP_MENU_PAD	Cruceta: moverse. A: seleccionar. Izquierda y derecha: cambiar un control deslizante. Botón del mapa mantenido con izquierda o derecha: mensajes anteriores; con pulsación del stick izquierdo: repetir; con Menú: leer la pantalla.	menu help for a controller
+HELP_GAME_PAD	Mantén el botón del mapa y pulsa: izquierda y derecha, cosas cercanas. Arriba: guía sonora hacia lo elegido o el objetivo. Abajo: girarse hacia ello. A: objetivo, dirección y distancia. Y: descripción de la misión. X: salud, hechizos, magia ancestral. B: dónde estoy, hora. Pulsar el stick izquierdo: repetir. Botones superiores: mensajes anteriores. Menú: ayuda. El botón del mapa solo abre el mapa.	game help for a controller
+CONFIRM_PAD	Pulsa A otra vez para confirmar.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Viaje rápido: elige una llama flu con arriba y abajo en la cruceta, A para viajar.	
+AMOUNT_HELP_PAD	Izquierda y derecha: cambiar la cantidad. A: confirmar. B: cancelar.	window that asks how many
+SPELL_PLACE_PAD	{0}: elige un lugar con arriba y abajo, luego A.	0 spell
+HELP_SPELLS_PAD	Menú de hechizos. A coge un hechizo; arriba y abajo eligen el lugar; A lo coloca. Los lugares 1 a 4 son Y, B, A y X.	
+HELP_MAP_PAD	Mapa. Izquierda y derecha: llamas flu, misiones, lugares. Arriba y abajo: elegir. A: viajar, seguir o guiar.	
+NO_MARKER_PAD	El juego no muestra marcador para este paso. Botón del mapa con derecha: lo que hay a tu alrededor.	a quest is active, but this step has no marker
+P_LOCK_PAD	Cerradura. El stick izquierdo gira el anillo exterior, que suena a la izquierda; el derecho el interior, a la derecha. Cuanto más agudo, más cerca. Con los dos en su sitio, mantén ambos sticks empujados sin moverlos dos segundos.	
+P_CABINET_PAD	Llave voladora. Oyes por dónde vuela; cuanto más agudo, más cerca de la cerradura. Un aviso: va a cruzar. Pulsa A con la nota doble. Fallar casi no cuesta nada.	
+P_TELESCOPE_PAD	Telescopio. No toques el stick izquierdo. Gatillos izquierdo y derecho: zoom, suena en el centro. Stick derecho a izquierda y derecha: rotación, suena del lado hacia el que girar. Cuanto más agudo, más cerca.	
+P_SNAKE_PAD	Puerta de serpientes. Dos diales de ocho posiciones y tiempo limitado. El stick izquierdo a izquierda o derecha gira el de arriba, que suena a la izquierda; el derecho el de abajo, a la derecha. Cuanto más agudo, más cerca. Si se acaba el tiempo, pierdes algo de salud y empiezas de nuevo.	
+P_SPELL_PAD	Dibuja la forma. Empuja a fondo el stick izquierdo en la dirección anunciada y mantenlo; un sonido sordo indica dirección equivocada. Con la campana, pulsa el botón anunciado. Forma:	
+MOVE_CLOCKWISE_PAD	gira el stick en sentido horario	
+MOVE_COUNTER_PAD	gira el stick en sentido antihorario	
+MOVE_BACK_FORTH_PAD	mueve el stick adelante y atrás	
+PAD_WITH	botón del mapa con {0}	replaces a key name in a text; 0 a button of the controller

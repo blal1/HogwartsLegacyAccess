@@ -9,7 +9,7 @@ local World, Parts, Interact, Scenes = require("world"), require("parts"), requi
 local Portraits, Court, Tutorial = require("portraits"), require("court"), require("tutorial")
 local Places, Care, Rooms, Events = require("places"), require("care"), require("rooms"), require("events")
 
-local VERSION = "0.6.5"
+local VERSION = "0.6.6"
 local source = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 local ROOT = source:match("^(.*)/[Ss]cripts/[^/]*$") or "."
 
@@ -62,22 +62,50 @@ Events.rerouted = function() Guide.route, Guide.routeAt = nil, nil end
 -- The bridge watches the keyboard; the presses are fetched here.
 local bound = {}
 for _, k in ipairs(Keys) do
-  bound[Key[k.key] + (k.alt and 1000 or 0)] = k.action
-  Speech.watch(Key[k.key])
+  if k.pad then bound[2000 + k.pad] = k.action
+  else
+    bound[Key[k.key] + (k.alt and 1000 or 0)] = k.action
+    Speech.watch(Key[k.key])
+  end
+end
+-- Controller without View, only while a menu is open. What the mod cannot use goes back to the game.
+local function plain(f, bit) return function() if not f() then Speech.padTap(bit) end end end
+local function side(step, bit) return function()
+  local used, own = Menus.adjust(step)
+  if not used or not own then Speech.padTap(bit) end
+end end
+local padActions = { [0] = plain(function() return Menus.move(-1) end, 1), plain(function() return Menus.move(1) end, 2), side(-1, 4), side(1, 8),
+  [12] = plain(Menus.padClick, 4096) }
+
+-- Which hand the help is for: the last device used, as the game sees it. The keys of the mod count too, the game does not see them.
+local device, padFound = nil, false
+local function pollPad()
+  if not Config.gamepad then return end
+  local state, calls = Speech.pad()
+  if state == 2 and calls > 0 and not padFound then
+    padFound = true
+    Speech.log("controller in place")
+    Speech.output(Loc.get("PAD_FOUND"), false, false)
+  end
+  local now = Game.call(Game.first("UIManager"), "GetLastUsedInputDevice")
+  if now ~= device then device = now Loc.pad = now == 2 end  -- EInputDeviceUsed.Gamepad
 end
 local function keys()
   for _ = 1, 8 do
     local code = Speech.key()
     if not code then return end
     local action = bound[code]
-    if action then Game.guard("key " .. action, actions[action]) end
+    Loc.pad = code >= 2000
+    if code >= 3000 then
+      if padActions[code - 3000] then Game.guard("pad " .. code, padActions[code - 3000]) end
+    elseif action then Game.guard("key " .. action, actions[action]) end
   end
 end
 LoopInGameThreadWithDelay(15, function() Game.guard("keys", keys) end)
 
 local started, ticks = false, 0
 local polls = { { "health", Hud.pollHealth }, { "no fly", Hud.pollNoFly }, { "menus", Menus.poll }, { "fight", Combat.poll }, { "mount", Flight.poll }, { "puzzles", Puzzles.poll },
-  { "parts", Parts.poll }, { "area", Guide.poll }, { "settings", Hud.checkSettings } }
+  { "parts", Parts.poll }, { "area", Guide.poll }, { "settings", Hud.checkSettings }, { "pad", pollPad } }
 LoopInGameThreadWithDelay(500, function()
   Game.guard("tick", function()
     ticks = ticks + 1

@@ -913,3 +913,22 @@ N_WELL	vortice che attira le palle	Summoner's Court: a place on the table that p
 N_WALLBUTTON	pulsante a muro	a button on a wall that a spell must hit
 N_COLUMN	pilastro distruttibile	a pillar that can be broken
 N_PRINTS	impronte	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Controller collegato. Tieni premuto il pulsante della mappa, quello piccolo a sinistra del centro, con un altro pulsante per i comandi della mod. Con il pulsante Menu: aiuto.	controller seen for the first time
+HELP_MENU_PAD	Croce direzionale: spostarsi. A: selezionare. Sinistra e destra: regolare un cursore. Pulsante della mappa tenuto con sinistra o destra: messaggi precedenti; con pressione della levetta sinistra: ripetere; con Menu: leggere la schermata.	menu help for a controller
+HELP_GAME_PAD	Tieni premuto il pulsante della mappa, poi: sinistra e destra, cose vicine. Su: guida sonora verso la cosa scelta o l'obiettivo. Giù: girarsi verso di essa. A: obiettivo, direzione e distanza. Y: descrizione della missione. X: salute, incantesimi, magia antica. B: dove sono, ora. Pressione della levetta sinistra: ripetere. Pulsanti dorsali: messaggi precedenti. Menu: aiuto. Il pulsante della mappa da solo apre la mappa.	game help for a controller
+CONFIRM_PAD	Premi di nuovo A per confermare.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Viaggio rapido: scegli una fiamma della Metropolvere con su e giù della croce, A per partire.	
+AMOUNT_HELP_PAD	Sinistra e destra: cambiare la quantità. A: confermare. B: annullare.	window that asks how many
+SPELL_PLACE_PAD	{0}: scegli un posto con su e giù, poi A.	0 spell
+HELP_SPELLS_PAD	Menu incantesimi. A prende un incantesimo; su e giù scelgono il posto; A lo colloca. I posti da 1 a 4 sono Y, B, A e X.	
+HELP_MAP_PAD	Mappa. Sinistra e destra: Metropolvere, missioni, luoghi. Su e giù: scegliere. A: viaggiare, seguire o guidare.	
+NO_MARKER_PAD	Il gioco non mostra un indicatore per questa fase. Pulsante della mappa con destra: ciò che hai intorno.	a quest is active, but this step has no marker
+P_LOCK_PAD	Serratura. La levetta sinistra gira l'anello esterno, che senti a sinistra; la destra quello interno, a destra. Più è acuto, più sei vicino. Quando sono entrambi a posto, tieni ferme le due levette, spinte così come sono, per due secondi.	
+P_CABINET_PAD	Chiave volante. Senti dove vola; più è acuto, più è vicina alla serratura. Un avviso: sta per passare. Premi A alla doppia nota. Sbagliare costa quasi nulla.	
+P_TELESCOPE_PAD	Telescopio. Non toccare la levetta sinistra. Grilletti sinistro e destro: zoom, al centro. Levetta destra a sinistra e destra: rotazione, dal lato verso cui girare. Più è acuto, più sei vicino.	
+P_SNAKE_PAD	Porta dei serpenti. Due quadranti con otto posizioni e un limite di tempo. La levetta sinistra a sinistra o destra gira quello in alto, che senti a sinistra; la destra quello in basso, a destra. Più è acuto, più sei vicino. Se il tempo scade, perdi un po' di salute e ricominci.	
+P_SPELL_PAD	Disegna la forma. Spingi a fondo la levetta sinistra nella direzione annunciata e tienila lì; un suono sordo indica la direzione sbagliata. Alla campana, premi il pulsante annunciato. Forma:	
+MOVE_CLOCKWISE_PAD	ruota la levetta in senso orario	
+MOVE_COUNTER_PAD	ruota la levetta in senso antiorario	
+MOVE_BACK_FORTH_PAD	muovi la levetta avanti e indietro	
+PAD_WITH	pulsante della mappa con {0}	replaces a key name in a text; 0 a button of the controller

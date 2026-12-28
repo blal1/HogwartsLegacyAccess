@@ -913,3 +913,22 @@ N_WELL	Sog, der Kugeln anzieht	Summoner's Court: a place on the table that pulls
 N_WALLBUTTON	Wandknopf	a button on a wall that a spell must hit
 N_COLUMN	zerbrechliche Säule	a pillar that can be broken
 N_PRINTS	Fußspuren	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Controller verbunden. Halte die Kartentaste, die kleine links der Mitte, zusammen mit einer anderen Taste für die Funktionen der Mod. Mit der Menütaste: Hilfe.	controller seen for the first time
+HELP_MENU_PAD	Steuerkreuz: bewegen. A: auswählen. Links und rechts: Regler ändern. Kartentaste halten mit links oder rechts: frühere Meldungen; mit Druck auf den linken Stick: wiederholen; mit Menü: Bildschirm vorlesen.	menu help for a controller
+HELP_GAME_PAD	Kartentaste halten, dann: links und rechts, Dinge in der Nähe. Hoch: Klangführung zum gewählten Ding oder Ziel. Runter: hindrehen. A: Ziel, Richtung und Entfernung. Y: Beschreibung der Aufgabe. X: Gesundheit, Zauber, uralte Magie. B: Wo bin ich, Uhrzeit. Linken Stick drücken: wiederholen. Schultertasten: frühere Meldungen. Menü: Hilfe. Die Kartentaste allein öffnet die Karte.	game help for a controller
+CONFIRM_PAD	Zum Bestätigen noch einmal A drücken.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Schnellreise: Flohflamme mit dem Steuerkreuz hoch und runter wählen, A zum Reisen.	
+AMOUNT_HELP_PAD	Links und rechts: Menge ändern. A: bestätigen. B: abbrechen.	window that asks how many
+SPELL_PLACE_PAD	{0}: Platz mit Hoch und Runter wählen, dann A.	0 spell
+HELP_SPELLS_PAD	Zaubermenü. A nimmt einen Zauber; Hoch und Runter wählen den Platz; A legt ihn ab. Die Plätze 1 bis 4 sind Y, B, A und X.	
+HELP_MAP_PAD	Karte. Links und rechts: Flohflammen, Aufgaben, Orte. Hoch und runter: wählen. A: reisen, verfolgen oder führen.	
+NO_MARKER_PAD	Das Spiel zeigt für diesen Schritt keine Markierung. Kartentaste mit rechts: was um dich herum ist.	a quest is active, but this step has no marker
+P_LOCK_PAD	Schloss. Der linke Stick dreht den äußeren Ring, links zu hören; der rechte Stick den inneren, rechts. Je höher der Ton, desto näher. Sind beide am Platz, halte beide Sticks zwei Sekunden lang genau so gedrückt.	
+P_CABINET_PAD	Fliegender Schlüssel. Du hörst, wo er fliegt; je höher der Ton, desto näher am Schloss. Ein Warnton: Er fliegt gleich hinüber. Drücke beim Doppelton A. Ein Fehler kostet fast nichts.	
+P_TELESCOPE_PAD	Teleskop. Den linken Stick nicht berühren. Linker und rechter Trigger: Zoom, in der Mitte zu hören. Rechter Stick links und rechts: Drehung, auf der Seite zu hören, zu der gedreht werden muss. Je höher der Ton, desto näher.	
+P_SNAKE_PAD	Schlangentür. Zwei Scheiben mit acht Stellungen und ein Zeitlimit. Der linke Stick nach links oder rechts dreht die obere, links zu hören; der rechte Stick die untere, rechts. Je höher der Ton, desto näher. Läuft die Zeit ab, verlierst du etwas Gesundheit und beginnst von vorn.	
+P_SPELL_PAD	Zeichne die Form. Drücke den linken Stick ganz in die angesagte Richtung und halte ihn dort; ein dumpfer Ton bedeutet falsche Richtung. Beim Glockenton die angesagte Taste drücken. Form:	
+MOVE_CLOCKWISE_PAD	Stick im Uhrzeigersinn drehen	
+MOVE_COUNTER_PAD	Stick gegen den Uhrzeigersinn drehen	
+MOVE_BACK_FORTH_PAD	Stick vor und zurück bewegen	
+PAD_WITH	Kartentaste mit {0}	replaces a key name in a text; 0 a button of the controller

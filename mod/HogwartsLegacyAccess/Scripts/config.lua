@@ -7,6 +7,7 @@ return {
   read_portraits = true,       -- describe a moving portrait when you stop in front of it
   read_prompts = true,         -- "Open, F" when something can be used
   read_legend = true,          -- keys available when a new screen opens
+  gamepad = true,              -- game controller: hold the map button for the keys of the mod; D-pad and A in menus
   move_cursor = true,          -- Room of Requirement: put the mouse cursor on the chosen button, some game keys need it
   parry_tones = true,          -- shield: Protego possible; rush of wings: dodge; high tick: perfect moment
   cooldown_sound = true,       -- in a fight: tick when a spell is ready again, higher for each key 1 to 4

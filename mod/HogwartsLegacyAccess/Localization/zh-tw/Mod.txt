@@ -913,3 +913,22 @@ N_WELL	吸引球的漩渦	Summoner's Court: a place on the table that pulls ball
 N_WALLBUTTON	牆上按鈕	a button on a wall that a spell must hit
 N_COLUMN	可擊碎的柱子	a pillar that can be broken
 N_PRINTS	腳印	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	控制器已連接。按住中間偏左的小地圖鍵，再按其他鍵即可使用模組功能。加選單鍵：說明。	controller seen for the first time
+HELP_MENU_PAD	十字鍵：移動。A：選擇。左右：調整滑桿。按住地圖鍵加左或右：先前的訊息；加按下左搖桿：重複；加選單鍵：朗讀畫面。	menu help for a controller
+HELP_GAME_PAD	按住地圖鍵，然後：左右，附近的事物。上：聲音引導到所選事物或目標。下：面向它。A：目標、方向和距離。Y：任務描述。X：生命、咒語、古代魔法。B：我在哪裡、時間。按下左搖桿：重複。LB 和 RB：之前的訊息。選單鍵：說明。單按地圖鍵開啟地圖。	game help for a controller
+CONFIRM_PAD	再按一次 A 確認。	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	快速旅行：用十字鍵上下選擇呼嚕火焰，按 A 前往。	
+AMOUNT_HELP_PAD	左右：更改數量。A：確認。B：取消。	window that asks how many
+SPELL_PLACE_PAD	{0}：用上下選擇位置，然後按 A。	0 spell
+HELP_SPELLS_PAD	咒語選單。A 拿起咒語；上下選擇位置；A 放置。位置 1 到 4 是 Y、B、A、X。	
+HELP_MAP_PAD	地圖。左右：呼嚕火焰、任務、地點。上下：選擇。A：旅行、追蹤或引導。	
+NO_MARKER_PAD	遊戲沒有顯示這一步的標記。地圖鍵加右：你周圍的事物。	a quest is active, but this step has no marker
+P_LOCK_PAD	鎖。左搖桿轉動外環，聲音在左；右搖桿轉動內環，聲音在右。聲音越高越接近。兩環都到位後，保持兩根搖桿推住不動兩秒。	
+P_CABINET_PAD	飛行鑰匙。你能聽到它在哪裡飛；聲音越高越靠近鎖。警告音：它即將飛過。聽到雙音時按 A。按錯幾乎沒有損失。	
+P_TELESCOPE_PAD	望遠鏡。不要碰左搖桿。左右扳機：縮放，聲音在中間。右搖桿左右：旋轉，聲音在應轉的一側。聲音越高越接近。	
+P_SNAKE_PAD	蛇門。兩個有八個位置的轉盤，有時間限制。左搖桿左右轉動上面的，聲音在左；右搖桿左右轉動下面的，聲音在右。聲音越高越接近。時間用完會損失一些生命並重新開始。	
+P_SPELL_PAD	畫出形狀。將左搖桿朝提示方向推到底並保持；沉悶的聲音表示方向錯誤。聽到鈴聲時按提示的按鈕。形狀：	
+MOVE_CLOCKWISE_PAD	順時針轉動搖桿	
+MOVE_COUNTER_PAD	逆時針轉動搖桿	
+MOVE_BACK_FORTH_PAD	前後移動搖桿	
+PAD_WITH	地圖鍵加{0}	replaces a key name in a text; 0 a button of the controller

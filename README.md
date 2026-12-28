@@ -46,7 +46,7 @@ Le reste a été écrit à partir des fichiers du jeu et vérifié par des tests
 - Windows et Hogwarts Legacy, version Steam.
 - **UE4SS**, l'outil qui charge les mods dans ce type de jeu. Version utilisée ici : 4.0.0.
 - Un lecteur d'écran. NVDA est celui qui a été testé. Le mod passe par la bibliothèque Prism, qui choisit la meilleure sortie vocale disponible.
-- Un clavier et une souris. Le mod n'a pas de touches pour la manette.
+- Un clavier et une souris, ou une manette (voir partie 5).
 - Un casque ou des écouteurs : beaucoup de sons indiquent une direction.
 
 ## 3. Installation
@@ -101,6 +101,35 @@ Le mod n'utilise que des touches que le jeu laisse libres pendant la partie.
 - **Page précédente** et **Page suivante** : relire les messages passés.
 - **Suppr** : répéter.
 - **F9** : lire tout l'écran, puis les touches utiles.
+
+### Avec une manette
+
+Le jeu utilise déjà tous les boutons. Le mod se sert donc du **bouton de la carte**, le petit bouton à gauche du centre (Affichage ou View). Pressé seul, il ouvre toujours la carte, au moment où vous le relâchez. **Maintenu avec un autre bouton**, il donne les touches du mod :
+
+- **Gauche et droite** de la croix : élément proche précédent ou suivant ; dans un menu, messages passés.
+- **Haut** : allumer ou éteindre le guidage sonore.
+- **Bas** : se tourner vers l'élément choisi ou l'objectif. Deux fois : regarder droit vers lui.
+- **A** : objectif, direction et distance.
+- **Y** : description complète de la quête.
+- **X** : santé, magie ancestrale, sorts.
+- **B** : lieu, heure, collections.
+- **Clic du stick gauche** : répéter.
+- **LB et RB** : relire les messages passés.
+- **Menu** (Start) : aide.
+
+Le jeu ne reçoit pas ces combinaisons. Les sticks et les gâchettes restent au jeu : vous pouvez marcher en même temps.
+
+Dans les menus, sans le bouton de la carte :
+
+- **Croix directionnelle** : se déplacer, régler un curseur.
+- **A** : valider l'élément choisi avec la croix. Si vous n'avez rien choisi, A reste au jeu.
+- **B** : retour, comme d'habitude dans le jeu.
+
+Les aides du mod parlent de la manette ou du clavier selon ce que vous venez d'utiliser.
+
+Manette PlayStation : A est Croix, B est Rond, X est Carré, Y est Triangle. Activez **Steam Input** pour cette manette dans les propriétés du jeu sur Steam, sinon le mod risque de ne pas la voir.
+
+Si le mod dit « Manette connectée », les touches sont prêtes. Sinon, il ne voit pas la manette et le jeu garde tous ses boutons. Pour tout désactiver, mettez `gamepad = false` dans `config.lua`.
 
 Les touches normales du jeu fonctionnent toujours. Quand une action est possible, le mod annonce la touche du jeu à utiliser.
 
@@ -337,6 +366,7 @@ Ouvrez `HogwartsLegacyAccess\Scripts\config.lua` avec un éditeur de texte comme
 - `read_portraits` : décrire un portrait quand on s'arrête devant. Oui.
 - `read_prompts` : dire l'action possible et sa touche. Oui.
 - `read_legend` : dire les touches d'un nouvel écran. Oui.
+- `gamepad` : touches du mod à la manette. Oui.
 - `move_cursor` : placer le curseur de la souris sur le bouton choisi dans la Salle sur Demande. Oui.
 
 ### Combat
@@ -420,7 +450,7 @@ Faites d'abord vérifier les fichiers du jeu par Steam. Puis essayez sans le mod
 - Le minutage des descriptions de films a été calculé à partir des sous-titres et n'a pas encore été vérifié à l'oreille.
 - Les couleurs de la création de personnage sont approximatives.
 - Une mise à jour du jeu peut casser une partie du mod.
-- La manette n'a pas été prise en compte pour les touches du mod.
+- La manette n'a pas encore été essayée dans le jeu. Seules les manettes vues par Windows comme des manettes Xbox fonctionnent avec le mod.
 
 ## 19. Désinstallation
 

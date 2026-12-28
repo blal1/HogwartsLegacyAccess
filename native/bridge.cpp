@@ -3,6 +3,7 @@
 // It never raises Lua errors: the host Lua is a different build, so unwinding across is unsafe.
 #include <windows.h>
 #include <mmsystem.h>
+#include <xinput.h>
 #include <atomic>
 #include <cmath>
 #include <condition_variable>
@@ -19,6 +20,7 @@
 #include <thread>
 #include <vector>
 #include "prism.h"
+#include "pad.h"
 extern "C" {
 #include "lua.h"
 #include "lauxlib.h"
@@ -363,8 +365,89 @@ int l_watch(lua_State* L) {
     if (!started) { started = true; std::thread(KeyWorker).detach(); }
     return 0;
 }
-// key() -> code of the next press, 1000 more with Alt; 0 when there is none
+// Game controller. The game asks XInput for its state in every frame; the mod sits in between, by the entry of the game's import
+// table, and only once a controller is there. If the game never asks (another kind of input), nothing changes for it.
+typedef DWORD(WINAPI* PadRead)(DWORD, XINPUT_STATE*);
+std::atomic<PadRead> g_padRead{nullptr};
+std::atomic<uint32_t> g_padCalls{0}, g_luaAt{0};
+std::atomic<int> g_padKeep{0}, g_padTap{0}, g_padState{0};  // state: 0 off, 1 waiting for a controller, 2 in place, 3 not possible
+DWORD WINAPI PadHook(DWORD user, XINPUT_STATE* s) {
+    const DWORD r = g_padRead.load()(user, s);
+    static std::mutex m;
+    static PadFilter filters[4];
+    static WORD last[4];
+    static DWORD extra[4];
+    if (r != ERROR_SUCCESS || !s || user > 3) return r;
+    g_padCalls++;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+    const uint32_t now = GetTickCount();
+    // Lua fetches the presses every few frames. When it stops, the controller belongs to the game alone.
+    const bool on = pid == GetCurrentProcessId() && now - g_luaAt.load() < 1500;
+    std::lock_guard<std::mutex> l(m);
+    if (const int t = g_padTap.exchange(0)) filters[user].press(static_cast<uint16_t>(t), now);
+    const WORD out = filters[user].read(s->Gamepad.wButtons, static_cast<uint16_t>(g_padKeep.load()), on, now, [](int code) {
+        std::lock_guard<std::mutex> k(g_keyMutex);
+        if (g_pressed.size() < 16) g_pressed.push_back(code);
+    });
+    if (out != last[user]) { last[user] = out; extra[user]++; }  // a changed state needs a new packet number
+    s->Gamepad.wButtons = out;
+    s->dwPacketNumber += extra[user];
+    return r;
+}
+// The place in the import table of the game that holds XInputGetState (number 2 of xinput1_3.dll).
+PadRead* PadSlot() {
+    BYTE* base = reinterpret_cast<BYTE*>(GetModuleHandleW(nullptr));
+    const auto* nt = reinterpret_cast<IMAGE_NT_HEADERS*>(base + reinterpret_cast<IMAGE_DOS_HEADER*>(base)->e_lfanew);
+    const IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (!dir.VirtualAddress) return nullptr;
+    for (auto* d = reinterpret_cast<IMAGE_IMPORT_DESCRIPTOR*>(base + dir.VirtualAddress); d->Name; d++) {
+        if (_strnicmp(reinterpret_cast<char*>(base + d->Name), "xinput", 6) != 0 || !d->OriginalFirstThunk) continue;
+        auto* name = reinterpret_cast<IMAGE_THUNK_DATA*>(base + d->OriginalFirstThunk);
+        auto* slot = reinterpret_cast<IMAGE_THUNK_DATA*>(base + d->FirstThunk);
+        for (; name->u1.AddressOfData; name++, slot++) {
+            const bool found = IMAGE_SNAP_BY_ORDINAL(name->u1.Ordinal) ? IMAGE_ORDINAL(name->u1.Ordinal) == 2
+                : strcmp(reinterpret_cast<IMAGE_IMPORT_BY_NAME*>(base + name->u1.AddressOfData)->Name, "XInputGetState") == 0;
+            if (found) return reinterpret_cast<PadRead*>(&slot->u1.Function);
+        }
+    }
+    return nullptr;
+}
+void PadWorker() {
+    PadRead* slot = PadSlot();
+    MEMORY_BASIC_INFORMATION info = {};
+    const PadRead real = slot ? *slot : nullptr;
+    const DWORD run = PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+    if (!real || !VirtualQuery(reinterpret_cast<void*>(real), &info, sizeof info) || !(info.Protect & run)) { g_padState = 3; return; }
+    g_padRead = real;
+    for (;; Sleep(1500)) {
+        bool there = false;
+        XINPUT_STATE s;
+        for (DWORD i = 0; i < 4 && !there; i++) there = real(i, &s) == ERROR_SUCCESS;
+        if (there) break;
+    }
+    DWORD old = 0;
+    if (!VirtualProtect(slot, sizeof *slot, PAGE_READWRITE, &old)) { g_padState = 3; return; }
+    InterlockedExchangePointer(reinterpret_cast<void* volatile*>(slot), reinterpret_cast<void*>(&PadHook));
+    VirtualProtect(slot, sizeof *slot, old, &old);
+    g_padState = 2;
+}
+// pad() starts it; -> state, how often the game has asked for a connected controller
+int l_pad(lua_State* L) {
+    static bool started = false;
+    if (!started) { started = true; g_padState = 1; std::thread(PadWorker).detach(); }
+    lua_pushinteger(L, g_padState.load());
+    lua_pushinteger(L, g_padCalls.load());
+    return 2;
+}
+// padkeep(bits): these buttons belong to the mod even without View
+int l_padkeep(lua_State* L) { g_padKeep = static_cast<int>(lua_tointegerx(L, 1, nullptr)) & (PAD_CROSS | PAD_A); return 0; }
+// padtap(bit): hands a press back to the game
+int l_padtap(lua_State* L) { g_padTap = static_cast<int>(lua_tointegerx(L, 1, nullptr)) & (PAD_CROSS | PAD_A); return 0; }
+
+// key() -> code of the next press, 1000 more with Alt, 2000 and more for a controller (pad.h); 0 when there is none
 int l_key(lua_State* L) {
+    g_luaAt = GetTickCount();
     int k = 0;
     { std::lock_guard<std::mutex> l(g_keyMutex); if (!g_pressed.empty()) { k = g_pressed.front(); g_pressed.pop_front(); } }
     lua_pushinteger(L, k);
@@ -380,7 +463,10 @@ int l_focused(lua_State* L) {
 
 extern "C" __declspec(dllexport) int luaopen_hla_bridge(lua_State* L) {
     std::call_once(g_once, Start);
-    lua_createtable(L, 0, 9);
+    lua_createtable(L, 0, 12);
+    lua_pushcclosure(L, l_pad, 0); lua_setfield(L, -2, "pad");
+    lua_pushcclosure(L, l_padkeep, 0); lua_setfield(L, -2, "padkeep");
+    lua_pushcclosure(L, l_padtap, 0); lua_setfield(L, -2, "padtap");
     lua_pushcclosure(L, l_watch, 0); lua_setfield(L, -2, "watch");
     lua_pushcclosure(L, l_key, 0); lua_setfield(L, -2, "key");
     lua_pushcclosure(L, l_block, 0); lua_setfield(L, -2, "block");

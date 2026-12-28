@@ -913,3 +913,22 @@ N_WELL	whirl that pulls balls in	Summoner's Court: a place on the table that pul
 N_WALLBUTTON	wall button	a button on a wall that a spell must hit
 N_COLUMN	breakable pillar	a pillar that can be broken
 N_PRINTS	footprints	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Controller connected. Hold the map button, the small one left of the centre, with another button for the keys of the mod. With the Menu button: help.	controller seen for the first time
+HELP_MENU_PAD	D-pad: move. A: select. Left and right: change a slider. Hold the map button with left or right: earlier messages; with left stick press: repeat; with Menu: read the screen.	menu help for a controller
+HELP_GAME_PAD	Hold the map button, then: left and right, things nearby. Up: sound guide to the chosen thing or the objective. Down: face it. A: objective, direction and distance. Y: description of the quest. X: health, spells, ancient magic. B: where am I, time. Left stick press: repeat. Bumpers: earlier messages. Menu: help. The map button alone opens the map.	game help for a controller
+CONFIRM_PAD	Press A again to confirm.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Fast travel: choose a Floo Flame with up and down on the D-pad, A to travel.	
+AMOUNT_HELP_PAD	Left and right: change the amount. A: confirm. B: cancel.	window that asks how many
+SPELL_PLACE_PAD	{0}: choose a place with up and down, then A.	0 spell
+HELP_SPELLS_PAD	Spell menu. A on a spell takes it; up and down choose its place; A puts it there. Places 1 to 4 are Y, B, A and X.	
+HELP_MAP_PAD	Map. Left and right: Floo Flames, quests, places. Up and down: choose. A: travel, track or guide.	
+NO_MARKER_PAD	The game shows no marker for this step. Map button with right: what is around you.	a quest is active, but this step has no marker
+P_LOCK_PAD	Lock. The left stick turns the outer ring, heard on the left; the right stick the inner ring, on the right. The higher the sound, the closer you are. When both are in place, keep both sticks still, pushed as they are, for two seconds.	
+P_CABINET_PAD	Flying key. You hear where it flies; the higher the sound, the closer it is to the lock. A warning sound: it is about to cross. Press A on the double note. A wrong press costs almost nothing.	
+P_TELESCOPE_PAD	Telescope. Do not touch the left stick. Left and right triggers: zoom, heard in the centre. Right stick left and right: rotation, heard on the side to turn to. The higher the sound, the closer you are.	
+P_SNAKE_PAD	Snake door. Two dials with eight positions and a time limit. The left stick to the left or right turns the upper one, heard on the left; the right stick the lower one, on the right. The higher the sound, the closer you are. If time runs out, you lose some health and start again.	
+P_SPELL_PAD	Draw the shape. Push the left stick fully in the direction announced and keep it there; a dull sound means the wrong way. On the bell, press the button announced. Shape:	
+MOVE_CLOCKWISE_PAD	turn the stick clockwise	
+MOVE_COUNTER_PAD	turn the stick anticlockwise	
+MOVE_BACK_FORTH_PAD	move the stick back and forth	
+PAD_WITH	map button with {0}	replaces a key name in a text; 0 a button of the controller

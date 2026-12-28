@@ -913,3 +913,22 @@ N_WELL	ボールを引き寄せる渦	Summoner's Court: a place on the table tha
 N_WALLBUTTON	壁のボタン	a button on a wall that a spell must hit
 N_COLUMN	壊せる柱	a pillar that can be broken
 N_PRINTS	足跡	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	コントローラー接続。中央左の小さい地図ボタンを押しながら他のボタンを押すと、MODの操作になります。メニューボタンと一緒でヘルプ。	controller seen for the first time
+HELP_MENU_PAD	十字キー：移動。A：決定。左右：スライダー調整。地図ボタンを押しながら左右：以前のメッセージ、左スティック押し込み：繰り返し、メニュー：画面を読む。	menu help for a controller
+HELP_GAME_PAD	地図ボタンを押しながら、左右：近くの物。上：選んだ物か目標への音の案内。下：そちらを向く。A：目標、方向、距離。Y：クエストの説明。X：体力、呪文、古代魔法。B：現在地と時刻。左スティック押し込み：繰り返し。LBとRB：以前のメッセージ。メニュー：ヘルプ。地図ボタンだけなら地図を開きます。	game help for a controller
+CONFIRM_PAD	もう一度Aを押すと確定します。	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	ファストトラベル：十字キーの上下で煙突飛行の炎を選び、Aで移動します。	
+AMOUNT_HELP_PAD	左右：数の変更。A：決定。B：キャンセル。	window that asks how many
+SPELL_PLACE_PAD	{0}：上下で場所を選びA。	0 spell
+HELP_SPELLS_PAD	呪文メニュー。Aで呪文を取り、上下で場所を選び、Aで置く。場所1から4はY、B、A、Xです。	
+HELP_MAP_PAD	地図。左右：煙突飛行、クエスト、場所。上下：選択。A：移動、追跡、案内。	
+NO_MARKER_PAD	この段階の目印はゲームにありません。地図ボタンと右：周りにある物。	a quest is active, but this step has no marker
+P_LOCK_PAD	錠前。左スティックで外側の輪（左から聞こえる）、右スティックで内側の輪（右から聞こえる）を回す。音が高いほど近い。両方合ったら、両スティックを倒したまま2秒動かさない。	
+P_CABINET_PAD	空飛ぶ鍵。飛んでいる方向から聞こえ、高いほど鍵穴に近い。警告音の後に横切る。二重の音でAを押す。失敗してもほとんど損はない。	
+P_TELESCOPE_PAD	望遠鏡。左スティックに触れないこと。左右トリガー：ズーム、中央から聞こえる。右スティック左右：回転、回す側から聞こえる。音が高いほど近い。	
+P_SNAKE_PAD	蛇の扉。八つの位置がある二つの文字盤と制限時間。左スティックの左右で上（左から聞こえる）、右スティックの左右で下（右から聞こえる）を回す。音が高いほど近い。時間切れで体力が少し減り、やり直し。	
+P_SPELL_PAD	形を描く。左スティックを言われた方向へいっぱいに倒して保つ。鈍い音は方向違い。ベルが鳴ったら言われたボタンを押す。形：	
+MOVE_CLOCKWISE_PAD	スティックを時計回りに回す	
+MOVE_COUNTER_PAD	スティックを反時計回りに回す	
+MOVE_BACK_FORTH_PAD	スティックを前後に動かす	
+PAD_WITH	地図ボタンと{0}	replaces a key name in a text; 0 a button of the controller

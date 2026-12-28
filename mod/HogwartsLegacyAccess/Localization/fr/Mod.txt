@@ -913,3 +913,22 @@ N_WELL	tourbillon qui attire les balles	Summoner's Court: a place on the table t
 N_WALLBUTTON	bouton mural	a button on a wall that a spell must hit
 N_COLUMN	pilier cassable	a pillar that can be broken
 N_PRINTS	empreintes de pas	a trail of footprints on the ground; only the nearest one not yet visited is listed
+PAD_FOUND	Manette connectée. Maintenez le bouton de la carte, le petit à gauche du centre, avec un autre bouton pour les touches du mod. Avec le bouton Menu : aide.	controller seen for the first time
+HELP_MENU_PAD	Croix directionnelle : se déplacer. A : sélectionner. Gauche et droite : régler un curseur. Bouton de la carte maintenu avec gauche ou droite : messages précédents ; avec clic du stick gauche : répéter ; avec Menu : lire l'écran.	menu help for a controller
+HELP_GAME_PAD	Maintenez le bouton de la carte, puis : gauche et droite, ce qui est proche. Haut : guidage sonore vers l'élément choisi ou l'objectif. Bas : se tourner vers lui. A : objectif, direction et distance. Y : description de la quête. X : santé, sorts, magie ancestrale. B : où suis-je, heure. Clic du stick gauche : répéter. Boutons de tranche : messages précédents. Menu : aide. Le bouton de la carte seul ouvre la carte.	game help for a controller
+CONFIRM_PAD	Appuyez encore sur A pour confirmer.	second press needed for something that cannot be undone
+TRAVEL_HELP_PAD	Voyage rapide : choisissez une flamme de Cheminette avec haut et bas de la croix, A pour partir.	
+AMOUNT_HELP_PAD	Gauche et droite : changer la quantité. A : confirmer. B : annuler.	window that asks how many
+SPELL_PLACE_PAD	{0} : choisissez une place avec haut et bas, puis A.	0 spell
+HELP_SPELLS_PAD	Menu des sorts. A sur un sort le prend ; haut et bas choisissent sa place ; A le pose. Les places 1 à 4 sont Y, B, A et X.	
+HELP_MAP_PAD	Carte. Gauche et droite : feux de Cheminette, quêtes, lieux. Haut et bas : choisir. A : voyager, suivre ou guider.	
+NO_MARKER_PAD	Le jeu ne montre pas de repère pour cette étape. Bouton de la carte avec droite : ce qui est autour de vous.	a quest is active, but this step has no marker
+P_LOCK_PAD	Serrure. Le stick gauche tourne l'anneau extérieur, entendu à gauche ; le stick droit l'anneau intérieur, à droite. Plus le son est aigu, plus vous êtes près. Quand les deux sont en place, gardez les deux sticks poussés sans bouger pendant deux secondes.	
+P_CABINET_PAD	Clé volante. Vous entendez où elle vole ; plus le son est aigu, plus elle est près de la serrure. Un son d'alerte : elle va traverser. Appuyez sur A à la double note. Une erreur ne coûte presque rien.	
+P_TELESCOPE_PAD	Télescope. Ne touchez pas au stick gauche. Gâchettes gauche et droite : zoom, entendu au centre. Stick droit à gauche ou à droite : rotation, entendue du côté où il faut tourner. Plus le son est aigu, plus vous êtes près.	
+P_SNAKE_PAD	Porte aux serpents. Deux cadrans à huit positions, et un temps limité. Le stick gauche vers la gauche ou la droite tourne celui du haut, entendu à gauche ; le stick droit celui du bas, à droite. Plus le son est aigu, plus vous êtes près. Si le temps s'écoule, vous perdez un peu de santé et recommencez.	
+P_SPELL_PAD	Dessinez la forme. Poussez le stick gauche à fond dans la direction annoncée et gardez-le ainsi ; un son sourd indique une mauvaise direction. À la cloche, appuyez sur le bouton annoncé. Forme :	
+MOVE_CLOCKWISE_PAD	tournez le stick dans le sens des aiguilles d'une montre	
+MOVE_COUNTER_PAD	tournez le stick dans le sens inverse des aiguilles d'une montre	
+MOVE_BACK_FORTH_PAD	bougez le stick d'avant en arrière	
+PAD_WITH	bouton de la carte avec {0}	replaces a key name in a text; 0 a button of the controller

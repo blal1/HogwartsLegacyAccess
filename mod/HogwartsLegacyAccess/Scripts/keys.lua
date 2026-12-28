@@ -17,4 +17,17 @@ return {
   { key = "PAGE_DOWN",   action = "nextNear" },
   { key = "PAGE_UP",     action = "historyBack",    alt = true },
   { key = "PAGE_DOWN",   action = "historyForward", alt = true },
+  -- Controller: held together with View, the map button. pad: number of the button (native/pad.h).
+  { pad = 0,  action = "guide" },           -- up
+  { pad = 1,  action = "face" },            -- down
+  { pad = 2,  action = "previousNear" },    -- left
+  { pad = 3,  action = "nextNear" },        -- right
+  { pad = 4,  action = "help" },            -- Menu
+  { pad = 6,  action = "repeatLast" },      -- left stick press
+  { pad = 8,  action = "historyBack" },     -- left bumper
+  { pad = 9,  action = "historyForward" },  -- right bumper
+  { pad = 12, action = "objective" },       -- A
+  { pad = 13, action = "whereAmI" },        -- B
+  { pad = 14, action = "status" },          -- X
+  { pad = 15, action = "description" },     -- Y
 }

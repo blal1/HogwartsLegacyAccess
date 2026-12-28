@@ -1,4 +1,4 @@
-# Project Status: Hogwarts Legacy Access 0.6.5
+# Project Status: Hogwarts Legacy Access 0.6.6
 
 ## Verified in the game
 - UE4SS loads, all hooks install, NVDA speaks, language detected (fr).
@@ -97,3 +97,10 @@
   - Summoner's Court: place of the rolling ball by ear, fields, result, also of the opponent (court.lua).
   - F8 twice: straight at the chosen thing, also upwards (gobstones on ledges).
   - NOT confirmed in the running game.
+
+- 0.6.6 (2026-12-28): game controller.
+  - View (map button) held with another button gives the keys of the mod; the game does not see them. View alone opens the map on release. In menus the D-pad moves through the list and A presses the chosen thing; unused presses go back to the game.
+  - native/pad.h (rules), PadHook in bridge.cpp (XInputGetState in the import table of the game, only once a controller is connected). Config gamepad.
+  - Texts KEY_PAD for the help and the puzzles; names of buttons come from the game (they were not read before).
+  - Tests: python scripts/test_pad.py (filter, and the real DLL against a false XInput).
+  - NOT confirmed in the running game or with a real controller.

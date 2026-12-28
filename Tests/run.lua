@@ -714,8 +714,24 @@ do
   Game.where, Game.player, Game.manager, Game.first, Game.gameText, Game.default, World.of, World.now, FName, os.clock, FindAllOf, Game.valid, StaticFindObject, Game.hook = table.unpack(save, 1, 14)
 end
 
+-- Controller: names of buttons, and texts for the hand that is used.
+do
+  local old = Loc.gameText
+  Loc.gameText = function(k) return ({ Win_buttonA_Pronunciation = "A", Win_Dpad_Up_Pronunciation = "BMD haut", Win_LStick_Up_Pronunciation = "Stick gauche haut" })[k] end
+  eq("pad image", Text.clean('Maintenez <img src="Win_buttonA"/>', Loc.keyName), "Maintenez A")
+  eq("pad stick", Loc.keyName("X1_LStick_Up"), "Stick gauche haut")
+  eq("keyboard text", Loc.get("FOLLOW_START", "Fig"):find("F7", 1, true) ~= nil, true)
+  Loc.pad = true
+  local s = Loc.get("FOLLOW_START", "Fig")
+  eq("pad text", s:find("F7", 1, true) == nil and s:find("BMD haut", 1, true) ~= nil and s:find("Fig", 1, true) ~= nil, true)
+  eq("own pad text", Loc.get("CONFIRM"), Loc.get("CONFIRM_PAD"))
+  Loc.pad = false; Loc.gameText = old
+  -- No text for a controller may name a key of the keyboard.
+  for l, t in pairs(Loc.tables) do for k, v in pairs(t) do if k:find("_PAD$") then eq(l .. " " .. k, v:find("F%d") == nil and v:find("Enter") == nil and v:find("Page") == nil, true) end end end
+end
+
 -- Keys: unique, known actions, none used by the game during play.
 local seen, used = {}, { F1 = 1, F2 = 1, F3 = 1, F4 = 1, F10 = 1, F11 = 1, F12 = 1, HOME = 1, END = 1, INS = 1 }
-for _, k in ipairs(require("keys")) do local id = (k.alt and "alt " or "") .. k.key eq("key " .. id, seen[id] == nil and used[k.key] == nil, true) seen[id] = true end
+for _, k in ipairs(require("keys")) do local id = k.pad and "pad " .. k.pad or (k.alt and "alt " or "") .. k.key eq("key " .. id, seen[id] == nil and used[k.key] == nil, true) seen[id] = true end
 real_print(string.format("%d checks, %d failed", n, failed))
 os.exit(failed == 0 and 0 or 1)
