@@ -713,10 +713,32 @@ do
     Game.manager, Game.first, Game.gameText, Game.isA, Game.default = fm, fg, ff, fi, ft; actors = {}; Guide.poll(); Guide.on, Guide.declined = false, nil; take()
     -- outside the area of the quest: back to where the player came from; a step without a marker
     local Hud, quest = require("hud"), nil; quest = Hud.quest
+    Guide.last = nil
     for x = 0, 1500, 300 do pos = { X = x, Y = 0, Z = 88 } Guide.poll() end
     take(); eq("way back", Hud.wayBack():find("6 heures", 1, true) ~= nil, true); played = {}; Guide.tick(false); eq("sound back", played[1], "guide"); eq("on", Guide.on, true)
     Hud.returned(); eq("off again", Guide.on, false); eq("no way back left", Guide.back, nil)
     Hud.quest = function() return "Trouver le nid" end; Guide.toggle(); eq("no marker", take(), "!" .. Loc.get("NO_MARKER")); Guide.readObjective(); eq("objective without marker", take(), "!Trouver le nid, " .. Loc.get("NO_MARKER"))
+    -- a trace of magic is the goal: no marker of the game, an old one far away
+    local World, gt, of = require("world"), Game.gameText, nil; of = World.of
+    local spot = W("BP_AncientMagicHotSpot_C", { x = 2500, y = 0, z = 0 }); local at = Game.position
+    Game.position = function(a) if a == spot then return { X = 2500, Y = 0, Z = 0 } end return at(a) end
+    World.of = function(n) return n == "BP_AncientMagicHotSpot_C" and { spot } or of(n) end
+    Game.gameText = function(k) return k == "INT_01_CP3_Intro_Task11" and "Interagir avec la magie" or gt(k) end
+    pos = { X = 0, Y = 0, Z = 88 }; eq("no trace for other steps", Guide.objective(pos), nil)
+    Hud.quest = function() return "La route vers Poudlard, Interagir avec la magie" end
+    local goal = Guide.objective(pos); eq("trace of magic", goal and math.floor(goal.distance), 25); eq("no person", goal and goal.kind, "place")
+    Guide.toggle(); eq("leads to the trace", Guide.on, true); Guide.toggle(); take()
+    -- first quest: a marker kilometres away is an old one
+    local first, far = Game.first, 323100; local nav = W("PathNavigationManager")
+    function nav:HasDestinationLocation() return true end; function nav:GetPathDestinationLocation() return { X = far, Y = 0, Z = 0 } end
+    Game.first = function(n) return n == "PathNavigationManager" and nav or first(n) end
+    Hud.quest = function() return "La route vers Poudlard, Lancer Revelio" end
+    Game.gameText = function(k) return k == "INTRO_ThePathtoHogwarts_QuestTitle" and "La route vers Poudlard" or gt(k) end
+    eq("old marker", Guide.objective(pos), nil); far = 5000; eq("near marker", Guide.objective(pos) ~= nil, true); Game.first = first
+    -- the countdown leads back to the person of the step before
+    Guide.last = { actor = spot, name = "Professeur Fig", at = os.clock() }
+    eq("back to the person", Hud.wayBack():find("Professeur Fig", 1, true) ~= nil, true); eq("goes there", Guide.back.X, 2500); Hud.returned(); eq("then off", Guide.on, false); Guide.last = nil
+    World.of, Game.gameText, Game.position = of, gt, at; take()
     Hud.quest = quest; pos = { X = 0, Y = 0, Z = 88 }
     local Things = require("things")
     eq("pot", Things.decor(W("BP_Int_BCProps_Pot_001_W_C")), "T_POT"); eq("cairn is no decor", Things.decor(W("BP_Int_Cairn_Vessel_C")), nil); eq("chest is no decor", Things.decor(W("BP_Chest_C")), nil)

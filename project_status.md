@@ -121,3 +121,9 @@
   - Cause: the screen opened just before its hooks were installed, so no shape, no directions, no arrows. Now any first message of the screen starts the help.
   - Arrows steer in a closed loop: PlayerSparkScreenPosition and MousePosition are read, nudge() moves the mouse ahead of the spark; also "Update Cone", as the stick does. Not tried in the game yet.
   - UI_DT_SpellMiniGameData: StoryDelay -1, EasyDelay 3, NormalDelay 1.5, HardDelay 0.75 seconds before the chasing spark. -1 very likely means none in the Story difficulty.
+
+- 0.6.10 (2026-12-28): from the log of 13:07-13:25 (0.6.9). Revelio was learnt with the arrows after several tries. Blocked in the vault at "Interact with magic" (M_INT_01_CP3), quest failed twice: too far from Fig.
+  - Cause: no marker for this step; the route manager still gave an old place 3231 metres away and F8 turned the player there.
+  - The goal of such steps is now the nearest BP_AncientMagicHotSpot_C within 60 metres (guide.lua, TRACES); here at -5773 -65165 -13531, about 28 metres from where Fig waits.
+  - First quest: markers more than 1000 metres away are ignored. Warning "do not go too far from Professor Fig": the guide leads back to the person of the step before.
+  - Open: two buttons without a name in the "additional content" screen.

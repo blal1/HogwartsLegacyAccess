@@ -3,6 +3,7 @@ local Text, Loc, Speech, Game, Config = require("text"), require("loc"), require
 local Hud, Flight, Interact = require("hud"), require("flight"), require("interact")
 local World, Things = require("world"), require("things")
 World.want("NPC_Character")
+World.want("BP_AncientMagicHotSpot_C")
 local M = { on = false, chosen = nil }  -- chosen: { name, position() } picked with Page Up / Page Down
 local STEP_AHEAD, ARRIVED, ARRIVED_FLYING = 4, 3, 15  -- metres
 local REROUTE = 4          -- seconds between two searches for a way to the chosen thing
@@ -14,11 +15,40 @@ local FAR = 12                   -- metres: the person to follow is getting away
 local vec = Game.vec
 local function where() return Game.where() end
 
+-- Steps whose goal is a glowing trace of magic on the ground: the game gives them no marker, or leaves an old one far away.
+local TRACES = { "INT_01_CP3_Intro_Task11", "INT_01_CP3_Intro_AMHotSpot_TaskObj03b", "INT_02_Intro2_QuestActive_TaskObj10" }
+local TRACE_SEEN = 60  -- metres
+local function trace()
+  local quest, asked = Hud.quest(), false
+  if quest == "" then return nil end
+  for _, k in ipairs(TRACES) do
+    local s = Game.gameText(k)
+    asked = asked or s ~= nil and quest:find(Speech.clean(s), 1, true) ~= nil
+  end
+  local pos = asked and where()
+  if not pos then return nil end
+  local best, bestD = nil, TRACE_SEEN
+  for _, a in ipairs(World.of("BP_AncientMagicHotSpot_C")) do
+    local at = Game.position(a)
+    local d = at and Text.distance(at, pos)
+    if d and d < bestD then best, bestD = at, d end
+  end
+  return best
+end
+
+-- place, manager of the game's route (nil when the place is a trace of magic)
 local function destination()
+  local spot = trace()
+  if spot then return spot, nil end
   local nav = Game.first("PathNavigationManager")
   if not nav or not Game.try(function() return nav:HasDestinationLocation(true) end) then return nil end
   local d = vec(Game.try(function() return nav:GetPathDestinationLocation() end))
-  if d and (d.X ~= 0 or d.Y ~= 0) then return d, nav end
+  if d and (d.X ~= 0 or d.Y ~= 0) then
+    -- The first quest is played in small places: a marker kilometres away was left there by an earlier step.
+    local first, pos = Game.gameText("INTRO_ThePathtoHogwarts_QuestTitle"), where()
+    if first and pos and Hud.quest():find(Speech.clean(first), 1, true) and Text.distance(pos, d) > 1000 then return nil end
+    return d, nav
+  end
 end
 
 -- Many steps have no marker: the quest is there all the same.
@@ -66,13 +96,14 @@ local trail = {}
 M.leader = nil  -- { id, name, walked }
 local function track(dest, nav)
   local actor, name = nil, nil
-  if dest then actor, name = M.person(dest, nav) end
+  if dest and nav then actor, name = M.person(dest, nav) end
   if not actor then M.leader, trail = nil, {} return end
   local id, at = Game.address(actor), Game.position(actor)
   if not at then return end
   if not M.leader or M.leader.id ~= id then M.leader, trail = { id = id, walked = 0 }, {} end
   if M.leader.name ~= name then Speech.log("quest points at " .. Game.className(actor) .. ": " .. name) end
   M.leader.name = name
+  M.last = { actor = actor, name = name, at = os.clock() }
   local d = #trail > 0 and Text.distance(trail[#trail], at) or 0
   if d > 12 then trail, d = {}, 0 end  -- put somewhere else by the game
   if #trail == 0 or d >= 1 then
@@ -158,7 +189,11 @@ end
 
 -- Next point to walk to; follows the route, or points straight at the destination when there is none.
 local function nextTarget(pos)
-  if M.back then return M.back, M.back, false end
+  if M.back then
+    M.back = M.backTo and Game.position(M.backTo) or M.back
+    local way = M.backTo and routeTo(pos, M.back)
+    return way and Text.nextPoint(way, pos, STEP_AHEAD) or M.back, M.back, way ~= nil and way ~= false
+  end
   local ring = Flight.ring()
   if ring then return ring, ring, true end
   if M.chosen then
@@ -301,12 +336,21 @@ function M.wayBack()
     local dest = destination()
     return dest and Text.join({ M.leader.name, M.describe(pos, yaw, dest) }) or ""
   end
+  -- The step has changed but the person is still the one to stay with: "do not go too far from Professor Fig".
+  local l = M.last
+  local at = l and os.clock() - l.at < 180 and Game.position(l.actor)
+  local d = at and Text.distance(pos, at)
+  if d and d > ARRIVED and d < 60 then
+    if not M.back then M.wasOn = M.on end
+    M.back, M.backTo, M.on, M.routeAt = at, l.actor, true, nil
+    return Text.join({ l.name, M.describe(pos, yaw, at) })
+  end
   if not steps[1] then return "" end
   M.back, M.wasOn, M.on = steps[1], M.on, true
   return M.describe(pos, yaw, M.back)
 end
 function M.returned()
-  if M.back then M.back, M.on, steps = nil, M.wasOn == true, {} end
+  if M.back then M.back, M.backTo, M.routeAt, M.on, steps = nil, nil, nil, M.wasOn == true, {} end
 end
 Hud.wayBack, Hud.returned = M.wayBack, M.returned
 
@@ -328,8 +372,9 @@ end
 -- "Follow Professor Fig": the guide starts by itself as soon as the person walks, and warns when they get away.
 local farSaid = -100
 function M.follow(pos, nav)
-  local dest = nav and destination()
-  track(dest, nav)
+  local dest, owner = nil, nil
+  if nav then dest, owner = destination() end
+  track(dest, owner)
   local l = M.leader
   if not l or Flight.on or M.chosen or M.declined == l.id or l.walked < 3 then return end
   if not M.on and Config.follow_auto ~= false then
